@@ -1,10 +1,8 @@
 palabra	cat	genero	campos	dibujo	frec	extra
 cangrejo	n	m	animales	s	2	-
-medusa	n	f	animales	s	2	-
 langosta	n	f	animales	s	2	-
 gorrión	n	m	animales	s	2	-
 golondrina	n	f	animales	s	2	-
-hipopótamo	n	m	animales	s	2	-
 camello	n	m	animales	s	2	-
 tiburón	n	m	animales	s	2	-
 ballena	n	f	animales	s	2	-
@@ -16,7 +14,6 @@ avestruz	n	m	animales	s	2	-
 lagarto	n	m	animales	s	2	-
 culebra	n	f	animales	s	2	-
 grillo	n	m	animales	s	2	-
-saltamontes	n	m	animales	s	2	-
 libélula	n	f	animales	s	2	-
 gusano	n	m	animales	s	2	-
 caracol	n	m	animales	s	2	-
@@ -71,7 +68,6 @@ chuleta	n	f	comida	s	2	-
 chorizo	n	m	comida	s	2	-
 chicle	n	m	comida	s	2	-
 chuche	n	f	comida	s	2	-
-pimiento	n	m	comida	s	2	-
 berenjena	n	f	comida	s	2	-
 champiñón	n	m	comida	s	2	-
 arándano	n	m	comida	s	2	-
@@ -80,8 +76,6 @@ aceituna	n	f	comida	s	2	-
 aceite	n	m	comida	s	2	-
 mermelada	n	f	comida	s	2	-
 bocadillo	n	m	comida	s	2	-
-tostada	n	f	comida	s	2	-
-empanada	n	f	comida	s	2	-
 empanadilla	n	f	comida	s	2	-
 croqueta	n	f	comida	s	2	-
 gelatina	n	f	comida	s	2	-
@@ -95,7 +89,6 @@ albóndiga	n	f	comida	s	2	-
 mazorca	n	f	comida	s	2	-
 cebada	n	f	comida	s	2	-
 bombón	n	m	comida	s	2	-
-ensalada	n	f	comida	s	2	-
 guisado	n	m	comida	s	3	-
 turrón	n	m	comida	s	2	-
 ración	n	f	comida	s	2	-
@@ -105,7 +98,6 @@ chubasquero	n	m	ropa	s	2	-
 sombrilla	n	f	ropa	s	2	-
 albornoz	n	m	ropa	s	2	-
 zueco	n	m	ropa	s	2	-
-pañal	n	m	ropa	s	2	-
 pulsera	n	f	ropa	s	2	-
 brazalete	n	m	ropa	s	2	-
 broche	n	m	ropa	s	2	-
@@ -113,7 +105,6 @@ paraguas	n	m	ropa	s	2	-
 paragüero	n	m	ropa	s	2	-
 blusa	n	f	ropa	s	2	-
 kimono	n	m	ropa	s	2	-
-delantal	n	m	ropa	s	2	-
 lengüeta	n	f	ropa	s	2	-
 impermeable	n	m	ropa	s	2	-
 chanclas	n	f	ropa	s	2	-
@@ -194,7 +185,6 @@ castañuelas	n	f	juguetes	s	2	-
 saxofón	n	m	juguetes	s	2	-
 campana	n	f	juguetes	s	2	-
 cometa	n	f	juguetes	s	2	-
-pompa	n	f	juguetes	s	2	-
 rompecabezas	n	m	juguetes	s	2	-
 patines	n	m	juguetes	s	2	-
 canicas	n	f	juguetes	s	2	-
@@ -248,12 +238,10 @@ universo	n	m	naturaleza	s	2	-
 eclipse	n	m	naturaleza	s	2	-
 llama	n	f	naturaleza	s	2	-
 chispa	n	f	naturaleza	s	2	-
-humo	n	m	naturaleza	s	2	-
 relieve	n	m	naturaleza	s	2	-
 paisaje	n	m	naturaleza	s	2	-
 horizonte	n	m	naturaleza	s	2	-
 arrecife	n	m	naturaleza	s	2	-
-espuma	n	f	naturaleza	s	2	-
 cerezo	n	m	naturaleza	s	2	-
 ciprés	n	m	naturaleza	s	2	-
 arbusto	n	m	naturaleza	s	2	-
@@ -284,7 +272,6 @@ hermanita	n	f	familia	s	2	-
 pastelero	n	m	oficios	s	2	-
 ingeniero	n	m	oficios	s	2	-
 cirujano	n	m	oficios	s	2	-
-dentista	n	m	oficios	s	2	-
 policía	n	f	oficios	s	2	-
 cazador	n	m	oficios	s	2	-
 leñador	n	m	oficios	s	2	-
@@ -333,7 +320,6 @@ bruja	n	f	otros	s	2	-
 príncipe	n	m	otros	s	2	-
 caballero	n	m	otros	s	2	-
 guerrero	n	m	otros	s	2	-
-fantasma	n	m	otros	s	2	-
 monstruo	n	m	otros	s	2	-
 genio	n	m	otros	s	2	-
 magia	n	f	otros	s	2	-
@@ -643,7 +629,6 @@ tras	o	-	otros	n	2	-
 contra	o	-	otros	n	2	-
 mejor	o	-	otros	n	2	-
 además	o	-	otros	n	2	-
-hola	o	-	otros	n	2	-
 gracias	o	-	otros	n	2	-
 hay	o	-	otros	n	2	-
 ay	o	-	otros	n	2	-

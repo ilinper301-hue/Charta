@@ -149,7 +149,7 @@ export default {
   "palabra.contrarios"(act, tam) {
     const es = act.ejercicios, p = act.params, une = p.tarea !== "escribe";
     const TODOS = [...BANCO, ...BANCO_2], banco = sesion.curso >= 2 ? TODOS : BANCO;   // los 14 de BANCO_2 solo desde 2.º
-    assert.equal(BANCO.length, 48); assert.equal(BANCO_2.length, 12); assert.equal(TODOS.length, 60, "60 pares en total");
+    assert.equal(BANCO.length, 55); assert.equal(BANCO_2.length, 12); assert.equal(TODOS.length, 67, "67 pares en total");
     for (const [a, b] of TODOS) { enLexico(a, "banco"); enLexico(b, "banco"); assert.ok((ENT.get(a).n || 1) <= 2 && (ENT.get(b).n || 1) <= 2); }
     for (const [a, b] of BANCO_2) assert.ok(!ENT.get(a).n || ENT.get(a).n === 2, `«${a}»`);
     assert.equal(new Set(TODOS.map(([a, b]) => [a, b].sort().join())).size, TODOS.length, "pares repetidos en el banco");

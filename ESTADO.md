@@ -23,6 +23,7 @@ Sin cambios de código. El plan y el estado de sus fases están en **`PLAN-DISEN
 - Letra Escolar_G (ligada) en las fichas de caligrafía de Lengua 1.º: opción `grafia`, contornos en `src/lengua/escolar.js` (generado por `tools/escolar.py` desde `referencia/fuentes/Escolar_G.ttf`), sin punto de inicio ni flechas (22-11-2026).
 - Mapa de letras de Lengua 1.º con letras obligatorias (pulsación larga), válido en favoritas, nube, Tabula y Fori.
 - `geometria.lineas` v2 con opciones en orden aleatorio.
+- Bancos ampliados para las primeras letras (29-11-2026): léxico 1.º 1211 → 1327 palabras (+101 nuevas, 15 pasadas de 2.º a 1.º: humo, medusa, tostada, ensalada…), +9 secuencias, +6 adivinanzas y +7 pares de contrarios escritos solo con a e i o u l m s n h d f p t. Con el mapa hasta la «t»: 191 → 292 palabras y de 10 a 8 tipos sin contenido. 82 doradas de Lengua actualizadas.
 Detalle de cada paso: `HISTORIAL.md`.
 
 ## Pendiente de Iván

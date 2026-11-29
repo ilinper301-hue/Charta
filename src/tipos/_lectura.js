@@ -2,7 +2,7 @@
 // Todo el texto sale del léxico de 1.º (las formas: nombres y adjetivos con género y número, verbos en infinitivo o 3.ª persona) más palabras gramaticales
 // (artículos, «en», «de», «por», «qué», «dónde»…). Nunca empieza una palabra de lectura por «I» mayúscula.
 //   · TEXTO: crearTexto(azar, nivel) → { frases: [tokens], hechos: [{ kind, vals }] } y preguntas(): elegir entre 3, sí/no y completar, de solución única.
-//   · SECUENCIAS (📚 banco de ~35 secuencias de 3–4 frases con orden inequívoco) y ADIVINANZAS (📚 banco de ~45, originales).
+//   · SECUENCIAS (📚 banco de ~45 secuencias de 3–4 frases con orden inequívoco) y ADIVINANZAS (📚 banco de ~50 de 1.º, originales).
 //   · INSTRUCCIONES: figuras (círculo, estrella, cuadrado, triángulo), tamaños y colores; figura(p, …) las dibuja.
 //   · Dibujo: envolver()/ajustaLineas() para repartir un texto en líneas.
 import { LEXICO } from "../lengua/lexico.js";
@@ -265,6 +265,16 @@ const SEC = [
   ["cuento", "La niña ve una flor.|La niña coge la flor.|La niña huele la flor."],
   ["cuento", "El pato ve el pan.|El pato nada hacia el pan.|El pato come el pan."],
   ["cuento", "El niño planta un árbol.|El niño riega el árbol.|El árbol crece."],
+  // Primeras letras (29-11-2026): solo con a e i o u l m s n h d f p t (y la «y»), para fichas con el mapa de letras desde el primer trimestre.
+  ["receta", "Mamá pela la patata.|Mamá pone sal en la patata.|Papá se toma la patata."],
+  ["receta", "Papá pone pan en el plato.|Papá pone tomate en el pan.|Papá se toma el pan."],
+  ["receta", "Mamá pela el plátano.|Mamá pone el plátano en el plato.|Mamá pone nata en el plátano.|Mamá se toma el plátano."],
+  ["receta", "Papá pone la sopa en el plato.|Papá sopla la sopa.|Papá toma la sopa."],
+  ["receta", "Mamá destapa la lata.|Mamá pone el atún en el pan.|Papá se toma el pan."],
+  ["rutina", "Mamá limpia la mesa.|Mamá pone los platos en la mesa.|Papá se sienta a la mesa."],
+  ["cuento", "El oso huele la miel.|El oso mete la pata en la miel.|El oso se lame la pata."],
+  ["cuento", "El mono pide un plátano.|Mamá da un plátano al mono.|El mono pela el plátano.|El mono se toma el plátano."],
+  ["cuento", "Papá infla la pelota.|Papá suelta la pelota.|La pelota salta."],
 ];
 export const SECUENCIAS = SEC.map(([tema, f], i) => ({ id: i + 1, tema, frases: f.split("|") }));
 export const TEMAS_SEC = ["rutina", "receta", "cuento"];
@@ -371,8 +381,18 @@ const ADIV_2 = [
   ["castillo", "Es una casa enorme con torres. En él vive el rey."],
   ["tren", "Va por las vías y para en la estación. Es largo y muy rápido."],
 ];
-/** Las 47 de 1.º (`desde` sin poner) y las 24 de 2.º (`desde: 2`, ids a continuación). */
-export const ADIVINANZAS = [...ADIV.map(([r, t], i) => ({ id: i + 1, respuesta: r, texto: t })), ...ADIV_2.map(([r, t], i) => ({ id: ADIV.length + i + 1, respuesta: r, texto: t, desde: 2 }))];
+// Primeras letras (29-11-2026): de 1.º, solo con a e i o u l m s n h d f p t (y la «y»); ids detrás de las de 2.º para no mover las demás.
+const ADIV_P = [
+  ["mano", "Tiene una palma y dedos. Aplaude y saluda."],
+  ["dado", "Tiene seis lados. En todos tiene puntos."],
+  ["pie", "Tiene dedos y un talón."],
+  ["sopa", "Se toma en el plato. Antes, se sopla."],
+  ["pato", "Tiene dos patas y plumas. Nada todo el día."],
+  ["pluma", "Está en la paloma y no pesa nada."],
+];
+/** Las 47 + 6 de 1.º (`desde` sin poner) y las 24 de 2.º (`desde: 2`, ids a continuación de las 47; las 6 de primeras letras, al final). */
+export const ADIVINANZAS = [...ADIV.map(([r, t], i) => ({ id: i + 1, respuesta: r, texto: t })), ...ADIV_2.map(([r, t], i) => ({ id: ADIV.length + i + 1, respuesta: r, texto: t, desde: 2 })),
+  ...ADIV_P.map(([r, t], i) => ({ id: ADIV.length + ADIV_2.length + i + 1, respuesta: r, texto: t }))];
 const PALABRAS_DE = (t) => t.toLowerCase().match(/[a-záéíóúüñ]+/g) || [];
 
 /** n adivinanzas con respuestas distintas; ninguna menciona la respuesta de otra de la misma ficha (se evita si se puede). */

@@ -2,7 +2,7 @@
 // Tarea «une»    (8 filas; media 4): datos { izq: palabra, derecha: palabra de la caja de la derecha de esta fila }
 //                                    solucion { huecos: [], une: índice de la fila cuya caja de la derecha lleva el contrario }
 // Tarea «escribe» (2 columnas; «Más grandes» 24 (media 12), «Más ejercicios» las que caben con tarjetas ≥ 40 pt): datos { palabra }   solucion { huecos: [el contrario] }
-// Banco fijo BANCO de 48 pares [a, b, grupo] y BANCO_2 con 12 más solo desde 2.º (60 en total); todas las palabras están en el léxico (lo comprueba la prueba). A cada par se le da la vuelta al azar
+// Banco fijo BANCO de 55 pares [a, b, grupo] y BANCO_2 con 12 más solo desde 2.º (67 en total); todas las palabras están en el léxico (lo comprueba la prueba). A cada par se le da la vuelta al azar
 // (se ve a o b). Reglas: ninguna palabra sale dos veces en la ficha y de los pares de un mismo `grupo` (palabras casi sinónimas: gordo/grueso, alto/largo…)
 // sale como mucho uno, así cada palabra tiene un solo contrario posible. Con «Mayúscula inicial» no entra ninguna palabra que empiece por «i».
 // Con letras elegidas (vistas.js) solo entran los pares cuyas dos palabras se escriben con ellas (con pocas letras casi no hay: error «necesita»).
@@ -19,19 +19,22 @@ export const BANCO = [
   ["pesado", "ligero", null], ["lleno", "vacío", null], ["abierto", "cerrado", "abre"], ["abrir", "cerrar", "abre"], ["limpio", "sucio", null], ["mojado", "seco", null],
   ["nuevo", "viejo", null], ["bonito", "feo", null], ["fuerte", "débil", null], ["rápido", "lento", null], ["duro", "blando", "tacto"], ["suave", "áspero", "tacto"],
   ["despierto", "dormido", "sue"], ["dormir", "despertar", "sue"], ["cercano", "lejano", "cer"], ["cerca", "lejos", "cer"], ["claro", "oscuro", "col"], ["blanco", "negro", "col"],
-  ["bueno", "malo", null], ["ruidoso", "silencioso", "cal"], ["nervioso", "tranquilo", "cal"], ["fácil", "difícil", null], ["dulce", "amargo", null], ["primero", "último", null],
-  ["mucho", "poco", null], ["aburrido", "divertido", null], ["rizado", "liso", null], ["caliente", "frío", null], ["día", "noche", "tie"], ["antes", "después", "tie"],
+  ["bueno", "malo", null], ["ruidoso", "silencioso", "cal"], ["nervioso", "tranquilo", "cal"], ["fácil", "difícil", null], ["dulce", "amargo", "sab"], ["primero", "último", null],
+  ["mucho", "poco", "cant"], ["aburrido", "divertido", null], ["rizado", "liso", null], ["caliente", "frío", null], ["día", "noche", "tie"], ["antes", "después", "tie"],
   ["hoy", "ayer", "tie"], ["siempre", "nunca", null], ["arriba", "abajo", "pos"], ["encima", "debajo", "pos"], ["subir", "bajar", "pos"], ["dentro", "fuera", null],
   ["delante", "detrás", null], ["entrar", "salir", null], ["ganar", "perder", null], ["dar", "quitar", "qui"], ["poner", "quitar", "qui"], ["empujar", "tirar", null],
+  // Primeras letras (29-11-2026): pares que se escriben con a e i o u l m s n h d f p t.
+  ["más", "menos", "cant"], ["todo", "nada", null], ["mismo", "distinto", null], ["salado", "soso", "sab"], ["tapado", "destapado", null],
+  ["peinado", "despeinado", null], ["atado", "desatado", null],
 ];
 
-/** 12 pares más, solo desde 2.º (LENGUA_2.md, lote 1): cada palabra tiene un solo contrario entre los 60 pares (los casi sinónimos de 1.º no se repiten). */
+/** 12 pares más, solo desde 2.º (LENGUA_2.md, lote 1): cada palabra tiene un solo contrario entre los 67 pares (los casi sinónimos de 1.º no se repiten). */
 export const BANCO_2 = [
   ["alegre", "triste", null], ["valiente", "cobarde", null], ["ordenado", "desordenado", null], ["justo", "injusto", null], ["cuidadoso", "descuidado", null],
   ["atento", "distraído", null], ["sincero", "mentiroso", null], ["visible", "invisible", null], ["agradable", "desagradable", null], ["sano", "enfermo", null],
   ["reír", "llorar", null], ["verano", "invierno", null],
 ];
-/** Pares del curso activo: los 48 de siempre y, desde 2.º, los 12 nuevos. */
+/** Pares del curso activo: los 55 de 1.º y, desde 2.º, los 12 nuevos. */
 export const bancoDe = () => (desde2() ? [...BANCO, ...BANCO_2] : BANCO);
 
 export default registrar({

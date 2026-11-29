@@ -106,7 +106,7 @@ function comprobarBancos() {
   for (const t of TEMAS_SEC) for (const l of [3, 4]) assert.ok((porClase[t + l] || 0) >= 4, `faltan secuencias de ${t} con ${l} frases (${porClase[t + l] || 0}): las opciones «${t}» y «${l} frases» no darían para una ficha`);
   // adivinanzas
   assert.ok(ADIVINANZAS.length >= 30, "menos de 30 adivinanzas");
-  assert.equal(ADIVINANZAS.filter((a) => !a.desde).length, 47, "las 47 de 1.º no cambian"); assert.equal(ADIVINANZAS.filter((a) => a.desde === 2).length, 24, "24 nuevas de 2.º");
+  assert.equal(ADIVINANZAS.filter((a) => !a.desde).length, 53, "47 + 6 de primeras letras de 1.º"); assert.equal(ADIVINANZAS.filter((a) => a.desde === 2).length, 24, "24 nuevas de 2.º");
   unicos(ADIVINANZAS, (a) => a.id, "ids repetidos");
   unicos(ADIVINANZAS, (a) => a.respuesta, "respuestas repetidas en el banco");
   unicos(ADIVINANZAS, (a) => a.texto, "adivinanzas repetidas");
