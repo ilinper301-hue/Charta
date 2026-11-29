@@ -30,7 +30,7 @@ export const ORDEN_LIBRE = new Set([
   "estadistica.patrones",
   "multiplicar.filas", "multiplicar.grupos", "multiplicar.problemas", "multiplicar.reparto",
   // Lengua
-  "letra.abecedario", "letra.busca", "letra.dictado", "letra.enpalabras", "letra.falta", "letra.vocales",
+  "letra.abecedario", "letra.busca", "letra.dictado", "letra.enpalabras", "letra.falta", "letra.vocales", "letra.consonantes",
   "silaba.falta", "silaba.junta", "silaba.ordena", "silaba.separa", "silaba.tabla",
   "fono.inicial", "fono.larga", "fono.posicion", "fono.quita", "fono.silabas",
   "palabra.articulo", "palabra.clasifica", "palabra.cuenta", "palabra.dibuja", "palabra.intrusa", "palabra.letras", "palabra.plural",

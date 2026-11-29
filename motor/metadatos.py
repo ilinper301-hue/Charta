@@ -189,6 +189,7 @@ META = {
     "letra.dictado": (1, 10, "lengua letras discriminación auditiva visual dictado rodear"),
     "letra.enpalabras": (2, 10, "lengua letras rodear contar palabras"),
     "letra.falta": (2, 10, "lengua letras palabras completar"),
+    "letra.consonantes": (3, 12, "lengua letras consonantes palabras completar dictado"),
     "letra.vocales": (2, 12, "lengua letras vocales palabras completar"),
     "letra.parejas": (2, 10, "lengua letras mayúsculas minúsculas unir"),
     "letra.abecedario": (2, 10, "lengua letras abecedario orden anterior posterior"),

@@ -121,6 +121,22 @@ export default {
     }
   },
 
+  "letra.consonantes"(act, tam) {
+    const es = act.ejercicios, p = act.params;
+    cuantos(es, tam === "media" ? 8 : 16);
+    unicos(es, (e) => e.datos.palabra.toLowerCase(), "palabras repetidas");
+    assert.ok(act.enunciado.startsWith(p.pista === "libre" ? "Escribe" : "Escucha"));
+    for (const e of es) {
+      const { palabra, huecos } = e.datos, m = enCaso(palabra, p.caso, "palabra");
+      palabraValida(m, p, { maxLetras: 8 });
+      assert.ok(!m.includes("ü"));
+      const cons = [...m].flatMap((c, i) => (!"aeiouáéíóú".includes(c) ? [i] : []));
+      assert.deepEqual(huecos, cons, "huecos ≠ consonantes");
+      assert.ok(cons.length >= 2 && cons.length < m.length);
+      assert.deepEqual(e.solucion.huecos, huecos.map((h) => palabra[h]));
+    }
+  },
+
   "letra.parejas"(act) {
     const es = act.ejercicios, escribe = act.params.tarea === "escribe";
     const prohibida = (ls) => assert.ok(!(ls.includes("i") && ls.includes("l")), "i y l juntas (I ≈ l)");

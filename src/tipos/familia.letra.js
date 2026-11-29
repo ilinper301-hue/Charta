@@ -6,3 +6,4 @@ import "./letra.vocales.js";
 import "./letra.parejas.js";
 import "./letra.abecedario.js";
 import "./letra.dictado.js";
+import "./letra.consonantes.js";

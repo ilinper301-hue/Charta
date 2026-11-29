@@ -15206,6 +15206,333 @@
    "e2a5f1a72f6e09d5"
   ]
  },
+ "letra.consonantes": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Completa las consonantes",
+   "curso": 1,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "letra.consonantes",
+       "tipoVersion": 1,
+       "params": {
+        "pista": null,
+        "tipo": null,
+        "largo": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escucha la palabra y escribe\nlas consonantes que faltan.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "piso",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "s"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "toro",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "t",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "duquesa",
+          "huecos": [
+           0,
+           2,
+           5
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "d",
+           "q",
+           "s"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "rey",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "r",
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "vaso",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "v",
+           "s"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "nieta",
+          "huecos": [
+           0,
+           3
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "n",
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "cazuela",
+          "huecos": [
+           0,
+           2,
+           5
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c",
+           "z",
+           "l"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "panadera",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "n",
+           "d",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "músico",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "m",
+           "s",
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "piano",
+          "huecos": [
+           0,
+           3
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "n"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "patinete",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "t",
+           "n",
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "ligero",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "l",
+           "g",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "muñeco",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "m",
+           "ñ",
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "cocinero",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c",
+           "c",
+           "n",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "quesito",
+          "huecos": [
+           0,
+           3,
+           5
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "q",
+           "s",
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "goma",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "g",
+           "m"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "a90648a54802c9de"
+  ],
+  "svgSolucion": [
+   "980fde4b59bb1ea7"
+  ]
+ },
  "letra.dictado": {
   "ficha": {
    "schemaVersion": 1,
@@ -110698,6 +111025,470 @@
   ],
   "svgSolucion": [
    "378607de270df972"
+  ]
+ },
+ "más ejercicios: letra.consonantes": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Completa las consonantes",
+   "curso": 1,
+   "area": "lengua",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "letra.consonantes",
+       "tipoVersion": 1,
+       "params": {
+        "pista": null,
+        "tipo": null,
+        "largo": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escucha la palabra y escribe\nlas consonantes que faltan.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "equipo",
+          "huecos": [
+           1,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "q",
+           "p"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "gominola",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "g",
+           "m",
+           "n",
+           "l"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "boxeo",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "b",
+           "x"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "suave",
+          "huecos": [
+           0,
+           3
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "s",
+           "v"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "olivo",
+          "huecos": [
+           1,
+           3
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "l",
+           "v"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "suela",
+          "huecos": [
+           0,
+           3
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "s",
+           "l"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "basura",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "b",
+           "s",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "pozo",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "z"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "cocinera",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c",
+           "c",
+           "n",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "pizarra",
+          "huecos": [
+           0,
+           2,
+           4,
+           5
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "z",
+           "r",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "semáforo",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "s",
+           "m",
+           "f",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "página",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "g",
+           "n"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "bici",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "b",
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "lago",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "l",
+           "g"
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "codo",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c",
+           "d"
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "lobo",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "l",
+           "b"
+          ]
+         }
+        },
+        {
+         "id": "a1e17",
+         "datos": {
+          "palabra": "tesoro",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "t",
+           "s",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e18",
+         "datos": {
+          "palabra": "foto",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "f",
+           "t"
+          ]
+         }
+        },
+        {
+         "id": "a1e19",
+         "datos": {
+          "palabra": "dominó",
+          "huecos": [
+           0,
+           2,
+           4
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "d",
+           "m",
+           "n"
+          ]
+         }
+        },
+        {
+         "id": "a1e20",
+         "datos": {
+          "palabra": "hueso",
+          "huecos": [
+           0,
+           3
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "h",
+           "s"
+          ]
+         }
+        },
+        {
+         "id": "a1e21",
+         "datos": {
+          "palabra": "mapa",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "m",
+           "p"
+          ]
+         }
+        },
+        {
+         "id": "a1e22",
+         "datos": {
+          "palabra": "camarero",
+          "huecos": [
+           0,
+           2,
+           4,
+           6
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c",
+           "m",
+           "r",
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e23",
+         "datos": {
+          "palabra": "chaleco",
+          "huecos": [
+           0,
+           1,
+           3,
+           5
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c",
+           "h",
+           "l",
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e24",
+         "datos": {
+          "palabra": "rey",
+          "huecos": [
+           0,
+           2
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "r",
+           "y"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "24e9641a8422b646"
+  ],
+  "svgSolucion": [
+   "6a4be3d99dcb0f42"
   ]
  },
  "más ejercicios: orto.elige": {
