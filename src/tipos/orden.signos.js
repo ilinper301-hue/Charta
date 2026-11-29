@@ -9,11 +9,11 @@ import { TOP, B, cuantosRejilla } from "../render/papel.js";
 const MIN_ALTO = 86;   // alto mínimo de tarjeta con «Más ejercicios»
 
 /** _grupo(k): k números distintos de 1..R (con «cerca», de una misma decena si R ≥ 20). */
-export function grupo(k, R, azar, cerca) {
-  let lo = 1, hi = R;
+export function grupo(k, R, azar, cerca, desde = 1) {
+  let lo = desde, hi = R;
   if (cerca && R >= 20) {
-    const ds = []; for (let d = 0; d <= Math.floor(R / 10); d++) if (Math.min(R, d * 10 + 9) - Math.max(1, d * 10) + 1 >= k) ds.push(d);
-    const d = azar.elegir(ds); lo = Math.max(1, d * 10); hi = Math.min(R, d * 10 + 9);
+    const ds = []; for (let d = 0; d <= Math.floor(R / 10); d++) if (Math.min(R, d * 10 + 9) - Math.max(desde, d * 10) + 1 >= k) ds.push(d);
+    if (ds.length) { const d = azar.elegir(ds); lo = Math.max(desde, d * 10); hi = Math.min(R, d * 10 + 9); }
   }
   const l = []; for (let v = lo; v <= hi; v++) l.push(v);
   return azar.muestra(l, k);

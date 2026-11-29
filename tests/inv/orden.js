@@ -6,12 +6,12 @@ const rango = (act) => act.params.rango ?? 10;
 /** Una decena: todos los números dentro de la misma decena (a partir del rango 20). */
 const decena = (vs) => Math.floor(Math.min(...vs) / 10) === Math.floor(Math.max(...vs) / 10);
 const ordena = (desc) => (act, tam) => {
-  const R = rango(act), n = Math.max(3, Math.min(5, act.params.n || 4));
-  cuantos(act.ejercicios, tam === "media" ? 3 : 6);
+  const R = rango(act), n = Math.max(3, Math.min(5, act.params.n || 4)), desde = Math.max(1, Math.min(R - n + 1, act.params.desde || 1));
+  if (act.ejercicios.length > (tam === "media" ? 3 : 6)) cuantos(act.ejercicios, tam === "media" ? 6 : 12); else cuantos(act.ejercicios, tam === "media" ? 3 : 6);
   for (const { datos: { valores, desc: d }, solucion } of act.ejercicios) {
     assert.equal(d, desc);
     assert.equal(valores.length, n, "números por grupo");
-    valores.forEach((v) => ent(v, 1, R, "número"));
+    valores.forEach((v) => ent(v, desde, R, "número"));
     unicos(valores, (v) => v, "números repetidos");
     assert.deepEqual(solucion.huecos, valores.slice().sort((a, b) => desc ? b - a : a - b));
     assert.notDeepEqual(valores, solucion.huecos, "ya venía ordenado");

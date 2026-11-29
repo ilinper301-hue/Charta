@@ -19,7 +19,7 @@ def titulo(m):
     ts = {("_" if v["valor"] is None else v["valor"]): g.titulo_modelo(m, {"modo": v["valor"]}) for v in modo["valores"]}
     return ts["_"] if len(set(ts.values())) == 1 and "_" in ts else ts
 
-modelos = [{**m, "tamanos": list(m["tamanos"]), "titulo": titulo(m), "color": g.color_modelo(m), "metadatos": META.metadatos(m["id"])} for m in MOD.MODELOS]
+modelos = [{**m, "opciones": APP.opciones_app(m), "tamanos": list(m["tamanos"]), "titulo": titulo(m), "color": g.color_modelo(m), "metadatos": META.metadatos(m["id"])} for m in MOD.MODELOS]
 # Modelos solo de la app (motor/modelos_app.py): sin motor Python que dé título y color.
 modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in APP.MODELOS_APP]
 modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in LEN.MODELOS_LENGUA]

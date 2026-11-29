@@ -2,7 +2,7 @@
 Mismo formato que modelos.MODELOS (se construyen con modelos.M). Cada uno lleva además su `titulo` (el de la ficha,
 en mayúsculas como el motor) y su `color` de panel. tools/catalogo.py los añade al catálogo de la app tras los del motor.
 (No entran en modelos.MODELOS: tests/test_motor.py comprueba esa lista contra el motor.)"""
-from modelos import M, op, si_no, COMPLETA, AMBOS
+from modelos import M, op, si_no, num, COMPLETA, AMBOS
 
 BLOQUES = {8: "Problemas", 12: "Trucos de cálculo mental"}
 
@@ -43,3 +43,15 @@ MODELOS_APP += [
     _t("masmenos10", "Sumar y restar 10", "Solo cambia la decena (truco de Calculi).",
        [op("modo", "Operaciones", [(None, "Sumar y restar 10"), ("suma", "Solo sumar 10"), ("resta", "Solo restar 10")])], "SUMAR Y RESTAR 10", "verde", 30, 100, 50),
 ]
+
+# Opciones SOLO de la app en modelos del motor (el motor de referencia no las conoce): {id: [(tras_opción, opción)…]}.
+DESDE = num("desde", "Desde el número (vacío = desde el 1)", 1, 9999)
+OPCIONES_APP = {"orden.ordena1": [("n", DESDE)], "orden.ordena2": [("n", DESDE)]}
+
+def opciones_app(m):
+    """Opciones de m con las de OPCIONES_APP insertadas tras la indicada (petición de Iván, 29-11-2026)."""
+    ops = list(m["opciones"])
+    for tras, o in OPCIONES_APP.get(m["id"], []):
+        i = next((k for k, x in enumerate(ops) if x["id"] == tras), len(ops) - 1)
+        ops.insert(i + 1, o)
+    return ops
