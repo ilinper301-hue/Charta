@@ -2,6 +2,7 @@
 // Port de ficha_rep() + pick() + tercios() del motor. NO es un tipo: cada rep.<nombre>.js la llama una vez.
 // datos:    leer    → { rep, n, accion: "leer" }      solucion { huecos: [n] }   (cuadrito gris arriba a la derecha)
 //           dibujar → { rep, n, accion: "dibujar" }   solucion { huecos: [] }    (el alumno dibuja en la plantilla)
+// Opción `desde` (número mínimo; solo en las representaciones que llegan a 30 o más).
 // Completa: 9 de leer + 3 de dibujar (4 filas × 3), o 12 de leer con «lectura». Media: 3 + 3, o 6 de leer.
 // Las celdas son las de siempre (4 filas); en media solo se dibujan las dos primeras.
 // 2.º (rango > 100): `datos.centenas`; 3.º (rango > 1000): también `datos.millares` (hueco para 4 cifras; en la recta,
@@ -33,15 +34,21 @@ export function pick(lo, hi, azar, nread = 9, ndraw = 3) {
 }
 
 /** 3.º · recta con millares: de cada tres números, uno pasa a centena exacta y otro a decena exacta (sin repetir ni salir de 1..hi). */
-export function redondearRecta(leer, dib, hi) {
+export function redondearRecta(leer, dib, hi, lo = 1) {
   const usados = new Set(), todos = [...leer, ...dib].map((n, k) => {
     const g = k % 3 === 0 ? 100 : k % 3 === 1 ? 10 : 1;
-    let v = Math.min(Math.max(Math.round(n / g) * g, g), Math.floor(hi / g) * g);
-    while (usados.has(v)) v = v + g <= hi ? v + g : v - g;
+    const min = Math.max(g, Math.ceil(lo / g) * g), max = Math.floor(hi / g) * g, v0 = Math.min(Math.max(Math.round(n / g) * g, min), max);
+    let v = v0;   // si está usado: el siguiente hacia arriba y, al llegar al tope, hacia abajo (sin salir de min..max)
+    for (let k = 1; usados.has(v) && k < 20000; k++) v = v0 + k * g <= max ? v0 + k * g : v0 - (k - Math.floor((max - v0) / g)) * g;
     usados.add(v);
     return v;
   });
   return [todos.slice(0, leer.length), todos.slice(leer.length)];
+}
+
+/** «Desde el número» (opción `desde`): el menor número que sale. Se baja para que queden al menos 15 números (tres tercios de 5) y, en la recta de 3.º, 1000 (centenas y decenas exactas). */
+export function desdeRep(params, lo, hi, nombre, R) {
+  return Math.max(lo, Math.min(params.desde || 1, hi - (nombre === "recta" && R > 1000 ? 1000 : 14)));
 }
 
 /** Crea y registra el tipo rep.<nombre>. */
@@ -55,8 +62,9 @@ export function tipoRep(nombre, version = 1) {
       const hi = maximo(nombre, R), cen = R > 100, mil = R > 1000;
       if (hi < lo) throw new Error(`Esta representación necesita un rango máximo mayor (máx. ${R}).`);
       const nread = completa ? (lectura ? 12 : 9) : (lectura ? 6 : 3), ndraw = lectura ? 0 : 3;
-      let [leer, dib] = pick(lo, hi, azar, nread, ndraw);
-      if (mil && nombre === "recta") [leer, dib] = redondearRecta(leer, dib, hi);
+      const lo2 = desdeRep(params, lo, hi, nombre, R);
+      let [leer, dib] = pick(lo2, hi, azar, nread, ndraw);
+      if (mil && nombre === "recta") [leer, dib] = redondearRecta(leer, dib, hi, lo2);
       const marca = { ...(cen ? { centenas: true } : {}), ...(mil ? { millares: true } : {}) };
       return {
         enunciado: "Escribe en el cuadrito el número que representa cada casilla." +

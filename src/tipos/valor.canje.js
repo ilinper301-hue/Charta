@@ -24,37 +24,46 @@ export function muestra(pool, k, azar) {
   return out;
 }
 
-/** Números distintos que da numsDU() de 1.º: decenas completas («completas»/«ceros») o 2 completas + el resto con unidades. */
-export function bancoDU(R, nivel) {
-  const cap = Math.min(R, 99), mult = Math.floor(cap / 10), rest = cap - 10 + 1 - mult;
-  return nivel === "completas" || nivel === "ceros" ? mult : Math.min(2, mult) + rest;
+/** «Desde el número» (opción `desde`): los del pool (de menor a mayor) que no bajan de él; si quedarían menos de `k`, los `k` mayores (para no repetir). */
+export function desdeDe(pool, desde, k) {
+  const f = pool.filter((v) => v >= desde), min = Math.min(k, pool.length);
+  return f.length >= min ? f : pool.slice(pool.length - min);
 }
 
-/** _nums_du(): cnt números de 10..min(R, 99): decenas completas («completas») o 2 completas + el resto con unidades. */
-export function numsDU(cnt, R, azar, nivel) {
+/** Números distintos que da numsDU() de 1.º: decenas completas («completas»/«ceros») o 2 completas + el resto con unidades. */
+export function bancoDU(R, nivel, desde = 1) {
   const cap = Math.min(R, 99), mult = [], rest = [];
   for (let v = 10; v <= cap; v += 10) mult.push(v);
   for (let v = 11; v <= cap; v++) if (v % 10) rest.push(v);
-  if (nivel === "completas" || nivel === "ceros") return muestra(mult, cnt, azar);
-  return azar.barajar([...muestra(mult, Math.min(2, cnt), azar), ...muestra(rest, cnt - 2, azar)]);
+  const m = desdeDe(mult, desde, 2).length, r = desdeDe(rest, desde, 13).length;
+  return nivel === "completas" || nivel === "ceros" ? desdeDe(mult, desde, 8).length : Math.min(2, m) + r;
+}
+
+/** _nums_du(): cnt números de 10..min(R, 99): decenas completas («completas») o 2 completas + el resto con unidades. */
+export function numsDU(cnt, R, azar, nivel, desde = 1) {
+  const cap = Math.min(R, 99), mult = [], rest = [];
+  for (let v = 10; v <= cap; v += 10) mult.push(v);
+  for (let v = 11; v <= cap; v++) if (v % 10) rest.push(v);
+  if (nivel === "completas" || nivel === "ceros") return muestra(desdeDe(mult, desde, cnt), cnt, azar);
+  return azar.barajar([...muestra(desdeDe(mult, desde, Math.min(2, cnt)), Math.min(2, cnt), azar), ...muestra(desdeDe(rest, desde, cnt - 2), cnt - 2, azar)]);
 }
 
 /** 2.º: cnt números de 100..R (R > 100). null = sin ceros en D ni en U (345); «completas» = la mitad (redondeando arriba) con algún cero (305, 340, 300) y el resto sin ceros. */
-export function numsCDU(cnt, R, azar, nivel) {
+export function numsCDU(cnt, R, azar, nivel, desde = 1) {
   const con = [], sin = [];
   for (let v = 100; v <= Math.min(R, 999); v++) (v % 10 === 0 || Math.floor(v / 10) % 10 === 0 ? con : sin).push(v);   // con rango 1000 (repaso de 2.º), hasta 999
-  if (nivel !== "completas") return muestra(sin, cnt, azar);
+  if (nivel !== "completas") return muestra(desdeDe(sin, desde, cnt), cnt, azar);
   const k = Math.ceil(cnt / 2);
-  return azar.barajar([...muestra(con, k, azar), ...muestra(sin, cnt - k, azar)]);
+  return azar.barajar([...muestra(desdeDe(con, desde, k), k, azar), ...muestra(desdeDe(sin, desde, cnt - k), cnt - k, azar)]);
 }
 
 /** 3.º (rango > 1000): cnt números de 1000..R: null = sin ceros en C, D ni U (4352); «completas» = la mitad (redondeando arriba) con algún cero (4302, 4350, 4000). */
-export function numsUMCDU(cnt, R, azar, nivel) {
+export function numsUMCDU(cnt, R, azar, nivel, desde = 1) {
   const con = [], sin = [];
   for (let v = 1000; v <= R; v++) (v % 10 === 0 || Math.floor(v / 10) % 10 === 0 || Math.floor(v / 100) % 10 === 0 ? con : sin).push(v);
-  if (nivel !== "completas") return muestra(sin, cnt, azar);
+  if (nivel !== "completas") return muestra(desdeDe(sin, desde, cnt), cnt, azar);
   const k = Math.ceil(cnt / 2);
-  return azar.barajar([...muestra(con, k, azar), ...muestra(sin, cnt - k, azar)]);
+  return azar.barajar([...muestra(desdeDe(con, desde, k), k, azar), ...muestra(desdeDe(sin, desde, cnt - k), cnt - k, azar)]);
 }
 
 export default registrar({

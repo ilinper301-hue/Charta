@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 import { ent, unicos, cuantos } from "./_ayuda.js";
 
 const rango = (act) => act.params.rango ?? 10;
+/** «Desde el número»: el mínimo que se aplica de verdad (se baja si quedarían menos de 8 números). */
+const desdeEf = (act, R) => Math.max(1, Math.min(act.params.desde || 1, R - 7));
 /** Una decena: todos los números dentro de la misma decena (a partir del rango 20). */
 const decena = (vs) => Math.floor(Math.min(...vs) / 10) === Math.floor(Math.max(...vs) / 10);
 const ordena = (desc) => (act, tam) => {
-  const R = rango(act), n = Math.max(3, Math.min(5, act.params.n || 4)), desde = Math.max(1, Math.min(R - n + 1, act.params.desde || 1));
+  const R = rango(act), n = Math.max(3, Math.min(5, act.params.n || 4)), desde = Math.max(1, Math.min(act.params.desde || 1, R - 7));
   if (act.ejercicios.length > (tam === "media" ? 3 : 6)) cuantos(act.ejercicios, tam === "media" ? 6 : 12); else cuantos(act.ejercicios, tam === "media" ? 3 : 6);
   for (const { datos: { valores, desc: d }, solucion } of act.ejercicios) {
     assert.equal(d, desc);
@@ -52,7 +54,7 @@ export default {
     cuantos(es, cnt);
     unicos(es, ({ datos: { a, b } }) => a + "," + b, "parejas repetidas");
     for (const { datos: { a, b, pide }, solucion } of es) {
-      ent(a, 1, R, "a"); ent(b, 1, R, "b"); assert.notEqual(a, b, "pareja con iguales");
+      ent(a, desdeEf(act, R), R, "a"); ent(b, desdeEf(act, R), R, "b"); assert.notEqual(a, b, "pareja con iguales");
       assert.deepEqual(solucion.huecos, []);
       assert.equal(solucion.rodea, pide === "mayor" ? Math.max(a, b) : Math.min(a, b));
       if (act.params.cerca && R >= 20) assert.ok(decena([a, b]), "cerca: no son de la misma decena");
@@ -65,7 +67,7 @@ export default {
     cuantos(act.ejercicios, tam === "media" ? 4 : 10);
     for (const { datos: { valores }, solucion } of act.ejercicios) {
       assert.equal(valores.length, n, "números por grupo");
-      valores.forEach((v) => ent(v, 1, R, "número"));
+      valores.forEach((v) => ent(v, desdeEf(act, R), R, "número"));
       unicos(valores, (v) => v, "números repetidos");
       assert.deepEqual(solucion.huecos, [Math.max(...valores), Math.min(...valores)]);
       if (act.params.cerca && R >= 20) assert.ok(decena(valores), "cerca: no son de la misma decena");
@@ -79,6 +81,7 @@ export default {
     unicos(es, ({ datos: { a, b } }) => Math.min(a, b) + "," + Math.abs(a - b), "parejas repetidas");
     for (const { datos: { a, b }, solucion } of es) {
       ent(a, 1, R, "a"); ent(b, 1, R, "b"); ent(Math.abs(a - b), 2, dmax, "distancia");
+      assert.ok(Math.min(a, b) >= Math.max(1, Math.min(act.params.desde || 1, R - dmax - 5)), "el menor baja del mínimo (desde)");
       const lo = Math.min(a, b), hi = Math.max(a, b);
       assert.deepEqual(solucion.entre, [lo + 1, hi - 1]);
       ent(solucion.huecos[0], lo + 1, hi - 1, "número entre");

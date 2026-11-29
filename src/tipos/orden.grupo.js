@@ -1,23 +1,23 @@
 // orden.grupo · El mayor y el menor de cada grupo (port de _o_grupo() del motor).
 // datos:    { valores: [n números distintos] }       (n = opción «n», 3–5, por defecto 4)
 // solucion: { huecos: [mayor, menor] }
-// Opciones: n (3–5); cerca (si_no): números de la misma decena (desde rango 20).
+// Opciones: n (3–5); desde (número mínimo, vacío = 1); cerca (si_no): números de la misma decena (desde rango 20).
 // Cantidad (opción de la ficha): «Más grandes» = 10 grupos en completa y 4 en media; «Más ejercicios» = las filas de 2 que caben con tarjetas ≥ 108 pt (12 y 6). Rejilla elástica (p.rejilla).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
-import { grupo } from "./orden.signos.js";
+import { grupo, desdeEf } from "./orden.signos.js";
 
 const MIN_ALTO = 108;   // alto mínimo de tarjeta con «Más ejercicios»
 
 export default registrar({
   id: "orden.grupo",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const R = params.rango ?? 10, n = Math.max(3, Math.min(5, params.n || 4)), cnt = cuantosRejilla(ctx, 2, MIN_ALTO, [10, 4]);
     const ejercicios = [];
     for (let i = 0; i < cnt; i++) {
-      const valores = grupo(n, R, azar, !!params.cerca);
+      const valores = grupo(n, R, azar, !!params.cerca, desdeEf(params, R));
       ejercicios.push({ datos: { valores }, solucion: { huecos: [Math.max(...valores), Math.min(...valores)] } });
     }
     return { enunciado: "Escribe el número mayor y el número menor de cada grupo.", ejercicios };

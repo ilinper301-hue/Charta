@@ -1,23 +1,23 @@
 // orden.ordena1 · Ordena de menor a mayor (port de _o_ordena() del motor). Con `tipoOrdena` lo reutiliza orden.ordena2.
 // datos:    { valores: [n números distintos, desordenados], desc: false }      (n = opción «n», 3–5, por defecto 4)
 // solucion: { huecos: [valores ordenados de menor a mayor] }   (con desc = true, de mayor a menor)
-// Opciones: n (3–5); desde (número mínimo, vacío = 1; si no caben n números, se baja a R − n + 1); cerca (si_no): números de la misma decena (desde rango 20).
+// Opciones: n (3–5); desde (número mínimo, vacío = 1; si quedarían menos de 8 números hasta R, se baja a R − 7); cerca (si_no): números de la misma decena (desde rango 20).
 // Cantidad: «Más grandes» = 6 filas a lo ancho (3 en media), el diseño de siempre; «Más ejercicios» = dos columnas
 // con las filas que caben con tarjetas ≥ MIN_ALTO (12 y 6), sin las etiquetas «Números» / «De menor a mayor».
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W, cuantosRejilla } from "../render/papel.js";
 
 const MIN_ALTO = 100;   // alto mínimo de tarjeta en dos columnas
-import { grupo } from "./orden.signos.js";
+import { grupo, desdeEf } from "./orden.signos.js";
 
 export function tipoOrdena(id, desc) {
   return registrar({
     id,
-    version: 2,
+    version: 3,
     cantidad: true,
     generar(params, azar, ctx) {
       const R = params.rango ?? 10, n = Math.max(3, Math.min(5, params.n || 4)), cnt = cuantosRejilla(ctx, 2, MIN_ALTO, [6, 3]);
-      const desde = Math.max(1, Math.min(R - n + 1, params.desde || 1));
+      const desde = desdeEf(params, R);
       const ejercicios = [];
       for (let i = 0; i < cnt; i++) {
         let gr = grupo(n, R, azar, !!params.cerca, desde);

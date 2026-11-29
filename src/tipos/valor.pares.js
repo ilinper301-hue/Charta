@@ -13,15 +13,16 @@ const orden = (l) => l.slice().sort((a, b) => a - b);
 
 export default registrar({
   id: "valor.pares",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
     const { tamano } = ctx;
     const R = params.rango ?? 10;
+    const desde = Math.max(1, Math.min(params.desde || 1, Math.min(R, 20) - 11));   // «Desde el número»: se baja para que queden 6 pares y 6 impares
     if (params.modo === "clasifica") {
       if (tamano === "media") throw new Error("Clasificar pares e impares solo en página completa.");
       const ev = [], od = [];
-      for (let v = 1; v <= R; v++) (v % 2 ? od : ev).push(v);
+      for (let v = desde; v <= R; v++) (v % 2 ? od : ev).push(v);
       const E = azar.muestra(ev, Math.min(6, ev.length)), O = azar.muestra(od, Math.min(6, od.length));
       return {
         enunciado: "Escribe cada número en su columna: pares o impares.",
@@ -29,7 +30,7 @@ export default registrar({
       };
     }
     const cap = Math.min(R, 20), ev = [], od = [];
-    for (let v = 1; v <= cap; v++) (v % 2 ? od : ev).push(v);
+    for (let v = desde; v <= cap; v++) (v % 2 ? od : ev).push(v);
     let cnt = cuantos(ctx, 3, 104, [12, 6], 2 * Math.min(ev.length, od.length));
     cnt -= cnt % 2;   // mitad pares y mitad impares (una tarjeta menos si la rejilla sale impar)
     const nums = azar.barajar([...muestra(ev, cnt / 2, azar), ...muestra(od, cnt / 2, azar)]);

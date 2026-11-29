@@ -46,7 +46,12 @@ MODELOS_APP += [
 
 # Opciones SOLO de la app en modelos del motor (el motor de referencia no las conoce): {id: [(tras_opción, opción)…]}.
 DESDE = num("desde", "Desde el número (vacío = desde el 1)", 1, 9999)
-OPCIONES_APP = {"orden.ordena1": [("n", DESDE)], "orden.ordena2": [("n", DESDE)]}
+OPCIONES_APP = {
+    "orden.ordena1": [("n", DESDE)], "orden.ordena2": [("n", DESDE)],
+    "orden.mayor": [("modo", DESDE)], "orden.signos": [("modo", DESDE)], "orden.grupo": [("n", DESDE)], "orden.entre": [(None, DESDE)],
+    **{f"rep.{r}": [("lectura", DESDE)] for r in ("marco", "palotes", "objetos", "regletas", "descomp", "letras", "recta", "bloques", "cuadricula", "monedas", "abaco", "du", "atados")},
+    "valor.descdu": [("nivel", DESDE)], "valor.dunum": [("nivel", DESDE)], "valor.cifra": [(None, DESDE)], "valor.pares": [("modo", DESDE)],
+}
 
 def opciones_app(m):
     """Opciones de m con las de OPCIONES_APP insertadas tras la indicada (petición de Iván, 29-11-2026)."""

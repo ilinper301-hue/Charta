@@ -16,12 +16,12 @@ const MIN_ALTO = 60;   // alto mínimo de tarjeta con «Más ejercicios» (cuadr
 
 export default registrar({
   id: "valor.dunum",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
-    const R = params.rango ?? 30, cnt = cuantos(ctx, 2, MIN_ALTO, [12, 6], R > 100 ? Infinity : bancoDU(R, params.nivel));
+    const R = params.rango ?? 30, cnt = cuantos(ctx, 2, MIN_ALTO, [12, 6], R > 100 ? Infinity : bancoDU(R, params.nivel, params.desde || 1));
     if (R < 30) throw new Error("Este modelo necesita un rango máximo de al menos 30.");
-    const nums = (R > 1000 ? numsUMCDU : R > 100 ? numsCDU : numsDU)(cnt, R, azar, params.nivel);
+    const nums = (R > 1000 ? numsUMCDU : R > 100 ? numsCDU : numsDU)(cnt, R, azar, params.nivel, params.desde || 1);
     const tipos = azar.barajar([...Array(cnt / 2).fill("a"), ...Array(cnt / 2).fill("b")]);
     return {
       enunciado: "Completa cada casilla con el número o con sus decenas y unidades.",

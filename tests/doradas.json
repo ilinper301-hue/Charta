@@ -21920,8 +21920,9 @@
       {
        "n": 1,
        "tipo": "orden.entre",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -22464,9 +22465,10 @@
       {
        "n": 1,
        "tipo": "orden.grupo",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -22679,9 +22681,10 @@
       {
        "n": 1,
        "tipo": "orden.mayor",
-       "tipoVersion": 4,
+       "tipoVersion": 5,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -22904,7 +22907,7 @@
       {
        "n": 1,
        "tipo": "orden.ordena1",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
         "desde": null,
@@ -23070,7 +23073,7 @@
       {
        "n": 1,
        "tipo": "orden.ordena2",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
         "desde": null,
@@ -23582,9 +23585,10 @@
       {
        "n": 1,
        "tipo": "orden.signos",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -27331,9 +27335,10 @@
       {
        "n": 1,
        "tipo": "rep.abaco",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -27525,9 +27530,10 @@
       {
        "n": 1,
        "tipo": "rep.atados",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -27719,9 +27725,10 @@
       {
        "n": 1,
        "tipo": "rep.bloques",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -27913,9 +27920,10 @@
       {
        "n": 1,
        "tipo": "rep.cuadricula",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -28495,9 +28503,10 @@
       {
        "n": 1,
        "tipo": "rep.descomp",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -28883,9 +28892,10 @@
       {
        "n": 1,
        "tipo": "rep.du",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -29077,9 +29087,10 @@
       {
        "n": 1,
        "tipo": "rep.letras",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -29271,9 +29282,10 @@
       {
        "n": 1,
        "tipo": "rep.marco",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -29465,9 +29477,10 @@
       {
        "n": 1,
        "tipo": "rep.monedas",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -29659,9 +29672,10 @@
       {
        "n": 1,
        "tipo": "rep.objetos",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -29853,9 +29867,10 @@
       {
        "n": 1,
        "tipo": "rep.palotes",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -30047,9 +30062,10 @@
       {
        "n": 1,
        "tipo": "rep.recta",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -30241,9 +30257,10 @@
       {
        "n": 1,
        "tipo": "rep.regletas",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -49573,8 +49590,9 @@
       {
        "n": 1,
        "tipo": "valor.cifra",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 30
        },
        "tamano": "completa",
@@ -49712,10 +49730,11 @@
       {
        "n": 1,
        "tipo": "valor.descdu",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "nivel": null,
+        "desde": null,
         "rango": 30
        },
        "tamano": "completa",
@@ -49952,9 +49971,10 @@
       {
        "n": 1,
        "tipo": "valor.dunum",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "nivel": null,
+        "desde": null,
         "rango": 30
        },
        "tamano": "completa",
@@ -50140,9 +50160,10 @@
       {
        "n": 1,
        "tipo": "valor.pares",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -50557,9 +50578,10 @@
       {
        "n": 1,
        "tipo": "orden.signos",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -51403,9 +51425,10 @@
       {
        "n": 1,
        "tipo": "rep.bloques",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 9999
        },
        "tamano": "media",
@@ -51502,9 +51525,10 @@
       {
        "n": 2,
        "tipo": "rep.recta",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 9999
        },
        "tamano": "media",
@@ -52279,10 +52303,11 @@
       {
        "n": 1,
        "tipo": "valor.descdu",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": "suma",
         "nivel": null,
+        "desde": null,
         "rango": 999
        },
        "tamano": "media",
@@ -53395,8 +53420,9 @@
       {
        "n": 2,
        "tipo": "valor.cifra",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 999
        },
        "tamano": "media",
@@ -55162,9 +55188,10 @@
       {
        "n": 2,
        "tipo": "rep.marco",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "lectura": false,
+        "desde": null,
         "rango": 20
        },
        "tamano": "media",
@@ -55351,9 +55378,10 @@
         {
          "n": 2,
          "tipo": "rep.marco",
-         "tipoVersion": 2,
+         "tipoVersion": 3,
          "params": {
           "lectura": false,
+          "desde": null,
           "rango": 20
          },
          "tamano": "media",
@@ -55472,9 +55500,10 @@
       {
        "n": 1,
        "tipo": "orden.mayor",
-       "tipoVersion": 4,
+       "tipoVersion": 5,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -55770,9 +55799,10 @@
       {
        "n": 1,
        "tipo": "orden.mayor",
-       "tipoVersion": 4,
+       "tipoVersion": 5,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 9999
        },
@@ -55894,9 +55924,10 @@
       {
        "n": 2,
        "tipo": "orden.signos",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -56727,8 +56758,9 @@
       {
        "n": 1,
        "tipo": "orden.entre",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -57107,9 +57139,10 @@
       {
        "n": 1,
        "tipo": "orden.grupo",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -57357,9 +57390,10 @@
       {
        "n": 1,
        "tipo": "orden.signos",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -57952,8 +57986,9 @@
       {
        "n": 1,
        "tipo": "orden.entre",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",
@@ -58110,9 +58145,10 @@
       {
        "n": 2,
        "tipo": "orden.grupo",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },
@@ -58718,7 +58754,7 @@
       {
        "n": 1,
        "tipo": "orden.ordena1",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
         "desde": 30,
@@ -59005,7 +59041,7 @@
       {
        "n": 1,
        "tipo": "orden.ordena2",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 5,
         "desde": 50,
@@ -59154,7 +59190,7 @@
       {
        "n": 2,
        "tipo": "orden.ordena1",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "n": 4,
         "desde": null,
@@ -59299,6 +59335,382 @@
   ],
   "svgSolucion": [
    "2fa11dc08c69bb18"
+  ]
+ },
+ "desde: signos, un número entre dos y valor de la cifra": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Los signos < > = y el valor de la cifra",
+   "curso": 1,
+   "area": "matematicas",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orden.signos",
+       "tipoVersion": 3,
+       "params": {
+        "modo": null,
+        "desde": 50,
+        "cerca": false,
+        "rango": 100
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe <, > o = en el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "a": 97,
+          "b": 52
+         },
+         "solucion": {
+          "huecos": [
+           ">"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "a": 96,
+          "b": 77
+         },
+         "solucion": {
+          "huecos": [
+           ">"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "a": 75,
+          "b": 84
+         },
+         "solucion": {
+          "huecos": [
+           "<"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "a": 50,
+          "b": 65
+         },
+         "solucion": {
+          "huecos": [
+           "<"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "a": 77,
+          "b": 77
+         },
+         "solucion": {
+          "huecos": [
+           "="
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "a": 81,
+          "b": 76
+         },
+         "solucion": {
+          "huecos": [
+           ">"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "valor.cifra",
+       "tipoVersion": 3,
+       "params": {
+        "desde": 50,
+        "rango": 100
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe cuánto vale cada cifra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "n": 65
+         },
+         "solucion": {
+          "huecos": [
+           60,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "n": 69
+         },
+         "solucion": {
+          "huecos": [
+           60,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "n": 93
+         },
+         "solucion": {
+          "huecos": [
+           90,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "n": 64
+         },
+         "solucion": {
+          "huecos": [
+           60,
+           4
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "96408f1ea21df870"
+  ],
+  "svgSolucion": [
+   "20e89b95454715f2"
+  ]
+ },
+ "desde: representaciones desde el 20": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "El marco de diez",
+   "curso": 1,
+   "area": "matematicas",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "rep.marco",
+       "tipoVersion": 3,
+       "params": {
+        "lectura": false,
+        "desde": 20,
+        "rango": 40
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Escribe en el cuadrito el número que representa cada casilla.\nEn la última fila te toca a ti: haz lo que dice cada casilla.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "rep": "marco",
+          "n": 35,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           35
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "rep": "marco",
+          "n": 22,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           22
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "rep": "marco",
+          "n": 40,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           40
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "rep": "marco",
+          "n": 23,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           23
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "rep": "marco",
+          "n": 32,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           32
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "rep": "marco",
+          "n": 30,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           30
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "rep": "marco",
+          "n": 28,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           28
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "rep": "marco",
+          "n": 37,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           37
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "rep": "marco",
+          "n": 25,
+          "accion": "leer"
+         },
+         "solucion": {
+          "huecos": [
+           25
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "rep": "marco",
+          "n": 39,
+          "accion": "dibujar"
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "rep": "marco",
+          "n": 24,
+          "accion": "dibujar"
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "rep": "marco",
+          "n": 27,
+          "accion": "dibujar"
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "2e9981958401c665"
+  ],
+  "svgSolucion": [
+   "5d64d4d183647ef7"
   ]
  },
  "más ejercicios: conteo.anterior": {
@@ -83368,10 +83780,11 @@
       {
        "n": 1,
        "tipo": "valor.descdu",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "nivel": null,
+        "desde": null,
         "rango": 30
        },
        "tamano": "completa",
@@ -83648,9 +84061,10 @@
       {
        "n": 1,
        "tipo": "valor.dunum",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "nivel": null,
+        "desde": null,
         "rango": 30
        },
        "tamano": "completa",
@@ -83933,9 +84347,10 @@
       {
        "n": 1,
        "tipo": "valor.pares",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -84275,8 +84690,9 @@
       {
        "n": 1,
        "tipo": "valor.cifra",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 30
        },
        "tamano": "completa",
@@ -85725,10 +86141,11 @@
       {
        "n": 1,
        "tipo": "valor.descdu",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": "suma",
         "nivel": null,
+        "desde": null,
         "rango": 9999
        },
        "tamano": "media",
@@ -85998,9 +86415,10 @@
       {
        "n": 1,
        "tipo": "valor.dunum",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "nivel": "completas",
+        "desde": null,
         "rango": 9999
        },
        "tamano": "media",
@@ -86143,8 +86561,9 @@
       {
        "n": 2,
        "tipo": "valor.cifra",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 9999
        },
        "tamano": "media",
@@ -86262,10 +86681,11 @@
       {
        "n": 1,
        "tipo": "valor.descdu",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "nivel": "completas",
+        "desde": null,
         "rango": 999
        },
        "tamano": "media",
@@ -86413,8 +86833,9 @@
       {
        "n": 2,
        "tipo": "valor.cifra",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 999
        },
        "tamano": "media",
@@ -86941,9 +87362,10 @@
       {
        "n": 2,
        "tipo": "valor.pares",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 20
        },
        "tamano": "media",
@@ -87066,10 +87488,11 @@
       {
        "n": 1,
        "tipo": "valor.descdu",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "nivel": "completas",
+        "desde": null,
         "rango": 50
        },
        "tamano": "media",
@@ -87160,9 +87583,10 @@
       {
        "n": 2,
        "tipo": "valor.dunum",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "nivel": null,
+        "desde": null,
         "rango": 90
        },
        "tamano": "media",
@@ -87400,8 +87824,9 @@
       {
        "n": 2,
        "tipo": "valor.cifra",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
+        "desde": null,
         "rango": 50
        },
        "tamano": "media",
@@ -88131,9 +88556,10 @@
       {
        "n": 2,
        "tipo": "valor.pares",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",
@@ -117896,9 +118322,10 @@
       {
        "n": 1,
        "tipo": "orden.mayor",
-       "tipoVersion": 4,
+       "tipoVersion": 5,
        "params": {
         "modo": null,
+        "desde": null,
         "cerca": false,
         "rango": 10
        },

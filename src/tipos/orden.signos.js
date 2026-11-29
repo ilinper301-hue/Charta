@@ -1,12 +1,15 @@
 // orden.signos · Los signos < > = (port de _o_signos(), _pares() y _grupo() del motor).
 // datos:    { a, b }
 // solucion: { huecos: ["<" | ">" | "="] }
-// Opciones: modo null (con 3 parejas iguales) | "sin" (sin iguales); cerca (si_no): números de la misma decena (desde rango 20).
+// Opciones: modo null (con 3 parejas iguales) | "sin" (sin iguales); desde (número mínimo, vacío = 1); cerca (si_no): números de la misma decena (desde rango 20).
 // Cantidad (opción de la ficha): «Más grandes» = 15 parejas en completa y 6 en media (3 y 1 iguales, un quinto); «Más ejercicios» = las filas de 3 que caben con tarjetas ≥ 86 pt (21 y 9). Rejilla elástica (p.rejilla).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, B, cuantosRejilla } from "../render/papel.js";
 
 const MIN_ALTO = 86;   // alto mínimo de tarjeta con «Más ejercicios»
+
+/** «Desde el número» (opción `desde`, mínimo de los números): se baja si no quedarían al menos `k` números distintos hasta R. */
+export const desdeEf = (params, R, k = 8) => Math.max(1, Math.min(params.desde || 1, R - k + 1));
 
 /** _grupo(k): k números distintos de 1..R (con «cerca», de una misma decena si R ≥ 20). */
 export function grupo(k, R, azar, cerca, desde = 1) {
@@ -20,12 +23,12 @@ export function grupo(k, R, azar, cerca, desde = 1) {
 }
 
 /** _pares(): cnt parejas sin repetir, `iguales` de ellas con a = b. */
-export function pares(cnt, R, azar, cerca, iguales = 0) {
+export function pares(cnt, R, azar, cerca, iguales = 0, desde = 1) {
   const eq = new Set(iguales ? azar.muestra([...Array(cnt).keys()], iguales) : []), out = [], vistos = new Set();
   for (let i = 0; i < cnt; i++) {
     let p;
     for (let k = 0; k < 300; k++) {
-      if (eq.has(i)) { const a = azar.entero(1, R); p = [a, a]; } else p = grupo(2, R, azar, cerca);
+      if (eq.has(i)) { const a = azar.entero(desde, R); p = [a, a]; } else p = grupo(2, R, azar, cerca, desde);
       if (!vistos.has(p.join())) break;
     }
     vistos.add(p.join()); out.push(p);
@@ -35,13 +38,13 @@ export function pares(cnt, R, azar, cerca, iguales = 0) {
 
 export default registrar({
   id: "orden.signos",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const R = params.rango ?? 10, cnt = cuantosRejilla(ctx, 3, MIN_ALTO, [15, 6]), iguales = params.modo === "sin" ? 0 : Math.round(cnt / 5);
     return {
       enunciado: "Escribe <, > o = en el cuadro gris.",
-      ejercicios: pares(cnt, R, azar, !!params.cerca, iguales).map(([a, b]) => ({
+      ejercicios: pares(cnt, R, azar, !!params.cerca, iguales, desdeEf(params, R)).map(([a, b]) => ({
         datos: { a, b }, solucion: { huecos: [a < b ? "<" : a > b ? ">" : "="] },
       })),
     };

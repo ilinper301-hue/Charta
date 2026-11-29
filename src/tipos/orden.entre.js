@@ -1,23 +1,25 @@
 // orden.entre · Un número entre dos (port de _o_entre() del motor).
 // datos:    { a, b }   (|a − b| = d con 2 ≤ d ≤ max(4, R/5); a y b en 1..R; se muestran en este orden)
 // solucion: { huecos: [m], entre: [min + 1, max − 1] }   (vale cualquier número del intervalo `entre`; m es el central, para mostrar)
+// Opciones: desde (número mínimo, vacío = 1; el menor de cada pareja no baja de él).
 // Cantidad (opción de la ficha): «Más grandes» = 15 parejas en completa y 6 en media; «Más ejercicios» = las filas de 3 que caben con tarjetas ≥ 86 pt (21 y 9). Rejilla elástica (p.rejilla). Sin repetir (a menor, d).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
+import { desdeEf } from "./orden.signos.js";
 
 const MIN_ALTO = 86;   // alto mínimo de tarjeta con «Más ejercicios»
 
 export default registrar({
   id: "orden.entre",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const R = params.rango ?? 10, cnt = cuantosRejilla(ctx, 3, MIN_ALTO, [15, 6]), dmax = Math.max(4, Math.floor(R / 5));
-    const vistos = new Set(), ejercicios = [];
+    const desde = desdeEf(params, R, dmax + 6), vistos = new Set(), ejercicios = [];
     for (let i = 0; i < cnt; i++) {
       let a, d;
       for (let k = 0; k < 500; k++) {
-        d = azar.entero(2, dmax); a = azar.entero(1, R - d);
+        d = azar.entero(2, dmax); a = azar.entero(desde, R - d);
         if (!vistos.has(a + "," + d)) break;
       }
       vistos.add(a + "," + d);

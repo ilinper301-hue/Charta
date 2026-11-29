@@ -19,15 +19,15 @@ const MIN_ALTO = 92;   // alto mínimo de tarjeta con «Más ejercicios» (hueco
 
 export default registrar({
   id: "valor.descdu",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
-    const R = params.rango ?? 30, cnt = cuantos(ctx, 3, MIN_ALTO, [15, 6], R > 100 ? Infinity : bancoDU(R, params.nivel)), suma = params.modo === "suma";
+    const R = params.rango ?? 30, cnt = cuantos(ctx, 3, MIN_ALTO, [15, 6], R > 100 ? Infinity : bancoDU(R, params.nivel, params.desde || 1)), suma = params.modo === "suma";
     if (R < 30) throw new Error("La descomposición D/U necesita un rango máximo de al menos 30.");
     if (R > 1000) {   // 3.º: cuatro cifras (UM, C, D, U)
       return {
         enunciado: suma ? "Descompón cada número en una suma de millares, centenas, decenas y unidades." : "Descompón cada número en millares (UM), centenas (C), decenas (D) y unidades (U).",
-        ejercicios: numsUMCDU(cnt, R, azar, params.nivel).map((n) => ({
+        ejercicios: numsUMCDU(cnt, R, azar, params.nivel, params.desde || 1).map((n) => ({
           datos: { n, suma, millares: true },
           solucion: { huecos: [Math.floor(n / 1000) * (suma ? 1000 : 1), Math.floor(n / 100) % 10 * (suma ? 100 : 1), Math.floor(n / 10) % 10 * (suma ? 10 : 1), n % 10] },
         })),
@@ -36,7 +36,7 @@ export default registrar({
     if (R > 100) {
       return {
         enunciado: suma ? "Descompón cada número en una suma de centenas, decenas y unidades." : "Descompón cada número en centenas (C), decenas (D) y unidades (U).",
-        ejercicios: numsCDU(cnt, R, azar, params.nivel).map((n) => ({
+        ejercicios: numsCDU(cnt, R, azar, params.nivel, params.desde || 1).map((n) => ({
           datos: { n, suma, centenas: true },
           solucion: { huecos: [Math.floor(n / 100) * (suma ? 100 : 1), Math.floor(n / 10) % 10 * (suma ? 10 : 1), n % 10] },
         })),
@@ -44,7 +44,7 @@ export default registrar({
     }
     return {
       enunciado: suma ? "Descompón cada número en una suma de decenas y unidades." : "Descompón cada número en decenas (D) y unidades (U).",
-      ejercicios: numsDU(cnt, R, azar, params.nivel).map((n) => ({
+      ejercicios: numsDU(cnt, R, azar, params.nivel, params.desde || 1).map((n) => ({
         datos: { n, suma }, solucion: { huecos: [Math.floor(n / 10) * (suma ? 10 : 1), n % 10] },
       })),
     };

@@ -21,6 +21,7 @@ export function rep(nombre) {
     for (const e of act.ejercicios) {
       assert.equal(e.datos.rep, nombre);
       ent(e.datos.n, lo, hi, "n");
+      if (!(nombre === "recta" && R > 1000)) assert.ok(e.datos.n >= Math.max(lo, Math.min(act.params.desde || 1, hi - 14)), "n baja del mínimo (desde)");
       assert.ok(e.datos.n <= R, "n > rango");
       assert.equal(e.datos.centenas, R > 100 ? true : undefined, "centenas solo con rango > 100");
       assert.equal(e.datos.millares, R > 1000 ? true : undefined, "millares solo con rango > 1000");
