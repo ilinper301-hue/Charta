@@ -12,11 +12,11 @@ const L = 5, MIN_ALTO = 60;   // alto mínimo de tarjeta con «Más ejercicios»
 
 export default registrar({
   id: "conteo.falta",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const R = params.rango ?? 10, h = Math.max(1, Math.min(3, params.huecos ?? 1));
-    const cnt = cuantosRejilla(ctx, 2, MIN_ALTO, [16, 8]), as = unicosEn(1, Math.max(1, R - L + 1), Math.max(16, cnt), azar).slice(0, cnt);
+    const cnt = cuantosRejilla(ctx, 2, MIN_ALTO, [16, 8]), as = unicosEn(Math.max(1, Math.min(params.desde || 1, R - L + 1 - 23)), Math.max(1, R - L + 1), Math.max(16, cnt), azar).slice(0, cnt);
     return {
       enunciado: "Escribe en cada cuadro gris el número que falta.",
       ejercicios: as.map((a) => {

@@ -7,6 +7,7 @@
 // Cantidad: «Más grandes» = 8 series en completa y 4 en media; «Más ejercicios» = las filas que caben con tarjetas ≥ 60 pt (10 y 5). Cada serie tiene hasta 6 números. Rejilla elástica (p.rejilla).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W, INK, cuantosRejilla } from "../render/papel.js";
+import { desdeDe } from "./valor.canje.js";
 
 /** _huecos(n, h): h posiciones al azar de n (máx. n − 2). */
 export function elegirHuecos(n, h, azar) {
@@ -25,6 +26,7 @@ export function generarSerie(pasos, params, azar, ctx, enunciado = "Completa cad
     for (let a = lo; a <= R - (L - 1) * s; a++) todas.push(a);
     let cand = todas.filter((a) => s === 1 || (s === 2 && a % 2 === Math.floor(i / 2) % 2) || ((s === 5 || s === 10) && a % s === 0));
     if (!cand.length) cand = todas.filter((a) => s === 1 || s === 2 || a % s === 0);
+    cand = desdeDe(cand, params.desde || 1, 4);   // «Desde el número»: la serie no baja de él (se baja si quedarían menos de 4 salidas posibles)
     const libres = cand.filter((a) => !usadas.has(a + "," + s));
     if (libres.length) cand = libres;
     const a = azar.elegir(cand); usadas.add(a + "," + s);
@@ -59,7 +61,7 @@ export function dibujarSerie(p, act) {
 
 export default registrar({
   id: "conteo.series",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
     return generarSerie((params.rango ?? 10) >= 20 ? [1, 2, 5, 10] : [1, 2, 5], params, azar, ctx,

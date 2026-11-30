@@ -25,13 +25,14 @@ const TEXTO = {
 
 export default registrar({
   id: "conteo.anterior",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const R = params.rango ?? 10, modo = params.modo || "ambos";
     const [lo, hi] = { ambos: [1, R - 1], anterior: [1, R], posterior: [0, R - 1] }[modo];
+    const desde = Math.max(lo, Math.min(params.desde || 1, hi - 23));   // «Desde el número» (se baja si quedarían menos de 24 números)
     const patron = { ambos: "hnh", anterior: "hn", posterior: "nh" }[modo];
-    const cnt = cuantosRejilla(ctx, 3, MIN_ALTO, [15, 6]), nums = unicosEn(lo, hi, Math.max(15, cnt), azar).slice(0, cnt);
+    const cnt = cuantosRejilla(ctx, 3, MIN_ALTO, [15, 6]), nums = unicosEn(desde, hi, Math.max(15, cnt), azar).slice(0, cnt);
     return {
       enunciado: TEXTO[modo],
       ejercicios: nums.map((n) => ({

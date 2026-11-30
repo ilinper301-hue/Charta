@@ -49,7 +49,9 @@ export default {
     const R = act.params.rango ?? 10, modo = act.params.modo || "ambos", cnt = tam === "media" ? 6 : 15;
     const [lo, hi] = { ambos: [1, R - 1], anterior: [1, R], posterior: [0, R - 1] }[modo];
     cuantos(act.ejercicios, cnt);
-    if (hi - lo + 1 >= cnt) unicos(act.ejercicios, (e) => e.datos.n, "números repetidos");
+    const desde = Math.max(lo, Math.min(act.params.desde || 1, hi - 23));
+    act.ejercicios.forEach((e) => ent(e.datos.n, desde, hi, "número (desde)"));
+    if (hi - desde + 1 >= cnt) unicos(act.ejercicios, (e) => e.datos.n, "números repetidos");
     for (const { datos: { n, patron }, solucion } of act.ejercicios) {
       assert.equal(patron, { ambos: "hnh", anterior: "hn", posterior: "nh" }[modo]);
       ent(n, lo, hi, "n");
@@ -63,7 +65,7 @@ export default {
     cuantos(act.ejercicios, cnt);
     if (Math.max(1, R - 4) >= cnt) unicos(act.ejercicios, (e) => e.datos.a, "filas repetidas");
     for (const { datos: { a, huecos }, solucion } of act.ejercicios) {
-      ent(a, 1, Math.max(1, R - 4), "a"); ent(a + 4, 1, Math.max(5, R), "último");
+      ent(a, Math.max(1, Math.min(act.params.desde || 1, R - 27)), Math.max(1, R - 4), "a (desde)"); ent(a + 4, 1, Math.max(5, R), "último");
       assert.equal(huecos.length, h, "nº de huecos");
       assert.deepEqual(huecos, [...new Set(huecos)].sort((x, y) => x - y), "huecos ordenados y distintos");
       huecos.forEach((j) => ent(j, 0, 4, "posición del hueco"));
@@ -87,7 +89,7 @@ export default {
     const R = act.params.rango ?? 10, L = Math.min(36, R), h = Math.min(L - 2, act.params.huecos ?? Math.max(3, Math.floor(L / 3)));
     assert.equal(tam, "completa"); cuantos(act.ejercicios, L <= 12 ? 3 : 1);
     for (const { datos: { desde, L: l, huecos }, solucion } of act.ejercicios) {
-      assert.equal(l, L, "longitud del camino"); ent(desde, 1, R - L + 1, "primer número"); ent(desde + L - 1, L, R, "último número");
+      assert.equal(l, L, "longitud del camino"); ent(desde, Math.max(1, Math.min(act.params.desde || 1, R - L - 3)), R - L + 1, "primer número (desde)"); ent(desde + L - 1, L, R, "último número");
       assert.equal(huecos.length, h, "nº de huecos");
       assert.deepEqual(huecos, [...new Set(huecos)].sort((x, y) => x - y), "huecos ordenados y distintos");
       huecos.forEach((k) => ent(k, 1, L - 1, "posición del hueco (la salida nunca va vacía)"));

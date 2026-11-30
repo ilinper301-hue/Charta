@@ -6,11 +6,12 @@
 import { registrar } from "../nucleo/tipos.js";
 import { cuantosRejilla } from "../render/papel.js";
 import { dibujarSerie, elegirHuecos, MIN_ALTO_SERIE } from "./conteo.series.js";
+import { desdeDe } from "./valor.canje.js";
 
 
 export default registrar({
   id: "conteo.serie1",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
     const R = params.rango ?? 10, h = params.huecos ?? 3, s = 1;
@@ -19,6 +20,7 @@ export default registrar({
     const filas = cuantosRejilla(ctx, 1, MIN_ALTO_SERIE, [8, 4]), usadas = new Set(), ejercicios = [];
     for (let i = 0; i < filas; i++) {
       let cand = []; for (let a = 1; a <= R - (L - 1) * s; a++) cand.push(a);
+      cand = desdeDe(cand, params.desde || 1, 4);   // «Desde el número»: la serie no baja de él
       cand = cand.filter((a) => !usadas.has(a)).length ? cand.filter((a) => !usadas.has(a)) : cand;
       const a = azar.elegir(cand); usadas.add(a);
       let vals = Array.from({ length: L }, (_, j) => a + j * s);

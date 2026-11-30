@@ -457,9 +457,10 @@
       {
        "n": 1,
        "tipo": "conteo.anterior",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -696,9 +697,10 @@
       {
        "n": 1,
        "tipo": "conteo.camino",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -1416,9 +1418,10 @@
       {
        "n": 1,
        "tipo": "conteo.falta",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "huecos": 1,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -1684,9 +1687,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie1",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -1944,9 +1948,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie10",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 20
        },
        "tamano": "completa",
@@ -2148,9 +2153,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie2",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -2408,9 +2414,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie5",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -2612,9 +2619,10 @@
       {
        "n": 1,
        "tipo": "conteo.series",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -50667,9 +50675,10 @@
       {
        "n": 2,
        "tipo": "conteo.serie1",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",
@@ -59713,6 +59722,253 @@
    "5d64d4d183647ef7"
   ]
  },
+ "desde: series y camino desde el 50": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Series de 5 en 5 y anterior y posterior",
+   "curso": 1,
+   "area": "matematicas",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "conteo.serie5",
+       "tipoVersion": 4,
+       "params": {
+        "huecos": 3,
+        "desde": 50,
+        "rango": 100
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Completa cada serie escribiendo los números que faltan en los cuadros grises.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "paso": 5,
+          "valores": [
+           65,
+           70,
+           75,
+           80,
+           85,
+           90
+          ],
+          "huecos": [
+           2,
+           3,
+           5
+          ],
+          "sube": true
+         },
+         "solucion": {
+          "huecos": [
+           75,
+           80,
+           90
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "paso": 5,
+          "valores": [
+           80,
+           75,
+           70,
+           65,
+           60,
+           55
+          ],
+          "huecos": [
+           1,
+           3,
+           5
+          ],
+          "sube": false
+         },
+         "solucion": {
+          "huecos": [
+           75,
+           65,
+           55
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "paso": 5,
+          "valores": [
+           70,
+           75,
+           80,
+           85,
+           90,
+           95
+          ],
+          "huecos": [
+           1,
+           3,
+           4
+          ],
+          "sube": true
+         },
+         "solucion": {
+          "huecos": [
+           75,
+           85,
+           90
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "paso": 5,
+          "valores": [
+           75,
+           70,
+           65,
+           60,
+           55,
+           50
+          ],
+          "huecos": [
+           1,
+           2,
+           5
+          ],
+          "sube": false
+         },
+         "solucion": {
+          "huecos": [
+           70,
+           65,
+           50
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "conteo.anterior",
+       "tipoVersion": 3,
+       "params": {
+        "modo": null,
+        "desde": 60,
+        "rango": 100
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe el número anterior y el posterior de cada número.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "n": 72,
+          "patron": "hnh"
+         },
+         "solucion": {
+          "huecos": [
+           71,
+           73
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "n": 75,
+          "patron": "hnh"
+         },
+         "solucion": {
+          "huecos": [
+           74,
+           76
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "n": 94,
+          "patron": "hnh"
+         },
+         "solucion": {
+          "huecos": [
+           93,
+           95
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "n": 71,
+          "patron": "hnh"
+         },
+         "solucion": {
+          "huecos": [
+           70,
+           72
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "n": 78,
+          "patron": "hnh"
+         },
+         "solucion": {
+          "huecos": [
+           77,
+           79
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "n": 95,
+          "patron": "hnh"
+         },
+         "solucion": {
+          "huecos": [
+           94,
+           96
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8fab8d306558ad72"
+  ],
+  "svgSolucion": [
+   "6edd74e0252a475f"
+  ]
+ },
  "más ejercicios: conteo.anterior": {
   "ficha": {
    "schemaVersion": 1,
@@ -59733,9 +59989,10 @@
       {
        "n": 1,
        "tipo": "conteo.anterior",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -60815,9 +61072,10 @@
       {
        "n": 1,
        "tipo": "conteo.falta",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "huecos": 1,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -61140,9 +61398,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie1",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -61455,9 +61714,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie2",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -61770,9 +62030,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie5",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -62015,9 +62276,10 @@
       {
        "n": 1,
        "tipo": "conteo.serie10",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 20
        },
        "tamano": "completa",
@@ -62260,9 +62522,10 @@
       {
        "n": 1,
        "tipo": "conteo.series",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "completa",
@@ -62568,9 +62831,10 @@
       {
        "n": 1,
        "tipo": "conteo.anterior",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",
@@ -63182,9 +63446,10 @@
       {
        "n": 1,
        "tipo": "conteo.falta",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "huecos": 1,
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",
@@ -63337,9 +63602,10 @@
       {
        "n": 2,
        "tipo": "conteo.serie1",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",
@@ -118411,9 +118677,10 @@
       {
        "n": 2,
        "tipo": "conteo.serie1",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "huecos": 3,
+        "desde": null,
         "rango": 10
        },
        "tamano": "media",

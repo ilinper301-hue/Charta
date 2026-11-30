@@ -7,7 +7,7 @@ import { generarSerie, dibujarSerie } from "./conteo.series.js";
 
 export default registrar({
   id: "conteo.serie5",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) { return generarSerie([5], params, azar, ctx); },
   dibujar: dibujarSerie,

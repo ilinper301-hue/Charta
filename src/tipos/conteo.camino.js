@@ -18,13 +18,13 @@ function flecha(p, x1, y1, x2, y2, hd = 4.5) {
 
 export default registrar({
   id: "conteo.camino",
-  version: 3,
+  version: 4,
   generar(params, azar) {
-    const R = params.rango ?? 10, L = Math.min(36, R), desde = azar.entero(1, R - L + 1);
+    const R = params.rango ?? 10, L = Math.min(36, R), min = Math.max(1, Math.min(params.desde || 1, R - L - 3)), desde = azar.entero(min, R - L + 1);   // «Desde el número»: el camino no empieza antes (hay al menos 5 salidas posibles)
     const h = Math.min(L - 2, params.huecos ?? Math.max(3, Math.floor(L / 3)));
     const n = L <= 12 ? NCAM : 1;
     const uno = (i) => {
-      const d = i === 0 ? desde : azar.entero(1, R - L + 1);
+      const d = i === 0 ? desde : azar.entero(min, R - L + 1);
       const huecos = azar.muestra(Array.from({ length: L - 1 }, (_, j) => j + 1), h).sort((a, b) => a - b);
       return { datos: { desde: d, L, huecos }, solucion: { huecos: huecos.map((k) => d + k) } };
     };

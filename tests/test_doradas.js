@@ -54,6 +54,7 @@ const CASOS = [
   { nombre: "más ejercicios en media: ordena de mayor a menor, 5 números", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "orden.ordena2", params: { rango: 100, n: 5, desde: 50, cerca: true } }, { tipo: "orden.ordena1" }] } },
   { nombre: "desde: signos, un número entre dos y valor de la cifra", semilla: 4, opciones: { actividades: [{ tipo: "orden.signos", params: { rango: 100, desde: 50 } }, { tipo: "valor.cifra", params: { rango: 100, desde: 50 } }] } },
   { nombre: "desde: representaciones desde el 20", semilla: 4, opciones: { actividades: [{ tipo: "rep.marco", params: { rango: 40, desde: 20 } }] } },
+  { nombre: "desde: series y camino desde el 50", semilla: 4, opciones: { actividades: [{ tipo: "conteo.serie5", params: { rango: 100, desde: 50 } }, { tipo: "conteo.anterior", params: { rango: 100, desde: 60 } }] } },
   // Espacio en la ficha · paso 3, lote 2 (familia conteo)
   ...["conteo.anterior", "conteo.cuenta", "conteo.falta", "conteo.serie1", "conteo.serie2", "conteo.serie5", "conteo.serie10", "conteo.series"].map((t) => ({ nombre: "más ejercicios: " + t, semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: t }] } })),
   { nombre: "más ejercicios en media: anterior y cuenta", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "conteo.anterior" }, { tipo: "conteo.cuenta" }] } },

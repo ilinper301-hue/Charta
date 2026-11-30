@@ -50,6 +50,7 @@ OPCIONES_APP = {
     "orden.ordena1": [("n", DESDE)], "orden.ordena2": [("n", DESDE)],
     "orden.mayor": [("modo", DESDE)], "orden.signos": [("modo", DESDE)], "orden.grupo": [("n", DESDE)], "orden.entre": [(None, DESDE)],
     **{f"rep.{r}": [("lectura", DESDE)] for r in ("marco", "palotes", "objetos", "regletas", "descomp", "letras", "recta", "bloques", "cuadricula", "monedas", "abaco", "du", "atados")},
+    **{f"conteo.{c}": [("huecos", DESDE)] for c in ("serie1", "serie2", "serie5", "serie10", "series", "falta", "camino")}, "conteo.anterior": [("modo", DESDE)],
     "valor.descdu": [("nivel", DESDE)], "valor.dunum": [("nivel", DESDE)], "valor.cifra": [(None, DESDE)], "valor.pares": [("modo", DESDE)],
 }
 
