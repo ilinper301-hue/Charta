@@ -5,12 +5,15 @@
 // Reglas: n renglones (5–10, por defecto 10) en completa y la mitad (redondeada hacia arriba: 10 → 5, 5 → 3) en media. Palabras: del léxico, sílabas directas, sin
 //         repetir; frases: de _frase.js (3–5 palabras), de sujetos distintos mientras se pueda. Con una letra, todo lo dictado la lleva. Solo caracteres con trazo.
 //         Los renglones se separan para llenar la página (hasta 6 mm entre ellos); caben siempre (n ≤ 10 renglones de pauta: filasDe).
+// 2.º (LENGUA_2.md, lote 7): opción `regla` (mpb, r, cqu, ggu, cz, brbl, gue, y, gj; las de orto.elige): todo lo dictado lleva al menos una palabra con un hueco de esa regla (huecosBuenos de
+//         orto.elige.js); con palabras se pueden dictar hasta 4 sílabas y de cualquier tipo de sílaba (trabadas, mixtas: br, bl, mp…). Si el banco no da para todos los renglones, error «necesita» (güe con frases: solo 8).
 // Opciones: qué se dicta (palabras / frases) · renglones (5–10) · con la letra (todas / a–z; «letras vistas»: de momento no hay orden del método) · pauta (5, 4, 3,5 mm).
 import { registrar } from "../nucleo/tipos.js";
 import { elegirPalabras, ajusta } from "./_lengua.js";
-import { elegirFrases, largosFrase, textoFrase } from "./_frase.js";
+import { elegirFrases, largosFrase, textoFrase, todasFrases } from "./_frase.js";
 import { llevaLetra } from "../lengua/reglas.js";
 import { hayTrazo } from "../lengua/trazos.js";
+import { huecosBuenos } from "./orto.elige.js";
 import { COLOR_SOLUCION } from "../render/papel.js";
 import { contexto, mmDe } from "./_escritura.js";
 import { renglones } from "../lengua/pauta.js";
@@ -19,18 +22,28 @@ export const renglonesDictado = (params, tamano) => { const n = params.numero ??
 
 export default registrar({
   id: "escritura.dictado",
-  version: 1,
+  version: 2,
   generar(params, azar, { tamano }) {
     const n = renglonesDictado(params, tamano), frases = params.modo === "frases";
     let lista;
     if (frases) {
-      const fs = elegirFrases(azar, largosFrase(azar, n), {
-        id: "escritura.dictado", filtro: (f) => (!params.letra || llevaLetra(f.palabras.join(""), params.letra)) && [...textoFrase(f.palabras)].every(hayTrazo),
-      });
+      const filtro = (f) => (!params.letra || llevaLetra(f.palabras.join(""), params.letra)) && [...textoFrase(f.palabras)].every(hayTrazo)
+        && (!params.regla || f.palabras.some((w) => huecosBuenos(w, params.regla).length));
+      let largos = largosFrase(azar, n);
+      if (params.regla) {   // con una regla, los largos que haya (de los que más hay a los que menos), repartidos
+        const cuenta = new Map();
+        for (const f of todasFrases().filter(filtro)) cuenta.set(f.n, (cuenta.get(f.n) || 0) + 1);
+        const bolsa = [...cuenta].sort((a, b) => b[1] - a[1]); largos = [];
+        while (largos.length < n && bolsa.some((b) => b[1] > 0)) for (const b of bolsa) if (b[1] > 0 && largos.length < n) { largos.push(b[0]); b[1]--; }
+        if (largos.length < n) throw new Error(`«escritura.dictado» necesita más frases: con esa regla solo hay ${largos.length} y hacen falta ${n}. Prueba con palabras o con menos renglones.`);
+        largos = azar.barajar(largos);
+      }
+      const fs = elegirFrases(azar, largos, { id: "escritura.dictado", filtro });
       lista = fs.map((f) => textoFrase(f.palabras));
     } else {
       const extra = params.letra ? { conLetra: params.letra } : {};
-      lista = elegirPalabras(azar, n, params, [2, 3, 1, 2], { extra, ok: (e) => [...e.p].every(hayTrazo), id: "escritura.dictado" }).map((x) => x.p);
+      const ok = (e) => [...e.p].every(hayTrazo) && (!params.regla || huecosBuenos(e.p, params.regla).length > 0);
+      lista = elegirPalabras(azar, n, params.regla ? { ...params, tipo: "mixtas" } : params, params.regla ? [2, 3, 4, 1, 5] : [2, 3, 1, 2], { extra, ok, id: "escritura.dictado" }).map((x) => x.p);
     }
     return {
       enunciado: frases ? "Escucha y escribe las frases que dicta tu maestra.\nEmpieza con mayúscula y acaba con punto." : "Escucha y escribe las palabras que dicta tu maestra.",

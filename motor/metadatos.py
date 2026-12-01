@@ -248,6 +248,9 @@ META = {
     "escritura.ordena": (2, 12, "lengua escritura palabras letras ordenar pauta dibujo"),
     "escritura.dictado": (2, 15, "lengua escritura dictado palabras frases pauta"),
     "escritura.libre": (3, 15, "lengua escritura expresión_escrita frases libre pauta"),
+    "escritura.describe": (3, 20, "lengua escritura expresión_escrita descripción dibujo pauta"),
+    "escritura.nota": (3, 15, "lengua escritura expresión_escrita nota postal invitación pauta"),
+    "escritura.cuento": (3, 20, "lengua escritura expresión_escrita cuento dibujo pauta"),
 }
 
 def metadatos(id):

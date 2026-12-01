@@ -4,9 +4,10 @@
 // (filasDe) para que los datos no dependan de la escala del panel; `dibujar` solo recorta renglones LIBRES si, con letra grande y un enunciado largo,
 // el panel quedase más pequeño de lo previsto (los renglones guiados siempre se dibujan).
 import { ZONA } from "../render/papel.js";
-import { cabenRenglones, PAUTA_POR_DEFECTO } from "../lengua/pauta.js";
+import { cabenRenglones, PAUTA_POR_DEFECTO, renglones } from "../lengua/pauta.js";
 import { escribirTrazos, anchoTrazos, trazoACurvas, VERDE_INICIO, hayTrazo } from "../lengua/trazos.js";
 import { escribirEscolar, anchoEscolar, hayEscolar } from "../lengua/escolar_dibujo.js";
+import { ajusta } from "./_lengua.js";
 
 /** Alto (mm) de pauta que se usa para planificar, con margen: completa ≈ 229 mm reales y media ≈ 98 mm con un enunciado de una línea. */
 export const CAP_MM = { completa: 210, media: 92 };
@@ -159,3 +160,25 @@ export function pintarTrazos(p, trazos, x, base, c, estilo) {
 /** Cuántas celdas del patrón caben en una línea de `ancho` cuerpos. */
 export const celdasQueCaben = (patron, ancho) => Math.max(1, Math.floor((ancho - 1) / patron.paso));
 
+
+// ---------------------------------------------------------------- piezas de Lengua 2.º, lote 7 (describe, nota, cuento)
+/** Franja gris redondeada con una etiqueta en negrita (como las de escritura.libre): de x0 a x1, en el bloque de alto H que empieza en y (arriba). */
+export function franja(p, x0, x1, y, H, texto, { c = 0 } = {}) {
+  const h = H * 0.78, by = y - H * 0.12 - h;
+  p.rrect(x0, by, x1 - x0, h, h / 2.6, { lw: 0.8, fill: 0.965, stroke: 0.78 });
+  const fs = ajusta(p, (q) => p.ancho(texto, "PB", q), x1 - x0 - 2 * (c || h * 0.4), 0.5 * H, 9);
+  p.text(x0 + (c || h * 0.4), by + h / 2 - fs * 0.35, texto, fs, { f: "PB", gris: 0.2 });
+}
+/** Recuadro para el dibujo («Pega aquí el dibujo», en gris y pequeño): esquina inferior izquierda (x, yAbajo), w × h. */
+export function cajaDibujo(p, x, yAbajo, w, h) {
+  p.rrect(x, yAbajo, w, h, Math.min(w, h) * 0.06, { lw: 1.1, fill: 1, stroke: 0.55 });
+  const fs = Math.min(p.mm(3.2), h * 0.2), t = "Pega aquí el dibujo";
+  p.text(x + w / 2, yAbajo + p.mm(2), t, fs, { f: "PR", anchor: "middle", gris: 0.62 });
+}
+/** Campo con rótulo («Para:») y un renglón de pauta a su derecha, en el renglón cuya parte de arriba está en y. Devuelve la base del renglón. */
+export function campo(p, ctx, x, xe, y, rotulo) {
+  const fs = 1.15 * ctx.c, w = p.ancho(rotulo, "PB", fs) + 0.6 * ctx.c;
+  const { bases } = renglones(p, x + w, xe, y, 1, { mm: ctx.mm });
+  p.text(x, bases[0], rotulo, fs, { f: "PB", gris: 0.25 });
+  return bases[0];
+}

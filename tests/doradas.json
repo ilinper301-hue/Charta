@@ -3739,6 +3739,146 @@
    "84909bf01b0abe61"
   ]
  },
+ "escritura.cuento": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Mi cuento",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.cuento",
+       "tipoVersion": 1,
+       "params": {
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Inventa un cuento.\nDibuja cada parte y escribe lo que pasa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "inicio": "Había una vez…",
+          "filas": 5
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "inicio": "Un día…",
+          "filas": 5
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "inicio": "Al final…",
+          "filas": 5
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8b799d1ca44fe7b1"
+  ],
+  "svgSolucion": [
+   "93ebd15bc0fc63d2"
+  ]
+ },
+ "escritura.describe": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Describe",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.describe",
+       "tipoVersion": 1,
+       "params": {
+        "preguntas": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Dibuja o pega aquí lo que vas a describir.\nEscribe en los renglones lo que dice cada pregunta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "preguntas": [
+           "¿Qué es?",
+           "¿Cómo es?",
+           "¿Qué tiene?",
+           "¿Qué hace?"
+          ],
+          "filas": [
+           3,
+           3,
+           2,
+           2
+          ],
+          "caja": 50
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8e0ade90732400ec"
+  ],
+  "svgSolucion": [
+   "79bd831044d5e82a"
+  ]
+ },
  "escritura.dictado": {
   "ficha": {
    "schemaVersion": 1,
@@ -3759,7 +3899,7 @@
       {
        "n": 1,
        "tipo": "escritura.dictado",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "modo": null,
         "numero": 10,
@@ -3926,7 +4066,7 @@
       {
        "n": 1,
        "tipo": "escritura.frase",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "palabras": null,
         "repaso": null,
@@ -4162,6 +4302,75 @@
    "75da2cc7104e567c"
   ]
  },
+ "escritura.nota": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Nota, postal e invitación",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.nota",
+       "tipoVersion": 1,
+       "params": {
+        "clase": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Completa cada tarjeta.\nEscribe los datos y el mensaje en los renglones.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "clase": "invitacion",
+          "titulo": "Invita a tu familia a la fiesta del cole",
+          "lineas": 4,
+          "caja": 0
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "clase": "nota",
+          "titulo": "Una nota para dar las gracias a la maestra",
+          "lineas": 5,
+          "caja": 0
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "159f2a305f94c803"
+  ],
+  "svgSolucion": [
+   "885b93696f8ab3e6"
+  ]
+ },
  "escritura.ordena": {
   "ficha": {
    "schemaVersion": 1,
@@ -4368,7 +4577,7 @@
       {
        "n": 1,
        "tipo": "escritura.palabras",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "letra": null,
         "tipo": null,
@@ -121623,7 +121832,7 @@
       {
        "n": 1,
        "tipo": "escritura.palabras",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "letra": null,
         "tipo": null,
@@ -121662,7 +121871,7 @@
       {
        "n": 2,
        "tipo": "escritura.frase",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "palabras": null,
         "repaso": null,
@@ -133640,6 +133849,620 @@
   ],
   "svgSolucion": [
    "7fde1593038412e4"
+  ]
+ },
+ "2.º describe (4 preguntas, pauta 4), mi cuento y describe de 2 preguntas (pauta 5)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Describe y mi cuento",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 9,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.describe",
+       "tipoVersion": 1,
+       "params": {
+        "preguntas": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Dibuja o pega aquí lo que vas a describir.\nEscribe en los renglones lo que dice cada pregunta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "preguntas": [
+           "¿Qué es?",
+           "¿Cómo es?",
+           "¿Qué tiene?",
+           "¿Qué hace?"
+          ],
+          "filas": [
+           3,
+           3,
+           2,
+           2
+          ],
+          "caja": 50
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "escritura.cuento",
+       "tipoVersion": 1,
+       "params": {
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Inventa un cuento.\nDibuja cada parte y escribe lo que pasa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "inicio": "Había una vez…",
+          "filas": 5
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "inicio": "Un día…",
+          "filas": 5
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "inicio": "Al final…",
+          "filas": 5
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 3,
+       "tipo": "escritura.describe",
+       "tipoVersion": 1,
+       "params": {
+        "preguntas": 2,
+        "pauta": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Dibuja o pega aquí lo que vas a describir.\nEscribe en los renglones lo que dice cada pregunta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "preguntas": [
+           "¿Qué es?",
+           "¿Cómo es?"
+          ],
+          "filas": [
+           4,
+           3
+          ],
+          "caja": 75
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "bbd7da41c53db038",
+   "8a8df20ef03dcf6f",
+   "8be18f5a1baa8d58"
+  ],
+  "svgSolucion": [
+   "c7293a800dab47de",
+   "9af12aea49aed64b",
+   "b07dec3f1d69d1bb"
+  ]
+ },
+ "2.º nota, postal e invitación: completa (variadas) y media (postal e invitación)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Nota, postal e invitación",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 9,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.nota",
+       "tipoVersion": 1,
+       "params": {
+        "clase": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Completa cada tarjeta.\nEscribe los datos y el mensaje en los renglones.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "clase": "invitacion",
+          "titulo": "Invita a tu clase a una fiesta de disfraces",
+          "lineas": 4,
+          "caja": 0
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "clase": "postal",
+          "titulo": "Una postal desde el pueblo de tus abuelos",
+          "lineas": 3,
+          "caja": 28
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "escritura.nota",
+       "tipoVersion": 1,
+       "params": {
+        "clase": "postal",
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Completa cada tarjeta.\nEscribe los datos y el mensaje en los renglones.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "clase": "postal",
+          "titulo": "Una postal desde el campo",
+          "lineas": 3,
+          "caja": 16
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "escritura.nota",
+       "tipoVersion": 1,
+       "params": {
+        "clase": "invitacion",
+        "pauta": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Completa cada tarjeta.\nEscribe los datos y el mensaje en los renglones.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "clase": "invitacion",
+          "titulo": "Invita a una amiga a merendar",
+          "lineas": 2,
+          "caja": 0
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "c4858982a1ac9960",
+   "86119101428686da"
+  ],
+  "svgSolucion": [
+   "4dfc6940cfd72d43",
+   "18e1428364237d7a"
+  ]
+ },
+ "2.º copia la frase (4 a 8 palabras) y copia el texto en media; dictado con regla": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Copia la frase",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 9,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.frase",
+       "tipoVersion": 2,
+       "params": {
+        "palabras": "v2",
+        "repaso": null,
+        "grafia": null,
+        "pauta": 4,
+        "copia": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Copia cada frase.\nEmpieza con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "El niño canta de vez en cuando.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "El hermano duerme en casa.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "Los amigos comen sopa a menudo.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "Las gallinas comen semillas.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "escritura.frase",
+       "tipoVersion": 2,
+       "params": {
+        "palabras": "v2",
+        "repaso": null,
+        "grafia": null,
+        "pauta": 4,
+        "copia": "texto",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Copia el texto.\nEmpieza cada frase con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "frases": [
+           "La niña tiene un gato blanco.",
+           "El gato corre en el jardín.",
+           "El gato come carne."
+          ],
+          "libres": 4
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "escritura.dictado",
+       "tipoVersion": 2,
+       "params": {
+        "modo": "frases",
+        "numero": 5,
+        "letra": null,
+        "pauta": 4,
+        "regla": "cqu",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escucha y escribe las frases que dicta tu maestra.\nEmpieza con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "numero": 1,
+          "modo": "frases"
+         },
+         "solucion": {
+          "huecos": [
+           "Los cocineros hacen una tarta a menudo."
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "numero": 2,
+          "modo": "frases"
+         },
+         "solucion": {
+          "huecos": [
+           "Las niñas leen cuentos."
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "numero": 3,
+          "modo": "frases"
+         },
+         "solucion": {
+          "huecos": [
+           "La amiga come pasta a menudo."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 4,
+       "tipo": "escritura.dictado",
+       "tipoVersion": 2,
+       "params": {
+        "modo": null,
+        "numero": 10,
+        "letra": null,
+        "pauta": 4,
+        "regla": "brbl",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escucha y escribe las palabras que dicta tu maestra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a4e1",
+         "datos": {
+          "numero": 1,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "razonable"
+          ]
+         }
+        },
+        {
+         "id": "a4e2",
+         "datos": {
+          "numero": 2,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "bruma"
+          ]
+         }
+        },
+        {
+         "id": "a4e3",
+         "datos": {
+          "numero": 3,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "cumbre"
+          ]
+         }
+        },
+        {
+         "id": "a4e4",
+         "datos": {
+          "numero": 4,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "impermeable"
+          ]
+         }
+        },
+        {
+         "id": "a4e5",
+         "datos": {
+          "numero": 5,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "brillante"
+          ]
+         }
+        },
+        {
+         "id": "a4e6",
+         "datos": {
+          "numero": 6,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "bromista"
+          ]
+         }
+        },
+        {
+         "id": "a4e7",
+         "datos": {
+          "numero": 7,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "sombrilla"
+          ]
+         }
+        },
+        {
+         "id": "a4e8",
+         "datos": {
+          "numero": 8,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "bibliotecario"
+          ]
+         }
+        },
+        {
+         "id": "a4e9",
+         "datos": {
+          "numero": 9,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "saludable"
+          ]
+         }
+        },
+        {
+         "id": "a4e10",
+         "datos": {
+          "numero": 10,
+          "modo": "palabras"
+         },
+         "solucion": {
+          "huecos": [
+           "brillar"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "185728d632397a8c",
+   "b7452dc1957c1f01",
+   "e75862caea11f657"
+  ],
+  "svgSolucion": [
+   "de4508573501ef79",
+   "0e5bf386e83ca772",
+   "f62c77ba004f63b0"
   ]
  },
  "2.º escribe la pregunta: con la palabra para empezar y sin ayuda": {

@@ -4,19 +4,26 @@
 // (y no sale en el SVG del papel, sí en el de la solución); la corrección de los demás tipos está vacía.
 import assert from "node:assert/strict";
 import { unicos, cuantos } from "./_ayuda.js";
-import { enCaso, palabraValida, PALABRAS } from "./_lengua.js";
+import { enCaso, palabraValida, PALABRAS, sesion } from "./_lengua.js";
 import { analiza } from "./frase.js";
 import { llevaLetra, sinTildes } from "../../src/lengua/reglas.js";
 import { hayTrazo, trazoACurvas } from "../../src/lengua/trazos.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
-import { frasePorId } from "../../src/tipos/_frase.js";
+import { frasePorId as frasePorIdCurso } from "../../src/tipos/_frase.js";
+import { conCurso } from "../../src/lengua/vistas.js";
 import { hayEscolar } from "../../src/lengua/escolar_dibujo.js";
 import { FAMILIAS_TRAZO, filasDe, cabeEnLinea, CAP_MM, ETIQUETA_MM } from "../../src/tipos/_escritura.js";
 import { renglonesDictado } from "../../src/tipos/escritura.dictado.js";
 import { TEMAS } from "../../src/tipos/escritura.libre.js";
 import { textoLetra } from "../../src/tipos/escritura.letra.js";
+import { huecosBuenos } from "../../src/tipos/orto.elige.js";
+import { GUION, cajaMm, filasDescribe } from "../../src/tipos/escritura.describe.js";
+import { PARTES, filasCuento } from "../../src/tipos/escritura.cuento.js";
+import { TITULOS, FILAS, cajaDe, lineasNota } from "../../src/tipos/escritura.nota.js";
 import { render } from "../../src/render/actividad.js";
 
+/** El banco de frases depende del curso de la actividad (desde 2.º, también las de 6 a 8 palabras). */
+const frasePorId = (id) => conCurso(sesion.curso, () => frasePorIdCurso(id));
 const mmDe = (a) => a.params.pauta ?? 5;
 const sinCorreccion = (es) => es.forEach((e) => assert.deepEqual(e.solucion.huecos, [], "este tipo no tiene corrección"));
 const trazable = (t, q = "texto", g = null) => assert.ok([...t].every(g === "escolar" ? hayEscolar : hayTrazo), `${q}: «${t}» tiene un carácter sin letra ${g === "escolar" ? "escolar" : "de trazo"}`);
@@ -112,12 +119,29 @@ export default {
 
   "escritura.frase"(act, tam) {
     const es = act.ejercicios, p = act.params;
+    if (p.copia === "texto") {   // 2.º, lote 7: «Copia el texto»
+      assert.ok(sesion.curso >= 2, "«Copia el texto» es de 2.º");
+      const n = tam === "media" ? 1 : 2, N = filasDe(tam, mmDe(act)), k = Math.min(4, Math.max(3, Math.floor(N / (2 * n))));
+      cuantos(es, n); unicos(es.flatMap((e) => e.datos.frases), (t) => t, "frases repetidas");
+      for (const { datos: d } of es) {
+        assert.deepEqual(Object.keys(d), ["frases", "libres"]); assert.equal(d.frases.length, k, "frases por texto");
+        assert.ok(d.libres >= k, "menos renglones libres que frases");
+        for (const fr of d.frases) {
+          assert.match(fr, /^[A-ZÁÉÍÓÚÑ][A-Za-záéíóúüñÁÉÍÓÚÑ ]+\.$/, "no es «Mayúscula… punto.»"); trazable(fr, "frase", p.grafia);
+          assert.ok(cabeEnLinea(fr, tam, mmDe(act), p.grafia), `«${fr}» no cabe en una línea`);
+        }
+      }
+      assert.equal(es.reduce((t, e) => t + e.datos.frases.length + e.datos.libres, 0), N, "la página no se llena");
+      sinCorreccion(es); return;
+    }
     cuantos(es, tam === "media" ? 2 : 4);
     unicos(es, (e) => e.datos.frase, "frases repetidas");
     for (const { datos: d } of es) {
       assert.match(d.frase, /^[A-ZÁÉÍÓÚÑ][A-Za-záéíóúüñÁÉÍÓÚÑ ]+\.$/, "no es «Mayúscula… punto.»"); trazable(d.frase, "frase", p.grafia);
       const ws = palabrasDe(d.frase); analiza(ws); assert.ok(frasePorId(ws.join(" ")), `«${d.frase}» no es una frase del banco`);
-      if (Number.isInteger(p.palabras)) assert.equal(ws.length, p.palabras, "palabras de la frase"); else assert.ok(ws.length >= 3 && ws.length <= 5);
+      if (Number.isInteger(p.palabras)) assert.equal(ws.length, p.palabras, "palabras de la frase");
+      else if (p.palabras === "v2") assert.ok(sesion.curso >= 2 && ws.length >= 4 && ws.length <= 8, "palabras de la frase (v2: 4 a 8)");
+      else assert.ok(ws.length >= 3 && ws.length <= 5);
       assert.ok(cabeEnLinea(d.frase, tam, mmDe(act), p.grafia), `«${d.frase}» no cabe en una línea`);
     }
     sinCorreccion(es); renglonesOk(act, tam, () => 2);
@@ -164,7 +188,11 @@ export default {
     unicos(lista, (t) => t, "dictado repetido"); trazable(lista.join(" "), "dictado");
     for (const t of lista) {
       if (frases) { assert.match(t, /^[A-ZÁÉÍÓÚÑ][A-Za-záéíóúüñÁÉÍÓÚÑ ]+\.$/); const ws = palabrasDe(t); analiza(ws); assert.ok(frasePorId(ws.join(" ")), `«${t}» no es del banco`); if (p.letra) assert.ok(llevaLetra(ws.join(""), p.letra), `«${t}» no lleva la «${p.letra}»`); }
-      else { palabraValida(t, { ...p, largo: null, caso: null }, { largos: [1, 2, 3, 4] }); if (p.letra) assert.ok(llevaLetra(t, p.letra), `«${t}» no lleva la «${p.letra}»`); }
+      else { palabraValida(t, { ...p, largo: null, caso: null, ...(p.regla && { tipo: "mixtas" }) }, { largos: [1, 2, 3, 4] }); if (p.letra) assert.ok(llevaLetra(t, p.letra), `«${t}» no lleva la «${p.letra}»`); }
+    }
+    if (p.regla) {   // 2.º, lote 7: todo lo dictado lleva la regla
+      assert.ok(sesion.curso >= 2, "la regla es de 2.º");
+      for (const t of lista) assert.ok(palabrasDe(t).some((w) => huecosBuenos(w, p.regla).length), `«${t}» no lleva la regla «${p.regla}»`);
     }
     // la lista no se imprime: ni en los datos, ni en el SVG del papel; sí en el de la solución (una vez cada una, en rojo)
     const papel = render(act, "papel").svg, sol = render(act, "solucion").svg, esc = (t) => t.replace(/&/g, "&amp;");
@@ -191,4 +219,48 @@ export default {
       }
     }
   },
+
+  // ---------------------------------------------------------------- Lengua 2.º, lote 7 (corrección abierta: no hay nada rojo en la hoja)
+  "escritura.describe"(act, tam) {
+    assert.ok(sesion.curso >= 2, "escritura.describe es de 2.º"); assert.equal(tam, "completa");
+    const es = act.ejercicios, [e] = es, n = act.params.preguntas === 2 ? 2 : 4, mm = mmDe(act);
+    cuantos(es, 1); sinCorreccion(es); assert.deepEqual(Object.keys(e.datos), ["preguntas", "filas", "caja"]);
+    assert.deepEqual(e.datos.preguntas, GUION.slice(0, n), "guion"); assert.equal(e.datos.caja, cajaMm(n)); assert.deepEqual(e.datos.filas, filasDescribe(n, mm));
+    assert.ok(e.datos.filas.every((f) => Number.isInteger(f) && f >= 2), "menos de 2 renglones");
+    assert.equal(e.datos.filas.reduce((a, b) => a + b, 0), Math.floor((CAP_MM.completa - cajaMm(n) - n * ETIQUETA_MM) / (3 * mm) + 1e-9), "los renglones no llenan la página");
+    const papel = render(act, "papel").svg;
+    for (const q of e.datos.preguntas) assert.equal(papel.split(`>${q}</text>`).length - 1, 1, `«${q}» no sale una vez`);
+    assert.ok(papel.includes(">Pega aquí el dibujo</text>"), "falta el recuadro del dibujo");
+  },
+
+  "escritura.cuento"(act, tam) {
+    assert.ok(sesion.curso >= 2, "escritura.cuento es de 2.º"); assert.equal(tam, "completa");
+    const es = act.ejercicios, mm = mmDe(act);
+    cuantos(es, 3); sinCorreccion(es);
+    es.forEach((e, i) => {
+      assert.deepEqual(Object.keys(e.datos), ["inicio", "filas"]); assert.equal(e.datos.inicio, PARTES[i]); assert.equal(e.datos.filas, filasCuento(mm)); assert.ok(e.datos.filas >= 2);
+    });
+    assert.ok(es.length * (ETIQUETA_MM + e0(es) * 3 * mm) <= CAP_MM.completa + 1e-6, "las partes no caben");
+    const papel = render(act, "papel").svg;
+    assert.equal(papel.split(">Pega aquí el dibujo</text>").length - 1, 3, "una viñeta por parte");
+    for (const t of PARTES) assert.equal(papel.split(`>${t}</text>`).length - 1, 1, `«${t}» no sale una vez`);
+  },
+
+  "escritura.nota"(act, tam) {
+    assert.ok(sesion.curso >= 2, "escritura.nota es de 2.º");
+    const es = act.ejercicios, p = act.params, n = tam === "media" ? 1 : 2, mm = mmDe(act);
+    cuantos(es, n); sinCorreccion(es); unicos(es, (e) => e.datos.titulo, "títulos repetidos");
+    if (p.clase) assert.ok(es.every((e) => e.datos.clase === p.clase), "no son de la clase pedida");
+    else { unicos(es, (e) => e.datos.clase, "con «variadas» cada tarjeta es de una clase distinta"); if (tam === "media") assert.ok(["nota", "invitacion"].includes(es[0].datos.clase)); }
+    for (const { datos: d } of es) {
+      assert.deepEqual(Object.keys(d), ["clase", "titulo", "lineas", "caja"]); assert.ok(TITULOS[d.clase].includes(d.titulo), "título del banco");
+      assert.equal(d.lineas, lineasNota(d.clase, tam, mm)); assert.ok(d.lineas >= 2, "menos de 2 renglones de mensaje"); assert.equal(d.caja, cajaDe(d.clase, tam));
+      assert.equal(FILAS[d.clase], { nota: 2, postal: 2, invitacion: 3 }[d.clase]);
+    }
+    const papel = render(act, "papel").svg, veces = (t) => papel.split(`>${t}</text>`).length - 1;
+    for (const { datos: d } of es) assert.equal(veces(d.titulo), 1, `«${d.titulo}» no sale una vez`);
+    for (const [r, f] of [["Para:", () => true], ["Mensaje:", () => true], ["De:", () => true], ["Día:", (d) => d.clase === "invitacion"], ["Lugar:", (d) => d.clase === "invitacion"], ["Pega aquí el dibujo", (d) => d.clase === "postal"]])
+      assert.equal(veces(r), es.filter((e) => f(e.datos)).length, `«${r}»: veces en la hoja`);
+  },
 };
+const e0 = (es) => es[0].datos.filas;

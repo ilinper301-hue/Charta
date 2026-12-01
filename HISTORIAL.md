@@ -365,3 +365,11 @@ Reutilizados con opciones `curso: 2` (`OPCIONES_L2` en `motor/modelos_lengua_2.p
 - Pruebas: `tests/inv/lectura.js` ampliado (`INV_TEXTOS`), 11 doradas nuevas (505). Letra mínima 9,4 pt.
 - Límites: el léxico no se tocó (los doradas de 2.º no se mueven); en la receta los distractores de «¿Qué se echa…?» pueden aparecer en el texto (exenta en el test); «deducir» solo en variadas con nivel ≥ 4.
 
+## Lengua 2.º · Lote 7: escritura (1-12-2026)
+- `_escritura.js`: piezas nuevas `franja()` (etiqueta gris redondeada), `cajaDibujo()` («Pega aquí el dibujo») y `campo()` (rótulo + renglón de pauta).
+- `escritura.frase` v2: frases «v2» (4 a 8 palabras) y `copia: "texto"` (`datos: { frases, libres }`; `textoCopia()` con `crearTexto` nivel 2, sin frases repetidas entre textos; k = 3 o 4 frases según el sitio). `escritura.palabras` v2: 1 a 4 sílabas desde 2.º. `escritura.dictado` v2: `regla` (usa `huecosBuenos` de orto.elige; con palabras `tipo: "mixtas"`; con frases los largos que haya).
+- ✨ `escritura.describe` (v1, solo completa), `escritura.nota` (v1; `TITULOS`, `FILAS`, `cajaDe`, `lineasNota`) y `escritura.cuento` (v1, solo completa).
+- Catálogo: `motor/modelos_lengua_2.py` (`EN_L2`, `OPCIONES_L2` con `nuevas` para `copia` y `regla`, tres modelos, `NUEVOS_CON_PAUTA`), `metadatos.py`; 225 modelos.
+- Pruebas: `tests/inv/escritura.js` (texto, v2, regla y los tres nuevos; el banco de frases se consulta con el curso de la prueba), 6 doradas nuevas (511). `medir_letra.js --curso 2`: sin letra < 9 pt.
+- Límites: «Copia el texto» usa los textos de `crearTexto` (mascotas, lugares y comidas de 1.º, solo la parte de los 4 primeros hechos); el dictado con «güe, güi» o «y al final» tiene pocas palabras (17 y 16) y con «h» o «r tras n, l, s» no se ofrece; en `escritura.nota` la postal en media lleva un recuadro de 16 mm.
+

@@ -33,7 +33,10 @@ EN_L2 = {
     "lectura.ordena": {"frases": "45"},   # lote 6: historias de 4 o 5 frases
     **{i: {"palabras": "v2"} for i in ("frase.ordena", "frase.separa", "frase.completa", "frase.puntua")},
     **{i: PAUTA_2 for i in (
-        "escritura.letra", "escritura.palabras", "escritura.frase", "escritura.dictado", "escritura.libre", "escritura.ordena")},
+        "escritura.letra", "escritura.frase", "escritura.dictado", "escritura.libre", "escritura.ordena")},
+    # Lote 7 · escritura: palabras de hasta 4 sílabas con las mixtas y frases de 4 a 8 palabras por defecto
+    "escritura.palabras": {**PAUTA_2, **MIXTAS},
+    "escritura.frase": {**PAUTA_2, "palabras": "v2"},
 }
 
 # Opciones y valores solo de 2.º (`curso: 2`: ficha.js visible(); en 1.º no se ofrecen ni se guardan). Mismo formato que OPCIONES_2 de modelos_2.py.
@@ -67,6 +70,16 @@ OPCIONES_L2 = {
                       "nuevas": [{"id": "titulo", "etiqueta": "Título", "tipo": "opcion", "defecto": None, "curso": CURSO,
                                   "valores": [{"valor": None, "etiqueta": "Sin pregunta del título"}, {"valor": "elige", "etiqueta": "Con «Elige el título»"}]}]},
 }
+
+# Lote 7 · escritura (bloque 8): frases más largas, «Copia el texto» y dictado por regla de ortografía
+OPCIONES_L2["escritura.frase"] = {"valores": {"palabras": _frases(6, 7, 8)},
+    "nuevas": [{"id": "copia", "etiqueta": "Qué se copia", "tipo": "opcion", "defecto": None, "curso": CURSO,
+                "valores": [{"valor": None, "etiqueta": "Frases sueltas"}, {"valor": "texto", "etiqueta": "Un texto de 3 o 4 frases"}]}]}
+OPCIONES_L2["escritura.dictado"] = {"nuevas": [{"id": "regla", "etiqueta": "Regla de ortografía", "tipo": "opcion", "defecto": None, "curso": CURSO,
+    "valores": [{"valor": None, "etiqueta": "Sin regla"}, {"valor": "cqu", "etiqueta": "ca, co, cu · que, qui"}, {"valor": "ggu", "etiqueta": "ga, go, gu · gue, gui"}, {"valor": "gue", "etiqueta": "güe, güi (pingüino, cigüeña)"},
+                {"valor": "cz", "etiqueta": "za, zo, zu · ce, ci"}, {"valor": "gj", "etiqueta": "ge, gi · je, ji"}, {"valor": "r", "etiqueta": "r y rr"}, {"valor": "mpb", "etiqueta": "mp y mb"},
+                {"valor": "brbl", "etiqueta": "br y bl"}, {"valor": "y", "etiqueta": "y al final (rey, hoy)"}]}]}
+
 
 def opciones_l2(m):
     """Opciones del modelo (dict del catálogo) con las valores solo de 2.º añadidos (lista nueva; m no cambia)."""
@@ -131,8 +144,17 @@ MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
     _l2(7, "lectura", "textos", "Textos de la vida diaria", "Una nota, una invitación, un cartel, un menú o una receta, con cuatro preguntas: elegir entre tres y verdadero o falso. Solo página completa.",
         [op("texto", "Texto", [(None, "Variado (uno al azar)"), ("nota", "Nota"), ("invitacion", "Invitación"), ("cartel", "Cartel"), ("menu", "Menú"), ("receta", "Receta")]), CASO_LETRA],
         "TEXTOS DE LA VIDA DIARIA", "verde", COMPLETA),
+    # Lote 7 · escritura y caligrafía (bloque 8; con pauta de 4 mm por defecto)
+    _l2(8, "escritura", "describe", "Describe", "Un recuadro para dibujar o pegar lo que se va a describir y un guion (¿Qué es? ¿Cómo es? ¿Qué tiene? ¿Qué hace?) con renglones de pauta. Corrección abierta. Solo página completa.",
+        [op("preguntas", "Guion", [(None, "Cuatro preguntas (qué es, cómo es, qué tiene, qué hace)"), (2, "Dos preguntas (qué es, cómo es)")]), PAUTA],
+        "DESCRIBE", "verde", COMPLETA),
+    _l2(8, "escritura", "nota", "Nota, postal e invitación", "Tarjetas con sus datos (Para, Día, Lugar, De) y renglones para el mensaje: una nota, una postal con recuadro para el dibujo o una invitación. Corrección abierta.",
+        [op("clase", "Tarjetas", [(None, "Variadas"), ("nota", "Notas"), ("postal", "Postales"), ("invitacion", "Invitaciones")]), PAUTA],
+        "NOTA, POSTAL E INVITACIÓN", "azul"),
+    _l2(8, "escritura", "cuento", "Mi cuento", "Tres partes (Había una vez…, Un día…, Al final…), cada una con un recuadro para la viñeta y renglones para escribirla. Corrección abierta. Solo página completa.",
+        [PAUTA], "MI CUENTO", "rosa", COMPLETA),
 ]
-NUEVOS_CON_PAUTA = {"frase.amplia", "frase.pregunta"}   # modelos nuevos de 2.º con pauta: 4 mm por defecto (como escritura.* en 2.º)
+NUEVOS_CON_PAUTA = {"frase.amplia", "frase.pregunta", "escritura.describe", "escritura.nota", "escritura.cuento"}   # modelos nuevos de 2.º con pauta: 4 mm por defecto (como escritura.* en 2.º)
 
 
 def cursos_extra(m):
