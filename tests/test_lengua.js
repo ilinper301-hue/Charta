@@ -143,7 +143,18 @@ import { palabraHuecos, casillas, rodear, unir, rotulo } from "../src/lengua/dib
   assert.equal(porDefecto("escritura.frase", 3).pauta, 3.5);
   assert.equal(porDefecto("escritura.cuento", 3).pauta, 3.5);
   assert.equal(porDefecto("escritura.frase", 2).pauta, 4);
-  assert.equal(porDefecto("frase.ordena", 3).palabras, "v2", "3.º parte de los valores de 2.º");
+  assert.equal(porDefecto("frase.ordena", 2).palabras, "v2", "2.º no cambia");
+  assert.equal(porDefecto("frase.ordena", 3).palabras, "v3", "3.º: frases variadas de 5 a 9 (lote 1)");
+  assert.equal(porDefecto("palabra.sopa", 3).palabras, 10); assert.equal(porDefecto("palabra.sopa", 3).direcciones, "diagonal");
+  assert.equal(porDefecto("lectura.ordena", 3).frases, 5);
+  assert.equal(porDefecto("silaba.separa", 3).tipo, "mixtas", "3.º parte de los valores de 2.º");
+  // «desde ese curso»: los valores `curso: 2` valen en 3.º y los `curso: 3` no en 1.º ni 2.º
+  const { validar, cursoDe } = await import("../src/nucleo/ficha.js");
+  validar("frase.completa", { palabras: "v2" }, "completa", 3); validar("frase.completa", { palabras: 8 }, "completa", 3); validar("frase.completa", { palabras: 10 }, "completa", 3); validar("palabra.sopa", { palabras: 12 }, "completa", 3);
+  for (const c of [1, 2]) assert.throws(() => validar("frase.completa", { palabras: 10 }, "completa", c), /solo desde 3/, `10 palabras en ${c}.º`);
+  assert.throws(() => validar("frase.completa", { palabras: "v2" }, "completa", 1), /solo desde 2/);
+  assert.equal(cursoDe("frase.completa", { params: { palabras: 10 } }), 3); assert.equal(cursoDe("palabra.sopa", { params: { palabras: 10, direcciones: "diagonal" } }), 2);
+  assert.equal(cursoDe("frase.puntua", { params: { palabras: "v3", falta: "dos" } }), 3, "con un valor de 2.º y otro de 3.º manda el mayor");
   assert.ok(!esLengua1(modelo("frase.ordena"), 3), "sin mapa de letras en 3.º");
   const de3 = LEXICO.filter((e) => e.n === 3).map((e) => e.p);
   if (de3.length) {

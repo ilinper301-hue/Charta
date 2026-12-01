@@ -233,6 +233,15 @@ const CASOS = [
   { nombre: "2.º ordena la historia: 4 o 5 frases (por defecto) y 5 frases", semilla: 8, opciones: { actividades: [{ tipo: "lectura.ordena", curso: 2 }, { tipo: "lectura.ordena", curso: 2, params: { frases: 5 } }] } },
   { nombre: "2.º lectura rápida: un texto con el recuento de palabras", semilla: 8, opciones: { actividades: [{ tipo: "lectura.fluidez", curso: 2, params: { contenido: "texto" } }] } },
   { nombre: "2.º lee y colorea: órdenes de posición", semilla: 8, opciones: { actividades: [{ tipo: "lectura.instrucciones", curso: 2, params: { ordenes: "posicion" } }] } },
+  // Lengua 3.º · lote 1: ♻ reutilizados con las opciones de 3.º (frases de 5 a 10 palabras, sopa de 10 con diagonal, historias de 5 frases, adivinanzas de 3.º)
+  ...["silaba.separa", "fono.rimas", "palabra.sopa", "frase.ordena", "frase.completa", "frase.puntua", "lectura.ordena", "lectura.adivinanza", "lectura.fluidez", "escritura.frase"].map((t) => ({ nombre: "3.º por defecto: " + t, semilla: 10, opciones: { actividades: [{ tipo: t, curso: 3 }] } })),
+  { nombre: "3.º frases de 9 palabras: ordena y completa", semilla: 10, opciones: { actividades: [{ tipo: "frase.ordena", curso: 3, params: { palabras: 9 } }, { tipo: "frase.completa", curso: 3, params: { palabras: 9 } }] } },
+  { nombre: "3.º frases de 10 palabras: puntua (escribir) y completa (sin ayuda, el final)", semilla: 10, opciones: { actividades: [{ tipo: "frase.puntua", curso: 3, params: { palabras: 10, tarea: "escribe" } }, { tipo: "frase.completa", curso: 3, params: { palabras: 10, ayuda: "sin", falta: "objeto" } }] } },
+  { nombre: "3.º copia la frase: 10 palabras y variadas en media", semilla: 10, opciones: { paginas: [{ actividades: [{ tipo: "escritura.frase", curso: 3, params: { palabras: 10 } }] }, { actividades: [{ tipo: "escritura.frase", curso: 3 }, { tipo: "escritura.frase", curso: 3 }] }] } },
+  { nombre: "3.º sopa de 12 palabras (diagonal) y de 10 en minúscula", semilla: 10, opciones: { paginas: [{ actividades: [{ tipo: "palabra.sopa", curso: 3, params: { palabras: 12 } }] }, { actividades: [{ tipo: "palabra.sopa", curso: 3, params: { minus: "minus" } }] }] } },
+  { nombre: "3.º ordena la historia (5 frases) y adivinanzas con una casilla por letra", semilla: 11, opciones: { actividades: [{ tipo: "lectura.ordena", curso: 3 }, { tipo: "lectura.adivinanza", curso: 3, params: { ayuda: "letras" } }] } },
+  { nombre: "3.º sílabas: separa (5 sílabas, rayas) y rimas desde la vocal fuerte", semilla: 10, opciones: { paginas: [{ actividades: [{ tipo: "silaba.separa", curso: 3, params: { largo: 5, modo: "rayas" } }] }, { actividades: [{ tipo: "fono.rimas", curso: 3, params: { rima: "vocal" } }] }] } },
+  { nombre: "3.º ¿sí o no? y puntua: dos frases seguidas", semilla: 10, opciones: { actividades: [{ tipo: "frase.verdad", curso: 3 }, { tipo: "frase.puntua", curso: 3, params: { falta: "dos" } }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

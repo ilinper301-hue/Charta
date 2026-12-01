@@ -471,14 +471,38 @@ const ADIV_P = [
   ["pato", "Tiene dos patas y plumas. Nada todo el día."],
   ["pluma", "Está en la paloma y no pesa nada."],
 ];
-/** Las 47 + 6 de 1.º (`desde` sin poner) y las 24 de 2.º (`desde: 2`, ids a continuación de las 47; las 6 de primeras letras, al final). */
+// Adivinanzas de 3.º (LENGUA_3.md, lote 1): ORIGINALES, con una sola respuesta (palabra del léxico de hasta 9 letras, también las de 2.º y 3.º); solo desde 3.º; ids detrás de las de primeras letras.
+const ADIV_3 = [
+  ["camaleón", "Cambia de color en el bosque. Tiene la lengua larga y los ojos grandes."],
+  ["cocodrilo", "Vive en el río y tiene la boca muy grande. Tiene muchos dientes y la piel dura."],
+  ["mariquita", "Es pequeña, roja y con puntos negros. Vuela de planta en planta."],
+  ["águila", "Es un pájaro grande que vuela muy alto. Tiene garras fuertes y ve muy bien."],
+  ["cisne", "Es un pájaro blanco con el cuello largo. Nada en el lago."],
+  ["tucán", "Es un pájaro de colores. Vive en la selva y tiene la boca enorme."],
+  ["martillo", "Es de hierro. Con él se mete un clavo en la pared."],
+  ["tijeras", "Tienen dos hojas y sirven para cortar el papel."],
+  ["cubo", "Se llena en el grifo y se usa con la fregona. Es redondo y no tiene tapa."],
+  ["calabaza", "Es naranja y muy grande. Se usa en la fiesta de miedo con una luz dentro."],
+  ["violín", "Tiene cuatro cuerdas y se pone en el hombro. Suena muy bien."],
+  ["capitán", "Manda en el barco. Lleva gorra y mira el mar."],
+  ["castaña", "Es marrón por fuera. Se asa en otoño y se come caliente."],
+  ["buzón", "Es una caja de la calle. Se echan en él las cartas."],
+  ["chimenea", "Está en el tejado. Sube el humo y en invierno hay fuego dentro."],
+  ["persiana", "Sube y baja en la ventana. Cuando baja, no entra la luz."],
+  ["cactus", "Vive en el desierto y casi no bebe. Es verde y no se toca."],
+  ["mosca", "Es pequeña y negra. Vuela por la cocina y se pone en el queso."],
+  ["ladrillo", "Es de barro y es rojo. Con muchos se hace una pared."],
+  ["fotógrafo", "Hace fotos con una cámara. Trabaja en las fiestas."],
+];
+/** Las 47 + 6 de 1.º (`desde` sin poner), las 24 de 2.º (`desde: 2`, ids a continuación de las 47; las 6 de primeras letras, después) y las 20 de 3.º (`desde: 3`, al final). */
 export const ADIVINANZAS = [...ADIV.map(([r, t], i) => ({ id: i + 1, respuesta: r, texto: t })), ...ADIV_2.map(([r, t], i) => ({ id: ADIV.length + i + 1, respuesta: r, texto: t, desde: 2 })),
-  ...ADIV_P.map(([r, t], i) => ({ id: ADIV.length + ADIV_2.length + i + 1, respuesta: r, texto: t }))];
+  ...ADIV_P.map(([r, t], i) => ({ id: ADIV.length + ADIV_2.length + i + 1, respuesta: r, texto: t })),
+  ...ADIV_3.map(([r, t], i) => ({ id: ADIV.length + ADIV_2.length + ADIV_P.length + i + 1, respuesta: r, texto: t, desde: 3 }))];
 const PALABRAS_DE = (t) => t.toLowerCase().match(/[a-záéíóúüñ]+/g) || [];
 
 /** n adivinanzas con respuestas distintas; ninguna menciona la respuesta de otra de la misma ficha (se evita si se puede). */
 export function elegirAdivinanzas(azar, n, { maxLetras = 9 } = {}) {
-  const sinI = filtrarVistas(ADIVINANZAS, (a) => a.texto + " " + a.respuesta).filter((a) => a.respuesta.length <= maxLetras && (!a.desde || nivelActivo() >= a.desde));   // las de 2.º solo desde 2.º
+  const sinI = filtrarVistas(ADIVINANZAS, (a) => a.texto + " " + a.respuesta).filter((a) => a.respuesta.length <= maxLetras && (!a.desde || nivelActivo() >= a.desde));   // las de 2.º y 3.º solo desde su curso
   for (let intento = 0; intento < 40; intento++) {
     const out = [];
     for (const a of azar.barajar(sinI)) {

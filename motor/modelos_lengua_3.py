@@ -27,6 +27,33 @@ EN_L3 = (
 )
 
 
+# Lote 1 · ♻ con las opciones de 3.º: valores por defecto propios de 3.º (sobre los de 2.º): frases de 5 a 10 palabras (`v3`),
+# sopa de 10 palabras con diagonal e historias de 5 frases.
+PARAMS_3 = {
+    **{i: {"palabras": "v3"} for i in ("frase.ordena", "frase.completa", "frase.puntua", "escritura.frase")},
+    "palabra.sopa": {"palabras": 10},
+    "lectura.ordena": {"frases": 5},
+}
+
+# Opciones y valores solo de 3.º (`curso: 3`: ficha.js visible() = «desde ese curso», así que los de `curso: 2` también se ven en 3.º).
+def _v(valor, etiqueta): return {"valor": valor, "etiqueta": etiqueta, "curso": CURSO}
+OPCIONES_L3 = {
+    "frase.ordena": {"valores": {"palabras": [_v("v3", "Variadas (5 a 9)"), _v(8, "8 palabras"), _v(9, "9 palabras")]}},
+    **{i: {"valores": {"palabras": [_v("v3", "Variadas (5 a 10)"), _v(9, "9 palabras"), _v(10, "10 palabras")]}} for i in ("frase.completa", "frase.puntua", "escritura.frase")},
+    "palabra.sopa": {"valores": {"palabras": [_v(12, "12 palabras")]}},
+}
+
+
+def opciones_l3(m):
+    """Opciones del modelo (dict del catálogo, ya con las de 2.º) con los valores solo de 3.º añadidos (lista nueva; m no cambia)."""
+    extra = OPCIONES_L3.get(m["id"])
+    if not extra: return m["opciones"]
+    def junta(o):
+        nuevos = extra.get("valores", {}).get(o["id"], [])
+        return {**o, "valores": [dict(v) for v in o["valores"]] + [dict(n) for n in nuevos]} if nuevos else o
+    return [junta(o) if o["tipo"] == "opcion" else o for o in m["opciones"]]
+
+
 def _params_2(id_):
     """Valores por defecto del modelo en 2.º (los de 3.º parten de ellos)."""
     if id_ in L2.NUEVOS_CON_PAUTA: return dict(L2.PAUTA_2)
@@ -37,6 +64,7 @@ def cursos_extra(m):
     """{"3": {...}} si el modelo de Lengua (dict del catálogo) también está en 3.º; {} si no."""
     if m.get("materia") != L2.MATERIA or m["id"] not in EN_L3: return {}
     p = _params_2(m["id"])
+    p.update(PARAMS_3.get(m["id"], {}))
     if any(o["id"] == "pauta" for o in m["opciones"]): p.update(PAUTA_3)
     x = {"rangos": [], "rango": None}
     if p: x["params"] = p

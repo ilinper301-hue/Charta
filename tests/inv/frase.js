@@ -41,7 +41,8 @@ export function analiza(todas) {
   if (frasePorId(todas.join(" "))?.tipo === "lib") return analizaLibre(todas);
   const extra = extraDe(todas), palabras = extra && todas.length - extra.split(" ").length >= 3 ? todas.slice(0, todas.length - extra.split(" ").length) : todas;
   const q = todas.join(" ");
-  if (palabras !== todas) assert.ok(sesion.curso >= 2 && todas.length >= 6 && todas.length <= 8, `«${q}»: complemento «${extra}» fuera de 2.º o de 6 a 8 palabras`);
+  if (palabras !== todas) assert.ok(sesion.curso >= 2 && todas.length >= 6 && todas.length <= (sesion.curso >= 3 ? 12 : 8), `«${q}»: complemento «${extra}» fuera de 2.º o de 6 a 8 palabras (3.º: hasta 12)`);
+  if (todas.length >= 9) assert.ok(sesion.curso >= 3, `«${q}»: frase de 9 o más palabras fuera de 3.º`);
   assert.ok(palabras.length >= 3 && palabras.length <= 5, `«${q}»: ${palabras.length} palabras (3 a 5)`);
   assert.ok(!/^[iíì]/.test(palabras[0]), `«${q}» empieza por i`);
   // sujeto: artículo definido + nombre
@@ -80,11 +81,13 @@ export function analiza(todas) {
 const sinPunto = (t) => t.replace(/\.$/, "");
 const palabrasDe = (t) => sinPunto(t).toLowerCase().split(" ");
 const BANCO_IDS = () => new Set(todasFrases().map((f) => f.id));
-const largosOk = (es, p, tam, palabrasDe_, minimo = 0, maximo = 0) => {
+const largosOk = (es, p, tam, palabrasDe_, minimo = 0, maximo = 0, maximo3 = 0) => {
   const ns = es.map(palabrasDe_);
-  if (Number.isInteger(p.palabras)) { ns.forEach((n) => assert.equal(n, p.palabras, "nº de palabras ≠ el pedido")); assert.ok(p.palabras <= 5 || sesion.curso >= 2, "frases de más de 5 palabras en 1.º"); }
+  if (Number.isInteger(p.palabras)) { ns.forEach((n) => assert.equal(n, p.palabras, "nº de palabras ≠ el pedido")); assert.ok(p.palabras <= 5 || sesion.curso >= 2, "frases de más de 5 palabras en 1.º"); assert.ok(p.palabras <= 8 || sesion.curso >= 3, "frases de más de 8 palabras antes de 3.º"); }
+  else if (p.palabras === "v3") { assert.ok(sesion.curso >= 3); ns.forEach((n) => assert.ok(n >= 5 && n <= (maximo3 || 10), `variadas de 3.º: ${n} palabras`)); }
   else if (p.palabras === "v2") { assert.ok(sesion.curso >= 2); ns.forEach((n) => assert.ok(n >= 4 && n <= (maximo || 8), `variadas de 2.º: ${n} palabras`)); }
   else ns.forEach((n) => assert.ok(n >= 3 && n <= 5));
+  if (p.palabras === "v3" && ns.length >= 3 && !minimo) assert.equal(new Set(ns).size, Math.min(ns.length, (maximo3 || 10) - 4), "variadas de 3.º: faltan largos");
   if (p.palabras === "v2" && ns.length >= 3 && !minimo) assert.equal(new Set(ns).size, Math.min(ns.length, (maximo || 8) - 3), "variadas de 2.º: faltan largos");
   if (!p.palabras && ns.length >= 3) assert.equal(new Set(ns).size, minimo === 4 ? 2 : 3, "variadas: faltan largos");
   if (minimo) ns.forEach((n) => assert.ok(n >= minimo, `frase de ${n} palabras: hacen falta ${minimo} o más`));
@@ -97,11 +100,11 @@ const sinRepetirSujeto = (frases) => {
 };
 
 // El banco entero (se comprueba una vez): todas las frases son válidas y no hay inertes dentro.
-const bancoComprobado = new Set();   // por curso: desde 2.º el banco incluye las frases de 6 a 8 palabras
+const bancoComprobado = new Set();   // por curso: desde 2.º el banco incluye las frases de 6 a 8 palabras y desde 3.º las de 9 a 12
 function comprobarBanco() {
   if (bancoComprobado.has(sesion.curso)) return; bancoComprobado.add(sesion.curso);
   const ns = new Set(todasFrases().filter((x) => x.tipo !== "lib").map((f) => f.n));
-  assert.deepEqual([...ns].sort(), sesion.curso >= 2 ? [3, 4, 5, 6, 7, 8] : [3, 4, 5], "largos del banco");
+  assert.deepEqual([...ns].sort((a, b) => a - b), sesion.curso >= 3 ? [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : sesion.curso >= 2 ? [3, 4, 5, 6, 7, 8] : [3, 4, 5], "largos del banco");
   for (const f of todasFrases().filter((x) => x.tipo !== "lib")) { analiza(f.palabras); assert.ok(!f.palabras.some((w) => INERTES.some((i) => w === i || w === plural(i))), `«${f.id}»: lleva un objeto inerte`); }
   for (const s of BANCO) assert.ok(NOMBRE.has(s.s), `«${s.s}» no está en el léxico`);
 }
@@ -112,7 +115,7 @@ export default {
     const es = act.ejercicios, p = act.params, mayus = p.caso === "mayus", marca = p.marca !== "sin" && !mayus, V = BANCO_IDS();
     cuantos(es, tam === "media" ? 4 : 8);
     unicos(es, (e) => e.solucion.huecos[0], "frases repetidas");
-    largosOk(es, p, tam, (e) => palabrasDe(e.solucion.huecos[0]).length, 0, 7);   // 2.º: de 4 a 7 palabras
+    largosOk(es, p, tam, (e) => palabrasDe(e.solucion.huecos[0]).length, 0, 7, 9);   // 2.º: de 4 a 7 palabras; 3.º: de 5 a 9
     sinRepetirSujeto(es.map((e) => analiza(palabrasDe(e.solucion.huecos[0]))));
     const clave = (ws) => [...ws].sort().join(" "), porPalabras = new Map();   // frases del banco con las mismas palabras (en cualquier orden)
     for (const id of V) { const k = clave(id.split(" ")); if (!porPalabras.has(k)) porPalabras.set(k, []); porPalabras.get(k).push(id); }

@@ -4066,7 +4066,7 @@
       {
        "n": 1,
        "tipo": "escritura.frase",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": null,
         "repaso": null,
@@ -8666,7 +8666,7 @@
       {
        "n": 1,
        "tipo": "frase.completa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "falta": null,
         "ayuda": null,
@@ -8857,7 +8857,7 @@
       {
        "n": 1,
        "tipo": "frase.ordena",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": null,
         "marca": null,
@@ -9161,7 +9161,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "falta": null,
@@ -15051,7 +15051,7 @@
       {
        "n": 1,
        "tipo": "lectura.adivinanza",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "ayuda": null,
         "caso": null,
@@ -112782,7 +112782,7 @@
       {
        "n": 1,
        "tipo": "frase.completa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "falta": null,
         "ayuda": null,
@@ -112974,7 +112974,7 @@
       {
        "n": 1,
        "tipo": "frase.ordena",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": null,
         "marca": null,
@@ -113174,7 +113174,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "falta": null,
@@ -118857,7 +118857,7 @@
       {
        "n": 1,
        "tipo": "frase.completa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "falta": null,
         "ayuda": "sin",
@@ -118959,7 +118959,7 @@
       {
        "n": 2,
        "tipo": "frase.ordena",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": null,
         "marca": null,
@@ -119090,7 +119090,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": "escribe",
         "falta": null,
@@ -121871,7 +121871,7 @@
       {
        "n": 2,
        "tipo": "escritura.frase",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": null,
         "repaso": null,
@@ -124994,7 +124994,7 @@
       {
        "n": 1,
        "tipo": "frase.ordena",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": "v2",
         "marca": null,
@@ -125414,7 +125414,7 @@
       {
        "n": 1,
        "tipo": "frase.completa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "falta": null,
         "ayuda": null,
@@ -125769,7 +125769,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "falta": null,
@@ -125943,7 +125943,7 @@
       {
        "n": 1,
        "tipo": "lectura.adivinanza",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "ayuda": null,
         "caso": null,
@@ -127670,7 +127670,7 @@
       {
        "n": 1,
        "tipo": "frase.ordena",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": 7,
         "marca": null,
@@ -127767,7 +127767,7 @@
       {
        "n": 2,
        "tipo": "frase.completa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "falta": "objeto",
         "ayuda": null,
@@ -127955,7 +127955,7 @@
       {
        "n": 2,
        "tipo": "frase.puntua",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": "escribe",
         "falta": null,
@@ -128053,7 +128053,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "falta": "dos",
@@ -128203,7 +128203,7 @@
       {
        "n": 1,
        "tipo": "lectura.adivinanza",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "ayuda": "letras",
         "caso": null,
@@ -134158,7 +134158,7 @@
       {
        "n": 1,
        "tipo": "escritura.frase",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": "v2",
         "repaso": null,
@@ -134221,7 +134221,7 @@
       {
        "n": 2,
        "tipo": "escritura.frase",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "palabras": "v2",
         "repaso": null,
@@ -136473,6 +136473,3231 @@
   ],
   "svgSolucion": [
    "3b213d049ad5f5cc"
+  ]
+ },
+ "3.º por defecto: silaba.separa": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Separa en sílabas",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.separa",
+       "tipoVersion": 2,
+       "params": {
+        "modo": null,
+        "largo": null,
+        "tipo": "mixtas",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Separa cada palabra en sílabas:\nescribe una en cada casilla.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "aburrido",
+          "modo": "casillas",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "a",
+           "bu",
+           "rri",
+           "do"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "boli",
+          "modo": "casillas",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "bo",
+           "li"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "península",
+          "modo": "casillas",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "pe",
+           "nín",
+           "su",
+           "la"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "dedal",
+          "modo": "casillas",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "de",
+           "dal"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "empezar",
+          "modo": "casillas",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "em",
+           "pe",
+           "zar"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "exterior",
+          "modo": "casillas",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "ex",
+           "te",
+           "rior"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "borrar",
+          "modo": "casillas",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "bo",
+           "rrar"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "atar",
+          "modo": "casillas",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "a",
+           "tar"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "medicina",
+          "modo": "casillas",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "me",
+           "di",
+           "ci",
+           "na"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "articulación",
+          "modo": "casillas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [
+           "ar",
+           "ti",
+           "cu",
+           "la",
+           "ción"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "escritor",
+          "modo": "casillas",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "es",
+           "cri",
+           "tor"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "afeitar",
+          "modo": "casillas",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "a",
+           "fei",
+           "tar"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "robot",
+          "modo": "casillas",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "ro",
+           "bot"
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "vestido",
+          "modo": "casillas",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "ves",
+           "ti",
+           "do"
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "gramática",
+          "modo": "casillas",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "gra",
+           "má",
+           "ti",
+           "ca"
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "malabarista",
+          "modo": "casillas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [
+           "ma",
+           "la",
+           "ba",
+           "ris",
+           "ta"
+          ]
+         }
+        },
+        {
+         "id": "a1e17",
+         "datos": {
+          "palabra": "aldea",
+          "modo": "casillas",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "al",
+           "de",
+           "a"
+          ]
+         }
+        },
+        {
+         "id": "a1e18",
+         "datos": {
+          "palabra": "satélite",
+          "modo": "casillas",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "sa",
+           "té",
+           "li",
+           "te"
+          ]
+         }
+        },
+        {
+         "id": "a1e19",
+         "datos": {
+          "palabra": "alrededores",
+          "modo": "casillas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [
+           "al",
+           "re",
+           "de",
+           "do",
+           "res"
+          ]
+         }
+        },
+        {
+         "id": "a1e20",
+         "datos": {
+          "palabra": "panadería",
+          "modo": "casillas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [
+           "pa",
+           "na",
+           "de",
+           "rí",
+           "a"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "73baaa1a7a8d54b0"
+  ],
+  "svgSolucion": [
+   "5cc00478bfcdec52"
+  ]
+ },
+ "3.º por defecto: fono.rimas": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Une las que riman",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "fono.rimas",
+       "tipoVersion": 1,
+       "params": {
+        "rima": null,
+        "parejas": null,
+        "tipo": "mixtas",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Une con una línea las palabras que riman\n(las que terminan igual).",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "cinturón",
+          "derecha": "boquerón"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "cazar",
+          "derecha": "lanzar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "crujiente",
+          "derecha": "sofá"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 4
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "jirafa",
+          "derecha": "inolvidable"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "izq": "agradable",
+          "derecha": "dependiente"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e064f025c573f9b3"
+  ],
+  "svgSolucion": [
+   "638c608b6e41181f"
+  ]
+ },
+ "3.º por defecto: palabra.sopa": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Sopa de letras",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.sopa",
+       "tipoVersion": 1,
+       "params": {
+        "campo": null,
+        "palabras": 10,
+        "direcciones": "diagonal",
+        "minus": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Busca las 10 palabras en la sopa de letras y rodéalas.\nEstán en horizontal, en vertical y en diagonal.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "n": 10,
+          "filas": [
+           "OOMBLIGOMI",
+           "CAPIELDLEE",
+           "IRHOMBROÑT",
+           "CTEVIJUSIU",
+           "ARSSCNTBQR",
+           "TILTPORFUS",
+           "RPMLPADSEA",
+           "IAOATELOOJ",
+           "ZOEEMULDMC",
+           "EFRENTEOAD"
+          ],
+          "palabras": [
+           "OMBLIGO",
+           "TRIPA",
+           "PIEL",
+           "PELO",
+           "CICATRIZ",
+           "CODO",
+           "ESPALDA",
+           "HOMBRO",
+           "MEÑIQUE",
+           "FRENTE"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "sopa": [
+           {
+            "p": "CICATRIZ",
+            "f": 1,
+            "c": 0,
+            "dir": "v"
+           },
+           {
+            "p": "OMBLIGO",
+            "f": 0,
+            "c": 1,
+            "dir": "h"
+           },
+           {
+            "p": "ESPALDA",
+            "f": 3,
+            "c": 2,
+            "dir": "d"
+           },
+           {
+            "p": "MEÑIQUE",
+            "f": 0,
+            "c": 8,
+            "dir": "v"
+           },
+           {
+            "p": "FRENTE",
+            "f": 9,
+            "c": 1,
+            "dir": "h"
+           },
+           {
+            "p": "HOMBRO",
+            "f": 2,
+            "c": 2,
+            "dir": "h"
+           },
+           {
+            "p": "TRIPA",
+            "f": 3,
+            "c": 1,
+            "dir": "v"
+           },
+           {
+            "p": "CODO",
+            "f": 4,
+            "c": 4,
+            "dir": "d"
+           },
+           {
+            "p": "PIEL",
+            "f": 1,
+            "c": 2,
+            "dir": "h"
+           },
+           {
+            "p": "PELO",
+            "f": 6,
+            "c": 4,
+            "dir": "d"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "9dbb9fc3687ad45a"
+  ],
+  "svgSolucion": [
+   "71df39b92f2acb11"
+  ]
+ },
+ "3.º por defecto: frase.ordena": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena la frase",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.ordena",
+       "tipoVersion": 3,
+       "params": {
+        "palabras": "v3",
+        "marca": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Ordena las palabras y escribe la frase.\nEmpieza por la palabra con mayúscula.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "cuando",
+           "La",
+           "de",
+           "salta",
+           "en",
+           "rana",
+           "vez"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "La rana salta de vez en cuando."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "niño",
+           "en",
+           "clase",
+           "canta",
+           "El"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El niño canta en clase."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "pescador",
+           "vez",
+           "de",
+           "cuando",
+           "pesca",
+           "en",
+           "peces",
+           "El"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El pescador pesca peces de vez en cuando."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "El",
+           "come",
+           "amigo",
+           "arroz",
+           "veces",
+           "a"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El amigo come arroz a veces."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "veces",
+           "elefante",
+           "muchas",
+           "El",
+           "come",
+           "fruta"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El elefante come fruta muchas veces."
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabras": [
+           "muy",
+           "Las",
+           "están",
+           "niñas",
+           "cansadas"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "Las niñas están muy cansadas."
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabras": [
+           "maestro",
+           "de",
+           "dibuja",
+           "El",
+           "cuando",
+           "vez",
+           "en"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El maestro dibuja de vez en cuando."
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabras": [
+           "padre",
+           "de",
+           "en",
+           "casa",
+           "en",
+           "vez",
+           "cuando",
+           "El",
+           "cocina"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El padre cocina en casa de vez en cuando."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1ecd88ca4f7d8cd5"
+  ],
+  "svgSolucion": [
+   "0f4a1862f8935f1d"
+  ]
+ },
+ "3.º por defecto: frase.completa": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Completa la frase",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.completa",
+       "tipoVersion": 3,
+       "params": {
+        "falta": null,
+        "ayuda": null,
+        "palabras": "v3",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Elige la palabra que completa la frase\ny escríbela en el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "antes": "La",
+          "despues": "salta de vez en cuando.",
+          "opciones": [
+           "rana",
+           "silla",
+           "lámpara"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "rana"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "antes": "El",
+          "despues": "juega en casa a veces por la mañana.",
+          "opciones": [
+           "espejo",
+           "sofá",
+           "niño"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "niño"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "antes": "El",
+          "despues": "pesca peces de vez en cuando.",
+          "opciones": [
+           "sofá",
+           "pescador",
+           "zapato"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "pescador"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "antes": "La",
+          "despues": "come en casa.",
+          "opciones": [
+           "hermana",
+           "silla",
+           "mesa"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "hermana"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "antes": "El",
+          "despues": "come fruta muchas veces.",
+          "opciones": [
+           "elefante",
+           "espejo",
+           "sofá"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "elefante"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "antes": "Las",
+          "despues": "van a clase.",
+          "opciones": [
+           "niñas",
+           "lámparas",
+           "mesas"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "niñas"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "antes": "El",
+          "despues": "cocina pasta a menudo.",
+          "opciones": [
+           "lápiz",
+           "sofá",
+           "cocinero"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "cocinero"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "antes": "El",
+          "despues": "pinta la pared de vez en cuando.",
+          "opciones": [
+           "zapato",
+           "sofá",
+           "padre"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "padre"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "da78d7f41e1f9037"
+  ],
+  "svgSolucion": [
+   "f7c4749ba82dac7a"
+  ]
+ },
+ "3.º por defecto: frase.puntua": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Mayúscula y punto",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.puntua",
+       "tipoVersion": 3,
+       "params": {
+        "tarea": null,
+        "falta": null,
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Rodea la letra que debe ser mayúscula\ny pon el punto en el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "la rana salta de vez en cuando",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "el niño juega en casa a veces por la mañana",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "el pescador pesca peces de vez en cuando",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "la hermana es muy lista",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "frase": "el elefante come fruta muchas veces",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "frase": "las niñas están muy cansadas",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "frase": "el cocinero cocina pasta a menudo",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "frase": "el padre pinta la pared de vez en cuando",
+          "falta": "ambos",
+          "modo": "rodea"
+         },
+         "solucion": {
+          "huecos": [
+           "."
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f2b6318b59728a27"
+  ],
+  "svgSolucion": [
+   "302dc45d3fe393c9"
+  ]
+ },
+ "3.º por defecto: lectura.ordena": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena la historia",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.ordena",
+       "tipoVersion": 2,
+       "params": {
+        "tema": null,
+        "frases": 5,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Lee las frases.\nEscribe 1, 2, 3… para ponerlas en orden.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frases": [
+           "El niño desayuna.",
+           "El niño va al colegio.",
+           "El niño se levanta.",
+           "Suena el reloj.",
+           "El niño se lava los dientes."
+          ],
+          "tema": "rutina",
+          "id": 46
+         },
+         "solucion": {
+          "huecos": [
+           4,
+           5,
+           2,
+           1,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frases": [
+           "El niño llega a casa.",
+           "El niño se sienta a la mesa.",
+           "El niño se acuesta.",
+           "El niño se lava las manos.",
+           "El niño cena."
+          ],
+          "tema": "rutina",
+          "id": 48
+         },
+         "solucion": {
+          "huecos": [
+           1,
+           3,
+           5,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frases": [
+           "La niña cierra el pan.",
+           "La niña pone queso en el pan.",
+           "La niña come el bocadillo.",
+           "La niña coge el pan.",
+           "La niña corta el pan."
+          ],
+          "tema": "receta",
+          "id": 53
+         },
+         "solucion": {
+          "huecos": [
+           4,
+           3,
+           5,
+           1,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frases": [
+           "El niño riega la semilla.",
+           "El niño planta una semilla.",
+           "La flor crece.",
+           "Sale una flor pequeña.",
+           "La flor es grande."
+          ],
+          "tema": "cuento",
+          "id": 56
+         },
+         "solucion": {
+          "huecos": [
+           2,
+           1,
+           4,
+           3,
+           5
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "fe55ccec6aa780b7"
+  ],
+  "svgSolucion": [
+   "65cff028834a6948"
+  ]
+ },
+ "3.º por defecto: lectura.adivinanza": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Adivinanzas",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.adivinanza",
+       "tipoVersion": 2,
+       "params": {
+        "ayuda": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee la adivinanza y escribe la respuesta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "Se toma en el plato. Antes, se sopla.",
+          "n": 4,
+          "ayuda": "sin",
+          "id": 75
+         },
+         "solucion": {
+          "huecos": [
+           "sopa"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "Es pequeña y negra. Vuela por la cocina y se pone en el queso.",
+          "n": 5,
+          "ayuda": "sin",
+          "id": 95
+         },
+         "solucion": {
+          "huecos": [
+           "mosca"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "Se lleva en la piscina y en la playa para nadar.",
+          "n": 7,
+          "ayuda": "sin",
+          "id": 65
+         },
+         "solucion": {
+          "huecos": [
+           "bañador"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "Vive en el mar y en la playa. Camina de lado y es rojo.",
+          "n": 8,
+          "ayuda": "sin",
+          "id": 48
+         },
+         "solucion": {
+          "huecos": [
+           "cangrejo"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "56bb8c20db5ac404"
+  ],
+  "svgSolucion": [
+   "a4e91626f1e6b038"
+  ]
+ },
+ "3.º por defecto: lectura.fluidez": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lectura rápida",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.fluidez",
+       "tipoVersion": 2,
+       "params": {
+        "contenido": null,
+        "tipo": null,
+        "largo": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee en voz alta durante un minuto.\nEscribe cuántas palabras has leído.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "items": [
+           "té",
+           "boli",
+           "melodía",
+           "opaco",
+           "menú",
+           "zamarra",
+           "mimo",
+           "yoyó",
+           "título",
+           "ley",
+           "puma",
+           "zoo",
+           "pelícano",
+           "luna",
+           "verano",
+           "pie",
+           "lava",
+           "gozo",
+           "rodilla",
+           "ayuda",
+           "sello",
+           "azulejo",
+           "cajera",
+           "tela",
+           "papá",
+           "uva",
+           "juego",
+           "liso",
+           "polo",
+           "marinero",
+           "buey",
+           "rey",
+           "judo",
+           "tubo",
+           "vena",
+           "idea",
+           "bueno",
+           "levadura",
+           "atado",
+           "colegio"
+          ],
+          "contenido": "palabras",
+          "total": 40
+         },
+         "solucion": {
+          "huecos": [
+           40
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f84cfeb6c868be4a"
+  ],
+  "svgSolucion": [
+   "231a057b898bacf7"
+  ]
+ },
+ "3.º por defecto: escritura.frase": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Copia la frase",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.frase",
+       "tipoVersion": 3,
+       "params": {
+        "palabras": "v3",
+        "repaso": null,
+        "grafia": null,
+        "pauta": 3.5,
+        "copia": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Copia cada frase.\nEmpieza con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "Los niños leen libros de vez en cuando.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "La hermana lee en clase.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "El pájaro come semillas muchas veces.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "La niña abre la puerta a veces.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "c8415e1d0145fabc"
+  ],
+  "svgSolucion": [
+   "e33e98a60d0b60ea"
+  ]
+ },
+ "3.º frases de 9 palabras: ordena y completa": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena la frase y completa la frase",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.ordena",
+       "tipoVersion": 3,
+       "params": {
+        "palabras": 9,
+        "marca": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Ordena las palabras y escribe la frase.\nEmpieza por la palabra con mayúscula.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "por",
+           "la",
+           "abuela",
+           "veces",
+           "sopa",
+           "come",
+           "La",
+           "a",
+           "tarde"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "La abuela come sopa a veces por la tarde."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "por",
+           "veces",
+           "hermanos",
+           "muchas",
+           "fruta",
+           "la",
+           "Los",
+           "comen",
+           "tarde"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "Los hermanos comen fruta muchas veces por la tarde."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "vez",
+           "un",
+           "en",
+           "El",
+           "amigo",
+           "de",
+           "plátano",
+           "cuando",
+           "come"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "El amigo come un plátano de vez en cuando."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "cocineras",
+           "veces",
+           "a",
+           "la",
+           "mañana",
+           "por",
+           "pasta",
+           "Las",
+           "cocinan"
+          ],
+          "marca": true
+         },
+         "solucion": {
+          "huecos": [
+           "Las cocineras cocinan pasta a veces por la mañana."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.completa",
+       "tipoVersion": 3,
+       "params": {
+        "falta": null,
+        "ayuda": null,
+        "palabras": 9,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Elige la palabra que completa la frase\ny escríbela en el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "antes": "La",
+          "despues": "come un plátano de vez en cuando.",
+          "opciones": [
+           "amiga",
+           "silla",
+           "cama"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "amiga"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "antes": "La",
+          "despues": "come pasta a veces por la tarde.",
+          "opciones": [
+           "hermana",
+           "lámpara",
+           "silla"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "hermana"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "antes": "El",
+          "despues": "come pasta muchas veces por la mañana.",
+          "opciones": [
+           "espejo",
+           "hermano",
+           "zapato"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "hermano"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "antes": "El",
+          "despues": "come carne a veces por la tarde.",
+          "opciones": [
+           "león",
+           "sofá",
+           "armario"
+          ],
+          "falta": "sujeto"
+         },
+         "solucion": {
+          "huecos": [
+           "león"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8cf0f436e49ea00f"
+  ],
+  "svgSolucion": [
+   "b65cb2b8c284c88d"
+  ]
+ },
+ "3.º frases de 10 palabras: puntua (escribir) y completa (sin ayuda, el final)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Mayúscula y punto y completa la frase",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.puntua",
+       "tipoVersion": 3,
+       "params": {
+        "tarea": "escribe",
+        "falta": null,
+        "palabras": 10,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe bien cada frase: mayúscula al empezar\ny punto al final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "la amiga juega en clase a veces por la mañana",
+          "falta": "ambos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "La amiga juega en clase a veces por la mañana."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "las niñas juegan en casa a veces por la noche",
+          "falta": "ambos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Las niñas juegan en casa a veces por la noche."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "la hermana canta en clase a veces por la tarde",
+          "falta": "ambos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "La hermana canta en clase a veces por la tarde."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "las maestras leen un cuento a veces por la tarde",
+          "falta": "ambos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Las maestras leen un cuento a veces por la tarde."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.completa",
+       "tipoVersion": 3,
+       "params": {
+        "falta": "objeto",
+        "ayuda": "sin",
+        "palabras": 10,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe una palabra que complete la frase.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "antes": "El amigo come un",
+          "despues": "a veces por la noche.",
+          "opciones": null,
+          "falta": "objeto"
+         },
+         "solucion": {
+          "huecos": [
+           "helado"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "antes": "El hermano come un",
+          "despues": "muchas veces por la mañana.",
+          "opciones": null,
+          "falta": "objeto"
+         },
+         "solucion": {
+          "huecos": [
+           "helado"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "antes": "La niña come una",
+          "despues": "muchas veces por la noche.",
+          "opciones": null,
+          "falta": "objeto"
+         },
+         "solucion": {
+          "huecos": [
+           "galleta"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "antes": "El perro come un",
+          "despues": "muchas veces por la tarde.",
+          "opciones": null,
+          "falta": "objeto"
+         },
+         "solucion": {
+          "huecos": [
+           "hueso"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "145dd3add49e04a3"
+  ],
+  "svgSolucion": [
+   "fb515b890faa9214"
+  ]
+ },
+ "3.º copia la frase: 10 palabras y variadas en media": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Copia la frase",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "escritura.frase",
+       "tipoVersion": 3,
+       "params": {
+        "palabras": 10,
+        "repaso": null,
+        "grafia": null,
+        "pauta": 3.5,
+        "copia": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Copia cada frase.\nEmpieza con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "El niño va a clase a veces por la tarde.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "La niña va a casa a veces por la tarde.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "El niño va a casa a veces por la tarde.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "El niño va a casa a veces por la noche.",
+          "libres": 3
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "escritura.frase",
+       "tipoVersion": 3,
+       "params": {
+        "palabras": "v3",
+        "repaso": null,
+        "grafia": null,
+        "pauta": 3.5,
+        "copia": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Copia cada frase.\nEmpieza con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "frase": "La amiga lee en casa.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "frase": "La hermana come pasta a veces.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "escritura.frase",
+       "tipoVersion": 3,
+       "params": {
+        "palabras": "v3",
+        "repaso": null,
+        "grafia": null,
+        "pauta": 3.5,
+        "copia": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Copia cada frase.\nEmpieza con mayúscula y acaba con punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "frase": "El hermano come en casa.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "frase": "El pescador pesca peces a veces.",
+          "libres": 2
+         },
+         "solucion": {
+          "huecos": []
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "6364f105752919ca",
+   "98ae303b959f302d"
+  ],
+  "svgSolucion": [
+   "e229a93b45ec6532",
+   "a8e525d89e804339"
+  ]
+ },
+ "3.º sopa de 12 palabras (diagonal) y de 10 en minúscula": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Sopa de letras",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.sopa",
+       "tipoVersion": 1,
+       "params": {
+        "campo": null,
+        "palabras": 12,
+        "direcciones": "diagonal",
+        "minus": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Busca las 12 palabras en la sopa de letras y rodéalas.\nEstán en horizontal, en vertical y en diagonal.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "n": 10,
+          "filas": [
+           "LEOMBLIGOR",
+           "HLMTTVIPFE",
+           "OJAERUSERS",
+           "MUVBÑISLEP",
+           "BNTEIIPONA",
+           "RBRLNOQATL",
+           "OTRFSDMUED",
+           "PIELLSAAEA",
+           "OCICATRIZA",
+           "TOJCODOOEE"
+          ],
+          "palabras": [
+           "LABIO",
+           "OMBLIGO",
+           "ESPALDA",
+           "CICATRIZ",
+           "HOMBRO",
+           "PELO",
+           "PIEL",
+           "MEÑIQUE",
+           "VENDA",
+           "CODO",
+           "TRIPA",
+           "FRENTE"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "sopa": [
+           {
+            "p": "CICATRIZ",
+            "f": 8,
+            "c": 1,
+            "dir": "h"
+           },
+           {
+            "p": "OMBLIGO",
+            "f": 0,
+            "c": 2,
+            "dir": "h"
+           },
+           {
+            "p": "ESPALDA",
+            "f": 1,
+            "c": 9,
+            "dir": "v"
+           },
+           {
+            "p": "MEÑIQUE",
+            "f": 1,
+            "c": 2,
+            "dir": "d"
+           },
+           {
+            "p": "FRENTE",
+            "f": 1,
+            "c": 8,
+            "dir": "v"
+           },
+           {
+            "p": "HOMBRO",
+            "f": 1,
+            "c": 0,
+            "dir": "v"
+           },
+           {
+            "p": "LABIO",
+            "f": 1,
+            "c": 1,
+            "dir": "d"
+           },
+           {
+            "p": "VENDA",
+            "f": 3,
+            "c": 2,
+            "dir": "d"
+           },
+           {
+            "p": "TRIPA",
+            "f": 1,
+            "c": 3,
+            "dir": "d"
+           },
+           {
+            "p": "PIEL",
+            "f": 7,
+            "c": 0,
+            "dir": "h"
+           },
+           {
+            "p": "PELO",
+            "f": 1,
+            "c": 7,
+            "dir": "v"
+           },
+           {
+            "p": "CODO",
+            "f": 9,
+            "c": 3,
+            "dir": "h"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.sopa",
+       "tipoVersion": 1,
+       "params": {
+        "campo": null,
+        "palabras": 10,
+        "direcciones": "diagonal",
+        "minus": "minus",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Busca las 10 palabras en la sopa de letras y rodéalas.\nEstán en horizontal, en vertical y en diagonal.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "n": 10,
+          "filas": [
+           "svioletatu",
+           "azulposoac",
+           "alpnegroae",
+           "namarillol",
+           "badumavome",
+           "lrrouenfos",
+           "asoarebnrt",
+           "nsasnapeae",
+           "condajdtdl",
+           "orzteraooo"
+          ],
+          "palabras": [
+           "rosa",
+           "azul",
+           "blanco",
+           "naranja",
+           "celeste",
+           "amarillo",
+           "morado",
+           "violeta",
+           "negro",
+           "dorado"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "sopa": [
+           {
+            "p": "amarillo",
+            "f": 3,
+            "c": 1,
+            "dir": "h"
+           },
+           {
+            "p": "celeste",
+            "f": 1,
+            "c": 9,
+            "dir": "v"
+           },
+           {
+            "p": "naranja",
+            "f": 3,
+            "c": 0,
+            "dir": "d"
+           },
+           {
+            "p": "violeta",
+            "f": 0,
+            "c": 1,
+            "dir": "h"
+           },
+           {
+            "p": "morado",
+            "f": 4,
+            "c": 8,
+            "dir": "v"
+           },
+           {
+            "p": "dorado",
+            "f": 4,
+            "c": 2,
+            "dir": "d"
+           },
+           {
+            "p": "blanco",
+            "f": 4,
+            "c": 0,
+            "dir": "v"
+           },
+           {
+            "p": "negro",
+            "f": 2,
+            "c": 3,
+            "dir": "h"
+           },
+           {
+            "p": "azul",
+            "f": 1,
+            "c": 0,
+            "dir": "h"
+           },
+           {
+            "p": "rosa",
+            "f": 5,
+            "c": 1,
+            "dir": "d"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "3bf14d1f32777c03",
+   "10c48af1914eede1"
+  ],
+  "svgSolucion": [
+   "e21a2dde4db8bed4",
+   "e9e199870bf07a53"
+  ]
+ },
+ "3.º ordena la historia (5 frases) y adivinanzas con una casilla por letra": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena la historia y adivinanzas",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 11,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.ordena",
+       "tipoVersion": 2,
+       "params": {
+        "tema": null,
+        "frases": 5,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Lee las frases.\nEscribe 1, 2, 3… para ponerlas en orden.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frases": [
+           "El padre corta el tomate.",
+           "El padre echa sal.",
+           "El niño come la ensalada.",
+           "El padre echa el tomate en el plato.",
+           "El padre lava el tomate."
+          ],
+          "tema": "receta",
+          "id": 52
+         },
+         "solucion": {
+          "huecos": [
+           2,
+           4,
+           5,
+           3,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frases": [
+           "El cielo se pone gris.",
+           "Sale el arcoíris.",
+           "El niño abre el paraguas.",
+           "Llueve.",
+           "Sale el sol."
+          ],
+          "tema": "cuento",
+          "id": 58
+         },
+         "solucion": {
+          "huecos": [
+           1,
+           5,
+           3,
+           2,
+           4
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "lectura.adivinanza",
+       "tipoVersion": 2,
+       "params": {
+        "ayuda": "letras",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Lee la adivinanza y escribe la respuesta,\nuna letra en cada casilla.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": "Está en el circo y hace reír a los niños. Lleva la nariz roja.",
+          "n": 6,
+          "ayuda": "letras",
+          "id": 46
+         },
+         "solucion": {
+          "huecos": [
+           "p",
+           "a",
+           "y",
+           "a",
+           "s",
+           "o"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": "Está en la calle. Tiene una luz roja, otra amarilla y otra verde.",
+          "n": 8,
+          "ayuda": "letras",
+          "id": 56
+         },
+         "solucion": {
+          "huecos": [
+           "s",
+           "e",
+           "m",
+           "á",
+           "f",
+           "o",
+           "r",
+           "o"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "2ede7573506f9377"
+  ],
+  "svgSolucion": [
+   "b62107b92769c4a9"
+  ]
+ },
+ "3.º sílabas: separa (5 sílabas, rayas) y rimas desde la vocal fuerte": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Separa en sílabas y une las que riman",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.separa",
+       "tipoVersion": 2,
+       "params": {
+        "modo": "rayas",
+        "largo": 5,
+        "tipo": "mixtas",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Separa cada palabra en sílabas:\ntraza una raya entre ellas.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "zoológico",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           3,
+           5,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "bibliotecario",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           6,
+           8,
+           10
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "avergonzado",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           1,
+           4,
+           7,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "videojuego",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           4,
+           5,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "resbaladizo",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           3,
+           5,
+           7,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "impermeable",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           5,
+           7,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "farmacéutico",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           3,
+           5,
+           8,
+           10
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "inolvidable",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           1,
+           4,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "universidad",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           1,
+           3,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "campeonato",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           3,
+           5,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "supermercado",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           5,
+           8,
+           10
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "rinoceronte",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           4,
+           6,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "enredadera",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           4,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "papelería",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           4,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "frigorífico",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           3,
+           5,
+           7,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "naturaleza",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           4,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e17",
+         "datos": {
+          "palabra": "invernadero",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           5,
+           7,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a1e18",
+         "datos": {
+          "palabra": "escarabajo",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           4,
+           6,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e19",
+         "datos": {
+          "palabra": "aeropuerto",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           1,
+           2,
+           4,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a1e20",
+         "datos": {
+          "palabra": "juguetería",
+          "modo": "rayas",
+          "n": 5
+         },
+         "solucion": {
+          "huecos": [],
+          "rayas": [
+           2,
+           5,
+           7,
+           9
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "fono.rimas",
+       "tipoVersion": 1,
+       "params": {
+        "rima": "vocal",
+        "parejas": null,
+        "tipo": "mixtas",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Une con una línea las palabras que riman\n(las que terminan igual).",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "izq": "juicio",
+          "derecha": "ejercicio"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "izq": "orgullo",
+          "derecha": "zambomba"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "izq": "comba",
+          "derecha": "almeja"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "izq": "yate",
+          "derecha": "capullo"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 4
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "izq": "lenteja",
+          "derecha": "karate"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "314c6cd3a7545326",
+   "4754334401190c1e"
+  ],
+  "svgSolucion": [
+   "fa28be11aaaa4be2",
+   "96d5b694b3890cd6"
+  ]
+ },
+ "3.º ¿sí o no? y puntua: dos frases seguidas": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Sí o no? y mayúscula y punto",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 10,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.verdad",
+       "tipoVersion": 2,
+       "params": {
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Lee la frase. Si es verdad, rodea Sí.\nSi no lo es, rodea No.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "Las nieves son negras."
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "Los maestros leen un cuento."
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "El mono bebe un espejo."
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "Los hermanos beben zumo."
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "frase": "La amiga come fruta muchas veces."
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "frase": "El caballo habla todos los días."
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.puntua",
+       "tipoVersion": 3,
+       "params": {
+        "tarea": null,
+        "falta": "dos",
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe bien las dos frases: mayúscula al empezar\ny punto al final de cada una.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "frase": "la amiga lee en casa el amigo escribe",
+          "falta": "dos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "La amiga lee en casa. El amigo escribe."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "frase": "el zorro corre los niños beben leche",
+          "falta": "dos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "El zorro corre. Los niños beben leche."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "frase": "el canguro salta el hermano lanza la pelota",
+          "falta": "dos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "El canguro salta. El hermano lanza la pelota."
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "frase": "el mono trepa los leones comen carne",
+          "falta": "dos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "El mono trepa. Los leones comen carne."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "b518c9b3ba68b68c"
+  ],
+  "svgSolucion": [
+   "1d2e3822b229f565"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

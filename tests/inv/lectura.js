@@ -107,7 +107,7 @@ function comprobarBancos() {
   for (const t of TEMAS_SEC) for (const l of [3, 4, 5]) assert.ok((porClase[t + l] || 0) >= 4, `faltan secuencias de ${t} con ${l} frases (${porClase[t + l] || 0}): las opciones «${t}» y «${l} frases» no darían para una ficha`);
   // adivinanzas
   assert.ok(ADIVINANZAS.length >= 30, "menos de 30 adivinanzas");
-  assert.equal(ADIVINANZAS.filter((a) => !a.desde).length, 53, "47 + 6 de primeras letras de 1.º"); assert.equal(ADIVINANZAS.filter((a) => a.desde === 2).length, 24, "24 nuevas de 2.º");
+  assert.equal(ADIVINANZAS.filter((a) => !a.desde).length, 53, "47 + 6 de primeras letras de 1.º"); assert.equal(ADIVINANZAS.filter((a) => a.desde === 2).length, 24, "24 nuevas de 2.º"); assert.equal(ADIVINANZAS.filter((a) => a.desde === 3).length, 20, "20 nuevas de 3.º");
   unicos(ADIVINANZAS, (a) => a.id, "ids repetidos");
   unicos(ADIVINANZAS, (a) => a.respuesta, "respuestas repetidas en el banco");
   unicos(ADIVINANZAS, (a) => a.texto, "adivinanzas repetidas");
@@ -278,7 +278,7 @@ export default {
       const { texto, n, ayuda, id } = e.datos, orig = ADIVINANZAS.find((a) => a.id === id), s = e.solucion;
       if (mayus) assert.equal(texto, texto.toUpperCase()); else assert.equal(texto, orig.texto); assert.equal(texto.toLowerCase(), orig.texto.toLowerCase());
       assert.equal(ayuda, letras ? "letras" : "sin");
-      assert.ok(PALABRAS.has(orig.respuesta)); assert.ok([...orig.respuesta].length <= 9); assert.ok(!orig.desde || sesion.curso >= orig.desde, "adivinanza de 2.º en 1.º");
+      assert.ok(PALABRAS.has(orig.respuesta)); assert.ok([...orig.respuesta].length <= 9); assert.ok(!orig.desde || sesion.curso >= orig.desde, "adivinanza de un curso mayor");
       if (letras) {
         assert.equal(s.huecos.length, n); assert.equal(n, unidades(orig.respuesta).length);
         assert.equal(s.huecos.join("").toLowerCase(), orig.respuesta); s.huecos.forEach((h) => assert.equal(h, mayus ? h.toUpperCase() : h.toLowerCase()));

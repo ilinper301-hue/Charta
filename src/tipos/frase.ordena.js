@@ -15,7 +15,7 @@ const MIN_ALTO = 62;   // alto mínimo de tarjeta con «Más ejercicios»
 
 export default registrar({
   id: "frase.ordena",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
@@ -34,7 +34,7 @@ export default registrar({
 
 function elegir(params, azar, n) {
   const mayus = params.caso === "mayus", marca = params.marca !== "sin" && !mayus;
-  const frases = elegirFrases(azar, largosFrase(azar, n, params.palabras, 7), { filtro: (f) => ordenUnico(f, marca), id: "frase.ordena" });
+  const frases = elegirFrases(azar, largosFrase(azar, n, params.palabras, 7, 9), { filtro: (f) => ordenUnico(f, marca), id: "frase.ordena" });
   return {
     enunciado: marca ? "Ordena las palabras y escribe la frase.\nEmpieza por la palabra con mayúscula." : "Ordena las palabras y escribe la frase.",
     ejercicios: frases.map((f) => {

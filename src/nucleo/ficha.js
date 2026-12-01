@@ -34,10 +34,13 @@ export function cursoDe(id, { curso, rango, params } = {}) {
   const m = modelo(id), cs = cursosDe(m);
   if (cs.includes(curso)) return curso;
   // 2.º sin rango (lote 3): un valor con `curso` (p. ej. reloj «y cuarto») dice el curso.
+  // Un valor `curso: n` vale «desde n.º»: si hay varios (Lengua 3.º: uno de 2.º y otro de 3.º), manda el mayor.
+  let mayor = 0;
   for (const o of params ? m.opciones : []) {
     const x = o.tipo === "opcion" ? o.valores.find((v) => v.valor === params[o.id]) : null, k = x?.curso ?? (params[o.id] != null && o.curso);
-    if (k && cs.includes(k)) return k;
+    if (k && cs.includes(k) && k > mayor) mayor = k;
   }
+  if (mayor) return mayor;
   if (rango != null && !m.rangos.includes(rango)) { const c = cs.find((k) => rangosDe(id, k).includes(rango)); if (c) return c; }
   return m.curso;
 }

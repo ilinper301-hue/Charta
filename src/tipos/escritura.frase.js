@@ -28,7 +28,7 @@ function textoCopia(azar, k, tamano, mm, grafia, usados) {
 
 export default registrar({
   id: "escritura.frase",
-  version: 2,
+  version: 3,
   generar(params, azar, { tamano }) {
     const mm = mmDe(params);
     if (params.copia === "texto") {

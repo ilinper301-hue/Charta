@@ -2,7 +2,7 @@
 import { modelo, rangosTodos, visible, cursoDe } from "../src/nucleo/ficha.js";
 
 /** Todas las combinaciones de opciones (rangos de todos los cursos × valores; números: mín, defecto y máx), sin las que no admite el rango (`rmin`).
- *  Con `curso` (Lengua, que no tiene rangos): solo las de ese curso: en 1.º, sin las opciones y valores `curso: 2`. */
+ *  Con `curso` (Lengua, que no tiene rangos): solo las de ese curso: en 1.º, sin las opciones y valores `curso: 2` ni `curso: 3`; en 2.º, sin los `curso: 3`. */
 export function combinaciones(id, curso) {
   const m = modelo(id);
   let out = [{}];
@@ -20,7 +20,7 @@ export function combinaciones(id, curso) {
     if (!visible(o, p.rango, c)) return p[o.id] === (o.defecto ?? (o.tipo === "si_no" ? false : null));   // `rmin` solo en opciones y sí/no
     return o.tipo !== "opcion" || visible(o.valores.find((v) => v.valor === p[o.id]), p.rango, c);
   }); };
-  return out.filter((p) => ok(p) && (curso == null || curso >= 2 || cursoDe(id, { params: p }) === 1));
+  return out.filter((p) => ok(p) && (curso == null || cursoDe(id, { params: p }) <= curso));   // solo los valores que ese curso admite («desde n.º»)
 }
 
 /** 2.º: los tipos de 1.º con miles de combinaciones (escritura.*) y sin cambios en 2.º se prueban con una muestra de unas `n` (si no, el doble de tiempo). */

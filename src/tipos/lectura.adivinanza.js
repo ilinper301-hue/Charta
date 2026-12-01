@@ -12,7 +12,7 @@ import { casillas } from "../lengua/dibujo.js";
 
 export default registrar({
   id: "lectura.adivinanza",
-  version: 1,
+  version: 2,
   generar(params, azar, { tamano }) {
     const n = cuantas(tamano, 4), letras = params.ayuda === "letras", mayus = params.caso === "mayus";
     const as = elegirAdivinanzas(azar, n);

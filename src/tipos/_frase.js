@@ -206,16 +206,29 @@ function ampliar(base) {
   }
   return out;
 }
+// 3.º (LENGUA_3.md, lote 1): frases de 9 a 12 palabras. Más complementos débiles (de frecuencia y de momento del día) detrás de la acción; de 6 a 8 palabras siguen siendo solo las de 2.º.
+export const EXTRAS_3 = [...EXTRAS, ...["tarde", "mañana", "noche"].flatMap((m) => [["a", "veces", "por", "la", m], ["muchas", "veces", "por", "la", m]]), ["de", "vez", "en", "cuando", "por", "la", "tarde"], ["a", "menudo", "por", "la", "noche"]];
+function ampliar3(base) {
+  const out = [];
+  for (const f of base) {
+    if (!["i", "ob", "od", "lug"].includes(f.tipo)) continue;
+    for (const x of EXTRAS_3) {
+      const palabras = [...f.palabras, ...x];
+      if (palabras.length >= 9 && palabras.length <= 12) out.push({ ...f, id: palabras.join(" "), n: palabras.length, palabras });
+    }
+  }
+  return out;
+}
 /** Texto del complemento de frecuencia con el que acaba la frase (en minúscula) o null. */
-export const extraDe = (palabras) => EXTRAS_FALSOS.map((x) => x.join(" ")).find((x) => palabras.join(" ").endsWith(" " + x)) || null;
+export const extraDe = (palabras) => [...EXTRAS_3.slice(EXTRAS.length), ...EXTRAS_FALSOS].map((x) => x.join(" ")).find((x) => palabras.join(" ").endsWith(" " + x)) || null;
 
-let memo = null, memo2 = null;
+let memo = null, memo2 = null, memo3 = null;
 const memos = new Map();   // clave (con letras · frases propias · curso) → lista
 /** Todas las frases posibles (singular y plural), sin repetir: las de plantilla y, según el caso, las libres. No modificar: se comparte.
- *  Desde 2.º, además las de 6 a 8 palabras (una de acción con un complemento de frecuencia al final). */
+ *  Desde 2.º, además las de 6 a 8 palabras (una de acción con un complemento de frecuencia al final) y, desde 3.º, las de 9 a 12. */
 export function todasFrases() {
-  const nv = nivelActivo() >= 2 ? 2 : 1, plantilla = (memo ??= construir());
-  const base = nv === 2 ? (memo2 ??= [...plantilla, ...ampliar(plantilla)]) : plantilla, propias = propiasActivas(), conIniciales = vistasActivas() !== null;
+  const nv = nivelActivo() >= 3 ? 3 : nivelActivo() >= 2 ? 2 : 1, plantilla = (memo ??= construir());
+  const base = nv === 3 ? (memo3 ??= [...(memo2 ??= [...plantilla, ...ampliar(plantilla)]), ...ampliar3(plantilla)]) : nv === 2 ? (memo2 ??= [...plantilla, ...ampliar(plantilla)]) : plantilla, propias = propiasActivas(), conIniciales = vistasActivas() !== null;
   if (!propias && !conIniciales) return base;
   const clave = nv + "|" + (conIniciales ? "1" : "0") + "|" + (propias || []).join("|");
   if (!memos.has(clave)) {
@@ -242,9 +255,9 @@ export const frAlCaso = (t, caso) => (caso === "mayus" ? t.toUpperCase() : t);
 
 // ---------------------------------------------------------------- elegir frases
 /** Secuencia de largos (nº de palabras) para n frases: un número fijo o variadas (3, 4 y 5 a partes iguales, barajadas). */
-export function largosFrase(azar, n, palabras, max = 8) {
+export function largosFrase(azar, n, palabras, max = 8, max3 = 10) {
   if (Number.isInteger(palabras)) return Array(n).fill(palabras);
-  const l = []; for (let i = 0; i < n; i++) l.push(palabras === "v2" ? 4 + (i % (max - 3)) : 3 + (i % 3));   // «v2» (2.º): de 4 a `max` palabras
+  const l = []; for (let i = 0; i < n; i++) l.push(palabras === "v3" ? 5 + (i % (max3 - 4)) : palabras === "v2" ? 4 + (i % (max - 3)) : 3 + (i % 3));   // «v2» (2.º): de 4 a `max` palabras; «v3» (3.º): de 5 a `max3`
   return azar.barajar(l);
 }
 
@@ -373,7 +386,7 @@ function construirVerdad() {
 }
 const memoV = new Map();
 /** Hechos para «¿Sí o no?»: { id, n, numero, palabras, verdad, suj }. */
-export const hechosVerdad = () => { const nv = nivelActivo() >= 2 ? 2 : 1; if (!memoV.has(nv)) memoV.set(nv, construirVerdad()); return memoV.get(nv); };
+export const hechosVerdad = () => { const nv = nivelActivo() >= 3 ? 3 : nivelActivo() >= 2 ? 2 : 1; if (!memoV.has(nv)) memoV.set(nv, construirVerdad()); return memoV.get(nv); };
 
 /** n hechos mezclados, mitad verdaderos y mitad falsos (n par), sin repetir ni sujeto (mientras haya de otros). */
 export function elegirVerdades(azar, n, { id = "frase.verdad" } = {}) {

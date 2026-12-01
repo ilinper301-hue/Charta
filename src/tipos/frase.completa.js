@@ -20,7 +20,7 @@ const ACCION = new Set(["i", "im", "ob", "od", "lug"]);
 
 export default registrar({
   id: "frase.completa",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const sin = params.ayuda === "sin";
@@ -48,7 +48,7 @@ function elegir(params, azar, n) {
   const falta = params.falta || "sujeto", sin = params.ayuda === "sin";
   // qué se oculta en cada ejercicio
   const tipos = falta === "sujeto" ? Array(n).fill("sujeto") : falta === "objeto" ? Array(n).fill("objeto") : azar.barajar(Array.from({ length: n }, (_, i) => (i % 2 ? "objeto" : "sujeto")));
-  let largos = falta === "objeto" && !Number.isInteger(params.palabras) ? azar.barajar(Array.from({ length: n }, (_, i) => 4 + (i % 2))) : largosFrase(azar, n, params.palabras);
+  let largos = falta === "objeto" && !Number.isInteger(params.palabras) ? azar.barajar(Array.from({ length: n }, (_, i) => (params.palabras === "v3" ? 5 + (i % 4) : 4 + (i % 2)))) : largosFrase(azar, n, params.palabras);
   if (falta === "mezcla" && !Number.isInteger(params.palabras)) {   // el nombre del final no cabe en las frases de 3 palabras: las largas, para esos
     const desc = [...largos].sort((a, b) => b - a), nuevo = [], objs = tipos.flatMap((t, i) => (t === "objeto" ? [i] : [])), sujs = tipos.flatMap((t, i) => (t === "objeto" ? [] : [i]));
     azar.barajar(objs).forEach((i, k) => { nuevo[i] = desc[k]; }); sujs.forEach((i, k) => { nuevo[i] = desc[objs.length + k]; });

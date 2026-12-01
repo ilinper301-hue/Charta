@@ -17,7 +17,7 @@ const MIN_ALTO = { escribe: 60, rodea: 46 };   // alto mínimo de tarjeta con «
 
 export default registrar({
   id: "frase.puntua",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const min = params.tarea === "escribe" || params.falta === "dos" ? MIN_ALTO.escribe : MIN_ALTO.rodea;

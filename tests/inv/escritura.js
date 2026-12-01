@@ -141,6 +141,7 @@ export default {
       const ws = palabrasDe(d.frase); analiza(ws); assert.ok(frasePorId(ws.join(" ")), `«${d.frase}» no es una frase del banco`);
       if (Number.isInteger(p.palabras)) assert.equal(ws.length, p.palabras, "palabras de la frase");
       else if (p.palabras === "v2") assert.ok(sesion.curso >= 2 && ws.length >= 4 && ws.length <= 8, "palabras de la frase (v2: 4 a 8)");
+      else if (p.palabras === "v3") assert.ok(sesion.curso >= 3 && ws.length >= 5 && ws.length <= 10, "palabras de la frase (v3: 5 a 10)");
       else assert.ok(ws.length >= 3 && ws.length <= 5);
       assert.ok(cabeEnLinea(d.frase, tam, mmDe(act), p.grafia), `«${d.frase}» no cabe en una línea`);
     }
