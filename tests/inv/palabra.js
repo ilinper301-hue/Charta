@@ -5,6 +5,7 @@ import { enCaso, palabraValida, PALABRAS, lexicoCurso, sesion } from "./_lengua.
 import { LEXICO } from "../../src/lengua/lexico.js";
 import { articulo, plural, sinTildes, compararAbc } from "../../src/lengua/reglas.js";
 import { BANCO, BANCO_2 } from "../../src/tipos/palabra.contrarios.js";
+import { SINONIMOS, FAMILIAS, COMPUESTAS, AUMENTATIVOS } from "../../src/tipos/_vocab.js";
 
 const ENT = new Map(LEXICO.map((e) => [e.p, e]));
 const CAMPOS = ["animales", "comida", "ropa", "casa", "escuela", "cuerpo", "juguetes", "transportes", "familia", "naturaleza", "colores"];
@@ -224,6 +225,65 @@ export default {
       assert.ok(compararAbc(a, b) < 0); assert.equal(ps.length, 6); assert.ok(r.length >= 2 && r.length <= 3, "2 o 3 palabras de la página");
       ps.forEach((q, j) => assert.equal(r.includes(j), compararAbc(a, q) < 0 && compararAbc(q, b) < 0, `«${q}» entre «${a}» y «${b}»: mal rodeada`));
       assert.deepEqual(e.solucion.huecos, []);
+    }
+  },
+
+  "palabra.sinonimos"(act, tam) {
+    const es = act.ejercicios, p = act.params, une = p.tarea !== "escribe", par = new Map();
+    for (const [a, b] of SINONIMOS) { par.set(a, b); par.set(b, a); }
+    assert.equal(par.size, SINONIMOS.length * 2, "palabras repetidas en el banco");
+    if (une) {
+      cuantos(es, tam === "media" ? 4 : 8);
+      const der = es.map((e) => e.datos.derecha); assert.equal(new Set(der).size, der.length);
+      es.forEach((e) => assert.equal(es[e.solucion.une].datos.derecha, par.get(e.datos.izq), "la solución no es el sinónimo"));
+      assert.ok(es.some((e, i) => e.solucion.une !== i), "la columna de la derecha está en el mismo orden");
+    } else {
+      cuantos(es, tam === "media" ? 12 : 24, true);
+      for (const e of es) assert.equal(par.get(e.datos.palabra), e.solucion.huecos[0]);
+    }
+    const todas = es.flatMap((e) => (une ? [e.datos.izq] : [e.datos.palabra, e.solucion.huecos[0]])); if (!une) assert.equal(new Set(todas).size, todas.length, "palabras repetidas");
+  },
+
+  "palabra.familia"(act, tam) {
+    const es = act.ejercicios, rodea = act.params.tarea !== "intrusa";
+    cuantos(es, tam === "media" ? 3 : 5);
+    const todas = es.flatMap((e) => e.datos.palabras); assert.equal(new Set(todas).size, todas.length, "palabras repetidas");
+    for (const e of es) {
+      const ps = e.datos.palabras, r = e.solucion.rodea;
+      if (rodea) {
+        const f = FAMILIAS.find(([x]) => x === e.datos.raiz); assert.ok(f); assert.equal(ps.length, 6); assert.equal(r.length, 3);
+        ps.forEach((q, j) => assert.equal(r.includes(j), f[1].includes(q), `«${q}» de la familia de «${f[0]}»: mal rodeada`)); ps.forEach((q) => assert.ok(f[1].includes(q) || f[2].includes(q)));
+      } else {
+        assert.equal(ps.length, 4); assert.equal(r.length, 1);
+        const f = FAMILIAS.find(([, m]) => ps.filter((q) => m.includes(q)).length === 3); assert.ok(f, "tres de la misma familia");
+        assert.ok(!f[1].includes(ps[r[0]]) && f[2].includes(ps[r[0]]), "la intrusa no es de las parecidas");
+      }
+      assert.deepEqual(e.solucion.huecos, []);
+    }
+  },
+
+  "palabra.compuesta"(act, tam) {
+    const es = act.ejercicios, separa = act.params.tarea === "separa";
+    cuantos(es, tam === "media" ? 4 : 8, true);
+    for (const [a, b, c] of COMPUESTAS) assert.equal(a + b, c);
+    const cs = es.map((e) => (separa ? e.datos.compuesta : e.solucion.huecos[0])); assert.equal(new Set(cs).size, cs.length, "repetidas");
+    for (const e of es) {
+      const c = separa ? e.datos.compuesta : e.solucion.huecos[0], f = COMPUESTAS.find((x) => x[2] === c); assert.ok(f);
+      if (separa) assert.deepEqual(e.solucion.huecos, [f[0], f[1]]); else assert.deepEqual([e.datos.a, e.datos.b], [f[0], f[1]]);
+    }
+  },
+
+  "palabra.diminutivo"(act, tam) {
+    const es = act.ejercicios, azo = act.params.tarea === "azo";
+    cuantos(es, azo ? (tam === "media" ? 4 : 8) : (tam === "media" ? 8 : 16), true);
+    const ps = es.map((e) => e.datos.palabra); assert.equal(new Set(ps).size, ps.length, "palabras repetidas");
+    for (const e of es) {
+      const q = e.datos.palabra, r = e.solucion.huecos[0];
+      if (azo) assert.ok(AUMENTATIVOS.some(([a, b]) => a === q && b === r));
+      else {
+        assert.ok(/[oa]$/.test(q) && r === q.slice(0, -1) + "it" + q.slice(-1), `«${q}» → «${r}»`); assert.ok(!/[cgzq]it[oa]$/.test(r), "c, g, z o q ante -ito");
+        assert.ok(PALABRAS.has(q)); assert.ok(!/it[oa]$/.test(q), "ya es un diminutivo");
+      }
     }
   },
 };

@@ -84,6 +84,14 @@ MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
         "ORDENA POR EL ABECEDARIO", "azul"),
     _l2(2, "palabra", "diccionario", "¿Entre qué palabras va?", "Dos palabras guía de una página de diccionario: rodear las palabras que irían en esa página.",
         [], "¿ENTRE QUÉ PALABRAS VA?", "verde"),
+    _l2(3, "palabra", "sinonimos", "Dicen lo mismo", "Palabras con el mismo significado (contento – alegre): unirlas o escribir una que diga lo mismo.",
+        [op("tarea", "Tarea", [(None, "Unir"), ("escribe", "Escribir")])], "DICEN LO MISMO", "amarillo"),
+    _l2(3, "palabra", "familia", "Familias de palabras", "Palabras de la misma familia (pan, panadero, panadería): rodear las de la familia o la que no lo es.",
+        [op("tarea", "Tarea", [(None, "Rodear las de la familia"), ("intrusa", "Rodear la que no es de la familia")])], "FAMILIAS DE PALABRAS", "rosa"),
+    _l2(3, "palabra", "compuesta", "Palabras compuestas", "Juntar dos palabras para formar una compuesta (saca + puntas = sacapuntas) o separar una compuesta.",
+        [op("tarea", "Tarea", [(None, "Juntar las dos palabras"), ("separa", "Separar la palabra compuesta")])], "PALABRAS COMPUESTAS", "azul"),
+    _l2(3, "palabra", "diminutivo", "Pequeño y grande", "Diminutivos con -ito y -ita (gato → gatito) y aumentativos con -azo y -aza (perro → perrazo).",
+        [op("tarea", "Con", [(None, "-ito, -ita (pequeño)"), ("azo", "-azo, -aza (grande)")])], "PEQUEÑO Y GRANDE", "verde"),
 ]
 
 

@@ -335,3 +335,8 @@ Reutilizados con opciones `curso: 2` (`OPCIONES_L2` en `motor/modelos_lengua_2.p
 ## Lengua 2.º · Lote 3 (a): abecedario y diccionario (1-12-2026)
 - `letra.abecedario` v3: modo «entre» (patron "nhn"; `datos.otra`). `compararAbc` (orden del abecedario con ñ, sin tildes) en `src/lengua/reglas.js`.
 - ✨ `palabra.alfabetico` (5 ejercicios en 1 columna; media 3) y ✨ `palabra.diccionario` (6 palabras por página, 2–3 dentro; guías con ≥ 15 palabras entre ellas). Reglas en `tests/inv/palabra.js`.
+
+## Lengua 2.º · Lote 3 (b): vocabulario (1-12-2026)
+- `src/tipos/_vocab.js`: SINONIMOS (46), FAMILIAS (16: raíz, miembros, parecidas), COMPUESTAS (23, verbo + nombre), AUMENTATIVOS (8, -azo/-aza), `diminutivo()` y `vale()` (regular: -o/-a tras consonante que no sea c, g, z, q; sin diminutivos ya hechos ni casos dudosos).
+- ✨ `palabra.sinonimos` (como contrarios: une 8/4, escribe 24/12), ✨ `palabra.familia` (5/3, una columna), ✨ `palabra.compuesta` (8/4), ✨ `palabra.diminutivo` (16/8, o 8/4 con -azo). Reglas en `tests/inv/palabra.js`.
+- Límites: el ancho de los textos junto a casillas se mide ×1,1 (los PNG de prueba usan otra letra y se pisaban).

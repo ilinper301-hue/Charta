@@ -205,6 +205,10 @@ const CASOS = [
   { nombre: "2.º abecedario: la que va entre y mayúsculas", semilla: 8, opciones: { actividades: [{ tipo: "letra.abecedario", curso: 2, params: { modo: "entre", caso: "mayus" } }] } },
   { nombre: "2.º ordena por el abecedario: nivel 1 y nivel 2 con 5 palabras", semilla: 8, opciones: { actividades: [{ tipo: "palabra.alfabetico", curso: 2, params: {} }, { tipo: "palabra.alfabetico", curso: 2, params: { nivel: 2, palabras: 5 } }] } },
   { nombre: "2.º diccionario: entre qué palabras va", semilla: 8, opciones: { actividades: [{ tipo: "palabra.diccionario", curso: 2, params: {} }] } },
+  { nombre: "2.º dicen lo mismo: unir y escribir", semilla: 8, opciones: { actividades: [{ tipo: "palabra.sinonimos", curso: 2, params: {} }, { tipo: "palabra.sinonimos", curso: 2, params: { tarea: "escribe" } }] } },
+  { nombre: "2.º familias de palabras: rodear e intrusa", semilla: 8, opciones: { actividades: [{ tipo: "palabra.familia", curso: 2, params: {} }, { tipo: "palabra.familia", curso: 2, params: { tarea: "intrusa" } }] } },
+  { nombre: "2.º palabras compuestas: juntar y separar", semilla: 8, opciones: { actividades: [{ tipo: "palabra.compuesta", curso: 2, params: {} }, { tipo: "palabra.compuesta", curso: 2, params: { tarea: "separa" } }] } },
+  { nombre: "2.º pequeño y grande: -ito y -azo", semilla: 8, opciones: { actividades: [{ tipo: "palabra.diminutivo", curso: 2, params: {} }, { tipo: "palabra.diminutivo", curso: 2, params: { tarea: "azo" } }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

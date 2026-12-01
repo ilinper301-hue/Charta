@@ -10,3 +10,7 @@ import "./palabra.sopa.js";
 import "./palabra.dibuja.js";
 import "./palabra.alfabetico.js";
 import "./palabra.diccionario.js";
+import "./palabra.sinonimos.js";
+import "./palabra.familia.js";
+import "./palabra.compuesta.js";
+import "./palabra.diminutivo.js";

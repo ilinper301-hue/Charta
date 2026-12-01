@@ -25384,6 +25384,146 @@
    "7393f28bfb65cc9a"
   ]
  },
+ "palabra.compuesta": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Palabras compuestas",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.compuesta",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Junta las dos palabras\npara formar una palabra compuesta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "a": "lanza",
+          "b": "llamas"
+         },
+         "solucion": {
+          "huecos": [
+           "lanzallamas"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "a": "limpia",
+          "b": "botas"
+         },
+         "solucion": {
+          "huecos": [
+           "limpiabotas"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "a": "gira",
+          "b": "sol"
+         },
+         "solucion": {
+          "huecos": [
+           "girasol"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "a": "pasa",
+          "b": "tiempo"
+         },
+         "solucion": {
+          "huecos": [
+           "pasatiempo"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "a": "abre",
+          "b": "latas"
+         },
+         "solucion": {
+          "huecos": [
+           "abrelatas"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "a": "lava",
+          "b": "platos"
+         },
+         "solucion": {
+          "huecos": [
+           "lavaplatos"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "a": "tapa",
+          "b": "bocas"
+         },
+         "solucion": {
+          "huecos": [
+           "tapabocas"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "a": "para",
+          "b": "brisas"
+         },
+         "solucion": {
+          "huecos": [
+           "parabrisas"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "c131feff951fa1af"
+  ],
+  "svgSolucion": [
+   "1594847382073b53"
+  ]
+ },
  "palabra.contrarios": {
   "ficha": {
    "schemaVersion": 1,
@@ -26141,6 +26281,380 @@
   ],
   "svgSolucion": [
    "50898bfccd8a29ca"
+  ]
+ },
+ "palabra.diminutivo": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Pequeño y grande",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.diminutivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe cada palabra en pequeño,\ncon -ito o -ita.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "papelera"
+         },
+         "solucion": {
+          "huecos": [
+           "papelerita"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "trompeta"
+         },
+         "solucion": {
+          "huecos": [
+           "trompetita"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "pingüino"
+         },
+         "solucion": {
+          "huecos": [
+           "pingüinito"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "palabra"
+         },
+         "solucion": {
+          "huecos": [
+           "palabrita"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "arándano"
+         },
+         "solucion": {
+          "huecos": [
+           "arándanito"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "cerdo"
+         },
+         "solucion": {
+          "huecos": [
+           "cerdito"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "número"
+         },
+         "solucion": {
+          "huecos": [
+           "númerito"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "merienda"
+         },
+         "solucion": {
+          "huecos": [
+           "meriendita"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "empanada"
+         },
+         "solucion": {
+          "huecos": [
+           "empanadita"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "lobo"
+         },
+         "solucion": {
+          "huecos": [
+           "lobito"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "gusano"
+         },
+         "solucion": {
+          "huecos": [
+           "gusanito"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "pomelo"
+         },
+         "solucion": {
+          "huecos": [
+           "pomelito"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "fresa"
+         },
+         "solucion": {
+          "huecos": [
+           "fresita"
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "ciervo"
+         },
+         "solucion": {
+          "huecos": [
+           "ciervito"
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "pelícano"
+         },
+         "solucion": {
+          "huecos": [
+           "pelícanito"
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "ensalada"
+         },
+         "solucion": {
+          "huecos": [
+           "ensaladita"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "fc3f83b022b9ea54"
+  ],
+  "svgSolucion": [
+   "33d5565f0d27c590"
+  ]
+ },
+ "palabra.familia": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Familias de palabras",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.familia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Rodea las palabras que son de la misma familia\nque la palabra de abajo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "raiz": "dulce",
+          "palabras": [
+           "dulzura",
+           "duro",
+           "duda",
+           "endulzar",
+           "dulcería",
+           "durazno"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           3,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "raiz": "papel",
+          "palabras": [
+           "empapelar",
+           "papagayo",
+           "papelito",
+           "papá",
+           "papelería",
+           "papilla"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "raiz": "hoja",
+          "palabras": [
+           "hoyo",
+           "hojear",
+           "hojarasca",
+           "hombro",
+           "hojaldre",
+           "hoguera"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "raiz": "zapato",
+          "palabras": [
+           "zanahoria",
+           "zapatilla",
+           "zarpa",
+           "zapear",
+           "zapatazo",
+           "zapatero"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "raiz": "mar",
+          "palabras": [
+           "marino",
+           "marinero",
+           "martillo",
+           "maremoto",
+           "marta",
+           "martes"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           3
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "eff4e6e638cef2e5"
+  ],
+  "svgSolucion": [
+   "9d35049d1c26af61"
   ]
  },
  "palabra.intrusa": {
@@ -27051,6 +27565,138 @@
   ],
   "svgSolucion": [
    "b703ac9bb0a16fe0"
+  ]
+ },
+ "palabra.sinonimos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Dicen lo mismo",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.sinonimos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Une las palabras que dicen lo mismo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "inteligente",
+          "derecha": "brincar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "bobo",
+          "derecha": "listo"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "regalo",
+          "derecha": "obsequio"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "cuidar",
+          "derecha": "tonto"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 4
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "izq": "hogar",
+          "derecha": "proteger"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 7
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "izq": "temprano",
+          "derecha": "pronto"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 5
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "izq": "sendero",
+          "derecha": "camino"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 6
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "izq": "saltar",
+          "derecha": "casa"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e866b682b21efd17"
+  ],
+  "svgSolucion": [
+   "f5a6beed0f00603e"
   ]
  },
  "palabra.sopa": {
@@ -128033,6 +128679,763 @@
   ],
   "svgSolucion": [
    "0efcdff9b3d75bb2"
+  ]
+ },
+ "2.º dicen lo mismo: unir y escribir": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Dicen lo mismo",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.sinonimos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Une las palabras que dicen lo mismo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "sendero",
+          "derecha": "temprano"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "charlar",
+          "derecha": "caballero"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "pronto",
+          "derecha": "camino"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "señor",
+          "derecha": "hablar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.sinonimos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "escribe",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe una palabra que diga lo mismo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "andar"
+         },
+         "solucion": {
+          "huecos": [
+           "caminar"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "hurtar"
+         },
+         "solucion": {
+          "huecos": [
+           "robar"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "niño"
+         },
+         "solucion": {
+          "huecos": [
+           "crío"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "mirar"
+         },
+         "solucion": {
+          "huecos": [
+           "observar"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "temeroso"
+         },
+         "solucion": {
+          "huecos": [
+           "asustado"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "quebrar"
+         },
+         "solucion": {
+          "huecos": [
+           "romper"
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "inmenso"
+         },
+         "solucion": {
+          "huecos": [
+           "gigante"
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "palabra": "chillar"
+         },
+         "solucion": {
+          "huecos": [
+           "gritar"
+          ]
+         }
+        },
+        {
+         "id": "a2e9",
+         "datos": {
+          "palabra": "alegre"
+         },
+         "solucion": {
+          "huecos": [
+           "contento"
+          ]
+         }
+        },
+        {
+         "id": "a2e10",
+         "datos": {
+          "palabra": "acabar"
+         },
+         "solucion": {
+          "huecos": [
+           "terminar"
+          ]
+         }
+        },
+        {
+         "id": "a2e11",
+         "datos": {
+          "palabra": "sendero"
+         },
+         "solucion": {
+          "huecos": [
+           "camino"
+          ]
+         }
+        },
+        {
+         "id": "a2e12",
+         "datos": {
+          "palabra": "dinero"
+         },
+         "solucion": {
+          "huecos": [
+           "plata"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e076a9318f264260"
+  ],
+  "svgSolucion": [
+   "2e53a5681707d286"
+  ]
+ },
+ "2.º familias de palabras: rodear e intrusa": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Familias de palabras",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.familia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea las palabras que son de la misma familia\nque la palabra de abajo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "raiz": "casa",
+          "palabras": [
+           "casco",
+           "casita",
+           "cascada",
+           "casi",
+           "casona",
+           "casero"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "raiz": "diente",
+          "palabras": [
+           "dentadura",
+           "demonio",
+           "denso",
+           "dentro",
+           "dental",
+           "dentífrico"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "raiz": "libro",
+          "palabras": [
+           "libreta",
+           "libre",
+           "libertad",
+           "librero",
+           "librería",
+           "librar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           3,
+           4
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.familia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "intrusa",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Rodea la palabra que no es de la misma familia\nque las otras tres.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabras": [
+           "dulcería",
+           "endulzar",
+           "dulcero",
+           "durazno"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabras": [
+           "fruncir",
+           "frutería",
+           "frutero",
+           "frutal"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabras": [
+           "pandereta",
+           "empanada",
+           "panadería",
+           "panera"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "50036a44fe47da79"
+  ],
+  "svgSolucion": [
+   "18005b2a52f8b28f"
+  ]
+ },
+ "2.º palabras compuestas: juntar y separar": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Palabras compuestas",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.compuesta",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Junta las dos palabras\npara formar una palabra compuesta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "a": "cumple",
+          "b": "años"
+         },
+         "solucion": {
+          "huecos": [
+           "cumpleaños"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "a": "para",
+          "b": "brisas"
+         },
+         "solucion": {
+          "huecos": [
+           "parabrisas"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "a": "tapa",
+          "b": "bocas"
+         },
+         "solucion": {
+          "huecos": [
+           "tapabocas"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "a": "quita",
+          "b": "nieves"
+         },
+         "solucion": {
+          "huecos": [
+           "quitanieves"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.compuesta",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "separa",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Separa cada palabra compuesta\nen las dos palabras que la forman.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "compuesta": "portaviones"
+         },
+         "solucion": {
+          "huecos": [
+           "porta",
+           "viones"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "compuesta": "girasol"
+         },
+         "solucion": {
+          "huecos": [
+           "gira",
+           "sol"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "compuesta": "sacapuntas"
+         },
+         "solucion": {
+          "huecos": [
+           "saca",
+           "puntas"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "compuesta": "sacacorchos"
+         },
+         "solucion": {
+          "huecos": [
+           "saca",
+           "corchos"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "fec343c90243f88b"
+  ],
+  "svgSolucion": [
+   "4e971cd62b6fa8c4"
+  ]
+ },
+ "2.º pequeño y grande: -ito y -azo": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Pequeño y grande",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.diminutivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe cada palabra en pequeño,\ncon -ito o -ita.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "partido"
+         },
+         "solucion": {
+          "huecos": [
+           "partidito"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "cometa"
+         },
+         "solucion": {
+          "huecos": [
+           "cometita"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "zambomba"
+         },
+         "solucion": {
+          "huecos": [
+           "zambombita"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "pera"
+         },
+         "solucion": {
+          "huecos": [
+           "perita"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "babosa"
+         },
+         "solucion": {
+          "huecos": [
+           "babosita"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "jilguero"
+         },
+         "solucion": {
+          "huecos": [
+           "jilguerito"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "pizarra"
+         },
+         "solucion": {
+          "huecos": [
+           "pizarrita"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "maestra"
+         },
+         "solucion": {
+          "huecos": [
+           "maestrita"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.diminutivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "azo",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Escribe cada palabra en grande,\ncon -azo o -aza.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "perro"
+         },
+         "solucion": {
+          "huecos": [
+           "perrazo"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "boca"
+         },
+         "solucion": {
+          "huecos": [
+           "bocaza"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "libro"
+         },
+         "solucion": {
+          "huecos": [
+           "librazo"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "mano"
+         },
+         "solucion": {
+          "huecos": [
+           "manaza"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "19ab0d7809de499e"
+  ],
+  "svgSolucion": [
+   "33cca08282a9127a"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {
