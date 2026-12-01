@@ -225,6 +225,8 @@ META = {
     "gram.genero": (2, 8, "lengua gramática género masculino femenino"),
     "gram.adjetivo": (2, 8, "lengua gramática adjetivos cómo es"),
     "gram.verbo": (3, 8, "lengua gramática verbos acciones tiempos ayer hoy mañana"),
+    "frase.amplia": (3, 12, "lengua frases ampliar completar pistas escribir pauta"),
+    "frase.pregunta": (3, 12, "lengua frases preguntas interrogativas escribir pauta"),
     "gram.concordancia": (3, 8, "lengua gramática concordancia artículo nombre adjetivo verbo"),
     "orto.signos": (2, 8, "lengua ortografía signos interrogación exclamación pregunta"),
     "orto.clasifica": (2, 8, "lengua ortografía clasificar palabras reglas"),

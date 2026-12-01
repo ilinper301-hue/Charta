@@ -218,6 +218,10 @@ const CASOS = [
   { nombre: "2.º artículos: todos por defecto (con pista) y en mayúsculas", semilla: 8, opciones: { actividades: [{ tipo: "palabra.articulo", curso: 2 }, { tipo: "palabra.articulo", curso: 2, params: { caso: "mayus" } }] } },
   { nombre: "2.º plural: -s y -es por defecto (z → ces) y de muchos a uno", semilla: 8, opciones: { actividades: [{ tipo: "palabra.plural", curso: 2 }, { tipo: "palabra.plural", curso: 2, params: { sentido: "alreves" } }] } },
   { nombre: "más ejercicios: gramática de 2.º", semilla: 4, opciones: { cantidad: "mas", paginas: [{ actividades: [{ tipo: "gram.nombre", curso: 2 }, { tipo: "gram.genero", curso: 2 }] }, { actividades: [{ tipo: "gram.adjetivo", curso: 2, params: { tarea: "concuerda" } }, { tipo: "gram.verbo", curso: 2, params: { tarea: "tiempo" } }] }, { actividades: [{ tipo: "gram.concordancia", curso: 2 }] }] } },
+  { nombre: "2.º alarga la frase: ¿cómo es? (por defecto, pauta 4) y ¿dónde?", semilla: 8, opciones: { actividades: [{ tipo: "frase.amplia", curso: 2 }, { tipo: "frase.amplia", curso: 2, params: { pistas: "donde" } }] } },
+  { nombre: "2.º alarga la frase: ¿cuándo? y mezcla de dos pistas (pauta de 5 mm)", semilla: 8, opciones: { actividades: [{ tipo: "frase.amplia", curso: 2, params: { pistas: "cuando" } }, { tipo: "frase.amplia", curso: 2, params: { pistas: "mezcla", pauta: null } }] } },
+  { nombre: "2.º escribe la pregunta: con la palabra para empezar y sin ayuda", semilla: 8, opciones: { actividades: [{ tipo: "frase.pregunta", curso: 2 }, { tipo: "frase.pregunta", curso: 2, params: { ayuda: "sin" } }] } },
+  { nombre: "2.º escribe la pregunta: pauta de 3,5 mm", semilla: 4, opciones: { actividades: [{ tipo: "frase.pregunta", curso: 2, params: { pauta: 3.5 } }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

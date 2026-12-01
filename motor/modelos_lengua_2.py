@@ -7,7 +7,7 @@ Decisiones de Iván (25-11-2026): el alumnado escribe en imprenta; pauta Lamela 
 En 2.º no hay mapa de letras (esLengua1) y buscar() también da las palabras de datos/lexico_2.tsv (n: 2).
 """
 
-from modelos_lengua import MATERIA, op
+from modelos_lengua import MATERIA, op, PAUTA
 
 CURSO = 2
 BLOQUES_L2 = {9: "Gramática"}   # bloque solo de 2.º (en 1.º no sale: la app oculta los bloques sin modelos del curso); la numeración de Lengua llega a 8 en 1.º
@@ -110,11 +110,20 @@ MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
          op("respuesta", "En «Ayer, hoy, mañana»", [(None, "Elegir entre tres formas"), ("escribe", "Escribir la forma")])], "PALABRAS QUE DICEN ACCIONES", "verde"),
     _l2(9, "gram", "concordancia", "¿Cuál va bien?", "Rodear la que concuerda entre dos opciones: artículo y nombre (los gatos), nombre y adjetivo (perro blanco) o quién y qué hace (el niño corre).",
         [op("clase", "Concuerdan", [(None, "Mezclados"), ("articulo", "Artículo y nombre"), ("adjetivo", "Nombre y adjetivo"), ("verbo", "Quién y qué hace")])], "¿CUÁL VA BIEN?", "rosa"),
+    # Lote 5 · frases (bloque 5; con pauta, como escritura.*: 4 mm por defecto en 2.º)
+    _l2(5, "frase", "amplia", "Alarga la frase", "Una frase corta (El perro come.) y una o dos preguntas pista (¿Cómo es? ¿Dónde?): escribir la frase más larga en el renglón. Corrección abierta: en pantalla sale un ejemplo.",
+        [op("pistas", "Pistas", [(None, "¿Cómo es?"), ("donde", "¿Dónde?"), ("cuando", "¿Cuándo?"), ("mezcla", "Mezcla (dos pistas: cómo es, qué, dónde, cuándo)")]), PAUTA],
+        "ALARGA LA FRASE", "azul"),
+    _l2(5, "frase", "pregunta", "Escribe la pregunta", "Se da la respuesta (Tengo siete años.) y se escribe la pregunta con ¿ ? en el renglón (¿Cuántos años tienes?), con o sin la palabra para empezar. Corrección abierta: en pantalla sale un ejemplo.",
+        [op("ayuda", "Ayuda", [(None, "Con la palabra para empezar (¿Cuántos…)"), ("sin", "Sin ayuda")]), PAUTA],
+        "ESCRIBE LA PREGUNTA", "rosa"),
 ]
+NUEVOS_CON_PAUTA = {"frase.amplia", "frase.pregunta"}   # modelos nuevos de 2.º con pauta: 4 mm por defecto (como escritura.* en 2.º)
 
 
 def cursos_extra(m):
     """{"2": {...}} si el modelo de Lengua (dict del catálogo) también está en 2.º; {} si no."""
+    if m["id"] in NUEVOS_CON_PAUTA: return {str(CURSO): {"rangos": [], "rango": None, "params": dict(PAUTA_2)}}
     if m.get("materia") != MATERIA or m["id"] not in EN_L2: return {}
     x = {"rangos": [], "rango": None}
     if EN_L2[m["id"]]: x["params"] = dict(EN_L2[m["id"]])

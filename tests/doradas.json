@@ -8302,6 +8302,141 @@
    "7143522026a95f24"
   ]
  },
+ "frase.amplia": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Alarga la frase",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.amplia",
+       "tipoVersion": 1,
+       "params": {
+        "pistas": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Alarga la frase con la pista.\nEscríbela en el renglón.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "corta": "La niña lee.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "La niña contenta lee."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "corta": "Los niños juegan.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "Los niños alegres juegan."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "corta": "El barco navega.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "El barco grande navega."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "corta": "Las niñas cantan.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "Las niñas felices cantan."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "corta": "Los amigos meriendan.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "Los amigos alegres meriendan."
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "corta": "Los peces nadan.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "Los peces rojos nadan."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e5dc780275eebc02"
+  ],
+  "svgSolucion": [
+   "e4687d90f3d57525"
+  ]
+ },
  "frase.completa": {
   "ficha": {
    "schemaVersion": 1,
@@ -8672,6 +8807,129 @@
   ],
   "svgSolucion": [
    "a4ed4658447b0711"
+  ]
+ },
+ "frase.pregunta": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Escribe la pregunta",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.pregunta",
+       "tipoVersion": 1,
+       "params": {
+        "ayuda": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Escribe la pregunta para esta respuesta.\nEmpieza por la palabra en gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "respuesta": "Mi perro se llama Toby.",
+          "inicio": "¿Cómo",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cómo se llama tu perro?"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "respuesta": "Me gusta el color azul.",
+          "inicio": "¿Qué",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Qué color te gusta?"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "respuesta": "Voy a la playa en verano.",
+          "inicio": "¿Cuándo",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuándo vas a la playa?"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "respuesta": "Mi tía me prepara la merienda.",
+          "inicio": "¿Quién",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Quién te prepara la merienda?"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "respuesta": "Leo un libro de animales.",
+          "inicio": "¿Qué",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Qué lees?"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "respuesta": "Voy al parque los sábados.",
+          "inicio": "¿Cuándo",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuándo vas al parque?"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "b804f189d9b9e92e"
+  ],
+  "svgSolucion": [
+   "9b74e72186e428ce"
   ]
  },
  "frase.puntua": {
@@ -132940,6 +133198,573 @@
    "aff37a77a1c7bc02",
    "684ae500822f4dac",
    "e0792fa09cad9f7c"
+  ]
+ },
+ "2.º alarga la frase: ¿cómo es? (por defecto, pauta 4) y ¿dónde?": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Alarga la frase",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.amplia",
+       "tipoVersion": 1,
+       "params": {
+        "pistas": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Alarga la frase con la pista.\nEscríbela en el renglón.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "corta": "El abuelo pasea.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "El abuelo alto pasea."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "corta": "Los pájaros vuelan.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los pájaros negros vuelan."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "corta": "Los niños juegan.",
+          "pistas": [
+           "¿Cómo es?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los niños alegres juegan."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.amplia",
+       "tipoVersion": 1,
+       "params": {
+        "pistas": "donde",
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Alarga la frase con la pista.\nEscríbela en el renglón.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "corta": "Mi madre cose.",
+          "pistas": [
+           "¿Dónde?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "Mi madre cose en el salón."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "corta": "El pastor cuida.",
+          "pistas": [
+           "¿Dónde?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El pastor cuida en el monte."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "corta": "La vaca come.",
+          "pistas": [
+           "¿Dónde?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La vaca come en el prado."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "64c9216aa7e8c2db"
+  ],
+  "svgSolucion": [
+   "36d72859acb5a8e6"
+  ]
+ },
+ "2.º alarga la frase: ¿cuándo? y mezcla de dos pistas (pauta de 5 mm)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Alarga la frase",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.amplia",
+       "tipoVersion": 1,
+       "params": {
+        "pistas": "cuando",
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Alarga la frase con la pista.\nEscríbela en el renglón.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "corta": "El abuelo pasea.",
+          "pistas": [
+           "¿Cuándo?"
+          ],
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "El abuelo pasea por la tarde."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "corta": "Los pájaros vuelan.",
+          "pistas": [
+           "¿Cuándo?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los pájaros vuelan por la mañana."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "corta": "Los niños juegan.",
+          "pistas": [
+           "¿Cuándo?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los niños juegan por la tarde."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.amplia",
+       "tipoVersion": 1,
+       "params": {
+        "pistas": "mezcla",
+        "pauta": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Alarga la frase con la pista.\nEscríbela en el renglón.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "corta": "Mi madre cose.",
+          "pistas": [
+           "¿Qué?",
+           "¿Cuándo?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Mi madre cose una camisa por la tarde."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "corta": "El pastor cuida.",
+          "pistas": [
+           "¿Qué?",
+           "¿Cuándo?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El pastor cuida las ovejas todos los días."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "corta": "La vaca come.",
+          "pistas": [
+           "¿Qué?",
+           "¿Dónde?"
+          ],
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La vaca come hierba en el prado."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "4bd30de0e8fe7428"
+  ],
+  "svgSolucion": [
+   "7fde1593038412e4"
+  ]
+ },
+ "2.º escribe la pregunta: con la palabra para empezar y sin ayuda": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Escribe la pregunta",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.pregunta",
+       "tipoVersion": 1,
+       "params": {
+        "ayuda": null,
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe la pregunta para esta respuesta.\nEmpieza por la palabra en gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "respuesta": "Bebo agua en el recreo.",
+          "inicio": "¿Qué",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Qué bebes en el recreo?"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "respuesta": "Mi abuela vive en Sevilla.",
+          "inicio": "¿Dónde",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "¿Dónde vive tu abuela?"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "respuesta": "Me gusta comer pizza.",
+          "inicio": "¿Qué",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "¿Qué te gusta comer?"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.pregunta",
+       "tipoVersion": 1,
+       "params": {
+        "ayuda": "sin",
+        "pauta": 4,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe la pregunta para esta respuesta.\nUsa los signos ¿ ?.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "respuesta": "Tengo dos hermanas.",
+          "inicio": null,
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuántas hermanas tienes?"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "respuesta": "Como dos galletas en el recreo.",
+          "inicio": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuántas galletas comes en el recreo?"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "respuesta": "Hay veinte niños en mi clase.",
+          "inicio": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuántos niños hay en tu clase?"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "d81a65ebe4b5d495"
+  ],
+  "svgSolucion": [
+   "6e7ebdbfe1d152d7"
+  ]
+ },
+ "2.º escribe la pregunta: pauta de 3,5 mm": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Escribe la pregunta",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.pregunta",
+       "tipoVersion": 1,
+       "params": {
+        "ayuda": null,
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Escribe la pregunta para esta respuesta.\nEmpieza por la palabra en gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "respuesta": "Meriendo en el parque.",
+          "inicio": "¿Dónde",
+          "filas": 3
+         },
+         "solucion": {
+          "huecos": [
+           "¿Dónde meriendas?"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "respuesta": "Mi hermano juega conmigo.",
+          "inicio": "¿Quién",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Quién juega contigo?"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "respuesta": "Hago los deberes por la tarde.",
+          "inicio": "¿Cuándo",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuándo haces los deberes?"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "respuesta": "Voy al colegio andando.",
+          "inicio": "¿Cómo",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cómo vas al colegio?"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "respuesta": "Hay veinte niños en mi clase.",
+          "inicio": "¿Cuántos",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Cuántos niños hay en tu clase?"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "respuesta": "Dibujo flores en clase.",
+          "inicio": "¿Qué",
+          "filas": 2
+         },
+         "solucion": {
+          "huecos": [
+           "¿Qué dibujas en clase?"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1e5b5c2d4baee2fa"
+  ],
+  "svgSolucion": [
+   "c6b8ca661d4cf41d"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

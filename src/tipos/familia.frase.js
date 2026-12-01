@@ -4,3 +4,5 @@ import "./frase.separa.js";
 import "./frase.completa.js";
 import "./frase.verdad.js";
 import "./frase.puntua.js";
+import "./frase.amplia.js";
+import "./frase.pregunta.js";
