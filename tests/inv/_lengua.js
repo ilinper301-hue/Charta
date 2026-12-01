@@ -12,10 +12,13 @@ export const LEXICO_1 = LEXICO.filter((e) => !e.n);
 /** Nº de ejercicios: el pedido en 1.º; en 2.º, de la mitad al pedido (con palabras de 5 sílabas el banco da menos: conTope baja hasta el mínimo sin repetir). */
 export const cantidadL = (es, max, min = max / 2) => (dos() ? cuantosEntre(es, max, min) : cuantos(es, max));
 /** Léxico del curso que se está comprobando. */
-export const lexicoCurso = () => (dos() ? LEXICO : LEXICO_1);
-const P1 = new Set(LEXICO_1.map((e) => e.p)), P2 = new Set(LEXICO.map((e) => e.p));
+// Por curso (LENGUA_3.md, lote 0): en 2.º, sin las palabras de 3.º (n: 3), como hace buscar() en la app.
+const POR_CURSO = [1, 2, 3].map((c) => LEXICO.filter((e) => (e.n || 1) <= c));
+const nivel = () => Math.min(3, Math.max(1, Number(sesion.curso) || 1));
+export const lexicoCurso = () => POR_CURSO[nivel() - 1];
+const PS = POR_CURSO.map((L) => new Set(L.map((e) => e.p)));
 /** Palabras del léxico del curso (solo se usa `.has`). */
-export const PALABRAS = { has: (p) => (dos() ? P2 : P1).has(p) };
+export const PALABRAS = { has: (p) => PS[nivel() - 1].has(p) };
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 
 /** El texto está escrito en el caso pedido (null = minúscula, "inicial", "mayus") y devuelve su forma en minúscula. */

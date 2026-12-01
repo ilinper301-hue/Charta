@@ -2,7 +2,11 @@
 import assert from "node:assert/strict";
 import { unicos, cuantos, cuantosEntre } from "./_ayuda.js";
 import { enCaso, palabraValida, PALABRAS, sesion } from "./_lengua.js";
-import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2 } from "../../src/lengua/reglas.js";
+import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2, silabas, acentuacion, sinTildes } from "../../src/lengua/reglas.js";
+import { LEXICO } from "../../src/lengua/lexico.js";
+
+const ENTRADA = new Map(LEXICO.map((e) => [e.p, e]));
+const SIN_TILDE = new Set(LEXICO.filter((e) => !/[áéíóú]/.test(e.p)).map((e) => e.p));
 import { NOMBRES, nombresDe, PREGUNTAS, EXCLAMACIONES, PAREJAS, cajaDe } from "../../src/tipos/_orto.js";
 import { todasFrases } from "../../src/tipos/_frase.js";
 
@@ -133,5 +137,30 @@ export default {
       if (caja === "a") c0++;
     }
     assert.ok(Math.abs(c0 - (es.length - c0)) <= 2 + (pareja === "gue" ? 4 : 0), `cajas desequilibradas: ${c0} y ${es.length - c0}`);
+  },
+
+  "orto.tilde"(act, tam) {
+    const es = act.ejercicios, p = act.params, pon = p.tarea === "pon";
+    assert.ok(sesion.curso >= 3, "orto.tilde es de 3.º"); cuantos(es, tam === "media" ? 6 : 12); unicos(es, (e) => e.datos.palabra, "palabras repetidas");
+    let conTilde = 0;
+    for (const e of es) {
+      const d = e.datos, s = e.solucion;
+      // La palabra bien escrita: la del hueco, o la del papel con la tilde en `tilde`.
+      const bien = pon ? (s.tilde >= 0 ? d.palabra.slice(0, s.tilde) + { a: "á", e: "é", i: "í", o: "ó", u: "ú" }[d.palabra[s.tilde]] + d.palabra.slice(s.tilde + 1) : d.palabra) : s.huecos[0];
+      assert.equal(d.tarea, pon ? "pon" : "escribe"); assert.deepEqual(s.huecos, pon ? [] : [bien]);
+      const x = ENTRADA.get(bien); assert.ok(x && PALABRAS.has(bien) && x.c === "n", `«${bien}» no es un nombre del léxico`);
+      assert.equal(d.palabra, bien.replace(/[áéíóú]/g, (c) => "aeiou"["áéíóú".indexOf(c)])); assert.equal(d.articulo, x.g === "f" ? "la" : "el");
+      const n = silabas(bien).length, ac = acentuacion(bien), fin = /[aeiouáéíóúns]$/.test(bien), tiene = /[áéíóú]/.test(bien);
+      assert.ok(n >= 2, `«${bien}»: monosílabo`); assert.ok(!/[aeoáéó][íú]|[íú][aeoáéó]/.test(bien), `«${bien}»: hiato con tilde`);
+      assert.ok(!/y$/.test(bien) && !/[^aeiouáéíóú][^aeiouáéíóú]$/.test(bien), `«${bien}»: final dudoso`);
+      // Reglas generales, escritas aquí aparte: esdrújulas siempre; agudas en n, s o vocal; llanas en otra letra.
+      assert.equal(tiene, ac === "esdrujula" || (ac === "aguda" && fin) || (ac === "llana" && !fin), `«${bien}»: la tilde no sigue la regla`);
+      if (tiene) assert.ok(!SIN_TILDE.has(d.palabra), `«${d.palabra}» también es palabra sin tilde`);
+      assert.deepEqual(d.opciones, ["aguda", "llana", "esdrújula"]); assert.deepEqual(s.rodea, [["aguda", "llana", "esdrujula"].indexOf(ac)]);
+      if (p.clase) assert.equal(ac, p.clase);
+      if (tiene) conTilde++;
+    }
+    if (!p.clase) assert.ok(Math.abs(conTilde - (es.length - conTilde)) <= 2, `mezcla: ${conTilde} con tilde de ${es.length}`);
+    if (p.clase === "esdrujula") assert.equal(conTilde, es.length);
   },
 };

@@ -2,7 +2,16 @@
 import assert from "node:assert/strict";
 import { unicos, cuantos, cuantosEntre } from "./_ayuda.js";
 import { enCaso, palabraValida, otrasQueEncajan, permutaciones, PALABRAS, sesion, cantidadL } from "./_lengua.js";
-import { silabas, tipoSilaba, sinTildes } from "../../src/lengua/reglas.js";
+import { silabas, tipoSilaba, sinTildes, tonica, acentuacion } from "../../src/lengua/reglas.js";
+import { LEXICO } from "../../src/lengua/lexico.js";
+
+const CAT = new Map(LEXICO.map((e) => [e.p, e.c]));
+const AC = ["aguda", "llana", "esdrujula"], NOM_AC = ["aguda", "llana", "esdrújula"];
+/** Lengua 3.º, lote 2: palabra de 3.º (nombre o adjetivo del léxico) y, con «Solo sin tilde», sin tilde. */
+function palabra3(m, p) {
+  assert.ok(sesion.curso >= 3, "es de 3.º"); assert.ok(PALABRAS.has(m), `«${m}» no está en el léxico`); assert.ok(["n", "a"].includes(CAT.get(m)), `«${m}» no es nombre ni adjetivo`);
+  if (p.palabras === "sin") assert.ok(!/[áéíóú]/.test(m), `«${m}» lleva tilde`);
+}
 
 const TIPO_FILA = { directas: "directa", inversas: "inversa", trabadas: "trabada", mixtas: "mixta" };
 // Posición de la vocal de cada sílaba (a e i o u) según el tipo, para comprobar el orden de las filas «ordenadas».
@@ -128,5 +137,34 @@ export default {
       const may = p.caso === "mayus" || (p.caso === "inicial" && k === 0);
       for (const o of opciones) assert.equal(o, p.caso === "mayus" ? o.toUpperCase() : may ? o[0].toUpperCase() + o.slice(1) : o.toLowerCase());
     }
+  },
+
+  "silaba.tonica"(act, tam) {
+    const es = act.ejercicios, p = act.params;
+    cuantos(es, tam === "media" ? 6 : 12); unicos(es, (e) => e.datos.palabra, "palabras repetidas");
+    for (const e of es) {
+      const d = e.datos, m = d.palabra, ss = silabas(m);
+      palabra3(m, p); assert.ok(ss.length >= 2 && ss.length <= 5, `«${m}»: ${ss.length} sílabas`); assert.equal(d.n, ss.length);
+      assert.equal(d.modo, p.modo === "separa" ? "separa" : "rodea");
+      assert.deepEqual(e.solucion.rodea, [tonica(m)], `«${m}»: la tónica no es la de la regla`);
+      if (/[áéíóú]/.test(m)) assert.ok(/[áéíóú]/.test(ss[tonica(m)]), `«${m}»: la tilde no está en la tónica`);
+      if (d.modo === "separa") { assert.deepEqual(e.solucion.huecos, ss); assert.ok(!("silabas" in d)); }
+      else { assert.deepEqual(d.silabas, ss); assert.equal(ss.join(""), m); assert.deepEqual(e.solucion.huecos, []); }
+    }
+    const acs = new Set(es.map((e) => acentuacion(e.datos.palabra)));
+    assert.ok(acs.size >= (p.palabras === "sin" || tam === "media" ? 2 : 3), `solo ${[...acs]}`);
+  },
+
+  "silaba.clasifica"(act, tam) {
+    const es = act.ejercicios, p = act.params, sil = p.tarea === "silabas";
+    cuantos(es, tam === "media" ? 6 : 12); unicos(es, (e) => e.datos.palabra, "palabras repetidas");
+    for (const e of es) {
+      const d = e.datos, m = d.palabra, n = silabas(m).length;
+      palabra3(m, p); assert.deepEqual(e.solucion.huecos, []); assert.equal(d.tarea, sil ? "silabas" : "acento");
+      if (sil) { assert.ok(n >= 1 && n <= 4, `«${m}»: ${n} sílabas`); assert.deepEqual(d.opciones, ["1", "2", "3", "4"]); assert.deepEqual(e.solucion.rodea, [n - 1]); }
+      else { assert.ok(n >= 2 && n <= 5, `«${m}»: ${n} sílabas`); assert.deepEqual(d.opciones, NOM_AC); assert.deepEqual(e.solucion.rodea, [AC.indexOf(acentuacion(m))], `«${m}» no es ${d.opciones[e.solucion.rodea[0]]}`); }
+    }
+    const grupos = new Set(es.map((e) => e.solucion.rodea[0]));
+    assert.ok(grupos.size >= (tam === "media" || p.palabras === "sin" ? 2 : 3), "todas de la misma caja");
   },
 };

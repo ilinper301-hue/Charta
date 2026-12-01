@@ -4,3 +4,5 @@ import "./silaba.junta.js";
 import "./silaba.separa.js";
 import "./silaba.ordena.js";
 import "./silaba.falta.js";
+import "./silaba.tonica.js";
+import "./silaba.clasifica.js";

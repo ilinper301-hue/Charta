@@ -172,3 +172,24 @@ import { palabraHuecos, casillas, rodear, unir, rotulo } from "../src/lengua/dib
   if (de3.length) assert.ok(vistas3 > 0, "alguna palabra de 3.º en las fichas de 3.º");
   console.log(`test_lengua: Lengua 3.º (${en3.length} modelos, ${de3.length} palabras de 3.º, ${vistas3} usadas) OK`);
 }
+
+// ---------------------------------------------------------------- Lengua 3.º, lote 2: tónica, agudas/llanas/esdrújulas y tilde (lista de control)
+{
+  const { llevaTilde, quitarTilde, bancoTilde } = await import("../src/tipos/_acento.js");
+  const { conCurso } = await import("../src/lengua/vistas.js");
+  const CASOS = {   // palabra: [sílaba tónica, acentuación, ¿lleva tilde por la regla?]
+    "árbol": [0, "llana", true], "lápiz": [0, "llana", true], "camión": [1, "aguda", true], "sofá": [1, "aguda", true], "compás": [1, "aguda", true],
+    "reloj": [1, "aguda", false], "pared": [1, "aguda", false], "nariz": [1, "aguda", false], "mesa": [0, "llana", false], "examen": [1, "llana", false],
+    "lunes": [0, "llana", false], "pájaro": [0, "esdrujula", true], "teléfono": [1, "esdrujula", true], "murciélago": [1, "esdrujula", true],
+    "ciudad": [1, "aguda", false], "cuaderno": [1, "llana", false], "poeta": [1, "llana", false], "azúcar": [1, "llana", true],
+  };
+  for (const [p, [t, ac, lt]] of Object.entries(CASOS)) {
+    assert.equal(tonica(p), t, `tónica de ${p}`); assert.equal(acentuacion(p), ac, `acentuación de ${p}`); assert.equal(llevaTilde(p), lt, `tilde de ${p}`);
+  }
+  assert.equal(llevaTilde("pan"), false, "monosílabos sin tilde");
+  assert.equal(quitarTilde("antigüedad"), "antigüedad"); assert.equal(quitarTilde("camión"), "camion");
+  const B = conCurso(3, () => bancoTilde()), P = new Set(B.map((x) => x.p));
+  for (const fuera of ["día", "maíz", "baúl", "papá", "sábana", "agua"]) assert.ok(!P.has(fuera), `«${fuera}» no debe estar en ¿Lleva tilde?`);
+  for (const c of ["agudaT", "aguda", "llanaT", "llana", "esdrujulaT"]) assert.ok(B.filter((x) => x.ac + (x.tilde ? "T" : "") === c).length >= 12, `banco de tilde: pocas ${c}`);
+  console.log(`test_lengua: tilde (${Object.keys(CASOS).length} casos, banco de ${B.length} nombres) OK`);
+}

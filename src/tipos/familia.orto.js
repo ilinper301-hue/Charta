@@ -3,3 +3,4 @@ import "./orto.elige.js";
 import "./orto.mayuscula.js";
 import "./orto.signos.js";
 import "./orto.clasifica.js";
+import "./orto.tilde.js";

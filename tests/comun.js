@@ -30,6 +30,7 @@ export const tope = (cs, n = 300) => (cs.length <= n ? cs : cs.filter((_, i) => 
 export const cursosDePrueba = (id) => {
   const m = modelo(id);
   if (m.materia !== "lengua") return [undefined];
+  if (m.curso === 3) return [3];   // los nuevos de 3.º (curso 3): solo en 3.º
   const cs = m.curso === 2 ? [2] : m.cursos?.["2"] ? [1, 2] : [undefined];   // los nuevos de 2.º (curso 2): desde 2.º
   return m.cursos?.["3"] ? [...cs, 3] : cs;
 };

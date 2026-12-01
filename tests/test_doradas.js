@@ -242,6 +242,12 @@ const CASOS = [
   { nombre: "3.º ordena la historia (5 frases) y adivinanzas con una casilla por letra", semilla: 11, opciones: { actividades: [{ tipo: "lectura.ordena", curso: 3 }, { tipo: "lectura.adivinanza", curso: 3, params: { ayuda: "letras" } }] } },
   { nombre: "3.º sílabas: separa (5 sílabas, rayas) y rimas desde la vocal fuerte", semilla: 10, opciones: { paginas: [{ actividades: [{ tipo: "silaba.separa", curso: 3, params: { largo: 5, modo: "rayas" } }] }, { actividades: [{ tipo: "fono.rimas", curso: 3, params: { rima: "vocal" } }] }] } },
   { nombre: "3.º ¿sí o no? y puntua: dos frases seguidas", semilla: 10, opciones: { actividades: [{ tipo: "frase.verdad", curso: 3 }, { tipo: "frase.puntua", curso: 3, params: { falta: "dos" } }] } },
+  // Lengua 3.º, lote 2 · sílabas y acentuación
+  { nombre: "3.º sílaba tónica (rodear)", semilla: 5, opciones: { actividades: [{ tipo: "silaba.tonica", curso: 3 }] } },
+  { nombre: "3.º sílaba tónica separando y sin tilde, en media", semilla: 6, opciones: { actividades: [{ tipo: "silaba.tonica", curso: 3, params: { modo: "separa" } }, { tipo: "silaba.tonica", curso: 3, params: { palabras: "sin" } }] } },
+  { nombre: "3.º agudas, llanas y esdrújulas y ¿cuántas sílabas?", semilla: 7, opciones: { actividades: [{ tipo: "silaba.clasifica", curso: 3 }, { tipo: "silaba.clasifica", curso: 3, params: { tarea: "silabas" } }] } },
+  { nombre: "3.º ¿lleva tilde? (escribir)", semilla: 8, opciones: { actividades: [{ tipo: "orto.tilde", curso: 3 }] } },
+  { nombre: "3.º ¿lleva tilde? poner la tilde, solo llanas, más ejercicios", semilla: 9, opciones: { cantidad: "mas", actividades: [{ tipo: "orto.tilde", curso: 3, params: { tarea: "pon", clase: "llana" } }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

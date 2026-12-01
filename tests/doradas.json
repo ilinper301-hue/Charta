@@ -26427,6 +26427,303 @@
    "8428ce64cf4b7b68"
   ]
  },
+ "orto.tilde": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Lleva tilde?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.tilde",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clase": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Escribe cada palabra, con tilde si la lleva,\ny rodea si es aguda, llana o esdrújula.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "libelula",
+          "articulo": "la",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "libélula"
+          ],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "reloj",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "reloj"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "zaguan",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "zaguán"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "carnaval",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "carnaval"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "ajedrez",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ajedrez"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "bombon",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "bombón"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "guerrero",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "guerrero"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "colibri",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "colibrí"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "taxi",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "taxi"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "estomago",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "estómago"
+          ],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "nenufar",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "nenúfar"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "polilla",
+          "articulo": "la",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "polilla"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "25a36f09e6c14f03"
+  ],
+  "svgSolucion": [
+   "716f2b70fa5efcc2"
+  ]
+ },
  "palabra.alfabetico": {
   "ficha": {
    "schemaVersion": 1,
@@ -37279,6 +37576,267 @@
    "817385cfb0bbe256"
   ]
  },
+ "silaba.clasifica": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Agudas, llanas y esdrújulas",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.clasifica",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "¿Es aguda, llana o esdrújula?\nRodea lo que es cada palabra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "pomo",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "orgulloso",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "fantástico",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "músico",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "bañera",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "amanecer",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "chaparrón",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "halcón",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "jeroglífico",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "zócalo",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "castigo",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "pastor",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "4790244e4ce6657e"
+  ],
+  "svgSolucion": [
+   "90eb72c0bb3ad074"
+  ]
+ },
  "silaba.falta": {
   "ficha": {
    "schemaVersion": 1,
@@ -38964,6 +39522,279 @@
   ],
   "svgSolucion": [
    "f7e91153d3824ef5"
+  ]
+ },
+ "silaba.tonica": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "La sílaba que suena más fuerte",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.tonica",
+       "tipoVersion": 1,
+       "params": {
+        "modo": null,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea en cada palabra la sílaba\nque suena más fuerte.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "avión",
+          "modo": "rodea",
+          "silabas": [
+           "a",
+           "vión"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "espray",
+          "modo": "rodea",
+          "silabas": [
+           "es",
+           "pray"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "península",
+          "modo": "rodea",
+          "silabas": [
+           "pe",
+           "nín",
+           "su",
+           "la"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "arroz",
+          "modo": "rodea",
+          "silabas": [
+           "a",
+           "rroz"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "número",
+          "modo": "rodea",
+          "silabas": [
+           "nú",
+           "me",
+           "ro"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "moteado",
+          "modo": "rodea",
+          "silabas": [
+           "mo",
+           "te",
+           "a",
+           "do"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "motor",
+          "modo": "rodea",
+          "silabas": [
+           "mo",
+           "tor"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "estupendo",
+          "modo": "rodea",
+          "silabas": [
+           "es",
+           "tu",
+           "pen",
+           "do"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "compañero",
+          "modo": "rodea",
+          "silabas": [
+           "com",
+           "pa",
+           "ñe",
+           "ro"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "párrafo",
+          "modo": "rodea",
+          "silabas": [
+           "pá",
+           "rra",
+           "fo"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "fuente",
+          "modo": "rodea",
+          "silabas": [
+           "fuen",
+           "te"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "cuadrícula",
+          "modo": "rodea",
+          "silabas": [
+           "cua",
+           "drí",
+           "cu",
+           "la"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "fcce8c94f068cbd8"
+  ],
+  "svgSolucion": [
+   "d62d8fb04cc7b4cc"
   ]
  },
  "suma.suma": {
@@ -139698,6 +140529,1546 @@
   ],
   "svgSolucion": [
    "1d2e3822b229f565"
+  ]
+ },
+ "3.º sílaba tónica (rodear)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "La sílaba que suena más fuerte",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 5,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.tonica",
+       "tipoVersion": 1,
+       "params": {
+        "modo": null,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea en cada palabra la sílaba\nque suena más fuerte.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "bote",
+          "modo": "rodea",
+          "silabas": [
+           "bo",
+           "te"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "mandíbula",
+          "modo": "rodea",
+          "silabas": [
+           "man",
+           "dí",
+           "bu",
+           "la"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "ábaco",
+          "modo": "rodea",
+          "silabas": [
+           "á",
+           "ba",
+           "co"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "champiñón",
+          "modo": "rodea",
+          "silabas": [
+           "cham",
+           "pi",
+           "ñón"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "filete",
+          "modo": "rodea",
+          "silabas": [
+           "fi",
+           "le",
+           "te"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "jugoso",
+          "modo": "rodea",
+          "silabas": [
+           "ju",
+           "go",
+           "so"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "águila",
+          "modo": "rodea",
+          "silabas": [
+           "á",
+           "gui",
+           "la"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "girasol",
+          "modo": "rodea",
+          "silabas": [
+           "gi",
+           "ra",
+           "sol"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "fregona",
+          "modo": "rodea",
+          "silabas": [
+           "fre",
+           "go",
+           "na"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "común",
+          "modo": "rodea",
+          "silabas": [
+           "co",
+           "mún"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "razón",
+          "modo": "rodea",
+          "silabas": [
+           "ra",
+           "zón"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "estómago",
+          "modo": "rodea",
+          "silabas": [
+           "es",
+           "tó",
+           "ma",
+           "go"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "512000d8d6d089d5"
+  ],
+  "svgSolucion": [
+   "d73f669cf7c11af9"
+  ]
+ },
+ "3.º sílaba tónica separando y sin tilde, en media": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "La sílaba que suena más fuerte",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 6,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.tonica",
+       "tipoVersion": 1,
+       "params": {
+        "modo": "separa",
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Separa cada palabra en sílabas y rodea\nla sílaba que suena más fuerte.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "mejillón",
+          "modo": "separa",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "me",
+           "ji",
+           "llón"
+          ],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "lento",
+          "modo": "separa",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "len",
+           "to"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "próximo",
+          "modo": "separa",
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [
+           "pró",
+           "xi",
+           "mo"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "julio",
+          "modo": "separa",
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [
+           "ju",
+           "lio"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "agricultor",
+          "modo": "separa",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "a",
+           "gri",
+           "cul",
+           "tor"
+          ],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "magnífico",
+          "modo": "separa",
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [
+           "mag",
+           "ní",
+           "fi",
+           "co"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "silaba.tonica",
+       "tipoVersion": 1,
+       "params": {
+        "modo": null,
+        "palabras": "sin",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea en cada palabra la sílaba\nque suena más fuerte.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "rejilla",
+          "modo": "rodea",
+          "silabas": [
+           "re",
+           "ji",
+           "lla"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "pared",
+          "modo": "rodea",
+          "silabas": [
+           "pa",
+           "red"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "cartel",
+          "modo": "rodea",
+          "silabas": [
+           "car",
+           "tel"
+          ],
+          "n": 2
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "gerente",
+          "modo": "rodea",
+          "silabas": [
+           "ge",
+           "ren",
+           "te"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "diseñador",
+          "modo": "rodea",
+          "silabas": [
+           "di",
+           "se",
+           "ña",
+           "dor"
+          ],
+          "n": 4
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "masaje",
+          "modo": "rodea",
+          "silabas": [
+           "ma",
+           "sa",
+           "je"
+          ],
+          "n": 3
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "3f034dd5a85ea3fe"
+  ],
+  "svgSolucion": [
+   "2ddec132e26ec60c"
+  ]
+ },
+ "3.º agudas, llanas y esdrújulas y ¿cuántas sílabas?": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Agudas, llanas y esdrújulas",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 7,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "silaba.clasifica",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "¿Es aguda, llana o esdrújula?\nRodea lo que es cada palabra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "minúscula",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "gasóleo",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "primo",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "igual",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "tambor",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "zapateado",
+          "tarea": "acento",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "silaba.clasifica",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "silabas",
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "¿Cuántas sílabas tiene cada palabra?\nRodea el número.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "pez",
+          "tarea": "silabas",
+          "opciones": [
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "puma",
+          "tarea": "silabas",
+          "opciones": [
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "índice",
+          "tarea": "silabas",
+          "opciones": [
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "menta",
+          "tarea": "silabas",
+          "opciones": [
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "saludable",
+          "tarea": "silabas",
+          "opciones": [
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "araña",
+          "tarea": "silabas",
+          "opciones": [
+           "1",
+           "2",
+           "3",
+           "4"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "fc13fa785139b750"
+  ],
+  "svgSolucion": [
+   "319897e5c1418c83"
+  ]
+ },
+ "3.º ¿lleva tilde? (escribir)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Lleva tilde?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.tilde",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clase": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Escribe cada palabra, con tilde si la lleva,\ny rodea si es aguda, llana o esdrújula.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "polo",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "polo"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "delfin",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "delfín"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "generosidad",
+          "articulo": "la",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "generosidad"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "tulipan",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "tulipán"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "pared",
+          "articulo": "la",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "pared"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "neumatico",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "neumático"
+          ],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "capitan",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "capitán"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "tunel",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "túnel"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "zueco",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "zueco"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "pastel",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "pastel"
+          ],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "recuerdo",
+          "articulo": "el",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "recuerdo"
+          ],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "minuscula",
+          "articulo": "la",
+          "tarea": "escribe",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "minúscula"
+          ],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "af0b0a1135c92e5b"
+  ],
+  "svgSolucion": [
+   "7dc4da49ef096381"
+  ]
+ },
+ "3.º ¿lleva tilde? poner la tilde, solo llanas, más ejercicios": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Lleva tilde?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 9,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.tilde",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "pon",
+        "clase": "llana",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Pon la tilde a las palabras que la llevan\ny rodea si son agudas, llanas o esdrújulas.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "nenufar",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 3
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "crater",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "anciana",
+          "articulo": "la",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "condor",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 1
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "septiembre",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "asno",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "consejo",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "bautizo",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "trebol",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 2
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "lapiz",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 1
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "tunel",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 1
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "pavo",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "datil",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 1
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "potro",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "chandal",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 2
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "chimenea",
+          "articulo": "la",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e17",
+         "datos": {
+          "palabra": "luna",
+          "articulo": "la",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": -1
+         }
+        },
+        {
+         "id": "a1e18",
+         "datos": {
+          "palabra": "mastil",
+          "articulo": "el",
+          "tarea": "pon",
+          "opciones": [
+           "aguda",
+           "llana",
+           "esdrújula"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ],
+          "tilde": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "5215fc9e63a02427"
+  ],
+  "svgSolucion": [
+   "5543fc3d446f87bc"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

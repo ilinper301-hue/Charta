@@ -69,3 +69,30 @@ def cursos_extra(m):
     x = {"rangos": [], "rango": None}
     if p: x["params"] = p
     return {str(CURSO): x}
+
+
+def _l3(bloque, familia, clave, nombre, desc, opciones, titulo, color, tam=None):
+    """Un modelo nuevo de 3.º (sin rango; curso 3) en el formato de _l() de modelos_lengua.py."""
+    from modelos_lengua import _l, AMBOS
+    m = _l(bloque, familia, clave, nombre, desc, opciones, titulo, color, tam or AMBOS)
+    m["curso"] = CURSO
+    return m
+
+
+from modelos_lengua import op
+
+_PALABRAS_TILDE = op("palabras", "Palabras", [(None, "Con y sin tilde"), ("sin", "Solo sin tilde (más difícil)")])
+
+MODELOS_LENGUA_3 = [   # ✨ nuevos de 3.º (lotes 2–8 de LENGUA_3.md)
+    # Lote 2 · sílabas y acentuación (bloque 3 «Sílabas» y bloque 6 «Ortografía»)
+    _l3(3, "silaba", "tonica", "La sílaba que suena más fuerte", "Rodear en cada palabra la sílaba tónica, ya separada en sílabas o después de separarla en casillas.",
+        [op("modo", "Cómo", [(None, "Rodear la sílaba (ya separada)"), ("separa", "Separar en casillas y rodear la que suena más fuerte")]), _PALABRAS_TILDE],
+        "LA SÍLABA QUE SUENA MÁS FUERTE", "amarillo"),
+    _l3(3, "silaba", "clasifica", "Agudas, llanas y esdrújulas", "Rodear si cada palabra es aguda, llana o esdrújula, o cuántas sílabas tiene (de 1 a 4).",
+        [op("tarea", "Tarea", [(None, "Aguda, llana o esdrújula"), ("silabas", "¿Cuántas sílabas tiene? (1 a 4)")]), _PALABRAS_TILDE],
+        "AGUDAS, LLANAS Y ESDRÚJULAS", "azul"),
+    _l3(6, "orto", "tilde", "¿Lleva tilde?", "Nombres escritos sin tilde: escribirlos bien (o poner la tilde encima) y rodear si son agudos, llanos o esdrújulos. Reglas generales; sin hiatos ni tilde diacrítica.",
+        [op("tarea", "Tarea", [(None, "Escribir la palabra bien"), ("pon", "Poner la tilde encima")]),
+         op("clase", "Palabras", [(None, "Mezcladas"), ("aguda", "Solo agudas"), ("llana", "Solo llanas"), ("esdrujula", "Solo esdrújulas")])],
+        "¿LLEVA TILDE?", "rosa"),
+]

@@ -27,6 +27,7 @@ modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["
 modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in M2.MODELOS_2]
 modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in M3.MODELOS_3]
 modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in L2.MODELOS_LENGUA_2]
+modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in L3.MODELOS_LENGUA_3]
 # Un modelo en varios cursos (MATES_2.md): los de 1.º que sirven en 2.º llevan sus rangos de 2.º.
 for m in modelos:
     extra = {**M2.cursos_extra(m), **M3.cursos_extra(m), **L2.cursos_extra(m), **L3.cursos_extra(m)}   # 2.º y 3.º (MATES_3.md); Lengua 2.º y 3.º (LENGUA_2.md, LENGUA_3.md)
