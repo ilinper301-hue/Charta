@@ -7,6 +7,8 @@
 //         Los renglones se separan para llenar la página (hasta 6 mm entre ellos); caben siempre (n ≤ 10 renglones de pauta: filasDe).
 // 2.º (LENGUA_2.md, lote 7): opción `regla` (mpb, r, cqu, ggu, cz, brbl, gue, y, gj; las de orto.elige): todo lo dictado lleva al menos una palabra con un hueco de esa regla (huecosBuenos de
 //         orto.elige.js); con palabras se pueden dictar hasta 4 sílabas y de cualquier tipo de sílaba (trabadas, mixtas: br, bl, mp…). Si el banco no da para todos los renglones, error «necesita» (güe con frases: solo 8).
+// 3.º (LENGUA_3.md, lote 3): reglas nuevas aba, bir, nv, gerg (-ger, -gir), aje, hum, illo y dz (d o z final); con «aba» las palabras son las formas en -aba del léxico de 3.º (categoría «o»).
+//         Con pocas palabras (bir, hum) o sin frases con la regla sale el aviso «necesita».
 // Opciones: qué se dicta (palabras / frases) · renglones (5–10) · con la letra (todas / a–z; «letras vistas»: de momento no hay orden del método) · pauta (5, 4, 3,5 mm).
 import { registrar } from "../nucleo/tipos.js";
 import { elegirPalabras, ajusta } from "./_lengua.js";
@@ -22,7 +24,7 @@ export const renglonesDictado = (params, tamano) => { const n = params.numero ??
 
 export default registrar({
   id: "escritura.dictado",
-  version: 2,
+  version: 3,
   generar(params, azar, { tamano }) {
     const n = renglonesDictado(params, tamano), frases = params.modo === "frases";
     let lista;
@@ -41,7 +43,7 @@ export default registrar({
       const fs = elegirFrases(azar, largos, { id: "escritura.dictado", filtro });
       lista = fs.map((f) => textoFrase(f.palabras));
     } else {
-      const extra = params.letra ? { conLetra: params.letra } : {};
+      const extra = { ...(params.letra && { conLetra: params.letra }), ...(params.regla === "aba" && { cat: ["o"] }) };
       const ok = (e) => [...e.p].every(hayTrazo) && (!params.regla || huecosBuenos(e.p, params.regla).length > 0);
       lista = elegirPalabras(azar, n, params.regla ? { ...params, tipo: "mixtas" } : params, params.regla ? [2, 3, 4, 1, 5] : [2, 3, 1, 2], { extra, ok, id: "escritura.dictado" }).map((x) => x.p);
     }

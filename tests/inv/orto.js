@@ -2,16 +2,19 @@
 import assert from "node:assert/strict";
 import { unicos, cuantos, cuantosEntre } from "./_ayuda.js";
 import { enCaso, palabraValida, PALABRAS, sesion } from "./_lengua.js";
-import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2, silabas, acentuacion, sinTildes } from "../../src/lengua/reglas.js";
+import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2, REGLAS_ORTO_3, EXCEPCIONES_VIR, silabas, acentuacion, sinTildes } from "../../src/lengua/reglas.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
 
 const ENTRADA = new Map(LEXICO.map((e) => [e.p, e]));
 const SIN_TILDE = new Set(LEXICO.filter((e) => !/[áéíóú]/.test(e.p)).map((e) => e.p));
-import { NOMBRES, nombresDe, PREGUNTAS, EXCLAMACIONES, PAREJAS, cajaDe } from "../../src/tipos/_orto.js";
+import { NOMBRES, nombresDe, LUGARES_3, TITULOS, PREGUNTAS, EXCLAMACIONES, PAREJAS, cajaDe } from "../../src/tipos/_orto.js";
 import { todasFrases } from "../../src/tipos/_frase.js";
 
-const OPC = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"] };
+const OPC = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"],
+  aba: ["b", "v"], bir: ["b", "v"], nv: ["n", "m"], gerg: ["g", "j"], aje: ["g", "j"], hum: ["h", "j"], illo: ["ll", "y"], dz: ["d", "z"] };
 const NOMBRE = new Map(NOMBRES.map((x) => [x.n, x]));
+const NOMBRE_3 = new Map(LUGARES_3.map((x) => [x.n, x]));   // 3.º: «lugares3» (Granada, Cádiz… también están en NOMBRES, con otra pista)
+const DEL_BANCO = (cat) => (cat === "lugares3" ? NOMBRE_3 : NOMBRE);
 
 export default {
   "orto.elige"(act, tam) {
@@ -23,7 +26,7 @@ export default {
     for (const e of es) {
       const { palabra, pos, largo, regla, opciones } = e.datos, m = enCaso(palabra, p.caso, "palabra");
       palabraValida(m, { ...p, tipo: "mixtas" }, { maxLetras: 8 });
-      assert.ok(REGLAS_ORTO_2.includes(regla)); if (!REGLAS_ORTO.includes(regla)) assert.ok(Number(sesion.curso) >= 2, `«${regla}» es solo de 2.º`); if (p.regla) assert.equal(regla, p.regla, "regla distinta de la pedida");
+      assert.ok(REGLAS_ORTO_3.includes(regla)); if (!REGLAS_ORTO.includes(regla)) assert.ok(Number(sesion.curso) >= (REGLAS_ORTO_2.includes(regla) ? 2 : 3), `«${regla}» es solo de 2.º o de 3.º`); if (p.regla) assert.equal(regla, p.regla, "regla distinta de la pedida");
       porRegla[regla] = (porRegla[regla] || 0) + 1;
       // La solución sale de la regla ortográfica (huecosOrto), no de lo que escribe el generador.
       const h = huecosOrto(m, regla).find((x) => x.pos === pos);
@@ -40,6 +43,16 @@ export default {
       if (regla === "h") assert.ok(pos === 0 && /^h[ui]e/.test(m), "h: no es hue-/hie-");
       if (regla === "gj") assert.ok("gj".includes(m[pos]) && "eéií".includes(m[pos + 1]), "gj: ge, gi, je o ji");
       if (regla === "rn") assert.ok("nls".includes(m[pos - 1]) && m[pos] === "r", "rn: r tras n, l o s");
+      // 3.º, escritas aquí aparte de huecosOrto (lote 3 de LENGUA_3.md)
+      const entrada = ENTRADA.get(m), fin = (n) => m.length - n;
+      if (regla === "aba") assert.ok(pos === fin(2) && m.endsWith("aba") && m[pos] === "b" && entrada.c === "o", "aba: no es la b del pretérito imperfecto en -aba");
+      if (regla === "bir") assert.ok(pos === fin(3) && (m.endsWith("bir") ? m[pos] === "b" : EXCEPCIONES_VIR.includes(m) && m[pos] === "v"), "bir: -bir con b (hervir, servir y vivir con v)");
+      if (regla === "nv") assert.ok(m[pos] === "n" && m[pos + 1] === "v", "nv: n ante v");
+      if (regla === "gerg") assert.ok(pos === fin(3) && m[pos] === "g" && /(er|ir)$/.test(m), "gerg: g de -ger o -gir (no tejer ni crujir)");
+      if (regla === "aje") assert.ok(pos === fin(2) && m.endsWith("aje") && m[pos] === "j", "aje: j de -aje");
+      if (regla === "hum") assert.ok(pos === 0 && sinTildes(m).startsWith("hum"), "hum: h de hum-");
+      if (regla === "illo") assert.ok(largo === 2 && pos === fin(3) && /ill[oa]$/.test(m) && palabra.slice(pos, pos + 2).toLowerCase() === "ll", "illo: ll de -illo o -illa");
+      if (regla === "dz") assert.ok(pos === fin(1) && /[dz]$/.test(m), "dz: d o z al final");
       // Solo una opción forma una palabra del léxico.
       const otra = h.opciones.find((o) => o !== h.correcta);
       assert.ok(!PALABRAS.has(m.slice(0, pos) + otra + m.slice(pos + largo)), `«${m}»: con «${otra}» también es una palabra`);
@@ -49,7 +62,7 @@ export default {
       assert.ok(opciones.includes(e.solucion.huecos[0]), "falta la correcta entre las opciones");
       for (const o of opciones) assert.equal(o, hacia(o.toLowerCase()), "opción en otro caso");
     }
-    if (!p.regla && tam === "completa") assert.ok(Object.keys(porRegla).length >= (Number(sesion.curso) >= 2 ? 6 : 4), `mezcladas: solo ${Object.keys(porRegla)}`);
+    if (!p.regla && tam === "completa") assert.ok(Object.keys(porRegla).length >= (Number(sesion.curso) >= 3 ? 9 : Number(sesion.curso) >= 2 ? 6 : 4), `mezcladas: solo ${Object.keys(porRegla)}`);
   },
 
   "orto.mayuscula"(act, tam) {
@@ -68,7 +81,21 @@ export default {
       unicos(es, (e) => e.datos.palabras.join(" "), "parejas repetidas");
       return;
     }
+    if (p.tarea === "titulo") {   // 3.º: un título en minúscula; se rodean la primera palabra y los nombres propios
+      assert.ok(sesion.curso >= 3, "«titulo» es solo de 3.º"); cuantos(es, tam === "media" ? 4 : 8);
+      assert.equal(new Set(TITULOS).size, TITULOS.length, "títulos repetidos en el banco");
+      const BANCO = new Map(TITULOS.map((t) => [t.toLowerCase(), t]));
+      for (const t of TITULOS) t.split(" ").forEach((w, i) => { if (/^[A-ZÁÉÍÓÚÑ]/.test(w)) { assert.ok(i === 0 || NOMBRE.has(w) || NOMBRE_3.has(w), `«${w}» en «${t}»: mayúscula que no es de un nombre propio del banco`); assert.ok(!/^[IÍ]/.test(w), `«${w}» empieza por I`); } else assert.equal(w, w.toLowerCase()); });
+      for (const e of es) {
+        const w = e.datos.palabras, t = BANCO.get(w.join(" "));
+        assert.ok(t, `«${w.join(" ")}» no es un título del banco`); assert.ok(w.every((x) => x === x.toLowerCase()), "el título va en minúscula");
+        assert.deepEqual(e.solucion.huecos, []); assert.deepEqual(e.solucion.rodea, t.split(" ").flatMap((x, i) => (x !== x.toLowerCase() ? [i] : [])), "rodea ≠ primera palabra y nombres propios"); assert.ok(e.solucion.rodea[0] === 0);
+      }
+      unicos(es, (e) => e.datos.palabras.join(" "), "títulos repetidos");
+      return;
+    }
     cuantos(es, tam === "media" ? 6 : 12);
+    if (cat === "lugares3") { assert.ok(sesion.curso >= 3, "«lugares3» es solo de 3.º"); assert.ok(LUGARES_3.length >= 60 && LUGARES_3.every((x) => x.cat === "lugares3" && !/^[IÍ]/.test(x.n) && !PALABRAS.has(x.n.toLowerCase()) && x.n === x.n[0].toUpperCase() + x.n.slice(1).toLowerCase()), "banco LUGARES_3"); assert.equal(new Set(LUGARES_3.map((x) => x.n)).size, LUGARES_3.length, "lugares repetidos"); }
     for (const n of NOMBRES) {
       assert.ok(!/^[IÍ]/.test(n.n), `«${n.n}» empieza por I`);
       assert.ok(!PALABRAS.has(n.n.toLowerCase()), `«${n.n}» es también una palabra común`);
@@ -80,7 +107,7 @@ export default {
     for (const e of es) {
       const d = e.datos;
       if (escribe) {
-        const n = NOMBRE.get(d.nombre); assert.ok(n, `«${d.nombre}» no está en el banco`);
+        const n = DEL_BANCO(cat).get(d.nombre); assert.ok(n, `«${d.nombre}» no está en el banco`);
         if (cat) assert.equal(n.cat, cat);
         assert.equal(d.palabra, d.nombre.toLowerCase(), "la palabra se da en minúscula"); assert.equal(d.pista, n.hint);
         assert.deepEqual(e.solucion.huecos, [d.nombre]); assert.ok(!("rodea" in e.solucion));
@@ -92,8 +119,8 @@ export default {
         assert.deepEqual(e.solucion.rodea, rodea, "rodea ≠ palabras con mayúscula");
         assert.ok(rodea.length >= 1 && rodea.length <= 2, "1 o 2 nombres por fila");
         d.palabras.forEach((w, i) => {
-          if (rodea.includes(i)) { const n = NOMBRE.get(w); assert.ok(n, `«${w}» no es un nombre del banco`); if (cat) assert.equal(n.cat, cat); }
-          else { assert.ok(PALABRAS.has(w), `«${w}» no es del léxico`); assert.equal(w, w.toLowerCase()); assert.ok(!NOMBRE.has(w[0].toUpperCase() + w.slice(1))); }
+          if (rodea.includes(i)) { const n = DEL_BANCO(cat).get(w); assert.ok(n, `«${w}» no es un nombre del banco`); if (cat) assert.equal(n.cat, cat); }
+          else { assert.ok(PALABRAS.has(w), `«${w}» no es del léxico`); assert.equal(w, w.toLowerCase()); assert.ok(!DEL_BANCO(cat).has(w[0].toUpperCase() + w.slice(1))); }
           assert.ok(!vistos.has(w), `«${w}» repetida`); vistos.add(w);
         });
       }
@@ -124,14 +151,16 @@ export default {
 
   "orto.clasifica"(act, tam) {
     const es = act.ejercicios, p = act.params, pareja = es[0].datos.pareja;
-    assert.ok(sesion.curso >= 2, "orto.clasifica es de 2.º"); cuantosEntre(es, tam === "media" ? 6 : 12, tam === "media" ? 4 : 6);
+    assert.ok(sesion.curso >= 2, "orto.clasifica es de 2.º");
+    assert.ok(Object.keys(PAREJAS).includes(pareja) && (!PAREJAS[pareja].curso || sesion.curso >= PAREJAS[pareja].curso), `la pareja «${pareja}» no es de este curso`); cuantosEntre(es, tam === "media" ? 6 : 12, tam === "media" ? 4 : 6);
     if (p.pareja) assert.equal(pareja, p.pareja); assert.ok(PAREJAS[pareja]);
     const nombres = [PAREJAS[pareja].a.nombre, PAREJAS[pareja].b.nombre];
     unicos(es, (e) => e.datos.palabra, "palabras repetidas");
     let c0 = 0;
     for (const e of es) {
       const d = e.datos; assert.equal(d.pareja, pareja); assert.deepEqual(d.opciones, nombres);
-      palabraValida(d.palabra, { tipo: "mixtas" }, { maxLetras: 9 });
+      palabraValida(d.palabra, { tipo: "mixtas" }, { maxLetras: PAREJAS[pareja].max || 9 });
+      if (pareja === "bv" && d.palabra.endsWith("aba") && d.palabra !== "sílaba") assert.equal(ENTRADA.get(d.palabra).c, "o");
       const caja = cajaDe(d.palabra, pareja); assert.ok(caja, `«${d.palabra}» no va en una sola caja`);
       assert.deepEqual(e.solucion.rodea, [caja === "a" ? 0 : 1], "la caja no es la que dice la regla"); assert.deepEqual(e.solucion.huecos, []);
       if (caja === "a") c0++;

@@ -153,6 +153,8 @@ export function soloLetras(palabra, vistas) {
 /** ¿La palabra lleva la letra? */
 export const llevaLetra = (palabra, letra) => letras(sinTildes(palabra)).includes(sinTildes(letra));
 
+/** Verbos en -vir que no siguen la regla de -bir (3.º: «escribir, subir, recibir; salvo hervir, servir, vivir»). */
+export const EXCEPCIONES_VIR = ["hervir", "servir", "vivir"];
 /** Huecos de ortografía (orto.elige): dónde se aplica la regla y qué va. Cada hueco: { pos, largo, correcta, opciones }.
  *  Reglas: "mpb" (m antes de p y b), "r" (r / rr entre vocales y al principio), "cqu" (c / qu), "ggu" (g / gu), "cz" (c / z). */
 export function huecosOrto(palabra, regla) {
@@ -181,6 +183,15 @@ export function huecosOrto(palabra, regla) {
     if (regla === "h" && i === 0 && p[0] === "h" && /^h[ui]e/.test(sinTildes(p))) h.push({ pos: 0, largo: 1, correcta: "h", opciones: ["h", "j"] });   // huevo, hielo
     if (regla === "gj" && (p[i] === "g" || p[i] === "j") && "ei".includes(sinTildes(sig)) && sig) h.push({ pos: i, largo: 1, correcta: p[i], opciones: ["g", "j"] });   // gente, jirafa (por el banco)
     if (regla === "rn" && p[i] === "r" && "nls".includes(ant) && ant && VOCALES.includes(sig)) h.push({ pos: i, largo: 1, correcta: "r", opciones: ["r", "rr"] });   // honra, enredo
+    // 3.º (LENGUA_3.md, lote 3)
+    if (regla === "aba" && i === p.length - 2 && p.endsWith("aba") && p.length >= 5) h.push({ pos: i, largo: 1, correcta: "b", opciones: ["b", "v"] });   // cantaba, jugaba (pretérito imperfecto)
+    if (regla === "bir" && i === p.length - 3 && p.endsWith("ir") && (p.endsWith("bir") || EXCEPCIONES_VIR.includes(p))) h.push({ pos: i, largo: 1, correcta: p[i], opciones: ["b", "v"] });   // escribir, subir (y hervir, servir, vivir)
+    if (regla === "nv" && p[i] === "n" && sig === "v") h.push({ pos: i, largo: 1, correcta: "n", opciones: ["n", "m"] });   // enviar, invierno
+    if (regla === "gerg" && i === p.length - 3 && p[i] === "g" && /g(er|ir)$/.test(p)) h.push({ pos: i, largo: 1, correcta: "g", opciones: ["g", "j"] });   // coger, elegir
+    if (regla === "aje" && i === p.length - 2 && p.endsWith("aje")) h.push({ pos: i, largo: 1, correcta: "j", opciones: ["g", "j"] });   // viaje, garaje
+    if (regla === "hum" && i === 0 && sinTildes(p).startsWith("hum")) h.push({ pos: 0, largo: 1, correcta: "h", opciones: ["h", "j"] });   // humo, húmedo
+    if (regla === "illo" && i === p.length - 3 && /ill[oa]$/.test(p) && p.length >= 5) h.push({ pos: i, largo: 2, correcta: "ll", opciones: ["ll", "y"] });   // cuchillo, ardilla
+    if (regla === "dz" && i === p.length - 1 && i > 0 && (p[i] === "d" || p[i] === "z")) h.push({ pos: i, largo: 1, correcta: p[i], opciones: ["d", "z"] });   // verdad, nariz
     if (regla === "cz") {
       const s = sinTildes(sig);
       if (p[i] === "z" && "aouáóú".includes(sig) && sig) h.push({ pos: i, largo: 1, correcta: "z", opciones: ["c", "z"] });
@@ -192,6 +203,9 @@ export function huecosOrto(palabra, regla) {
 export const REGLAS_ORTO = ["mpb", "r", "cqu", "ggu", "cz"];
 /** Reglas de 2.º (mezcladas): las de 1.º y las nuevas: gue = güe/güi, brbl = br/bl, y = y final, h = hue-/hie-, gj = ge-gi/je-ji, rn = r tras n, l o s. */
 export const REGLAS_ORTO_2 = [...REGLAS_ORTO, "gue", "brbl", "y", "h", "gj", "rn"];
+/** Reglas de 3.º (mezcladas): las de 2.º y las nuevas: aba = b en -aba, bir = b en -bir (salvo hervir, servir, vivir), nv = n ante v, gerg = g en -ger y -gir, aje = j en -aje,
+ *  hum = h de hum-, illo = ll en -illo e -illa, dz = d o z al final. */
+export const REGLAS_ORTO_3 = [...REGLAS_ORTO_2, "aba", "bir", "nv", "gerg", "aje", "hum", "illo", "dz"];
 
 /** Orden del abecedario español (con ñ después de la n; sin tildes ni diéresis): -1, 0 o 1. */
 export function compararAbc(a, b) {

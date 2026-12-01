@@ -6,6 +6,9 @@
 //                solucion: { huecos: ["Marta"] }
 // 2.º, tarea «punto» (LENGUA_2.md, lote 2)  datos: { palabras: ["El", "gato", "come.", "la", "niña", "lee."] }  dos frases seguidas del banco de _frase.js (3 o 4 palabras, sujetos distintos); la primera ya
 //                lleva su mayúscula y las dos su punto. solucion: { huecos: [], rodea: [3] }   la palabra que empieza la segunda frase y debe llevar mayúscula. 1 columna: 8 (media: 4).
+// 3.º (LENGUA_3.md, lote 3): nombres «lugares3» (LUGARES_3 de _orto.js: regiones, provincias, ríos, sierras, mares, islas… de España y Andalucía; con las tareas rodear y escribir) y tarea «titulo»
+//                datos: { palabras: ["el", "gato", "y", "la", "luna"] }  un título del banco TITULOS (hecho a mano) con todo en minúscula; solucion: { huecos: [], rodea: [0] }  la primera palabra y los nombres propios
+//                (La casa de marta → 0 y 3). 1 columna: 8 (media: 4).
 // Nombres: banco de src/tipos/_orto.js (niños, niñas, mascotas, pueblos y ciudades; ninguno empieza por «I» ni es una palabra común).
 // Opciones: tarea (rodear / escribir) · nombres (personas / mascotas / pueblos y ciudades / mezclados). Sin repetir ni nombres ni palabras.
 // Con letras elegidas (vistas.js): solo entran los nombres (y las palabras comunes) que se escriben con ellas; si no hay nombres para n tarjetas, error «necesita».
@@ -15,7 +18,7 @@ import { TOP, cuantosRejilla } from "../render/papel.js";
 import { rodear } from "../lengua/dibujo.js";
 import { filtrarVistas, avisoVistas } from "../lengua/vistas.js";
 import { candidatas, cuantas, conTope, crece } from "./_lengua.js";
-import { NOMBRES, nombresDe } from "./_orto.js";
+import { NOMBRES, nombresDe, TITULOS } from "./_orto.js";
 import { elegirFrases, sinMayusculas, textoFrase } from "./_frase.js";
 
 const MIN_ALTO = 52, MIN_ALTO_PUNTO = 46;   // alto mínimo de tarjeta con «Más ejercicios»
@@ -23,14 +26,15 @@ const COMUNES = new Set(NOMBRES.map((x) => x.n.toLowerCase()));
 
 export default registrar({
   id: "orto.mayuscula",
-  version: 4,
+  version: 5,
   cantidad: true,
   generar(params, azar, ctx) {
+    if (params.tarea === "titulo") return conTope(cuantosRejilla(ctx, 1, MIN_ALTO_PUNTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegirTitulos(azar, n));
     if (params.tarea === "punto") return conTope(cuantosRejilla(ctx, 1, MIN_ALTO_PUNTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegirPunto(azar, n));
     return conTope(cuantosRejilla(ctx, 2, MIN_ALTO, [12, 6]), cuantas(ctx.tamano, 12), (n) => elegir(params, azar, n));
   },
   dibujar(p, act) {
-    const cols = act.params.tarea === "punto" ? 1 : 2;
+    const cols = act.params.tarea === "punto" || act.params.tarea === "titulo" ? 1 : 2;
     const { cel, cw, ch } = p.rejilla(TOP, cols, Math.ceil(act.ejercicios.length / cols)), k = crece(ch, cols === 1 ? 70 : 110);
     act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
       const [x, y] = cel[i], d = e.datos;
@@ -87,4 +91,16 @@ function elegirPunto(azar, n) {
     ejercicios.push({ datos: { palabras: [...primera, ...segunda] }, solucion: { huecos: [], rodea: [primera.length] } });
   }
   return { enunciado: "Rodea la palabra que debe empezar\ncon mayúscula después del punto.", ejercicios };
+}
+
+/** 3.º: n títulos del banco; se dan en minúscula y se rodean la primera palabra y los nombres propios. */
+function elegirTitulos(azar, n) {
+  if (TITULOS.length < n) throw new Error(`«orto.mayuscula» necesita más títulos: solo hay ${TITULOS.length} y hacen falta ${n}.`);
+  return {
+    enunciado: "Rodea las palabras que deben empezar\ncon mayúscula en el título.",
+    ejercicios: azar.barajar(TITULOS).slice(0, n).map((t) => {
+      const ws = t.split(" ");
+      return { datos: { palabras: ws.map((w) => w.toLowerCase()) }, solucion: { huecos: [], rodea: ws.flatMap((w, i) => (w !== w.toLowerCase() ? [i] : [])) } };
+    }),
+  };
 }

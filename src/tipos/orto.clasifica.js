@@ -3,6 +3,7 @@
 // solucion: { huecos: [], rodea: [1] }
 // Parejas de PAREJAS (src/tipos/_orto.js): gue · güe, r · rr, br · bl, ca-co-cu · que-qui, ge-gi · je-ji. La palabra solo cumple una de las dos (cajaDe),
 // del léxico (nombres, adjetivos y verbos de hasta 9 letras), sin repetir y con la mitad (± 1) en cada caja. Con una pareja de banco pequeño (güe: 6 palabras) salen las que haya (mínimo 6; 4 en media).
+// 3.º (LENGUA_3.md, lote 3): parejas dz (d final · z final), gj3 (-ger, -gir · -aje) y bv (-bir, -aba · -vir); «al azar» las incluye. bv usa también las formas en -aba (categoría «o») y palabras de hasta 10 letras.
 // Opciones: pareja (una o «al azar» por ficha). Cantidad: 12 tarjetas en 2 columnas (media: 6); «Más ejercicios» las que caben con 52 pt.
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
@@ -10,14 +11,15 @@ import { rodear } from "../lengua/dibujo.js";
 import { buscar } from "../lengua/palabras.js";
 import { claveLetras } from "../lengua/vistas.js";
 import { cuantas, conTope, crece } from "./_lengua.js";
-import { PAREJAS, cajaDe } from "./_orto.js";
+import { PAREJAS, cajaDe, parejasDe } from "./_orto.js";
+import { nivelActivo } from "../lengua/vistas.js";
 
 const MIN_ALTO = 52;
 const memo = new Map();
 export function bancoClasifica(pareja) {
   const clave = `${pareja}|${claveLetras()}`;
   if (!memo.has(clave)) {
-    const todas = buscar({ cat: ["n", "a", "v"], tipo: "mixtas", maxLetras: 9 }), a = [], b = [];
+    const def = PAREJAS[pareja], todas = buscar({ cat: def.o ? ["n", "a", "v", "o"] : ["n", "a", "v"], tipo: "mixtas", maxLetras: def.max || 9 }), a = [], b = [];
     for (const e of todas) { const c = cajaDe(e.p, pareja); if (c === "a") a.push(e.p); else if (c === "b") b.push(e.p); }
     memo.set(clave, { a, b });
   }
@@ -26,10 +28,10 @@ export function bancoClasifica(pareja) {
 
 export default registrar({
   id: "orto.clasifica",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
-    const pareja = params.pareja || azar.elegir(Object.keys(PAREJAS)), base = ctx.tamano === "media" ? 4 : 6;
+    const pareja = params.pareja || azar.elegir(parejasDe(nivelActivo())), base = ctx.tamano === "media" ? 4 : 6;
     return conTope(cuantosRejilla(ctx, 2, MIN_ALTO, [12, 6]), Math.min(base, cuantas(ctx.tamano, 12)), (n) => elegir(pareja, azar, n));
   },
   dibujar(p, act) {

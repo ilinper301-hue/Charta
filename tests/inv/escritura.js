@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { unicos, cuantos } from "./_ayuda.js";
 import { enCaso, palabraValida, PALABRAS, sesion } from "./_lengua.js";
 import { analiza } from "./frase.js";
-import { llevaLetra, sinTildes } from "../../src/lengua/reglas.js";
+import { llevaLetra, sinTildes, REGLAS_ORTO_2, REGLAS_ORTO_3 } from "../../src/lengua/reglas.js";
 import { hayTrazo, trazoACurvas } from "../../src/lengua/trazos.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
 import { frasePorId as frasePorIdCurso } from "../../src/tipos/_frase.js";
@@ -192,7 +192,7 @@ export default {
       else { palabraValida(t, { ...p, largo: null, caso: null, ...(p.regla && { tipo: "mixtas" }) }, { largos: [1, 2, 3, 4] }); if (p.letra) assert.ok(llevaLetra(t, p.letra), `«${t}» no lleva la «${p.letra}»`); }
     }
     if (p.regla) {   // 2.º, lote 7: todo lo dictado lleva la regla
-      assert.ok(sesion.curso >= 2, "la regla es de 2.º");
+      assert.ok(sesion.curso >= (REGLAS_ORTO_3.includes(p.regla) && !REGLAS_ORTO_2.includes(p.regla) ? 3 : 2), "la regla es de 2.º o de 3.º (lote 3)");
       for (const t of lista) assert.ok(palabrasDe(t).some((w) => huecosBuenos(w, p.regla).length), `«${t}» no lleva la regla «${p.regla}»`);
     }
     // la lista no se imprime: ni en los datos, ni en el SVG del papel; sí en el de la solución (una vez cada una, en rojo)

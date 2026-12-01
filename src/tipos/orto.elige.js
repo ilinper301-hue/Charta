@@ -7,6 +7,8 @@
 // Palabras del léxico (nombres, adjetivos y verbos) de hasta 8 letras, sin repetir. Un solo hueco por palabra, y la otra opción nunca
 // forma otra palabra del léxico (pero/perro, rizo/rico…). El hueco mide lo mismo con cualquier opción para no dar pistas.
 // 2.º (LENGUA_2.md): reglas nuevas gue (u/ü), brbl (br/bl), y (y/i final), h (hue-/hie-: h/j), gj (g/j ante e, i: por el banco) y rn (r tras n, l, s: honra); «Mezcladas» las incluye.
+// 3.º (LENGUA_3.md, lote 3): aba (b en -aba: cantaba; palabras de categoría «o» del léxico de 3.º), bir (b en -bir: escribir; y v en hervir, servir, vivir), nv (n ante v: enviar), gerg (g en -ger y -gir: coger),
+//         aje (j en -aje: viaje), hum (h de hum-: humo), illo (ll en -illo e -illa: cuchillo) y dz (d o z al final: verdad, nariz); «Mezcladas» las incluye (y las de 2.º).
 // Opciones: regla (una o mezcladas) · ayuda (dos opciones / sin ayuda) · caso. Mezcladas reparte las reglas a partes iguales.
 // Con letras elegidas (vistas.js): la palabra y, con ayuda, las dos opciones (la mala también se lee) usan solo ellas.
 // Cantidad: «Más grandes» 16 palabras (2 × 8; media: 8), «Más ejercicios» las que caben con tarjetas ≥ 64 pt (con ayuda) o 48 pt (sin ayuda).
@@ -14,14 +16,15 @@ import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
 import { rodear, palabraHuecos } from "../lengua/dibujo.js";
 import { LEXICO } from "../lengua/lexico.js";
-import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2 } from "../lengua/reglas.js";
+import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2, REGLAS_ORTO_3 } from "../lengua/reglas.js";
 import { vistasActivas, permitida, avisoVistas, claveLetras } from "../lengua/vistas.js";
-import { alCaso, candidatas, cuantas, conTope, crece, desde2 } from "./_lengua.js";
+import { alCaso, candidatas, cuantas, conTope, crece, desde2, desde3 } from "./_lengua.js";
 
 const PALABRAS = new Set(LEXICO.map((e) => e.p));
-const POCAS = new Set(["gue", "y", "h", "rn"]);   // reglas de 2.º con pocas palabras en el léxico
+const POCAS = new Set(["gue", "y", "h", "rn", "aba", "bir", "nv", "gerg", "aje", "hum", "illo", "dz"]);   // reglas de 2.º y 3.º con pocas palabras en el léxico (salen las que haya)
 const MIN_ALTO = { ayuda: 64, sin: 48 };   // alto mínimo de tarjeta con «Más ejercicios»
-export const OPCIONES_REGLA = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"] };
+export const OPCIONES_REGLA = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"],
+  aba: ["b", "v"], bir: ["b", "v"], nv: ["n", "m"], gerg: ["g", "j"], aje: ["g", "j"], hum: ["h", "j"], illo: ["ll", "y"], dz: ["d", "z"] };
 
 /** Huecos de la palabra que sirven: la regla los decide, la otra opción no forma otra palabra del léxico y no hay confusión visual. */
 export function huecosBuenos(p, regla) {
@@ -38,7 +41,7 @@ const memo = new Map();
 const buenas = (params, regla, ayuda) => {
   const clave = `${params.caso === "inicial"}|${regla}|${ayuda}|${claveLetras()}`;
   if (!memo.has(clave)) {
-    memo.set(clave, candidatas({ ...params, tipo: "mixtas" }, { maxLetras: 8 })
+    memo.set(clave, candidatas({ ...params, tipo: "mixtas" }, { maxLetras: 8, ...(regla === "aba" && { cat: ["o"] }) })
       .map((e) => ({ p: e.p, hs: huecosBuenos(e.p, regla).filter((h) => !ayuda || h.opciones.every(permitida)) })).filter((x) => x.hs.length));
   }
   return memo.get(clave);
@@ -46,11 +49,11 @@ const buenas = (params, regla, ayuda) => {
 
 export default registrar({
   id: "orto.elige",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
     const min = params.ayuda !== "sin" ? MIN_ALTO.ayuda : MIN_ALTO.sin;
-    // 2.º: con una sola regla de banco pequeño (güe, y final, h, rn) salen las palabras que haya, mínimo 4 (2 en media)
+    // 2.º y 3.º: con una sola regla de banco pequeño (güe, y final, h, rn, bir, hum…) salen las palabras que haya, mínimo 4 (2 en media)
     const base = desde2() && POCAS.has(params.regla) ? (ctx.tamano === "media" ? 2 : 4) : cuantas(ctx.tamano, 16);
     return conTope(cuantosRejilla(ctx, 2, min, [16, 8]), base, (n) => elegir(params, azar, n));
   },
@@ -69,7 +72,7 @@ export default registrar({
 
 function elegir(params, azar, n) {
   const ayuda = params.ayuda !== "sin";
-  const reglas = params.regla ? [params.regla] : desde2() ? REGLAS_ORTO_2 : REGLAS_ORTO;
+  const reglas = params.regla ? [params.regla] : desde3() ? REGLAS_ORTO_3 : desde2() ? REGLAS_ORTO_2 : REGLAS_ORTO;
   const bolsas = Object.fromEntries(reglas.map((r) => [r, azar.barajar(buenas(params, r, ayuda))]));
   const usadas = new Set(), out = [];
   let vacias = 0;

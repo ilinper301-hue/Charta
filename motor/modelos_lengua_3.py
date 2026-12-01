@@ -42,6 +42,15 @@ OPCIONES_L3 = {
     **{i: {"valores": {"palabras": [_v("v3", "Variadas (5 a 10)"), _v(9, "9 palabras"), _v(10, "10 palabras")]}} for i in ("frase.completa", "frase.puntua", "escritura.frase")},
     "palabra.sopa": {"valores": {"palabras": [_v(12, "12 palabras")]}},
 }
+# Lote 3 · ortografía (bloque 6): reglas nuevas de 3.º en orto.elige y escritura.dictado (mismos ids de regla), parejas de orto.clasifica y tareas de orto.mayuscula
+REGLAS_3 = [("aba", "-aba (cantaba, jugaba)"), ("bir", "-bir (escribir, subir)"), ("nv", "nv (enviar, invierno)"), ("gerg", "-ger, -gir (coger, elegir)"),
+            ("aje", "-aje (viaje, garaje)"), ("hum", "h de hum- (humo, humano)"), ("illo", "-illo, -illa (cuchillo, ardilla)"), ("dz", "d o z al final (verdad, nariz)")]
+OPCIONES_L3["orto.elige"] = {"valores": {"regla": [_v(k, e) for k, e in REGLAS_3]}}
+OPCIONES_L3["escritura.dictado"] = {"valores": {"regla": [_v(k, e) for k, e in REGLAS_3]}}
+OPCIONES_L3["orto.clasifica"] = {"valores": {"pareja": [_v("dz", "d final · z final"), _v("gj3", "-ger, -gir · -aje"), _v("bv", "-bir, -aba · -vir")]}}
+OPCIONES_L3["orto.mayuscula"] = {"valores": {
+    "tarea": [_v("titulo", "Rodear las mayúsculas de un título (la primera palabra y los nombres propios)")],
+    "nombres": [_v("lugares3", "De lugares de España y Andalucía (ríos, sierras, provincias, mares)")]}}
 
 
 def opciones_l3(m):

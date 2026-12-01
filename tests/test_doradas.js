@@ -248,6 +248,17 @@ const CASOS = [
   { nombre: "3.º agudas, llanas y esdrújulas y ¿cuántas sílabas?", semilla: 7, opciones: { actividades: [{ tipo: "silaba.clasifica", curso: 3 }, { tipo: "silaba.clasifica", curso: 3, params: { tarea: "silabas" } }] } },
   { nombre: "3.º ¿lleva tilde? (escribir)", semilla: 8, opciones: { actividades: [{ tipo: "orto.tilde", curso: 3 }] } },
   { nombre: "3.º ¿lleva tilde? poner la tilde, solo llanas, más ejercicios", semilla: 9, opciones: { cantidad: "mas", actividades: [{ tipo: "orto.tilde", curso: 3, params: { tarea: "pon", clase: "llana" } }] } },
+  // Lengua 3.º, lote 3 · ortografía
+  { nombre: "3.º orto.elige: mezcladas (con las reglas de 3.º)", semilla: 11, opciones: { actividades: [{ tipo: "orto.elige", curso: 3 }] } },
+  { nombre: "3.º orto.elige: -aba y -bir (sin ayuda) en media", semilla: 11, opciones: { actividades: [{ tipo: "orto.elige", curso: 3, params: { regla: "aba" } }, { tipo: "orto.elige", curso: 3, params: { regla: "bir", ayuda: "sin" } }] } },
+  { nombre: "3.º orto.elige: nv, -ger/-gir, -aje", semilla: 12, opciones: { paginas: [{ actividades: [{ tipo: "orto.elige", curso: 3, params: { regla: "nv" } }] }, { actividades: [{ tipo: "orto.elige", curso: 3, params: { regla: "gerg", caso: "mayus" } }] }, { actividades: [{ tipo: "orto.elige", curso: 3, params: { regla: "aje" } }] }] } },
+  { nombre: "3.º orto.elige: hum, -illo/-illa y d/z final en media", semilla: 12, opciones: { actividades: [{ tipo: "orto.elige", curso: 3, params: { regla: "hum" } }, { tipo: "orto.elige", curso: 3, params: { regla: "illo" } }] } },
+  { nombre: "3.º orto.elige: d o z final, más ejercicios", semilla: 12, opciones: { cantidad: "mas", actividades: [{ tipo: "orto.elige", curso: 3, params: { regla: "dz", ayuda: "sin" } }] } },
+  { nombre: "3.º orto.clasifica: d final · z final y -ger/-gir · -aje", semilla: 13, opciones: { actividades: [{ tipo: "orto.clasifica", curso: 3, params: { pareja: "dz" } }, { tipo: "orto.clasifica", curso: 3, params: { pareja: "gj3" } }] } },
+  { nombre: "3.º orto.clasifica: -bir, -aba · -vir (más ejercicios)", semilla: 13, opciones: { cantidad: "mas", actividades: [{ tipo: "orto.clasifica", curso: 3, params: { pareja: "bv" } }] } },
+  { nombre: "3.º orto.mayuscula: lugares (rodear y escribir)", semilla: 14, opciones: { actividades: [{ tipo: "orto.mayuscula", curso: 3, params: { nombres: "lugares3" } }, { tipo: "orto.mayuscula", curso: 3, params: { nombres: "lugares3", tarea: "escribe" } }] } },
+  { nombre: "3.º orto.mayuscula: títulos", semilla: 14, opciones: { paginas: [{ actividades: [{ tipo: "orto.mayuscula", curso: 3, params: { tarea: "titulo" } }] }, { actividades: [{ tipo: "orto.mayuscula", curso: 3, params: { tarea: "titulo" } }, { tipo: "orto.mayuscula", curso: 3, params: { tarea: "titulo" } }] }] } },
+  { nombre: "3.º escritura.dictado: reglas de 3.º (palabras y frases)", semilla: 15, opciones: { paginas: [{ actividades: [{ tipo: "escritura.dictado", curso: 3, params: { regla: "aba" } }] }, { actividades: [{ tipo: "escritura.dictado", curso: 3, params: { regla: "nv", numero: 5 } }, { tipo: "escritura.dictado", curso: 3, params: { regla: "dz", modo: "frases", numero: 5 } }] }, { actividades: [{ tipo: "escritura.dictado", curso: 3, params: { regla: "illo" } }] }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 
