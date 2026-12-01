@@ -202,6 +202,9 @@ const CASOS = [
   { nombre: "2.º orto.mayuscula: después de punto", semilla: 8, opciones: { actividades: [{ tipo: "orto.mayuscula", curso: 2, params: { tarea: "punto" } }] } },
   { nombre: "2.º orto.signos: pregunta o exclamación y escribir signos", semilla: 8, opciones: { actividades: [{ tipo: "orto.signos", curso: 2, params: {} }, { tipo: "orto.signos", curso: 2, params: { tarea: "exclama" } }] } },
   { nombre: "2.º orto.clasifica: güe y br/bl en media", semilla: 8, opciones: { actividades: [{ tipo: "orto.clasifica", curso: 2, params: { pareja: "gue" } }, { tipo: "orto.clasifica", curso: 2, params: { pareja: "brbl" } }] } },
+  { nombre: "2.º abecedario: la que va entre y mayúsculas", semilla: 8, opciones: { actividades: [{ tipo: "letra.abecedario", curso: 2, params: { modo: "entre", caso: "mayus" } }] } },
+  { nombre: "2.º ordena por el abecedario: nivel 1 y nivel 2 con 5 palabras", semilla: 8, opciones: { actividades: [{ tipo: "palabra.alfabetico", curso: 2, params: {} }, { tipo: "palabra.alfabetico", curso: 2, params: { nivel: 2, palabras: 5 } }] } },
+  { nombre: "2.º diccionario: entre qué palabras va", semilla: 8, opciones: { actividades: [{ tipo: "palabra.diccionario", curso: 2, params: {} }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

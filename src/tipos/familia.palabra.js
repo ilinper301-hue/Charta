@@ -8,3 +8,5 @@ import "./palabra.plural.js";
 import "./palabra.contrarios.js";
 import "./palabra.sopa.js";
 import "./palabra.dibuja.js";
+import "./palabra.alfabetico.js";
+import "./palabra.diccionario.js";

@@ -42,6 +42,7 @@ OPCIONES_L2 = {
     "silaba.ordena": {"valores": {"largo": CINCO}},
     "silaba.falta": {"valores": {"largo": CINCO}},
     "silaba.junta": {"valores": {"largo": [_v(4, "4 sílabas"), _v(5, "5 sílabas"), _v("variadas2", "De 2 a 4 sílabas (al unir, de 2)")]}},
+    "letra.abecedario": {"valores": {"modo": [_v("entre", "La que va entre otras dos (A _ C)")]}},
     "palabra.sopa": {"valores": {"palabras": [_v(9, "9 palabras"), _v(10, "10 palabras")]}},
     "orto.mayuscula": {"valores": {"tarea": [_v("punto", "Rodear la mayúscula después de punto (dos frases)")]}},
     "orto.elige": {"valores": {"regla": [
@@ -77,6 +78,12 @@ MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
     _l2(6, "orto", "clasifica", "Cada palabra en su caja", "Palabras con gue y güe, r y rr, br y bl, ca-co-cu y que-qui, ge-gi y je-ji: rodear la caja donde va cada una.",
         [op("pareja", "Cajas", [(None, "Una pareja al azar"), ("gue", "gue, gui · güe, güi"), ("r", "r · rr"), ("brbl", "br · bl"), ("cqu", "ca, co, cu · que, qui"), ("gj", "ge, gi · je, ji")])],
         "CADA PALABRA EN SU CAJA", "amarillo"),
+    # Lote 3 · abecedario, diccionario y vocabulario (bloques 2 y 3)
+    _l2(2, "palabra", "alfabetico", "Ordena por el abecedario", "Ordenar 4, 5 o 6 palabras como en el diccionario: por la primera letra o también por la segunda.",
+        [op("nivel", "Fíjate en", [(None, "La primera letra"), (2, "La primera y la segunda letra")]), op("palabras", "Palabras", [(None, "4 palabras"), (5, "5 palabras"), (6, "6 palabras")])],
+        "ORDENA POR EL ABECEDARIO", "azul"),
+    _l2(2, "palabra", "diccionario", "¿Entre qué palabras va?", "Dos palabras guía de una página de diccionario: rodear las palabras que irían en esa página.",
+        [], "¿ENTRE QUÉ PALABRAS VA?", "verde"),
 ]
 
 

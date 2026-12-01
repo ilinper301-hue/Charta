@@ -331,3 +331,7 @@ Reutilizados con opciones `curso: 2` (`OPCIONES_L2` en `motor/modelos_lengua_2.p
 - ✨ `orto.signos` (bancos PREGUNTAS y EXCLAMACIONES de `_orto.js`, 24 de cada una) y ✨ `orto.clasifica` (PAREJAS y `cajaDe` en `_orto.js`: la palabra cumple una sola regla). Nuevos modelos de 2.º con `_l2()`; metadatos en `motor/metadatos.py`.
 - Pruebas: invariantes en `tests/inv/orto.js` (reglas, cajas, signos, frases del banco); `cursosDePrueba` solo 2.º para los nuevos; `test_vistas` los salta (2.º no tiene mapa de letras).
 - Límites: «güe» solo 6 palabras del léxico (+ derivadas en `orto.clasifica`); «y final» 7; «hue-/hie-» 7.
+
+## Lengua 2.º · Lote 3 (a): abecedario y diccionario (1-12-2026)
+- `letra.abecedario` v3: modo «entre» (patron "nhn"; `datos.otra`). `compararAbc` (orden del abecedario con ñ, sin tildes) en `src/lengua/reglas.js`.
+- ✨ `palabra.alfabetico` (5 ejercicios en 1 columna; media 3) y ✨ `palabra.diccionario` (6 palabras por página, 2–3 dentro; guías con ≥ 15 palabras entre ellas). Reglas en `tests/inv/palabra.js`.

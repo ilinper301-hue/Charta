@@ -192,3 +192,13 @@ export function huecosOrto(palabra, regla) {
 export const REGLAS_ORTO = ["mpb", "r", "cqu", "ggu", "cz"];
 /** Reglas de 2.º (mezcladas): las de 1.º y las nuevas: gue = güe/güi, brbl = br/bl, y = y final, h = hue-/hie-, gj = ge-gi/je-ji, rn = r tras n, l o s. */
 export const REGLAS_ORTO_2 = [...REGLAS_ORTO, "gue", "brbl", "y", "h", "gj", "rn"];
+
+/** Orden del abecedario español (con ñ después de la n; sin tildes ni diéresis): -1, 0 o 1. */
+export function compararAbc(a, b) {
+  const x = sinTildes(a.toLowerCase()), y = sinTildes(b.toLowerCase());
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    const d = ABECEDARIO.indexOf(x[i]) - ABECEDARIO.indexOf(y[i]);
+    if (d) return d < 0 ? -1 : 1;
+  }
+  return Math.sign(x.length - y.length);
+}

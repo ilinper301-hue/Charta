@@ -14382,7 +14382,7 @@
       {
        "n": 1,
        "tipo": "letra.abecedario",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "caso": null,
@@ -24860,6 +24860,146 @@
    "8428ce64cf4b7b68"
   ]
  },
+ "palabra.alfabetico": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena por el abecedario",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.alfabetico",
+       "tipoVersion": 1,
+       "params": {
+        "nivel": null,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Ordena las palabras\npor el orden del abecedario.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "examen",
+           "labio",
+           "margen",
+           "cansado"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "cansado",
+           "examen",
+           "labio",
+           "margen"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "beber",
+           "hablar",
+           "saxofón",
+           "cazar"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "beber",
+           "cazar",
+           "hablar",
+           "saxofón"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "poder",
+           "cigarra",
+           "monte",
+           "zurdo"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "cigarra",
+           "monte",
+           "poder",
+           "zurdo"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "ser",
+           "volcán",
+           "rizado",
+           "potro"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "potro",
+           "rizado",
+           "ser",
+           "volcán"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "rápido",
+           "pecho",
+           "cojín",
+           "empujar"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "cojín",
+           "empujar",
+           "pecho",
+           "rápido"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8c98e3307539380d"
+  ],
+  "svgSolucion": [
+   "6c545121ad3c8671"
+  ]
+ },
  "palabra.articulo": {
   "ficha": {
    "schemaVersion": 1,
@@ -25836,6 +25976,171 @@
   ],
   "svgSolucion": [
    "36cb0958a196398f"
+  ]
+ },
+ "palabra.diccionario": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Entre qué palabras va?",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.diccionario",
+       "tipoVersion": 1,
+       "params": {
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea las palabras que irían en la página\nde diccionario que empieza y acaba con estas dos.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "guia": [
+           "liso",
+           "madrina"
+          ],
+          "palabras": [
+           "madre",
+           "asomar",
+           "llama",
+           "polo",
+           "caminar",
+           "sensible"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "guia": [
+           "solo",
+           "tapón"
+          ],
+          "palabras": [
+           "pestaña",
+           "talón",
+           "soso",
+           "túnel",
+           "taller",
+           "rosa"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "guia": [
+           "oreja",
+           "pañal"
+          ],
+          "palabras": [
+           "botar",
+           "paleta",
+           "medalla",
+           "panda",
+           "mimar",
+           "oscuro"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           3,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "guia": [
+           "lección",
+           "listo"
+          ],
+          "palabras": [
+           "equipaje",
+           "letra",
+           "estación",
+           "gracioso",
+           "moño",
+           "línea"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "guia": [
+           "ciprés",
+           "comenzar"
+          ],
+          "palabras": [
+           "clavo",
+           "encina",
+           "combinar",
+           "leche",
+           "canguro",
+           "volver"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "5c62b56c7c71009c"
+  ],
+  "svgSolucion": [
+   "50898bfccd8a29ca"
   ]
  },
  "palabra.intrusa": {
@@ -111319,7 +111624,7 @@
       {
        "n": 1,
        "tipo": "letra.abecedario",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "caso": null,
@@ -117004,7 +117309,7 @@
       {
        "n": 1,
        "tipo": "letra.abecedario",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "modo": null,
         "caso": null,
@@ -127105,6 +127410,629 @@
   ],
   "svgSolucion": [
    "5904f724579903e5"
+  ]
+ },
+ "2.º abecedario: la que va entre y mayúsculas": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Antes y después",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "letra.abecedario",
+       "tipoVersion": 3,
+       "params": {
+        "modo": "entre",
+        "caso": "mayus",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Escribe la letra que va entre las otras dos\ndel abecedario.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "letra": "R",
+          "otra": "T",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "S"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "letra": "K",
+          "otra": "M",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "L"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "letra": "Ñ",
+          "otra": "P",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "O"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "letra": "M",
+          "otra": "Ñ",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "N"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "letra": "W",
+          "otra": "Y",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "X"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "letra": "E",
+          "otra": "G",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "F"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "letra": "S",
+          "otra": "U",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "T"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "letra": "O",
+          "otra": "Q",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "P"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "letra": "T",
+          "otra": "V",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "U"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "letra": "J",
+          "otra": "L",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "K"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "letra": "N",
+          "otra": "O",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "Ñ"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "letra": "H",
+          "otra": "J",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "I"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "letra": "V",
+          "otra": "X",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "W"
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "letra": "D",
+          "otra": "F",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "E"
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "letra": "L",
+          "otra": "N",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "M"
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "letra": "G",
+          "otra": "I",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "H"
+          ]
+         }
+        },
+        {
+         "id": "a1e17",
+         "datos": {
+          "letra": "U",
+          "otra": "W",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "V"
+          ]
+         }
+        },
+        {
+         "id": "a1e18",
+         "datos": {
+          "letra": "F",
+          "otra": "H",
+          "patron": "nhn"
+         },
+         "solucion": {
+          "huecos": [
+           "G"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "dc196910ce162eb2"
+  ],
+  "svgSolucion": [
+   "ee222be1ea526deb"
+  ]
+ },
+ "2.º ordena por el abecedario: nivel 1 y nivel 2 con 5 palabras": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena por el abecedario",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.alfabetico",
+       "tipoVersion": 1,
+       "params": {
+        "nivel": null,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Ordena las palabras\npor el orden del abecedario.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "moderno",
+           "zanja",
+           "gemela",
+           "trueno"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "gemela",
+           "moderno",
+           "trueno",
+           "zanja"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "cazador",
+           "tulipán",
+           "eclipse",
+           "afeitar"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "afeitar",
+           "cazador",
+           "eclipse",
+           "tulipán"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "hotel",
+           "wifi",
+           "mojar",
+           "pulpo"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "hotel",
+           "mojar",
+           "pulpo",
+           "wifi"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.alfabetico",
+       "tipoVersion": 1,
+       "params": {
+        "nivel": 2,
+        "palabras": 5,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Ordena las palabras\ncomo en el diccionario: fíjate en la segunda letra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabras": [
+           "consejo",
+           "cerilla",
+           "cuadro",
+           "ciclo",
+           "camión"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "camión",
+           "cerilla",
+           "ciclo",
+           "consejo",
+           "cuadro"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabras": [
+           "herrero",
+           "hablar",
+           "hora",
+           "húmedo",
+           "hija"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "hablar",
+           "herrero",
+           "hija",
+           "hora",
+           "húmedo"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabras": [
+           "talón",
+           "tren",
+           "témpera",
+           "tortuga",
+           "tinta"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "talón",
+           "témpera",
+           "tinta",
+           "tortuga",
+           "tren"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f6b8a929c7170aa3"
+  ],
+  "svgSolucion": [
+   "1202544460f145e3"
+  ]
+ },
+ "2.º diccionario: entre qué palabras va": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Entre qué palabras va?",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.diccionario",
+       "tipoVersion": 1,
+       "params": {
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea las palabras que irían en la página\nde diccionario que empieza y acaba con estas dos.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "guia": [
+           "basura",
+           "blando"
+          ],
+          "palabras": [
+           "leer",
+           "besar",
+           "agitar",
+           "bici",
+           "acróbata",
+           "colegio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "guia": [
+           "policía",
+           "pulpo"
+          ],
+          "palabras": [
+           "tristeza",
+           "lenteja",
+           "empujar",
+           "asa",
+           "pozo",
+           "probar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "guia": [
+           "tejer",
+           "tienda"
+          ],
+          "palabras": [
+           "frágil",
+           "desatado",
+           "frutería",
+           "tenis",
+           "arándano",
+           "tiempo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "guia": [
+           "vez",
+           "zarpa"
+          ],
+          "palabras": [
+           "celeste",
+           "mezclar",
+           "yoyó",
+           "cobrar",
+           "viajar",
+           "zona"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "guia": [
+           "bueno",
+           "calzar"
+          ],
+          "palabras": [
+           "cariño",
+           "buey",
+           "cajón",
+           "mirar",
+           "lunes",
+           "próximo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "b90f93655f1d92f6"
+  ],
+  "svgSolucion": [
+   "0efcdff9b3d75bb2"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

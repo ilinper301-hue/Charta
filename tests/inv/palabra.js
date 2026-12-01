@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { unicos, cuantos, cuantosEntre } from "./_ayuda.js";
 import { enCaso, palabraValida, PALABRAS, lexicoCurso, sesion } from "./_lengua.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
-import { articulo, plural, sinTildes } from "../../src/lengua/reglas.js";
+import { articulo, plural, sinTildes, compararAbc } from "../../src/lengua/reglas.js";
 import { BANCO, BANCO_2 } from "../../src/tipos/palabra.contrarios.js";
 
 const ENT = new Map(LEXICO.map((e) => [e.p, e]));
@@ -198,5 +198,32 @@ export default {
     }
     for (const w of ps) { let c = 0; for (const [df, dc] of Object.values(D)) for (let f = 0; f < N; f++) for (let k = 0; k < N; k++) if (f + df * (w.length - 1) < N && k + dc * (w.length - 1) < N && [...w].every((l, i) => lista[f + df * i][k + dc * i] === l)) c++; assert.equal(c, 1, `«${w}» aparece ${c} veces`); }
     for (const d of dirs) assert.ok(sopa.some((s) => s.dir === d), `ninguna palabra en ${d}`);
+  },
+
+  "palabra.alfabetico"(act, tam) {
+    const es = act.ejercicios, p = act.params, nivel = Number(p.nivel) === 2 ? 2 : 1, n = Number(p.palabras) || 4;
+    assert.ok(sesion.curso >= 2, "palabra.alfabetico es de 2.º"); cuantos(es, tam === "media" ? 3 : 5);
+    const todas = es.flatMap((e) => e.datos.palabras); assert.equal(new Set(todas).size, todas.length, "palabras repetidas en la ficha");
+    for (const e of es) {
+      const ps = e.datos.palabras, orden = e.solucion.huecos; assert.equal(ps.length, n); assert.deepEqual([...ps].sort(), [...orden].sort());
+      for (let i = 1; i < n; i++) assert.ok(compararAbc(orden[i - 1], orden[i]) < 0, `«${orden[i - 1]}» y «${orden[i]}» no van en ese orden`);
+      assert.notDeepEqual(ps, orden, "ya vienen ordenadas");
+      const a = ps.map((q) => sinTildes(q)[0]), b = ps.map((q) => sinTildes(q)[1]);
+      if (nivel === 1) assert.equal(new Set(a).size, n, "iniciales repetidas");
+      else { assert.equal(new Set(a).size, 1, "no todas empiezan igual"); assert.equal(new Set(b).size, n, "segundas letras repetidas"); }
+      for (const q of ps) palabraValida(q, { tipo: "mixtas" }, { maxLetras: 7 });
+    }
+  },
+
+  "palabra.diccionario"(act, tam) {
+    const es = act.ejercicios;
+    assert.ok(sesion.curso >= 2, "palabra.diccionario es de 2.º"); cuantos(es, tam === "media" ? 3 : 5);
+    const todas = es.flatMap((e) => [...e.datos.guia, ...e.datos.palabras]); assert.equal(new Set(todas).size, todas.length, "palabras repetidas en la ficha");
+    for (const e of es) {
+      const [a, b] = e.datos.guia, ps = e.datos.palabras, r = e.solucion.rodea;
+      assert.ok(compararAbc(a, b) < 0); assert.equal(ps.length, 6); assert.ok(r.length >= 2 && r.length <= 3, "2 o 3 palabras de la página");
+      ps.forEach((q, j) => assert.equal(r.includes(j), compararAbc(a, q) < 0 && compararAbc(q, b) < 0, `«${q}» entre «${a}» y «${b}»: mal rodeada`));
+      assert.deepEqual(e.solucion.huecos, []);
+    }
   },
 };

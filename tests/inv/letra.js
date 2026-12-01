@@ -1,7 +1,7 @@
 // Charta · invariantes de la familia «letra» (Lengua 1.º, bloque 2; ver tests/invariantes.js).
 import assert from "node:assert/strict";
 import { unicos, cuantos } from "./_ayuda.js";
-import { enCaso, palabraValida, otrasQueEncajan, PALABRAS, unidadesDe } from "./_lengua.js";
+import { enCaso, palabraValida, otrasQueEncajan, PALABRAS, unidadesDe, sesion } from "./_lengua.js";
 import { silabas, ABECEDARIO, sinTildes } from "../../src/lengua/reglas.js";
 import { CONFUSAS } from "../../src/tipos/letra.busca.js";
 import { grupoDe } from "../../src/tipos/letra.dictado.js";
@@ -172,12 +172,16 @@ export default {
     const es = act.ejercicios, p = act.params, modo = p.modo || "ambos", mayus = p.caso === "mayus";
     cuantos(es, tam === "media" ? 9 : 18);
     unicos(es, (e) => e.datos.letra);
-    const patron = { ambos: "hnh", anterior: "hn", posterior: "nh" }[modo], L = ABECEDARIO.length;
+    const patron = { ambos: "hnh", anterior: "hn", posterior: "nh", entre: "nhn" }[modo], L = ABECEDARIO.length;
     assert.equal(L, 27); assert.equal(ABECEDARIO[14], "ñ");
     for (const e of es) {
       const l = e.datos.letra.toLowerCase(), i = ABECEDARIO.indexOf(l);
       assert.ok(i >= 0 && e.datos.letra === (mayus ? l.toUpperCase() : l)); assert.equal(e.datos.patron, patron);
-      const esperado = [...patron].flatMap((t, j) => (t === "h" ? [j < patron.indexOf("n") ? i - 1 : i + 1] : []));
+      if (modo === "entre") {   // 2.º: A _ C
+        assert.ok(sesion.curso >= 2 && i + 2 < L, "«entre» es de 2.º y la letra de la derecha existe");
+        assert.equal(e.datos.otra.toLowerCase(), ABECEDARIO[i + 2]); assert.equal(e.datos.otra, mayus ? e.datos.otra.toUpperCase() : e.datos.otra.toLowerCase());
+      }
+      const esperado = modo === "entre" ? [i + 1] : [...patron].flatMap((t, j) => (t === "h" ? [j < patron.indexOf("n") ? i - 1 : i + 1] : []));
       for (const k of esperado) assert.ok(k >= 0 && k < L, "no hay letra antes de la a / después de la z");
       assert.deepEqual(e.solucion.huecos.map((c) => c.toLowerCase()), esperado.map((k) => ABECEDARIO[k]));
       for (const c of e.solucion.huecos) assert.equal(c, mayus ? c.toUpperCase() : c.toLowerCase());
