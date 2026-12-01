@@ -4,6 +4,7 @@
 // Reglas: banco 📚 de secuencias de _lectura.js (SECUENCIAS: rutinas, recetas y cuentos cortos; ~35 con un solo orden posible: abrir antes de cerrar, romper antes de freír…);
 //         palabras del léxico de 1.º; nunca se ven en el orden correcto; sin repetir secuencias. Con todos los temas se reparten por turnos.
 // Opciones: tema (todos / rutinas / recetas / cuentos) · frases de cada secuencia (3 o 4 / 3 / 4) · letra (minúscula / MAYÚSCULAS). Completa: 4 secuencias; media: 2.
+// 2.º (lote 6): 18 historias más (12 de 5 frases y 6 de 4), `frases`: 5 · «45» (4 o 5, por defecto en 2.º).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, ZONA } from "../render/papel.js";
 import { cuantas, ajusta } from "./_lengua.js";
@@ -11,7 +12,7 @@ import { elegirSecuencias, desordenarIdx, alCaso } from "./_lectura.js";
 
 export default registrar({
   id: "lectura.ordena",
-  version: 1,
+  version: 2,
   generar(params, azar, { tamano }) {
     const n = cuantas(tamano, 4), mayus = params.caso === "mayus";
     const secs = elegirSecuencias(azar, n, { tema: params.tema || null, frases: params.frases || null });

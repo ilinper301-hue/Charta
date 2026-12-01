@@ -4,3 +4,4 @@ import "./lectura.ordena.js";
 import "./lectura.instrucciones.js";
 import "./lectura.adivinanza.js";
 import "./lectura.fluidez.js";
+import "./lectura.textos.js";

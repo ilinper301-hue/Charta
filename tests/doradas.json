@@ -14943,7 +14943,7 @@
       {
        "n": 1,
        "tipo": "lectura.fluidez",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "contenido": null,
         "tipo": null,
@@ -15044,7 +15044,7 @@
       {
        "n": 1,
        "tipo": "lectura.instrucciones",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "ordenes": null,
         "colores": null,
@@ -15378,7 +15378,7 @@
       {
        "n": 1,
        "tipo": "lectura.ordena",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tema": null,
         "frases": null,
@@ -15502,7 +15502,7 @@
       {
        "n": 1,
        "tipo": "lectura.texto",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "nivel": null,
         "preguntas": null,
@@ -15581,6 +15581,143 @@
   ],
   "svgSolucion": [
    "7bf677cbe7cce238"
+  ]
+ },
+ "lectura.textos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Es el martes.",
+           "Empieza a las 4.",
+           "Cuesta 3 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Cine",
+          "clase": "cartel",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Es el lunes.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Es el martes.",
+           "Empieza a las 4.",
+           "Cuesta 3 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Cine",
+          "clase": "cartel",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿A qué hora empieza?",
+          "opciones": [
+           "a las 5",
+           "a las 4",
+           "a las 3"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Es el martes.",
+           "Empieza a las 4.",
+           "Cuesta 3 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Cine",
+          "clase": "cartel",
+          "tipo": "elegir",
+          "fuente": 2,
+          "pregunta": "¿Qué precio tiene?",
+          "opciones": [
+           "4 euros",
+           "3 euros",
+           "6 euros"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Es el martes.",
+           "Empieza a las 4.",
+           "Cuesta 3 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Cine",
+          "clase": "cartel",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Es un cartel de cine.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "ab76b796841529e5"
+  ],
+  "svgSolucion": [
+   "0d4bcd04defae0d1"
   ]
  },
  "letra.abecedario": {
@@ -117514,7 +117651,7 @@
       {
        "n": 1,
        "tipo": "lectura.instrucciones",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "ordenes": null,
         "colores": null,
@@ -120844,7 +120981,7 @@
       {
        "n": 1,
        "tipo": "lectura.instrucciones",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "ordenes": "dos",
         "colores": null,
@@ -133765,6 +133902,1754 @@
   ],
   "svgSolucion": [
    "c6b8ca661d4cf41d"
+  ]
+ },
+ "2.º lee y responde: nivel 4 (variadas, con «¿Por qué…?») y nivel 5 con título": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lee y responde",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.texto",
+       "tipoVersion": 3,
+       "params": {
+        "nivel": 4,
+        "preguntas": null,
+        "caso": null,
+        "titulo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta o escribe la palabra que falta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío."
+          ],
+          "tipo": "elegir",
+          "fuente": 0,
+          "pregunta": "¿De qué color es el gato?",
+          "opciones": [
+           "marrón",
+           "blanco",
+           "negro"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío."
+          ],
+          "tipo": "sino",
+          "fuente": 1,
+          "frase": "El niño lleva una gorra morada.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío."
+          ],
+          "tipo": "completar",
+          "fuente": 2,
+          "antes": "Por la",
+          "despues": ", el gato salta en el campo."
+         },
+         "solucion": {
+          "huecos": [
+           "noche"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío."
+          ],
+          "tipo": "elegir",
+          "fuente": 5,
+          "pregunta": "¿Cómo está el gato?",
+          "opciones": [
+           "dormido",
+           "cansado",
+           "contento"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío."
+          ],
+          "tipo": "sino",
+          "fuente": 6,
+          "frase": "El hermano juega en el parque.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío."
+          ],
+          "tipo": "elegir",
+          "sub": "deducir",
+          "fuente": 7,
+          "pregunta": "¿Por qué lleva el niño el abrigo?",
+          "opciones": [
+           "porque hace frío",
+           "porque hace sol",
+           "porque llueve"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "264008bae12c5fef"
+  ],
+  "svgSolucion": [
+   "c58690321472f225"
+  ]
+ },
+ "2.º lee y responde: nivel 5 con «Elige el título» y verdadero o falso": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lee y responde",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.texto",
+       "tipoVersion": 3,
+       "params": {
+        "nivel": 5,
+        "preguntas": "vf",
+        "caso": null,
+        "titulo": "elige",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío.",
+           "El hermano lleva un pantalón amarillo.",
+           "El hermano tiene un muñeco gris."
+          ],
+          "tipo": "sino",
+          "fuente": 2,
+          "frase": "Por la noche, el gato salta en el campo.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío.",
+           "El hermano lleva un pantalón amarillo.",
+           "El hermano tiene un muñeco gris."
+          ],
+          "tipo": "sino",
+          "fuente": 4,
+          "frase": "El gato come fruta.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío.",
+           "El hermano lleva un pantalón amarillo.",
+           "El hermano tiene un muñeco gris."
+          ],
+          "tipo": "sino",
+          "fuente": 5,
+          "frase": "El gato está contento.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío.",
+           "El hermano lleva un pantalón amarillo.",
+           "El hermano tiene un muñeco gris."
+          ],
+          "tipo": "sino",
+          "fuente": 6,
+          "frase": "El hermano juega en el parque.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío.",
+           "El hermano lleva un pantalón amarillo.",
+           "El hermano tiene un muñeco gris."
+          ],
+          "tipo": "sino",
+          "fuente": 9,
+          "frase": "El hermano tiene un muñeco gris.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": [
+           "El niño tiene un gato negro.",
+           "El niño lleva una gorra morada.",
+           "Por la noche, el gato salta en el campo.",
+           "El niño lee.",
+           "El gato come carne.",
+           "El gato está contento.",
+           "El hermano juega en el patio.",
+           "El niño lleva el abrigo porque hace frío.",
+           "El hermano lleva un pantalón amarillo.",
+           "El hermano tiene un muñeco gris."
+          ],
+          "tipo": "elegir",
+          "sub": "titulo",
+          "fuente": 0,
+          "pregunta": "¿Qué título le va mejor al texto?",
+          "opciones": [
+           "La tortuga marrón",
+           "El gato negro",
+           "El pájaro verde"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "3af2652a1ee15b0a"
+  ],
+  "svgSolucion": [
+   "f73b0853752eebbf"
+  ]
+ },
+ "2.º textos de la vida diaria: nota": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "nota",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay pan en la mesa.",
+           "Ven a la playa por la noche.",
+           "Mamá"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "sino",
+          "fuente": 3,
+          "frase": "Mamá escribe la nota.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay pan en la mesa.",
+           "Ven a la playa por la noche.",
+           "Mamá"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Mamá está en la piscina.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay pan en la mesa.",
+           "Ven a la playa por la noche.",
+           "Mamá"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿Qué hay en la mesa?",
+          "opciones": [
+           "tortilla",
+           "pan",
+           "fruta"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay pan en la mesa.",
+           "Ven a la playa por la noche.",
+           "Mamá"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "elegir",
+          "fuente": 2,
+          "pregunta": "¿Cuándo hay que ir?",
+          "opciones": [
+           "por la noche",
+           "por la tarde",
+           "por la mañana"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "782c9a00c176ad48"
+  ],
+  "svgSolucion": [
+   "981ea2f069858728"
+  ]
+ },
+ "2.º textos de la vida diaria: invitacion": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "invitacion",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Hay una fiesta de cumpleaños.",
+           "Es el martes.",
+           "Empieza a las 3.",
+           "Es en el parque.",
+           "Hay regalos."
+          ],
+          "titulo": "Fiesta",
+          "clase": "invitacion",
+          "tipo": "sino",
+          "fuente": 1,
+          "frase": "Es el sábado.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Hay una fiesta de cumpleaños.",
+           "Es el martes.",
+           "Empieza a las 3.",
+           "Es en el parque.",
+           "Hay regalos."
+          ],
+          "titulo": "Fiesta",
+          "clase": "invitacion",
+          "tipo": "elegir",
+          "fuente": 2,
+          "pregunta": "¿A qué hora empieza?",
+          "opciones": [
+           "a las 3",
+           "a las 5",
+           "a las 7"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Hay una fiesta de cumpleaños.",
+           "Es el martes.",
+           "Empieza a las 3.",
+           "Es en el parque.",
+           "Hay regalos."
+          ],
+          "titulo": "Fiesta",
+          "clase": "invitacion",
+          "tipo": "elegir",
+          "fuente": 3,
+          "pregunta": "¿Dónde es la fiesta?",
+          "opciones": [
+           "en la piscina",
+           "en el parque",
+           "en el patio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Hay una fiesta de cumpleaños.",
+           "Es el martes.",
+           "Empieza a las 3.",
+           "Es en el parque.",
+           "Hay regalos."
+          ],
+          "titulo": "Fiesta",
+          "clase": "invitacion",
+          "tipo": "sino",
+          "fuente": 4,
+          "frase": "Hay regalos.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "eb90ef52d552b7d4"
+  ],
+  "svgSolucion": [
+   "7f7b14d4d5d57d71"
+  ]
+ },
+ "2.º textos de la vida diaria: cartel": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "cartel",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Es el lunes.",
+           "Empieza a las 3.",
+           "Cuesta 5 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Teatro",
+          "clase": "cartel",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Es el sábado.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Es el lunes.",
+           "Empieza a las 3.",
+           "Cuesta 5 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Teatro",
+          "clase": "cartel",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿A qué hora empieza?",
+          "opciones": [
+           "a las 3",
+           "a las 5",
+           "a las 7"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Es el lunes.",
+           "Empieza a las 3.",
+           "Cuesta 5 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Teatro",
+          "clase": "cartel",
+          "tipo": "elegir",
+          "fuente": 2,
+          "pregunta": "¿Qué precio tiene?",
+          "opciones": [
+           "2 euros",
+           "5 euros",
+           "3 euros"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Es el lunes.",
+           "Empieza a las 3.",
+           "Cuesta 5 euros.",
+           "Es para niños."
+          ],
+          "titulo": "Teatro",
+          "clase": "cartel",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Es un cartel de teatro.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "03bbb5a80918f7bc"
+  ],
+  "svgSolucion": [
+   "71f8850492bf082e"
+  ]
+ },
+ "2.º textos de la vida diaria: menu": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "menu",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Primero: ensalada o arroz.",
+           "Después: carne.",
+           "Por último: flan.",
+           "Cuesta 7 euros."
+          ],
+          "titulo": "Menú",
+          "clase": "menu",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿Qué hay después?",
+          "opciones": [
+           "pollo",
+           "huevos",
+           "carne"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Primero: ensalada o arroz.",
+           "Después: carne.",
+           "Por último: flan.",
+           "Cuesta 7 euros."
+          ],
+          "titulo": "Menú",
+          "clase": "menu",
+          "tipo": "sino",
+          "fuente": 2,
+          "frase": "Por último hay fruta.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Primero: ensalada o arroz.",
+           "Después: carne.",
+           "Por último: flan.",
+           "Cuesta 7 euros."
+          ],
+          "titulo": "Menú",
+          "clase": "menu",
+          "tipo": "elegir",
+          "fuente": 3,
+          "pregunta": "¿Qué precio tiene el menú?",
+          "opciones": [
+           "6 euros",
+           "8 euros",
+           "7 euros"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Primero: ensalada o arroz.",
+           "Después: carne.",
+           "Por último: flan.",
+           "Cuesta 7 euros."
+          ],
+          "titulo": "Menú",
+          "clase": "menu",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Hay ensalada de primero.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8be2db510ec7a5a2"
+  ],
+  "svgSolucion": [
+   "7382e94eb27ac923"
+  ]
+ },
+ "2.º textos de la vida diaria: receta": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "receta",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Lleva pan, tomate y jamón.",
+           "Primero, corta el pan.",
+           "Después, echa tomate.",
+           "Por último, echa jamón."
+          ],
+          "titulo": "Cómo se hace",
+          "clase": "receta",
+          "tipo": "sino",
+          "fuente": 2,
+          "frase": "Después de cortar el pan, se echa queso.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Lleva pan, tomate y jamón.",
+           "Primero, corta el pan.",
+           "Después, echa tomate.",
+           "Por último, echa jamón."
+          ],
+          "titulo": "Cómo se hace",
+          "clase": "receta",
+          "tipo": "elegir",
+          "fuente": 3,
+          "pregunta": "¿Qué se echa por último?",
+          "opciones": [
+           "tomate",
+           "lechuga",
+           "jamón"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Lleva pan, tomate y jamón.",
+           "Primero, corta el pan.",
+           "Después, echa tomate.",
+           "Por último, echa jamón."
+          ],
+          "titulo": "Cómo se hace",
+          "clase": "receta",
+          "tipo": "elegir",
+          "fuente": 0,
+          "pregunta": "¿Qué no lleva?",
+          "opciones": [
+           "lechuga",
+           "jamón",
+           "tomate"
+          ],
+          "sub": "no"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Lleva pan, tomate y jamón.",
+           "Primero, corta el pan.",
+           "Después, echa tomate.",
+           "Por último, echa jamón."
+          ],
+          "titulo": "Cómo se hace",
+          "clase": "receta",
+          "tipo": "sino",
+          "fuente": 1,
+          "frase": "Se corta el pan.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "3c3fd2a57a6c6410"
+  ],
+  "svgSolucion": [
+   "87be2cb398c3c952"
+  ]
+ },
+ "2.º textos de la vida diaria: variado en MAYÚSCULAS": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": null,
+        "caso": "mayus",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "LEE EL TEXTO Y CONTESTA.\nRODEA LA RESPUESTA CORRECTA.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "ESTOY EN LA TIENDA.",
+           "HAY FRUTA EN LA MESA.",
+           "VEN A CASA POR LA TARDE.",
+           "MAMÁ"
+          ],
+          "titulo": "NOTA",
+          "clase": "nota",
+          "tipo": "sino",
+          "fuente": 3,
+          "frase": "LA ABUELA ESCRIBE LA NOTA.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "ESTOY EN LA TIENDA.",
+           "HAY FRUTA EN LA MESA.",
+           "VEN A CASA POR LA TARDE.",
+           "MAMÁ"
+          ],
+          "titulo": "NOTA",
+          "clase": "nota",
+          "tipo": "elegir",
+          "fuente": 0,
+          "pregunta": "¿DÓNDE ESTÁ MAMÁ?",
+          "opciones": [
+           "EN EL COLEGIO",
+           "EN EL CINE",
+           "EN LA TIENDA"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "ESTOY EN LA TIENDA.",
+           "HAY FRUTA EN LA MESA.",
+           "VEN A CASA POR LA TARDE.",
+           "MAMÁ"
+          ],
+          "titulo": "NOTA",
+          "clase": "nota",
+          "tipo": "sino",
+          "fuente": 1,
+          "frase": "HAY FRUTA EN LA MESA.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "ESTOY EN LA TIENDA.",
+           "HAY FRUTA EN LA MESA.",
+           "VEN A CASA POR LA TARDE.",
+           "MAMÁ"
+          ],
+          "titulo": "NOTA",
+          "clase": "nota",
+          "tipo": "elegir",
+          "fuente": 2,
+          "pregunta": "¿CUÁNDO HAY QUE IR?",
+          "opciones": [
+           "POR LA TARDE",
+           "POR LA MAÑANA",
+           "POR LA NOCHE"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "85c6eeefc6ed10e9"
+  ],
+  "svgSolucion": [
+   "805f4ab0200d34c8"
+  ]
+ },
+ "2.º ordena la historia: 4 o 5 frases (por defecto) y 5 frases": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena la historia",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.ordena",
+       "tipoVersion": 2,
+       "params": {
+        "tema": null,
+        "frases": "45",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Lee las frases.\nEscribe 1, 2, 3… para ponerlas en orden.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frases": [
+           "El niño come el pan.",
+           "La madre pone queso.",
+           "La madre coge el pan.",
+           "La madre corta el pan."
+          ],
+          "tema": "receta",
+          "id": 14
+         },
+         "solucion": {
+          "huecos": [
+           4,
+           3,
+           1,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frases": [
+           "Sale un pájaro.",
+           "El pájaro hace un nido.",
+           "El huevo se rompe.",
+           "El pájaro pone un huevo.",
+           "El pájaro vuela."
+          ],
+          "tema": "cuento",
+          "id": 57
+         },
+         "solucion": {
+          "huecos": [
+           4,
+           1,
+           3,
+           2,
+           5
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "lectura.ordena",
+       "tipoVersion": 2,
+       "params": {
+        "tema": null,
+        "frases": 5,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Lee las frases.\nEscribe 1, 2, 3… para ponerlas en orden.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "frases": [
+           "La madre rompe el huevo.",
+           "La madre coge un huevo.",
+           "El niño come el huevo.",
+           "La madre fríe el huevo.",
+           "La madre pone el huevo en el plato."
+          ],
+          "tema": "receta",
+          "id": 51
+         },
+         "solucion": {
+          "huecos": [
+           2,
+           1,
+           5,
+           3,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "frases": [
+           "Sale un pájaro.",
+           "El huevo se rompe.",
+           "El pájaro hace un nido.",
+           "El pájaro pone un huevo.",
+           "El pájaro vuela."
+          ],
+          "tema": "cuento",
+          "id": 57
+         },
+         "solucion": {
+          "huecos": [
+           4,
+           3,
+           1,
+           2,
+           5
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "be4d15d583225d39"
+  ],
+  "svgSolucion": [
+   "1d37c25e519493e1"
+  ]
+ },
+ "2.º lectura rápida: un texto con el recuento de palabras": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lectura rápida",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.fluidez",
+       "tipoVersion": 2,
+       "params": {
+        "contenido": "texto",
+        "tipo": null,
+        "largo": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee en voz alta durante un minuto.\nEscribe el número del final de la línea donde llegas.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "items": [
+           "El niño tiene un gato negro. El",
+           "niño lleva una gorra morada. Por la",
+           "noche, el gato salta en el campo.",
+           "El niño lee. El gato come carne.",
+           "El gato está contento. El hermano juega",
+           "en el patio. El niño lleva el",
+           "abrigo porque hace frío. El hermano lleva",
+           "un pantalón amarillo. El hermano tiene un",
+           "muñeco gris."
+          ],
+          "contenido": "texto",
+          "total": 58,
+          "cuentas": [
+           7,
+           14,
+           21,
+           28,
+           35,
+           42,
+           49,
+           56,
+           58
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           58
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e1a5dc3d877b8b97"
+  ],
+  "svgSolucion": [
+   "3e7ee5076038b4f7"
+  ]
+ },
+ "2.º lee y colorea: órdenes de posición": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lee y colorea",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.instrucciones",
+       "tipoVersion": 3,
+       "params": {
+        "ordenes": "posicion",
+        "colores": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Lee la orden y colorea la figura.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "Colorea de amarillo lo que está encima del triángulo.",
+          "ordenes": [
+           {
+            "color": "amarillo",
+            "ref": "t",
+            "rel": "encima"
+           }
+          ],
+          "figuras": [
+           {
+            "forma": "s",
+            "tam": "g"
+           },
+           {
+            "forma": "q",
+            "tam": "g"
+           },
+           {
+            "forma": "t",
+            "tam": "g"
+           },
+           {
+            "forma": "c",
+            "tam": "g"
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "colorea": [
+           0
+          ],
+          "colores": [
+           "amarillo"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "Colorea de azul lo que está encima de la estrella.",
+          "ordenes": [
+           {
+            "color": "azul",
+            "ref": "s",
+            "rel": "encima"
+           }
+          ],
+          "figuras": [
+           {
+            "forma": "t",
+            "tam": "g"
+           },
+           {
+            "forma": "q",
+            "tam": "g"
+           },
+           {
+            "forma": "c",
+            "tam": "g"
+           },
+           {
+            "forma": "s",
+            "tam": "g"
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "colorea": [
+           1
+          ],
+          "colores": [
+           "azul"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "Colorea de azul lo que está encima del círculo.",
+          "ordenes": [
+           {
+            "color": "azul",
+            "ref": "c",
+            "rel": "encima"
+           }
+          ],
+          "figuras": [
+           {
+            "forma": "s",
+            "tam": "g"
+           },
+           {
+            "forma": "q",
+            "tam": "g"
+           },
+           {
+            "forma": "c",
+            "tam": "g"
+           },
+           {
+            "forma": "t",
+            "tam": "g"
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "colorea": [
+           0
+          ],
+          "colores": [
+           "azul"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "Colorea de amarillo lo que está encima de la estrella.",
+          "ordenes": [
+           {
+            "color": "amarillo",
+            "ref": "s",
+            "rel": "encima"
+           }
+          ],
+          "figuras": [
+           {
+            "forma": "c",
+            "tam": "g"
+           },
+           {
+            "forma": "q",
+            "tam": "g"
+           },
+           {
+            "forma": "s",
+            "tam": "g"
+           },
+           {
+            "forma": "t",
+            "tam": "g"
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "colorea": [
+           0
+          ],
+          "colores": [
+           "amarillo"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": "Colorea de amarillo lo que está encima del círculo.",
+          "ordenes": [
+           {
+            "color": "amarillo",
+            "ref": "c",
+            "rel": "encima"
+           }
+          ],
+          "figuras": [
+           {
+            "forma": "q",
+            "tam": "g"
+           },
+           {
+            "forma": "t",
+            "tam": "g"
+           },
+           {
+            "forma": "s",
+            "tam": "g"
+           },
+           {
+            "forma": "c",
+            "tam": "g"
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "colorea": [
+           1
+          ],
+          "colores": [
+           "amarillo"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": "Colorea de rojo lo que está debajo del cuadrado.",
+          "ordenes": [
+           {
+            "color": "rojo",
+            "ref": "q",
+            "rel": "debajo"
+           }
+          ],
+          "figuras": [
+           {
+            "forma": "s",
+            "tam": "g"
+           },
+           {
+            "forma": "q",
+            "tam": "g"
+           },
+           {
+            "forma": "t",
+            "tam": "g"
+           },
+           {
+            "forma": "c",
+            "tam": "g"
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "colorea": [
+           3
+          ],
+          "colores": [
+           "rojo"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1945e929e5d5369a"
+  ],
+  "svgSolucion": [
+   "3b213d049ad5f5cc"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

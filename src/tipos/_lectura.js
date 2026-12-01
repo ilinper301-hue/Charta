@@ -81,6 +81,16 @@ export const VERBO_LUGAR = {
 /** Verbos de las personas con lugar («El niño corre en el parque»). */
 const VERBOS_LUGAR_PERSONA = "juega corre salta camina".split(" ");
 export const VERBOS_PERSONA = "canta baila lee dibuja pinta salta corre escribe camina".split(" ");
+/** 2.º · causas para «¿Por qué…?»: lo que hace el personaje (`pre` = «se», `v`, `resto`) y la razón. Cada razón solo vale para su acción (el texto la dice; las otras dos opciones, no). */
+export const CAUSAS = [
+  { pre: "", v: "abre", resto: "el paraguas", razon: "llueve" },
+  { pre: "", v: "lleva", resto: "el abrigo", razon: "hace frío" },
+  { pre: "se", v: "acuesta", resto: "", razon: "tiene sueño" },
+  { pre: "", v: "enciende", resto: "la luz", razon: "es de noche" },
+  { pre: "se", v: "pone", resto: "el bañador", razon: "va a la playa" },
+  { pre: "se", v: "pone", resto: "el gorro", razon: "hace sol" },
+];
+const fraseCausa = (c) => [c.pre, c.v, c.resto].filter(Boolean).join(" ");
 
 // Cada constructor da { t: tokens (minúscula; «tarde,» lleva la coma pegada), idx: posición de cada hueco posible }.
 const CONSTRUCTORES = {
@@ -92,13 +102,33 @@ const CONSTRUCTORES = {
   },
   estado: (v) => ({ t: [def(v.suj), v.suj, "está", adj(v.estado, v.suj)], idx: { estado: 3 } }),
   accion: (v) => ({ t: [def(v.suj), v.suj, v.verbo], idx: { verbo: 2 } }),
+  causa: (v) => ({ t: [def(v.suj), v.suj, ...v.frase.split(" "), "porque", ...v.razon.split(" ")], idx: {} }),   // 2.º: «El niño abre el paraguas porque llueve.»
 };
 /** Huecos preguntables de cada tipo de frase. */
-const HUECOS = { poseer: ["item", "color"], comida: ["comida"], lugar: ["lugar", "verbo"], estado: ["estado"], accion: ["verbo"] };
+const HUECOS = { poseer: ["item", "color"], comida: ["comida"], lugar: ["lugar", "verbo"], estado: ["estado"], accion: ["verbo"], causa: [] };   // la causa solo se pregunta con «¿Por qué…?» (deducir)
 
 export const textoDe = (tokens) => cap(tokens.join(" ")) + ".";
 /** Palabras de una frase en tokens (sin las comas pegadas). */
 export const palabrasToken = (tokens) => tokens.join(" ").replace(/,/g, "").split(" ");
+
+/**
+ * 2.º, niveles 4 y 5: a las seis frases del nivel 3 se suman las de un segundo personaje (lugar distinto; en el nivel 5, también su ropa y un juguete) y una causa
+ * («El niño abre el paraguas porque llueve.»). Nivel 4 = 8 frases; nivel 5 = 10.
+ */
+function masHechos(azar, nivel, { persona, verbo, lugar, hechos, ropa, fv, lugaresDe, verbosOk }) {
+  const persona2 = azar.elegir(fv(PERSONAJES).filter((x) => x !== persona));
+  const verbo2 = azar.elegir(verbosOk(VERBOS_LUGAR_PERSONA).filter((x) => x !== verbo)), lugar2 = azar.elegir(lugaresDe(verbo2).filter((l) => l !== lugar));
+  const out = [{ kind: "lugar", vals: { suj: persona2, verbo: verbo2, lugar: lugar2 } }];   // sin momento: con dos, las preguntas «¿Cuándo…?» se quedarían sin opciones que no salgan
+  const c = azar.elegir(CAUSAS.filter((x) => permitida(fraseCausa(x) + " " + x.razon)));
+  out.push({ kind: "causa", vals: { suj: persona, frase: fraseCausa(c), razon: c.razon, causa: c } });
+  if (nivel >= 5) {
+    const prenda1 = hechos[1].vals.item, usados = new Set(hechos.filter((h) => h.vals.color).map((h) => h.vals.color));
+    const colores = (n) => { const l = fv(COLORES).filter((x) => !usados.has(x)); return azar.elegir(l.length ? l : fv(COLORES)); };
+    const ropa2 = { kind: "poseer", vals: { suj: persona2, verbo: "lleva", item: azar.elegir(fv(PRENDAS).filter((x) => x !== prenda1)), color: colores(), tipo: "ropa" } };
+    out.push(ropa2, { kind: "poseer", vals: { suj: persona2, verbo: "tiene", item: azar.elegir(fv(JUGUETES)), color: colores(), tipo: "juguete" } });
+  }
+  return out;
+}
 
 /**
  * Texto de nivel 1 (2 frases), 2 (4 frases) o 3 (cuento corto, 6 frases).
@@ -132,6 +162,7 @@ export function crearTexto(azar, nivel) {
     const otros = fv(COLORES).filter((c) => c !== color);
     const verboP = azar.elegir(fv(VERBOS_PERSONA).filter((x) => x !== verbo));
     hechos = [tieneMascota, ropa(azar.elegir(otros)), lugarMascota(azar.elegir(fv(MOMENTOS))), { kind: "accion", vals: { suj: persona, verbo: verboP } }, comida, estado];
+    if (nivel >= 4) hechos.push(...masHechos(azar, nivel, { persona, verbo, lugar, hechos, ropa, fv, lugaresDe, verbosOk }));
   }
   return { hechos: hechos.map((h) => ({ ...h, ...CONSTRUCTORES[h.kind](h.vals) })) };
 }
@@ -186,7 +217,9 @@ export function elegirHuecos(azar, hechos, n) {
   const porFrase = azar.barajar(hechos.map((_, i) => i));
   for (const i of porFrase) {
     if (out.length >= n) break;
-    const c = azar.elegir(todos.filter((x) => x.i === i)); out.push(c); usado.add(c);
+    const delaFrase = todos.filter((x) => x.i === i);
+    if (!delaFrase.length) continue;   // la causa no se pregunta aquí
+    const c = azar.elegir(delaFrase); out.push(c); usado.add(c);
   }
   for (const c of azar.barajar(todos)) { if (out.length >= n) break; if (!usado.has(c)) { out.push(c); usado.add(c); } }
   return out.sort((a, b) => a.i - b.i || todos.indexOf(a) - todos.indexOf(b));
@@ -224,6 +257,32 @@ export function pregunta(azar, tipo, c, hechos, textoPal, verdad = true) {
   let despues = t.slice(i + 1).join(" ");
   despues = (coma ? "," + (despues ? " " + despues : "") : despues) + ".";
   return { datos: { tipo, fuente: c.i, antes: i === 0 ? "" : antes, despues }, solucion: { huecos: [resp] } };
+}
+
+/**
+ * 2.º · «¿Por qué…?»: la razón está en la frase del texto (la causa); las otras dos opciones son razones de otras acciones que el texto no dice.
+ * → { datos: { tipo: "elegir", sub: "deducir", fuente, pregunta, opciones }, solucion: { huecos: [], rodea } } (sin el caso aplicado).
+ */
+export function preguntaDeducir(azar, hechos, textoPal) {
+  const i = hechos.findIndex((h) => h.kind === "causa");
+  if (i < 0) throw new Error("«lectura.texto» necesita el nivel 4 o 5 para las preguntas «¿Por qué…?».");
+  const { suj, razon, causa } = hechos[i].vals;
+  // la palabra que distingue cada razón («llueve», «frío», «sueño», «noche», «playa», «sol») no puede salir en el texto
+  const malas = azar.muestra(CAUSAS.filter((c) => c.razon !== razon && permitida("porque " + c.razon) && !textoPal.has(c.razon.split(" ").pop())).map((c) => c.razon), 2);
+  if (malas.length < 2) throw new Error("«lectura.texto» necesita más opciones para las preguntas «¿Por qué…?»." + avisoVistas());
+  const ops = azar.barajar([razon, ...malas].map((r) => "porque " + r));
+  const q = `¿Por qué ${[causa.pre, causa.v].filter(Boolean).join(" ")} ${def(suj)} ${suj}${causa.resto ? " " + causa.resto : ""}?`;
+  return { datos: { tipo: "elegir", sub: "deducir", fuente: i, pregunta: q, opciones: ops }, solucion: { huecos: [], rodea: ops.indexOf("porque " + razon) } };
+}
+
+/** El título del texto de 2.º: «El gato negro» (la mascota y su color, que el texto nombra); las otras dos son otros animales que no salen. */
+export function preguntaTitulo(azar, hechos, textoPal) {
+  const h = hechos[0], { item, color } = h.vals, de = (m, c) => `${cap(def(m))} ${m} ${adj(c, m)}`;
+  const otros = Object.keys(MASCOTAS).filter((m) => m !== item && !textoPal.has(m) && permitida(m));
+  if (otros.length < 2) throw new Error("«lectura.texto» necesita más animales para el título." + avisoVistas());
+  const [a, b] = azar.muestra(otros, 2), col = (m, mismo) => (mismo && MASCOTAS[m].colores.includes(color) ? color : azar.elegir(fv(MASCOTAS[m].colores).filter((c) => c !== color)));
+  const ops = azar.barajar([de(item, color), de(a, col(a, true)), de(b, col(b, false))]);
+  return { datos: { tipo: "elegir", sub: "titulo", fuente: 0, pregunta: "¿Qué título le va mejor al texto?", opciones: ops }, solucion: { huecos: [], rodea: ops.indexOf(de(item, color)) } };
 }
 
 // ================================================================ ORDENA: secuencias (📚)
@@ -276,14 +335,36 @@ const SEC = [
   ["cuento", "El mono pide un plátano.|Mamá da un plátano al mono.|El mono pela el plátano.|El mono se toma el plátano."],
   ["cuento", "Papá infla la pelota.|Papá suelta la pelota.|La pelota salta."],
 ];
-export const SECUENCIAS = SEC.map(([tema, f], i) => ({ id: i + 1, tema, frases: f.split("|") }));
+// 2.º (LENGUA_2.md, lote 6): historias de 5 frases (12) y 4 más; mismas reglas (un solo orden posible, palabras del léxico). Solo desde 2.º; ids detrás de los de 1.º.
+const SEC_2 = [
+  ["rutina", "Suena el reloj.|El niño se levanta.|El niño se lava los dientes.|El niño desayuna.|El niño va al colegio."],
+  ["rutina", "La niña llega al colegio.|La niña entra en clase.|La niña saca el cuaderno.|La niña escribe una frase.|La niña guarda el cuaderno."],
+  ["rutina", "El niño llega a casa.|El niño se lava las manos.|El niño se sienta a la mesa.|El niño cena.|El niño se acuesta."],
+  ["rutina", "La niña abre la mochila.|La niña saca el estuche.|La niña coge el lápiz.|La niña dibuja una casa.|La niña guarda el lápiz."],
+  ["rutina", "Es de noche.|La niña se baña.|La niña se lava los dientes.|La niña se acuesta.|La niña duerme."],
+  ["receta", "La madre coge un huevo.|La madre rompe el huevo.|La madre fríe el huevo.|La madre pone el huevo en el plato.|El niño come el huevo."],
+  ["receta", "El padre lava el tomate.|El padre corta el tomate.|El padre echa el tomate en el plato.|El padre echa sal.|El niño come la ensalada."],
+  ["receta", "La niña coge el pan.|La niña corta el pan.|La niña pone queso en el pan.|La niña cierra el pan.|La niña come el bocadillo."],
+  ["receta", "El niño abre la caja.|El niño saca una galleta.|El niño moja la galleta en la leche.|El niño se come la galleta.|El niño se limpia la boca."],
+  ["receta", "La abuela pela las patatas.|La abuela corta las patatas.|La abuela fríe las patatas.|La abuela pone las patatas en el plato.|La niña come las patatas."],
+  ["cuento", "El niño planta una semilla.|El niño riega la semilla.|Sale una flor pequeña.|La flor crece.|La flor es grande."],
+  ["cuento", "El pájaro hace un nido.|El pájaro pone un huevo.|El huevo se rompe.|Sale un pájaro.|El pájaro vuela."],
+  ["cuento", "El cielo se pone gris.|Llueve.|El niño abre el paraguas.|Sale el sol.|Sale el arcoíris."],
+  ["cuento", "El mono ve un plátano.|El mono trepa al árbol.|El mono coge el plátano.|El mono pela el plátano.|El mono se come el plátano."],
+  ["rutina", "La niña llega al parque.|La niña juega en el tobogán.|La niña está cansada.|La niña vuelve a casa."],
+  ["rutina", "El niño abre el grifo.|El niño se lava las manos.|El niño cierra el grifo.|El niño se seca las manos."],
+  ["receta", "La madre lava la fruta.|La madre corta la fruta.|La madre pone la fruta en un plato.|El niño come la fruta."],
+  ["cuento", "El pato ve el río.|El pato nada en el río.|El pato sale del río.|El pato se seca."],
+];
+export const SECUENCIAS = [...SEC.map(([tema, f], i) => ({ id: i + 1, tema, frases: f.split("|") })), ...SEC_2.map(([tema, f], i) => ({ id: SEC.length + i + 1, tema, frases: f.split("|"), desde: 2 }))];
 export const TEMAS_SEC = ["rutina", "receta", "cuento"];
 
 /**
- * n secuencias distintas (de `tema` o de todos los temas, de `frases` frases o de 3 y 4). Con todos los temas se reparten por turnos. Error con «necesita» si no hay bastantes.
+ * n secuencias distintas (de `tema` o de todos los temas, de `frases` frases (3, 4 o 5; «45» = 4 o 5) o de 3 y 4). Con todos los temas se reparten por turnos. Error con «necesita» si no hay bastantes.
  */
 export function elegirSecuencias(azar, n, { tema = null, frases = null } = {}) {
-  const ok = filtrarVistas(SECUENCIAS, (s) => s.frases.join(" ")).filter((s) => (!tema || s.tema === tema) && (!frases || s.frases.length === frases));
+  const cuantas = frases === "45" ? [4, 5] : frases ? [frases] : [3, 4];   // 2.º: «4 o 5» frases
+  const ok = filtrarVistas(SECUENCIAS, (s) => s.frases.join(" ")).filter((s) => (!tema || s.tema === tema) && cuantas.includes(s.frases.length) && (!s.desde || nivelActivo() >= s.desde));
   const temas = tema ? [tema] : azar.barajar(TEMAS_SEC), out = [], usadas = new Set();
   for (let k = 0; out.length < n; k++) {
     const t = temas[k % temas.length], libres = ok.filter((s) => s.tema === t && !usadas.has(s.id));

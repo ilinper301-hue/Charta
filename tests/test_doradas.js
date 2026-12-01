@@ -222,6 +222,14 @@ const CASOS = [
   { nombre: "2.º alarga la frase: ¿cuándo? y mezcla de dos pistas (pauta de 5 mm)", semilla: 8, opciones: { actividades: [{ tipo: "frase.amplia", curso: 2, params: { pistas: "cuando" } }, { tipo: "frase.amplia", curso: 2, params: { pistas: "mezcla", pauta: null } }] } },
   { nombre: "2.º escribe la pregunta: con la palabra para empezar y sin ayuda", semilla: 8, opciones: { actividades: [{ tipo: "frase.pregunta", curso: 2 }, { tipo: "frase.pregunta", curso: 2, params: { ayuda: "sin" } }] } },
   { nombre: "2.º escribe la pregunta: pauta de 3,5 mm", semilla: 4, opciones: { actividades: [{ tipo: "frase.pregunta", curso: 2, params: { pauta: 3.5 } }] } },
+  // Lengua 2.º · lote 6: comprensión lectora (niveles 4 y 5 con «¿Por qué…?» y título, Verdadero/Falso, textos de la vida diaria, historias de 5 frases, texto de lectura rápida, órdenes de posición)
+  { nombre: "2.º lee y responde: nivel 4 (variadas, con «¿Por qué…?») y nivel 5 con título", semilla: 8, opciones: { actividades: [{ tipo: "lectura.texto", curso: 2, params: { nivel: 4 } }] } },
+  { nombre: "2.º lee y responde: nivel 5 con «Elige el título» y verdadero o falso", semilla: 8, opciones: { actividades: [{ tipo: "lectura.texto", curso: 2, params: { nivel: 5, titulo: "elige", preguntas: "vf" } }] } },
+  ...["nota", "invitacion", "cartel", "menu", "receta"].map((t) => ({ nombre: "2.º textos de la vida diaria: " + t, semilla: 8, opciones: { actividades: [{ tipo: "lectura.textos", curso: 2, params: { texto: t } }] } })),
+  { nombre: "2.º textos de la vida diaria: variado en MAYÚSCULAS", semilla: 8, opciones: { actividades: [{ tipo: "lectura.textos", curso: 2, params: { caso: "mayus" } }] } },
+  { nombre: "2.º ordena la historia: 4 o 5 frases (por defecto) y 5 frases", semilla: 8, opciones: { actividades: [{ tipo: "lectura.ordena", curso: 2 }, { tipo: "lectura.ordena", curso: 2, params: { frases: 5 } }] } },
+  { nombre: "2.º lectura rápida: un texto con el recuento de palabras", semilla: 8, opciones: { actividades: [{ tipo: "lectura.fluidez", curso: 2, params: { contenido: "texto" } }] } },
+  { nombre: "2.º lee y colorea: órdenes de posición", semilla: 8, opciones: { actividades: [{ tipo: "lectura.instrucciones", curso: 2, params: { ordenes: "posicion" } }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

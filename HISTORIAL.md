@@ -356,3 +356,12 @@ Reutilizados con opciones `curso: 2` (`OPCIONES_L2` en `motor/modelos_lengua_2.p
 - 221 modelos, 493 doradas (las 487 de antes no cambian). Los signos ¿? ¡! ya estaban en el lote 2 (`orto.signos`).
 - Límites: con ¿Qué? en «Mezcla» solo salen frases con verbo transitivo; en la pregunta puede haber otras formulaciones válidas (se corrige con el ejemplo).
 
+## Lengua 2.º · Lote 6: comprensión lectora (1-12-2026)
+- `_lectura.js`: hueco y constructor `causa` + banco `CAUSAS` (6); `masHechos()` (nivel ≥ 4: persona con lugar, causa; nivel 5: ropa y juguete); `preguntaDeducir` y `preguntaTitulo`; `SEC_2` (18 secuencias de 4–5 frases, `desde: 2`); `elegirSecuencias` admite `frases: "45"`.
+- `lectura.texto` v3: `CUANTAS {1:3,2:4,3:5,4:6,5:6}`; `titulo: "elige"`; `preguntas: "vf"` (sino con `datos.vf`); dibujo extraído a `dibujarTextoPreguntas` (título opcional y compresión de tarjetas si no cabe).
+- `_textos.js` + `lectura.textos` (v1, solo completa): plantillas nota, invitación, cartel, menú, receta; solo vocabulario reconocido.
+- `lectura.ordena` v2, `lectura.fluidez` v2 (`contenido: "texto"`), `lectura.instrucciones` v3 (`ordenes: "posicion"`).
+- Catálogo: `motor/modelos_lengua_2.py` (`OPCIONES_L2`, `EN_L2["lectura.ordena"]`, modelo `lectura.textos`), `metadatos.py`; 222 modelos.
+- Pruebas: `tests/inv/lectura.js` ampliado (`INV_TEXTOS`), 11 doradas nuevas (505). Letra mínima 9,4 pt.
+- Límites: el léxico no se tocó (los doradas de 2.º no se mueven); en la receta los distractores de «¿Qué se echa…?» pueden aparecer en el texto (exenta en el test); «deducir» solo en variadas con nivel ≥ 4.
+

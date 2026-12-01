@@ -8,8 +8,9 @@ import { enCaso, PALABRAS, sesion } from "./_lengua.js";
 import { analiza as analizaFrase } from "./frase.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
 import { plural, sinTildes, cabeTipo, silabas, tonica } from "../../src/lengua/reglas.js";
-import { SECUENCIAS, ADIVINANZAS, TEMAS_SEC, PINTURAS, FORMAS, COLORES_INSTR, MASCOTAS, PRENDAS, COLORES, LUGARES } from "../../src/tipos/_lectura.js";
-import { PALABRAS_FLUIDEZ, FRASES_FLUIDEZ } from "../../src/tipos/lectura.fluidez.js";
+import { SECUENCIAS, ADIVINANZAS, TEMAS_SEC, PINTURAS, FORMAS, COLORES_INSTR, MASCOTAS, PRENDAS, COLORES, LUGARES, CAUSAS } from "../../src/tipos/_lectura.js";
+import { PLANTILLAS, TIPOS_TEXTO } from "../../src/tipos/_textos.js";
+import { PALABRAS_FLUIDEZ, FRASES_FLUIDEZ, PALABRAS_LINEA } from "../../src/tipos/lectura.fluidez.js";
 
 const N = (tam, c) => (tam === "media" ? c / 2 : c);
 const unidades = (m) => m.match(/ch|ll|rr|qu|gu(?=[eéií])|./g);
@@ -95,7 +96,7 @@ function comprobarBancos() {
   const porClase = {};
   for (const s of SECUENCIAS) {
     assert.ok(TEMAS_SEC.includes(s.tema), `tema ${s.tema}`);
-    assert.ok(s.frases.length === 3 || s.frases.length === 4, `#${s.id}: ${s.frases.length} frases`);
+    assert.ok(s.frases.length === 3 || s.frases.length === 4 || (s.desde === 2 && s.frases.length === 5), `#${s.id}: ${s.frases.length} frases`);
     unicos(s.frases, (f) => f, `#${s.id}: frases repetidas`);
     porClase[s.tema + s.frases.length] = (porClase[s.tema + s.frases.length] || 0) + 1;
     for (const f of s.frases) {
@@ -103,7 +104,7 @@ function comprobarBancos() {
       analizaTexto(f, `secuencia #${s.id}: ${f}`);
     }
   }
-  for (const t of TEMAS_SEC) for (const l of [3, 4]) assert.ok((porClase[t + l] || 0) >= 4, `faltan secuencias de ${t} con ${l} frases (${porClase[t + l] || 0}): las opciones «${t}» y «${l} frases» no darían para una ficha`);
+  for (const t of TEMAS_SEC) for (const l of [3, 4, 5]) assert.ok((porClase[t + l] || 0) >= 4, `faltan secuencias de ${t} con ${l} frases (${porClase[t + l] || 0}): las opciones «${t}» y «${l} frases» no darían para una ficha`);
   // adivinanzas
   assert.ok(ADIVINANZAS.length >= 30, "menos de 30 adivinanzas");
   assert.equal(ADIVINANZAS.filter((a) => !a.desde).length, 53, "47 + 6 de primeras letras de 1.º"); assert.equal(ADIVINANZAS.filter((a) => a.desde === 2).length, 24, "24 nuevas de 2.º");
@@ -127,12 +128,13 @@ function comprobarBancos() {
 export default {
   "lectura.texto"(act, tam) {
     comprobarBancos();
-    const es = act.ejercicios, p = act.params, nivel = p.nivel ?? 1, mayus = p.caso === "mayus";
+    const es = act.ejercicios, p = act.params, nivel = p.nivel ?? 1, mayus = p.caso === "mayus", dos = sesion.curso >= 2;
     if (tam === "media") assert.equal(nivel, 1, "media página solo con el nivel 1");
-    cuantos(es, tam === "media" ? 2 : { 1: 3, 2: 4, 3: 5 }[nivel]);
+    if (nivel > 3) assert.ok(dos, "niveles 4 y 5 solo desde 2.º");
+    cuantos(es, tam === "media" ? 2 : { 1: 3, 2: 4, 3: 5, 4: 6, 5: 6 }[nivel]);
     const texto = es[0].datos.texto;
     es.forEach((e) => assert.deepEqual(e.datos.texto, texto, "el texto cambia entre ejercicios"));
-    assert.equal(texto.length, { 1: 2, 2: 4, 3: 6 }[nivel], "nº de frases del texto");
+    assert.equal(texto.length, { 1: 2, 2: 4, 3: 6, 4: 8, 5: 10 }[nivel], "nº de frases del texto");
     texto.forEach((f) => ck(f, mayus, "frase"));
     const bajo = texto.map((f) => f.toLowerCase());
     const normal = bajo.map((f) => f[0].toUpperCase() + f.slice(1));
@@ -143,21 +145,32 @@ export default {
     assert.ok(Object.keys(MASCOTAS).filter((m) => new RegExp(`\\b${m}\\b`).test(todo)).length <= 1, "animales distintos en el texto");
     assert.ok(COLORES.every((c) => bajo.every((f) => (f.match(new RegExp(`\\b(${variantes(c).join("|")})\\b`, "g")) || []).length <= 1)), "un color dicho dos veces en la misma frase");
     // preguntas
-    const tipos = es.map((e) => e.datos.tipo);
+    const tipos = es.filter((e) => !e.datos.sub).map((e) => e.datos.tipo);   // las de «¿Por qué…?» y título (sub) son de elegir
     tipos.forEach((t) => assert.ok(["elegir", "sino", "completar"].includes(t)));
     if (["elegir", "sino", "completar"].includes(p.preguntas)) tipos.forEach((t) => assert.equal(t, p.preguntas));
-    else if (es.length >= 3) assert.ok(new Set(tipos).size >= 2, "variadas: todas del mismo tipo");
+    else if (p.preguntas === "vf") tipos.forEach((t) => assert.equal(t, "sino"));
+    else if (tipos.length >= 3) assert.ok(new Set(tipos).size >= 2, "variadas: todas del mismo tipo");
+    es.filter((e) => e.datos.tipo === "sino").forEach((e) => assert.equal(!!e.datos.vf, dos && p.preguntas !== "sino", "Verdadero/Falso solo en 2.º (con «sí o no», Sí/No)"));
+    assert.equal(es.filter((e) => e.datos.sub === "deducir").length, dos && nivel >= 4 && p.preguntas == null ? 1 : 0, "pregunta «¿Por qué…?»");
+    assert.equal(es.filter((e) => e.datos.sub === "titulo").length, dos && p.titulo === "elige" ? 1 : 0, "pregunta del título");
+    if (!dos) es.forEach((e) => assert.ok(!e.datos.sub && !e.datos.vf, "preguntas de 2.º en 1.º"));
     const claves = new Set();
     es.forEach((e, i) => {
       const { tipo, fuente } = e.datos, s = e.solucion;
       assert.ok(Number.isInteger(fuente) && fuente >= 0 && fuente < texto.length);
       if (tipo === "elegir") {
         const { pregunta, opciones } = e.datos; assert.deepEqual(s.huecos, []);
-        assert.match(pregunta, mayus ? /^¿[A-ZÁÉÍÓÚÑ ]+\?$/ : /^¿[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\?$/, "la pregunta no es «¿…?»"); analizaTexto(pregunta, pregunta);
+        assert.match(pregunta, mayus ? /^¿[A-ZÁÉÍÓÚÑ ]+\?$/ : /^¿[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\?$/, "la pregunta no es «¿…?»"); if (e.datos.sub !== "titulo") analizaTexto(pregunta, pregunta);
         ck(pregunta.replace(/^¿/, "").replace(/\?$/, ""), mayus, "pregunta");
         assert.equal(opciones.length, 3); assert.equal(new Set(opciones.map((o) => o.toLowerCase())).size, 3, "opciones repetidas");
         assert.ok(Number.isInteger(s.rodea) && s.rodea >= 0 && s.rodea < 3);
         opciones.forEach((o) => { ck(o, mayus, "opción", { inicial: false }); analizaTexto(o.toLowerCase(), o); });
+        if (e.datos.sub === "titulo") {   // el título: el animal del texto y su color; los otros dos, otros animales que no salen
+          assert.equal(fuente, 0);
+          const ws = palabrasDe(opciones[s.rodea]), m = ws[1], c = ws[2], ps = palabrasDe(bajo[0]);
+          assert.ok(MASCOTAS[m], `título: «${m}» no es una mascota`); assert.ok(ps.includes(m) && variantes(c).some((v) => ps.includes(v)), "el título no dice el animal y el color del texto");
+          opciones.forEach((o, k) => { analizaTexto(o.toLowerCase(), o); if (k !== s.rodea) assert.ok(!variantes(palabrasDe(o)[1]).some((v) => palabrasTexto.has(v)), `título «${o}»: ese animal sale en el texto`); });
+        } else {
         // la correcta sale en la frase de la que sale la respuesta; las otras no están en ningún sitio del texto (ni en masculino ni en femenino)
         assert.ok(enTextoComo([bajo[fuente]], opciones[s.rodea].toLowerCase()), `«${pregunta}»: la respuesta «${opciones[s.rodea]}» no está en la frase ${fuente}`);
         opciones.forEach((o, k) => {
@@ -166,6 +179,8 @@ export default {
           assert.ok(!variantes(ult).some((v) => palabrasTexto.has(v)), `«${pregunta}»: la opción «${o}» también sale en el texto`);
           assert.ok(!enTextoComo(bajo, o.toLowerCase()), `«${pregunta}»: la opción «${o}» sale en el texto`);
         });
+        if (e.datos.sub === "deducir") assert.ok(CAUSAS.some((c) => opciones[s.rodea].toLowerCase() === "porque " + c.razon && bajo[fuente].includes(`${c.v}${c.resto ? " " + c.resto : ""} porque ${c.razon}`)), "«¿Por qué…?»: la razón no es la de la frase");
+        }
         claves.add(pregunta.toLowerCase());
       } else if (tipo === "sino") {
         const { frase } = e.datos; assert.deepEqual(s.huecos, []); assert.ok(s.rodea === 0 || s.rodea === 1);
@@ -193,7 +208,8 @@ export default {
     });
     assert.equal(claves.size, es.length, "preguntas repetidas");
     // solo «sí o no»: mitad Sí y mitad No
-    if (p.preguntas === "sino" && es.length >= 2) assert.ok(Math.abs(es.filter((e) => e.solucion.rodea === 0).length - es.length / 2) <= 0.5, "no hay mitad Sí y mitad No");
+    const sinos = es.filter((e) => e.datos.tipo === "sino");   // (las de «¿Por qué…?» y título son de elegir)
+    if ((p.preguntas === "sino" || p.preguntas === "vf") && sinos.length >= 2) assert.ok(Math.abs(sinos.filter((e) => e.solucion.rodea === 0).length - sinos.length / 2) <= 0.5, "no hay mitad Sí y mitad No");
   },
 
   "lectura.ordena"(act, tam) {
@@ -204,7 +220,8 @@ export default {
     for (const e of es) {
       const { frases, tema, id } = e.datos, orig = SECUENCIAS.find((s) => s.id === id), hs = e.solucion.huecos;
       assert.ok(orig, "secuencia fuera del banco"); assert.equal(tema, orig.tema);
-      if (p.tema) assert.equal(tema, p.tema); if (p.frases) assert.equal(frases.length, p.frases); else assert.ok(frases.length === 3 || frases.length === 4);
+      if (p.tema) assert.equal(tema, p.tema); if (p.frases === "45") assert.ok(frases.length === 4 || frases.length === 5); else if (p.frases) assert.equal(frases.length, p.frases); else assert.ok(frases.length === 3 || frases.length === 4);
+      assert.ok(!orig.desde || sesion.curso >= orig.desde, "secuencia de 2.º en 1.º");
       assert.equal(frases.length, orig.frases.length); assert.equal(hs.length, frases.length);
       frases.forEach((f, j) => { if (mayus) assert.equal(f, f.toUpperCase()); assert.equal(f.toLowerCase(), orig.frases[hs[j] - 1].toLowerCase(), `el número ${hs[j]} no es el de «${f}»`); if (!mayus) assert.equal(f, orig.frases[hs[j] - 1]); });
       assert.deepEqual([...hs].sort(), orig.frases.map((_, i) => i + 1), "los números no son una permutación");
@@ -215,6 +232,7 @@ export default {
 
   "lectura.instrucciones"(act, tam) {
     comprobarBanco_();
+    if (act.params.ordenes === "posicion") return posicion(act, tam);
     const es = act.ejercicios, p = act.params, mayus = p.caso === "mayus", modo = p.ordenes === "figura" ? "figura" : p.ordenes === "dos" ? "dos" : "tamano";
     const filas = modo === "dos" ? 5 : 6, colores = COLORES_INSTR(p.colores === "todos");
     cuantos(es, tam === "media" ? Math.floor(filas / 2) : filas);
@@ -276,9 +294,16 @@ export default {
     const e = act.ejercicios[0], p = act.params, frases = p.contenido === "frases", mayus = p.caso === "mayus";
     cuantos(act.ejercicios, 1);
     const { items, contenido, total } = e.datos;
-    assert.equal(contenido, frases ? "frases" : "palabras"); assert.deepEqual(e.solucion.huecos, [total]);
+    assert.equal(contenido, p.contenido === "texto" ? "texto" : frases ? "frases" : "palabras"); assert.deepEqual(e.solucion.huecos, [total]);
     unicos(items, (x) => x.toLowerCase(), "elementos repetidos");
-    if (frases) {
+    if (p.contenido === "texto") {   // 2.º: texto de 10 frases en líneas de 7 palabras con el recuento acumulado al final de cada línea
+      assert.ok(sesion.curso >= 2, "texto de lectura rápida solo desde 2.º");
+      const { cuentas } = e.datos; assert.equal(cuentas.length, items.length); let n = 0;
+      items.forEach((l, i) => { const k = l.split(" ").length; assert.ok(k === PALABRAS_LINEA || (i === items.length - 1 && k <= PALABRAS_LINEA), `línea ${i + 1}: ${k} palabras`); n += k; assert.equal(cuentas[i], n, `recuento de la línea ${i + 1}`); });
+      assert.equal(n, total);
+      const frasesT = items.join(" ").split(/(?<=\.) /); assert.equal(frasesT.length, 10);
+      frasesT.forEach((f) => { if (mayus) assert.equal(f, f.toUpperCase()); const sc = f[0] + f.slice(1).toLowerCase(); assert.match(sc, /^[A-ZÁÉÍÓÚÑ][^.]*\.$/); analizaTexto(sc, f); });
+    } else if (frases) {
       assert.equal(items.length, FRASES_FLUIDEZ);
       let t = 0; items.forEach((f) => {
         const ws = palabrasDe(f); t += ws.length;
@@ -301,3 +326,66 @@ export default {
 };
 
 function comprobarBanco_() { comprobarBancos(); }
+
+/** 2.º · «Colorea de rojo lo que está encima del cuadrado.»: cuatro figuras en 2 × 2 (arriba-izquierda, arriba-derecha, abajo-izquierda, abajo-derecha); se colorea la que está en la misma columna que la de referencia. */
+function posicion(act, tam) {
+  assert.ok(sesion.curso >= 2, "órdenes de posición solo desde 2.º");
+  const es = act.ejercicios, p = act.params, mayus = p.caso === "mayus", colores = COLORES_INSTR(p.colores === "todos"), vistas = new Set();
+  cuantos(es, tam === "media" ? 3 : 6);
+  for (const e of es) {
+    const { texto, ordenes, figuras } = e.datos, s = e.solucion; assert.deepEqual(s.huecos, []);
+    ck(texto, mayus, "orden"); const t = texto[0] + texto.slice(1).toLowerCase();
+    assert.match(t, /^Colorea de [a-zñó]+ lo que está (encima|debajo) (del|de la) [a-zéíóáú]+\.$/, "la orden no es «Colorea de … lo que está encima del …»");
+    analizaTexto(t, texto);
+    assert.equal(ordenes.length, 1); const [o] = ordenes;
+    assert.ok(colores.includes(o.color) && PINTURAS[o.color]); assert.ok(FORMAS[o.ref]);
+    const g = LEXICO.find((x) => x.p === FORMAS[o.ref].n).g;
+    assert.equal(t.toLowerCase(), `colorea de ${o.color} lo que está ${o.rel} ${g === "f" ? "de la" : "del"} ${FORMAS[o.ref].n}.`, "la orden no dice lo que hay en ordenes");
+    assert.equal(figuras.length, 4); assert.equal(new Set(figuras.map((f) => f.forma)).size, 4, "figuras repetidas"); figuras.forEach((f) => { assert.ok(FORMAS[f.forma]); assert.equal(f.tam, "g"); });
+    const ref = figuras.findIndex((f) => f.forma === o.ref);
+    assert.equal(o.rel, ref < 2 ? "debajo" : "encima", "encima/debajo no corresponde a la casilla de la referencia");
+    assert.deepEqual(s.colorea, [ref < 2 ? ref + 2 : ref - 2], "no se colorea lo que está en la misma columna"); assert.deepEqual(s.colores, [o.color]);
+    const clave = `${o.ref}|${o.rel}|${o.color}`; assert.ok(!vistas.has(clave), "orden repetida en la ficha"); vistas.add(clave);
+  }
+}
+
+// ---------------------------------------------------------------- 2.º · textos de la vida diaria (lote 6)
+const lecturaTextos = (act, tam) => {
+  comprobarBancos();
+  assert.equal(tam, "completa", "los textos de la vida diaria solo en página completa"); assert.ok(sesion.curso >= 2, "textos de la vida diaria solo desde 2.º");
+  const es = act.ejercicios, p = act.params, mayus = p.caso === "mayus";
+  cuantos(es, 4);
+  const { texto, titulo, clase } = es[0].datos;
+  assert.ok(TIPOS_TEXTO.includes(clase)); if (TIPOS_TEXTO.includes(p.texto)) assert.equal(clase, p.texto);
+  es.forEach((e) => { assert.deepEqual(e.datos.texto, texto); assert.equal(e.datos.titulo, titulo); assert.equal(e.datos.clase, clase); });
+  [titulo, ...texto].forEach((l) => { if (mayus) assert.equal(l, l.toUpperCase()); palabrasDe(l).forEach((w) => assert.ok(reconoce(w), `«${l}»: «${w}» no está en el léxico`)); });
+  const bajo = texto.map((l) => l.toLowerCase());
+  bajo.forEach((l) => { const sc = l[0].toUpperCase() + l.slice(1); if (!/^[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+$/.test(sc)) analizaTexto(sc.replace(/ a las \d+/, ""), sc); });   // la firma («Mamá») no es una frase
+  const todo = bajo.join(" "), claves = new Set();
+  assert.equal(es.filter((e) => e.datos.tipo === "elegir").length, 2); assert.equal(es.filter((e) => e.datos.tipo === "sino").length, 2);
+  const vf = es.filter((e) => e.datos.tipo === "sino"); assert.deepEqual(vf.map((e) => e.solucion.rodea).sort(), [0, 1], "una verdadera y una falsa");
+  es.forEach((e) => {
+    const { tipo, fuente } = e.datos, s = e.solucion; assert.ok(Number.isInteger(fuente) && fuente >= 0 && fuente < texto.length); assert.deepEqual(s.huecos, []);
+    if (tipo === "elegir") {
+      const { pregunta, opciones, sub } = e.datos;
+      assert.match(pregunta, mayus ? /^¿[A-ZÁÉÍÓÚÑ ]+\?$/ : /^¿[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\?$/); palabrasDe(pregunta).forEach((w) => assert.ok(reconoce(w), `«${pregunta}»: «${w}»`));
+      assert.equal(opciones.length, 3); assert.equal(new Set(opciones.map((o) => o.toLowerCase())).size, 3, "opciones repetidas"); assert.ok(s.rodea >= 0 && s.rodea < 3);
+      const ok = opciones[s.rodea].toLowerCase(), otras = opciones.filter((_, k) => k !== s.rodea).map((o) => o.toLowerCase());
+      opciones.forEach((o) => { if (mayus) assert.equal(o, o.toUpperCase()); palabrasDe(o).forEach((w) => assert.ok(reconoce(w), `«${o}»: «${w}»`)); });
+      const toks = (t) => t.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [], en = (o, t) => (" " + toks(t).join(" ") + " ").includes(" " + toks(o).join(" ") + " ");   // con las cifras: «a las 5» ≠ «a las 4»
+      if (sub === "titulo") { assert.equal(ok, titulo.toLowerCase()); otras.forEach((o) => assert.notEqual(o, ok)); }
+      else if (sub === "no") { assert.ok(!en(ok, todo), `«${pregunta}»: «${ok}» sí sale en el texto`); otras.forEach((o) => assert.ok(en(o, todo), `«${pregunta}»: «${o}» no sale en el texto`)); }
+      else {
+        assert.ok(en(ok, bajo[fuente]), `«${pregunta}»: «${ok}» no está en la línea ${fuente}`);
+        otras.forEach((o) => { assert.ok(!en(o, bajo[fuente]), `«${pregunta}»: «${o}» sale en la línea de la respuesta`); if (clase !== "receta") assert.ok(!en(o, todo), `«${pregunta}»: «${o}» sale en el texto`); });
+      }
+      claves.add(pregunta.toLowerCase());
+    } else {
+      const { frase } = e.datos; assert.equal(e.datos.vf, true); assert.ok(s.rodea === 0 || s.rodea === 1);
+      assert.match(frase, mayus ? /^[A-ZÁÉÍÓÚÑ0-9 ,.]+$/ : /^[A-ZÁÉÍÓÚÑ][A-Za-záéíóúüñ0-9 ,.]+\.$/); palabrasDe(frase).forEach((w) => assert.ok(reconoce(w), `«${frase}»: «${w}»`));
+      claves.add(frase.toLowerCase());
+    }
+  });
+  assert.equal(claves.size, es.length, "preguntas repetidas");
+};
+export const INV_TEXTOS = { "lectura.textos": lecturaTextos };

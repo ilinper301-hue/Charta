@@ -240,6 +240,7 @@ META = {
     "lectura.instrucciones": (1, 8, "lengua comprensión_lectora órdenes figuras colorear"),
     "lectura.adivinanza": (2, 10, "lengua comprensión_lectora adivinanzas escribir"),
     "lectura.fluidez": (1, 5, "lengua comprensión_lectora fluidez lectura_rápida palabras"),
+    "lectura.textos": (3, 12, "lengua comprensión_lectora textos vida_diaria nota invitación cartel menú receta"),
     "escritura.trazos": (1, 8, "lengua escritura caligrafía grafomotricidad trazos pauta"),
     "escritura.letra": (1, 10, "lengua escritura caligrafía letras repasar pauta"),
     "escritura.palabras": (2, 12, "lengua escritura caligrafía palabras copiar pauta"),

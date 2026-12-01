@@ -7,7 +7,7 @@ Decisiones de Iván (25-11-2026): el alumnado escribe en imprenta; pauta Lamela 
 En 2.º no hay mapa de letras (esLengua1) y buscar() también da las palabras de datos/lexico_2.tsv (n: 2).
 """
 
-from modelos_lengua import MATERIA, op, PAUTA
+from modelos_lengua import MATERIA, op, PAUTA, CASO_LETRA, COMPLETA
 
 CURSO = 2
 BLOQUES_L2 = {9: "Gramática"}   # bloque solo de 2.º (en 1.º no sale: la app oculta los bloques sin modelos del curso); la numeración de Lengua llega a 8 en 1.º
@@ -30,6 +30,7 @@ EN_L2 = {
     # Lote 4 · gramática: artículos determinados e indeterminados mezclados y plurales en -s, -es y -ces por defecto
     "palabra.articulo": {"articulos": "todos"},
     "palabra.plural": {"plural": "es"},
+    "lectura.ordena": {"frases": "45"},   # lote 6: historias de 4 o 5 frases
     **{i: {"palabras": "v2"} for i in ("frase.ordena", "frase.separa", "frase.completa", "frase.puntua")},
     **{i: PAUTA_2 for i in (
         "escritura.letra", "escritura.palabras", "escritura.frase", "escritura.dictado", "escritura.libre", "escritura.ordena")},
@@ -57,6 +58,14 @@ OPCIONES_L2 = {
     "frase.separa": {"valores": {"palabras": _frases(6, 7, 8)}},
     "frase.completa": {"valores": {"palabras": _frases(6, 7, 8)}},
     "frase.puntua": {"valores": {"palabras": _frases(6, 7, 8), "falta": [_v("dos", "Dos frases seguidas (punto y mayúscula; se escriben bien)")]}},
+    # Lote 6 · comprensión (bloque 7): niveles 4 y 5 con dos personajes, causa y título; textos de la vida diaria van en MODELOS_LENGUA_2
+    "lectura.ordena": {"valores": {"frases": [_v(5, "5 frases"), _v("45", "4 o 5 frases")]}},
+    "lectura.instrucciones": {"valores": {"ordenes": [_v("posicion", "De posición (encima, debajo)")]}},
+    "lectura.fluidez": {"valores": {"contenido": [_v("texto", "Un texto corto (con el recuento de palabras al final de cada línea)")]}},
+    "lectura.texto": {"valores": {"nivel": [{**_v(4, "Nivel 4 · ocho frases, dos personajes y una causa"), "tamanos": ["completa"]}, {**_v(5, "Nivel 5 · diez frases, dos personajes"), "tamanos": ["completa"]}],
+                                 "preguntas": [_v("vf", "Verdadero o falso")]},
+                      "nuevas": [{"id": "titulo", "etiqueta": "Título", "tipo": "opcion", "defecto": None, "curso": CURSO,
+                                  "valores": [{"valor": None, "etiqueta": "Sin pregunta del título"}, {"valor": "elige", "etiqueta": "Con «Elige el título»"}]}]},
 }
 
 def opciones_l2(m):
@@ -66,12 +75,13 @@ def opciones_l2(m):
     def junta(o):
         nuevos = extra.get("valores", {}).get(o["id"], [])
         return {**o, "valores": [dict(v) for v in o["valores"]] + [dict(n) for n in nuevos]} if nuevos else o
-    return [junta(o) if o["tipo"] == "opcion" else o for o in m["opciones"]]
+    # `nuevas`: opciones enteras solo de 2.º (con `curso`), detrás de las de 1.º
+    return [junta(o) if o["tipo"] == "opcion" else o for o in m["opciones"]] + [{**o, "valores": [dict(v) for v in o["valores"]]} for o in extra.get("nuevas", [])]
 
-def _l2(bloque, familia, clave, nombre, desc, opciones, titulo, color):
+def _l2(bloque, familia, clave, nombre, desc, opciones, titulo, color, tam=None):
     """Un modelo nuevo de 2.º (sin rango; curso 2) en el formato de _l() de modelos_lengua.py."""
-    from modelos_lengua import _l
-    m = _l(bloque, familia, clave, nombre, desc, opciones, titulo, color)
+    from modelos_lengua import _l, AMBOS
+    m = _l(bloque, familia, clave, nombre, desc, opciones, titulo, color, tam or AMBOS)
     m["curso"] = CURSO
     return m
 
@@ -117,6 +127,10 @@ MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
     _l2(5, "frase", "pregunta", "Escribe la pregunta", "Se da la respuesta (Tengo siete años.) y se escribe la pregunta con ¿ ? en el renglón (¿Cuántos años tienes?), con o sin la palabra para empezar. Corrección abierta: en pantalla sale un ejemplo.",
         [op("ayuda", "Ayuda", [(None, "Con la palabra para empezar (¿Cuántos…)"), ("sin", "Sin ayuda")]), PAUTA],
         "ESCRIBE LA PREGUNTA", "rosa"),
+    # Lote 6 · comprensión lectora (bloque 7; sin pictogramas)
+    _l2(7, "lectura", "textos", "Textos de la vida diaria", "Una nota, una invitación, un cartel, un menú o una receta, con cuatro preguntas: elegir entre tres y verdadero o falso. Solo página completa.",
+        [op("texto", "Texto", [(None, "Variado (uno al azar)"), ("nota", "Nota"), ("invitacion", "Invitación"), ("cartel", "Cartel"), ("menu", "Menú"), ("receta", "Receta")]), CASO_LETRA],
+        "TEXTOS DE LA VIDA DIARIA", "verde", COMPLETA),
 ]
 NUEVOS_CON_PAUTA = {"frase.amplia", "frase.pregunta"}   # modelos nuevos de 2.º con pauta: 4 mm por defecto (como escritura.* en 2.º)
 
