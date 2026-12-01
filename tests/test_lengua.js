@@ -61,7 +61,7 @@ import { buscar, elegirPalabras, datosPalabra, CAMPOS_LEXICOS } from "../src/len
 import { crearAzar } from "../src/nucleo/azar.js";
 {
   const filasDe = (a) => readFileSync(new URL(`../datos/${a}`, import.meta.url), "utf8").split("\n").slice(1).filter((l) => l.trim() && !l.startsWith("#"));
-  const tsv = [...filasDe("lexico_1.tsv"), ...filasDe("lexico_2.tsv")];   // 2.º: LENGUA_2.md
+  const tsv = [...filasDe("lexico_1.tsv"), ...filasDe("lexico_2.tsv"), ...filasDe("lexico_3.tsv")];   // 2.º y 3.º: LENGUA_2.md, LENGUA_3.md
   assert.equal(LEXICO.length, tsv.length, "lexico.js desfasado: ejecutar python3 tools/lexico.py");
   for (const e of LEXICO) {
     const { s } = datosPalabra(e);
@@ -130,4 +130,34 @@ import { palabraHuecos, casillas, rodear, unir, rotulo } from "../src/lengua/dib
   }
   if (de2.length) assert.ok(vistas2 > 0, "alguna palabra de 2.º en las fichas de 2.º");
   console.log(`test_lengua: Lengua 2.º (${en2.length} modelos, ${de2.length} palabras de 2.º, ${vistas2} usadas) OK`);
+}
+
+// LENGUA_3.md, lote 0 · Lengua de 3.º: modelos de 1.º y 2.º en 3.º, pauta de 3,5 mm y palabras de lexico_3.tsv solo desde 3.º.
+{
+  const { generar: generarFicha, porDefecto, esLengua1, modelo } = await import("../src/nucleo/ficha.js");
+  const { CATALOGO } = await import("../src/nucleo/catalogo.js");
+  const { conCurso } = await import("../src/lengua/vistas.js");
+  const en3 = CATALOGO.modelos.filter((m) => m.materia === "lengua" && m.cursos?.["3"]);
+  assert.ok(en3.length >= 40, "Lengua en 3.º");
+  for (const fuera of ["silaba.tabla", "fono.silabas", "letra.falta", "escritura.palabras", "palabra.diminutivo"]) assert.ok(!en3.some((m) => m.id === fuera), `${fuera} no está en 3.º`);
+  assert.equal(porDefecto("escritura.frase", 3).pauta, 3.5);
+  assert.equal(porDefecto("escritura.cuento", 3).pauta, 3.5);
+  assert.equal(porDefecto("escritura.frase", 2).pauta, 4);
+  assert.equal(porDefecto("frase.ordena", 3).palabras, "v2", "3.º parte de los valores de 2.º");
+  assert.ok(!esLengua1(modelo("frase.ordena"), 3), "sin mapa de letras en 3.º");
+  const de3 = LEXICO.filter((e) => e.n === 3).map((e) => e.p);
+  if (de3.length) {
+    const s3 = new Set(de3);
+    assert.ok(!conCurso(2, () => buscar({})).some((e) => s3.has(e.p)), "las palabras de 3.º no salen en 2.º");
+    assert.ok(conCurso(3, () => buscar({})).some((e) => s3.has(e.p)), "las palabras de 3.º salen en 3.º");
+  }
+  let vistas3 = 0;
+  for (const m of en3) for (const sem of [1, 2, 3]) {
+    const f = generarFicha({ actividades: [{ tipo: m.id, curso: 3, params: {} }] }, sem);
+    const t = JSON.stringify(f);
+    assert.ok(!/NaN|undefined/.test(t), m.id);
+    vistas3 += de3.filter((p) => t.includes(`"${p}"`)).length;
+  }
+  if (de3.length) assert.ok(vistas3 > 0, "alguna palabra de 3.º en las fichas de 3.º");
+  console.log(`test_lengua: Lengua 3.º (${en3.length} modelos, ${de3.length} palabras de 3.º, ${vistas3} usadas) OK`);
 }

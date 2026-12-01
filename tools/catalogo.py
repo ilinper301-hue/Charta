@@ -12,6 +12,7 @@ import modelos_lengua as LEN
 import modelos_2 as M2
 import modelos_3 as M3
 import modelos_lengua_2 as L2
+import modelos_lengua_3 as L3
 
 def titulo(m):
     modo = next((o for o in m["opciones"] if o["id"] == "modo" and o["tipo"] == "opcion"), None)
@@ -28,7 +29,7 @@ modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["
 modelos += [{**m, "tamanos": list(m["tamanos"]), "metadatos": META.metadatos(m["id"])} for m in L2.MODELOS_LENGUA_2]
 # Un modelo en varios cursos (MATES_2.md): los de 1.º que sirven en 2.º llevan sus rangos de 2.º.
 for m in modelos:
-    extra = {**M2.cursos_extra(m), **M3.cursos_extra(m), **L2.cursos_extra(m)}   # 2.º y 3.º (MATES_3.md); Lengua 2.º (LENGUA_2.md)
+    extra = {**M2.cursos_extra(m), **M3.cursos_extra(m), **L2.cursos_extra(m), **L3.cursos_extra(m)}   # 2.º y 3.º (MATES_3.md); Lengua 2.º y 3.º (LENGUA_2.md, LENGUA_3.md)
     if extra: m["cursos"] = extra
     m["opciones"] = L2.opciones_l2({**m, "opciones": M2.opciones_2(m)})   # 2.º: opciones solo con tres cifras (rmin); Lengua 2.º: valores `curso: 2`
 # Bloques por materia (cada materia numera los suyos) y letra por defecto de cada materia (Andika si no se dice).
