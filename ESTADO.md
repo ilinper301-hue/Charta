@@ -27,6 +27,7 @@ Sin cambios de código. El plan y el estado de sus fases están en **`PLAN-DISEN
 Detalle de cada paso: `HISTORIAL.md`.
 
 ## Pendiente de Iván
+- Probar en el Android (1-12-2026): «Escucho y rodeo» → «Letras de cada fila»: «Las letras marcadas en «Letras»» y «Sílabas con las letras marcadas» (p. ej. g, j, e, i → ge, gi, gue, gui, je, ji; filas de 5 al azar; con letra obligatoria solo se dictan las que la llevan).
 - Probar en el Android «Completa las consonantes» (29-11-2026): 1.º → Lengua → Letras y sonidos. Solo se ven las vocales y cada consonante es una casilla (ch, ll, rr: dos). Con solo vocales casi nunca hay una única palabra posible: por defecto la dices tú («Escucha la palabra…»); con «Sin decirla» vale cualquier palabra que encaje. ¿La «u» de que/gui visible te parece bien?
 - Probar en el Android «Escucho y rodeo» (26-11-2026): Crear ficha → 1.º → Lengua → Letras y sonidos. Cada fila trae b, d, p, q y t (o b d p q / m n ñ u / vocales); la letra que hay que dictar en cada fila sale rodeada en rojo en «Soluciones» (solo en pantalla). 20 filas (10 en media); para dos fichas por hoja con línea de corte, ponerla dos veces en media página.
 - Probar en el Android (Lengua 2.º, lote 1): Crear ficha → 2.º → Lengua: «Ordena la frase» con 6–7 palabras (¿sale más de un orden válido?), contrarios y adivinanzas nuevos, «Pon el punto» → «Dos frases seguidas», sopa de letras con 10 palabras y diagonal.
