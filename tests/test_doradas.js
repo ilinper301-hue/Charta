@@ -209,6 +209,15 @@ const CASOS = [
   { nombre: "2.º familias de palabras: rodear e intrusa", semilla: 8, opciones: { actividades: [{ tipo: "palabra.familia", curso: 2, params: {} }, { tipo: "palabra.familia", curso: 2, params: { tarea: "intrusa" } }] } },
   { nombre: "2.º palabras compuestas: juntar y separar", semilla: 8, opciones: { actividades: [{ tipo: "palabra.compuesta", curso: 2, params: {} }, { tipo: "palabra.compuesta", curso: 2, params: { tarea: "separa" } }] } },
   { nombre: "2.º pequeño y grande: -ito y -azo", semilla: 8, opciones: { actividades: [{ tipo: "palabra.diminutivo", curso: 2, params: {} }, { tipo: "palabra.diminutivo", curso: 2, params: { tarea: "azo" } }] } },
+  { nombre: "2.º nombres comunes y propios: rodear y clasificar", semilla: 8, opciones: { actividades: [{ tipo: "gram.nombre", curso: 2, params: {} }, { tipo: "gram.nombre", curso: 2, params: { tarea: "clasifica" } }] } },
+  { nombre: "2.º masculino y femenino: regulares y distintas (masculino)", semilla: 8, opciones: { actividades: [{ tipo: "gram.genero", curso: 2, params: {} }, { tipo: "gram.genero", curso: 2, params: { pares: "distintas", sentido: "masculino" } }] } },
+  { nombre: "2.º ¿cómo es?: rodear y concuerda", semilla: 8, opciones: { actividades: [{ tipo: "gram.adjetivo", curso: 2, params: {} }, { tipo: "gram.adjetivo", curso: 2, params: { tarea: "concuerda" } }] } },
+  { nombre: "2.º acciones: rodear y ayer, hoy, mañana (elige)", semilla: 8, opciones: { actividades: [{ tipo: "gram.verbo", curso: 2, params: {} }, { tipo: "gram.verbo", curso: 2, params: { tarea: "tiempo" } }] } },
+  { nombre: "2.º ayer, hoy, mañana: escribir", semilla: 8, opciones: { actividades: [{ tipo: "gram.verbo", curso: 2, params: { tarea: "tiempo", respuesta: "escribe" } }] } },
+  { nombre: "2.º ¿cuál va bien?: mezcladas y verbo", semilla: 8, opciones: { actividades: [{ tipo: "gram.concordancia", curso: 2, params: {} }, { tipo: "gram.concordancia", curso: 2, params: { clase: "verbo" } }] } },
+  { nombre: "2.º artículos: todos por defecto (con pista) y en mayúsculas", semilla: 8, opciones: { actividades: [{ tipo: "palabra.articulo", curso: 2 }, { tipo: "palabra.articulo", curso: 2, params: { caso: "mayus" } }] } },
+  { nombre: "2.º plural: -s y -es por defecto (z → ces) y de muchos a uno", semilla: 8, opciones: { actividades: [{ tipo: "palabra.plural", curso: 2 }, { tipo: "palabra.plural", curso: 2, params: { sentido: "alreves" } }] } },
+  { nombre: "más ejercicios: gramática de 2.º", semilla: 4, opciones: { cantidad: "mas", paginas: [{ actividades: [{ tipo: "gram.nombre", curso: 2 }, { tipo: "gram.genero", curso: 2 }] }, { actividades: [{ tipo: "gram.adjetivo", curso: 2, params: { tarea: "concuerda" } }, { tipo: "gram.verbo", curso: 2, params: { tarea: "tiempo" } }] }, { actividades: [{ tipo: "gram.concordancia", curso: 2 }] }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

@@ -10,6 +10,7 @@ En 2.º no hay mapa de letras (esLengua1) y buscar() también da las palabras de
 from modelos_lengua import MATERIA, op
 
 CURSO = 2
+BLOQUES_L2 = {9: "Gramática"}   # bloque solo de 2.º (en 1.º no sale: la app oculta los bloques sin modelos del curso); la numeración de Lengua llega a 8 en 1.º
 PAUTA_2 = {"pauta": 4}
 MIXTAS = {"tipo": "mixtas"}   # 2.º: sílabas trabadas y mixtas por defecto (la dificultad se gradúa con «Tipo de sílabas»)
 
@@ -26,6 +27,9 @@ EN_L2 = {
     **{i: MIXTAS for i in ("silaba.separa", "silaba.ordena", "silaba.falta", "fono.silabas", "fono.larga", "fono.quita", "fono.rimas")},
     "silaba.junta": {**MIXTAS, "largo": "variadas2"},
     "palabra.sopa": {"direcciones": "diagonal"},
+    # Lote 4 · gramática: artículos determinados e indeterminados mezclados y plurales en -s, -es y -ces por defecto
+    "palabra.articulo": {"articulos": "todos"},
+    "palabra.plural": {"plural": "es"},
     **{i: {"palabras": "v2"} for i in ("frase.ordena", "frase.separa", "frase.completa", "frase.puntua")},
     **{i: PAUTA_2 for i in (
         "escritura.letra", "escritura.palabras", "escritura.frase", "escritura.dictado", "escritura.libre", "escritura.ordena")},
@@ -44,6 +48,7 @@ OPCIONES_L2 = {
     "silaba.junta": {"valores": {"largo": [_v(4, "4 sílabas"), _v(5, "5 sílabas"), _v("variadas2", "De 2 a 4 sílabas (al unir, de 2)")]}},
     "letra.abecedario": {"valores": {"modo": [_v("entre", "La que va entre otras dos (A _ C)")]}},
     "palabra.sopa": {"valores": {"palabras": [_v(9, "9 palabras"), _v(10, "10 palabras")]}},
+    "palabra.articulo": {"valores": {"articulos": [_v("todos", "el, la, los, las, un, una, unos, unas (con pista)")]}},
     "orto.mayuscula": {"valores": {"tarea": [_v("punto", "Rodear la mayúscula después de punto (dos frases)")]}},
     "orto.elige": {"valores": {"regla": [
         _v("gue", "güe y güi (pingüino, cigüeña)"), _v("brbl", "br y bl (libro, tabla)"), _v("y", "y al final (rey, ley)"),
@@ -92,6 +97,19 @@ MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
         [op("tarea", "Tarea", [(None, "Juntar las dos palabras"), ("separa", "Separar la palabra compuesta")])], "PALABRAS COMPUESTAS", "azul"),
     _l2(3, "palabra", "diminutivo", "Pequeño y grande", "Diminutivos con -ito y -ita (gato → gatito) y aumentativos con -azo y -aza (perro → perrazo).",
         [op("tarea", "Con", [(None, "-ito, -ita (pequeño)"), ("azo", "-azo, -aza (grande)")])], "PEQUEÑO Y GRANDE", "verde"),
+    # Lote 4 · gramática (bloque 9, solo 2.º)
+    _l2(9, "gram", "nombre", "Nombres comunes y propios", "Rodear los nombres de una fila de seis palabras (con verbos y adjetivos que no lo son), o decidir si cada nombre es común o propio.",
+        [op("tarea", "Tarea", [(None, "Rodear los nombres"), ("clasifica", "Común o propio")])], "NOMBRES COMUNES Y PROPIOS", "amarillo"),
+    _l2(9, "gram", "genero", "Masculino y femenino", "El niño → la ___: escribir el femenino (o el masculino) de cada palabra, con parejas regulares (león, leona) o distintas (caballo, yegua).",
+        [op("pares", "Parejas", [(None, "Regulares (niño, niña)"), ("distintas", "Distintas (caballo, yegua)")]),
+         op("sentido", "Escribir", [(None, "El femenino"), ("masculino", "El masculino")])], "MASCULINO Y FEMENINO", "rosa"),
+    _l2(9, "gram", "adjetivo", "¿Cómo es?", "Rodear en una frase la palabra que dice cómo es, o elegir la forma del adjetivo que va bien con el nombre (la casa alta).",
+        [op("tarea", "Tarea", [(None, "Rodear cómo es"), ("concuerda", "Elegir la que va bien (alto, alta, altos)")])], "¿CÓMO ES?", "azul"),
+    _l2(9, "gram", "verbo", "Palabras que dicen acciones", "Rodear la acción en una frase, o completar con el verbo en pasado, presente o futuro (ayer comí, hoy como, mañana comeré).",
+        [op("tarea", "Tarea", [(None, "Rodear la acción"), ("tiempo", "Ayer, hoy, mañana")]),
+         op("respuesta", "En «Ayer, hoy, mañana»", [(None, "Elegir entre tres formas"), ("escribe", "Escribir la forma")])], "PALABRAS QUE DICEN ACCIONES", "verde"),
+    _l2(9, "gram", "concordancia", "¿Cuál va bien?", "Rodear la que concuerda entre dos opciones: artículo y nombre (los gatos), nombre y adjetivo (perro blanco) o quién y qué hace (el niño corre).",
+        [op("clase", "Concuerdan", [(None, "Mezclados"), ("articulo", "Artículo y nombre"), ("adjetivo", "Nombre y adjetivo"), ("verbo", "Quién y qué hace")])], "¿CUÁL VA BIEN?", "rosa"),
 ]
 
 

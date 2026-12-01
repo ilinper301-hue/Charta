@@ -20,6 +20,7 @@ import "./familia.letra.js";
 import "./familia.silaba.js";
 import "./familia.fono.js";
 import "./familia.palabra.js";
+import "./familia.gram.js";
 import "./familia.orto.js";
 import "./familia.frase.js";
 import "./familia.lectura.js";

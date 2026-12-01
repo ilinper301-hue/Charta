@@ -12171,6 +12171,969 @@
    "05bfd55960b7cdfd"
   ]
  },
+ "gram.adjetivo": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Cómo es?",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.adjetivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Rodea la palabra que dice cómo es.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "La",
+           "abuela",
+           "es",
+           "simpática."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "El",
+           "payaso",
+           "divertido",
+           "hace",
+           "reír."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "El",
+           "agua",
+           "está",
+           "fría."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "Una",
+           "nube",
+           "gris",
+           "tapa",
+           "el",
+           "sol."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "Un",
+           "caballo",
+           "blanco",
+           "come",
+           "hierba."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabras": [
+           "El",
+           "bebé",
+           "está",
+           "contento."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabras": [
+           "El",
+           "mar",
+           "está",
+           "tranquilo."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabras": [
+           "La",
+           "sopa",
+           "está",
+           "caliente."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "bd395f32db990d21"
+  ],
+  "svgSolucion": [
+   "344eb7c7caba78d3"
+  ]
+ },
+ "gram.concordancia": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Cuál va bien?",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.concordancia",
+       "tipoVersion": 1,
+       "params": {
+        "clase": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Rodea la que está bien escrita.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "las vasos",
+           "los vasos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "las gatos",
+           "los gatos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "la niña salta",
+           "la niña saltan"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "flor negras",
+           "flor negra"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "el abuelo mira",
+           "el abuelo miran"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "quesos alto",
+           "quesos altos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "las ventanas",
+           "las ventana"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "lápices lenta",
+           "lápices lentos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "792561d8a137e2b6"
+  ],
+  "svgSolucion": [
+   "1bb377c4252de6fb"
+  ]
+ },
+ "gram.genero": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Masculino y femenino",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.genero",
+       "tipoVersion": 1,
+       "params": {
+        "pares": null,
+        "sentido": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Escribe el femenino de cada palabra:\nel pato, la pata.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "de": "el conejo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "coneja"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "de": "el león",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "leona"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "de": "el primo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "prima"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "de": "el compañero",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "compañera"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "de": "el trabajador",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "trabajadora"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "de": "el oso",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "osa"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "de": "el hermano",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "hermana"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "de": "el camarero",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "camarera"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "de": "el lobo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "loba"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "de": "el vecino",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "vecina"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "de": "el profesor",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "profesora"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "de": "el nadador",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "nadadora"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e5d5b32975b63385"
+  ],
+  "svgSolucion": [
+   "08fa24070bdb8ea0"
+  ]
+ },
+ "gram.nombre": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Nombres comunes y propios",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.nombre",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea en cada fila las palabras\nque son nombres.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "Carlos",
+           "árbol",
+           "gato",
+           "grande",
+           "perro",
+           "escribir"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "Guadalquivir",
+           "Francia",
+           "hormiga",
+           "estrecho",
+           "pelota",
+           "reír"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "Marbella",
+           "viejo",
+           "enfadado",
+           "Pablo",
+           "llamar",
+           "muñeca"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           3,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "Coco",
+           "coche",
+           "puerta",
+           "descansar",
+           "bueno",
+           "dibujar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "Doñana",
+           "saltar",
+           "Misi",
+           "feo",
+           "tijeras",
+           "caminar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabras": [
+           "lápiz",
+           "Mateo",
+           "Guadiana",
+           "abeja",
+           "subir",
+           "malo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabras": [
+           "simpático",
+           "goma",
+           "león",
+           "Jaén",
+           "beber",
+           "escuchar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabras": [
+           "comprar",
+           "sol",
+           "suave",
+           "Manuel",
+           "triste",
+           "pollito"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           3,
+           5
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "cd41cfbb5fa8e2a3"
+  ],
+  "svgSolucion": [
+   "8a9e256ba7ad7f74"
+  ]
+ },
+ "gram.verbo": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Palabras que dicen acciones",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.verbo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "respuesta": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea la palabra que dice\nqué hace.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "La",
+           "profesora",
+           "corrige",
+           "los",
+           "cuadernos."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "La",
+           "abuela",
+           "cose",
+           "una",
+           "camisa."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "La",
+           "maestra",
+           "lee",
+           "un",
+           "cuento."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "El",
+           "sol",
+           "brilla",
+           "en",
+           "el",
+           "cielo."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "La",
+           "mariposa",
+           "vuela",
+           "sobre",
+           "la",
+           "flor."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabras": [
+           "El",
+           "niño",
+           "dibuja",
+           "una",
+           "casa."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabras": [
+           "Los",
+           "niños",
+           "aplauden",
+           "en",
+           "la",
+           "fiesta."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabras": [
+           "Ana",
+           "pinta",
+           "un",
+           "árbol."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f103cdc92d2a21fd"
+  ],
+  "svgSolucion": [
+   "281bc5665609a3cd"
+  ]
+ },
  "juegos.cadena": {
   "ficha": {
    "schemaVersion": 1,
@@ -129436,6 +130399,2547 @@
   ],
   "svgSolucion": [
    "33cca08282a9127a"
+  ]
+ },
+ "2.º nombres comunes y propios: rodear y clasificar": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Nombres comunes y propios",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.nombre",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Rodea en cada fila las palabras\nque son nombres.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "saltar",
+           "grande",
+           "abeja",
+           "ayudar",
+           "Guadalquivir",
+           "goma"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "estrella",
+           "estrecho",
+           "lento",
+           "queso",
+           "Portugal",
+           "escribir"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           3,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "pueblo",
+           "tranquilo",
+           "jugar",
+           "alegre",
+           "naranja",
+           "Mulhacén"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "cama",
+           "Doñana",
+           "tren",
+           "comer",
+           "dormir",
+           "caliente"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "gram.nombre",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "clasifica",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea si es un nombre común\no un nombre propio.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "Mulhacén",
+          "opciones": [
+           "común",
+           "propio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "queso",
+          "opciones": [
+           "común",
+           "propio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "Toledo",
+          "opciones": [
+           "común",
+           "propio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "gato",
+          "opciones": [
+           "común",
+           "propio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "Guadalquivir",
+          "opciones": [
+           "común",
+           "propio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "huevo",
+          "opciones": [
+           "común",
+           "propio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "5cd1d06037bb5dcc"
+  ],
+  "svgSolucion": [
+   "e99d4a447840ef2b"
+  ]
+ },
+ "2.º masculino y femenino: regulares y distintas (masculino)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Masculino y femenino",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.genero",
+       "tipoVersion": 1,
+       "params": {
+        "pares": null,
+        "sentido": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe el femenino de cada palabra:\nel pato, la pata.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "de": "el doctor",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "doctora"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "de": "el hermano",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "hermana"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "de": "el vendedor",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "vendedora"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "de": "el director",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "directora"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "de": "el cocinero",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "cocinera"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "de": "el conejo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "coneja"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "gram.genero",
+       "tipoVersion": 1,
+       "params": {
+        "pares": "distintas",
+        "sentido": "masculino",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe el masculino de cada palabra:\nla pata, el pato.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "de": "la yegua",
+          "art": "el",
+          "sentido": "masculino"
+         },
+         "solucion": {
+          "huecos": [
+           "caballo"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "de": "la reina",
+          "art": "el",
+          "sentido": "masculino"
+         },
+         "solucion": {
+          "huecos": [
+           "rey"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "de": "la mamá",
+          "art": "el",
+          "sentido": "masculino"
+         },
+         "solucion": {
+          "huecos": [
+           "papá"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "de": "la mujer",
+          "art": "el",
+          "sentido": "masculino"
+         },
+         "solucion": {
+          "huecos": [
+           "hombre"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f943947c23b0f271"
+  ],
+  "svgSolucion": [
+   "8b12bbbdd0604eee"
+  ]
+ },
+ "2.º ¿cómo es?: rodear y concuerda": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Cómo es?",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.adjetivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Rodea la palabra que dice cómo es.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "El",
+           "mar",
+           "está",
+           "tranquilo."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "La",
+           "mesa",
+           "redonda",
+           "está",
+           "en",
+           "la",
+           "cocina."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "El",
+           "bebé",
+           "está",
+           "contento."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "Un",
+           "elefante",
+           "enorme",
+           "camina."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "gram.adjetivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "concuerda",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Rodea la palabra que va bien\ncon el nombre.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": "las faldas ____",
+          "opciones": [
+           "divertidos",
+           "divertido",
+           "divertidas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": "la amiga ____",
+          "opciones": [
+           "alta",
+           "altas",
+           "alto"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": "las flores ____",
+          "opciones": [
+           "lista",
+           "listo",
+           "listas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": "las tortugas ____",
+          "opciones": [
+           "redondos",
+           "redondo",
+           "redondas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "4202d6cac09620ed"
+  ],
+  "svgSolucion": [
+   "02057aace5734f77"
+  ]
+ },
+ "2.º acciones: rodear y ayer, hoy, mañana (elige)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Palabras que dicen acciones",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.verbo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "respuesta": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Rodea la palabra que dice\nqué hace.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "El",
+           "sol",
+           "brilla",
+           "en",
+           "el",
+           "cielo."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "El",
+           "pez",
+           "nada",
+           "en",
+           "el",
+           "río."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "La",
+           "mariposa",
+           "vuela",
+           "sobre",
+           "la",
+           "flor."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "Las",
+           "niñas",
+           "bailan",
+           "en",
+           "la",
+           "fiesta."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "gram.verbo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "tiempo",
+        "respuesta": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Rodea la palabra que va bien\ncon ayer, hoy o mañana.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": "Ayer yo ____ (estar)",
+          "opciones": [
+           "estaré",
+           "estuve",
+           "estoy"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": "Ayer yo ____ (saltar)",
+          "opciones": [
+           "saltaré",
+           "salté",
+           "salto"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": "Mañana yo ____ (poder)",
+          "opciones": [
+           "puedo",
+           "pude",
+           "podré"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": "Hoy yo ____ (ir)",
+          "opciones": [
+           "fui",
+           "voy",
+           "iré"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "b625fb625bdb8975"
+  ],
+  "svgSolucion": [
+   "4f816bbc2daa1892"
+  ]
+ },
+ "2.º ayer, hoy, mañana: escribir": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Palabras que dicen acciones",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.verbo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "tiempo",
+        "respuesta": "escribe",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe el verbo en el tiempo que va bien\ncon ayer, hoy o mañana.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "tiempo": "Hoy",
+          "verbo": "venir"
+         },
+         "solucion": {
+          "huecos": [
+           "vengo"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "tiempo": "Ayer",
+          "verbo": "aprender"
+         },
+         "solucion": {
+          "huecos": [
+           "aprendí"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "tiempo": "Hoy",
+          "verbo": "nadar"
+         },
+         "solucion": {
+          "huecos": [
+           "nado"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "tiempo": "Ayer",
+          "verbo": "subir"
+         },
+         "solucion": {
+          "huecos": [
+           "subí"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "tiempo": "Mañana",
+          "verbo": "hacer"
+         },
+         "solucion": {
+          "huecos": [
+           "haré"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "tiempo": "Mañana",
+          "verbo": "estar"
+         },
+         "solucion": {
+          "huecos": [
+           "estaré"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "tiempo": "Ayer",
+          "verbo": "abrir"
+         },
+         "solucion": {
+          "huecos": [
+           "abrí"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "tiempo": "Hoy",
+          "verbo": "correr"
+         },
+         "solucion": {
+          "huecos": [
+           "corro"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "84332d41af2979e9"
+  ],
+  "svgSolucion": [
+   "4b1e37f5526c5e56"
+  ]
+ },
+ "2.º ¿cuál va bien?: mezcladas y verbo": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Cuál va bien?",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.concordancia",
+       "tipoVersion": 1,
+       "params": {
+        "clase": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea la que está bien escrita.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "hermano pequeño",
+           "hermano pequeños"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "la rana ríen",
+           "la rana ríe"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "la juguete",
+           "el juguete"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "la camisas",
+           "las camisas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "gram.concordancia",
+       "tipoVersion": 1,
+       "params": {
+        "clase": "verbo",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Rodea la que está bien escrita.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "las amigas descansan",
+           "las amigas descansa"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "las tortugas duermen",
+           "las tortugas duerme"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "la rana ríe",
+           "la rana ríen"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "los maestros grita",
+           "los maestros gritan"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "747a761a7a597fd1"
+  ],
+  "svgSolucion": [
+   "2da9fc3335ec14c4"
+  ]
+ },
+ "2.º artículos: todos por defecto (con pista) y en mayúsculas": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "El, la, los, las",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.articulo",
+       "tipoVersion": 2,
+       "params": {
+        "articulos": "todos",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe el artículo que va delante de cada nombre.\nLa pista pequeña te dice cuáles puedes usar.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "huchas",
+          "numero": "p",
+          "genero": "f",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "las"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "churros",
+          "numero": "p",
+          "genero": "m",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "los"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "salsas",
+          "numero": "p",
+          "genero": "f",
+          "grupo": "indef"
+         },
+         "solucion": {
+          "huecos": [
+           "unas"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "gato",
+          "numero": "s",
+          "genero": "m",
+          "grupo": "indef"
+         },
+         "solucion": {
+          "huecos": [
+           "un"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "pomelo",
+          "numero": "s",
+          "genero": "m",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "el"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "ciencia",
+          "numero": "s",
+          "genero": "f",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "la"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.articulo",
+       "tipoVersion": 2,
+       "params": {
+        "articulos": "todos",
+        "caso": "mayus",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe el artículo que va delante de cada nombre.\nLa pista pequeña te dice cuáles puedes usar.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "HORNOS",
+          "numero": "p",
+          "genero": "m",
+          "grupo": "indef"
+         },
+         "solucion": {
+          "huecos": [
+           "UNOS"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "SONRISAS",
+          "numero": "p",
+          "genero": "f",
+          "grupo": "indef"
+         },
+         "solucion": {
+          "huecos": [
+           "UNAS"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "HERREROS",
+          "numero": "p",
+          "genero": "m",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "LOS"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "CUEVA",
+          "numero": "s",
+          "genero": "f",
+          "grupo": "indef"
+         },
+         "solucion": {
+          "huecos": [
+           "UNA"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "TORRE",
+          "numero": "s",
+          "genero": "f",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "LA"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "PINCEL",
+          "numero": "s",
+          "genero": "m",
+          "grupo": "def"
+         },
+         "solucion": {
+          "huecos": [
+           "EL"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1dc6b065923734f0"
+  ],
+  "svgSolucion": [
+   "4acd5fffa419b4db"
+  ]
+ },
+ "2.º plural: -s y -es por defecto (z → ces) y de muchos a uno": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Uno y muchos",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.plural",
+       "tipoVersion": 2,
+       "params": {
+        "plural": "es",
+        "sentido": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe cada palabra en plural:\nmuchas cosas.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "mago",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "magos"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "frente",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "frentes"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "doctor",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "doctores"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "patio",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "patios"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "circo",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "circos"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "pijama",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "pijamas"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "tenedor",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "tenedores"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "flor",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "flores"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "taller",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "talleres"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "dálmata",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "dálmatas"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "gorila",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "gorilas"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "farmacia",
+          "sentido": "plural"
+         },
+         "solucion": {
+          "huecos": [
+           "farmacias"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.plural",
+       "tipoVersion": 2,
+       "params": {
+        "plural": "es",
+        "sentido": "alreves",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Escribe cada palabra en singular:\nuna sola cosa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "muñecas",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "muñeca"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "gerentes",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "gerente"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "animales",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "animal"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "palabras",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "palabra"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "floreros",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "florero"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "fresas",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "fresa"
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "montañas",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "montaña"
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "palabra": "mujeres",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "mujer"
+          ]
+         }
+        },
+        {
+         "id": "a2e9",
+         "datos": {
+          "palabra": "abriles",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "abril"
+          ]
+         }
+        },
+        {
+         "id": "a2e10",
+         "datos": {
+          "palabra": "zoos",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "zoo"
+          ]
+         }
+        },
+        {
+         "id": "a2e11",
+         "datos": {
+          "palabra": "peceras",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "pecera"
+          ]
+         }
+        },
+        {
+         "id": "a2e12",
+         "datos": {
+          "palabra": "murales",
+          "sentido": "singular"
+         },
+         "solucion": {
+          "huecos": [
+           "mural"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "9509802ad2503925"
+  ],
+  "svgSolucion": [
+   "8f8ffe166d61f87a"
+  ]
+ },
+ "más ejercicios: gramática de 2.º": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Nombres comunes y propios y masculino y femenino",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "gram.nombre",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Rodea en cada fila las palabras\nque son nombres.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "niño",
+           "cama",
+           "Motril",
+           "amiga",
+           "alto",
+           "cruzar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "estrella",
+           "redondo",
+           "Peta",
+           "pan",
+           "viajar",
+           "avión"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           2,
+           3,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "nadar",
+           "hermana",
+           "correr",
+           "caliente",
+           "Duero",
+           "libro"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "leer",
+           "goma",
+           "pequeño",
+           "alegre",
+           "oso",
+           "Toby"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "caminar",
+           "ratón",
+           "escuela",
+           "rápido",
+           "Lola",
+           "pollito"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabras": [
+           "volar",
+           "vaca",
+           "Toledo",
+           "lento",
+           "Javier",
+           "bailar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           4
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "gram.genero",
+       "tipoVersion": 1,
+       "params": {
+        "pares": null,
+        "sentido": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe el femenino de cada palabra:\nel pato, la pata.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "de": "el primo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "prima"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "de": "el burro",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "burra"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "de": "el hermano",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "hermana"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "de": "el trabajador",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "trabajadora"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "de": "el bailarín",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "bailarina"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "de": "el hijo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "hija"
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "de": "el lobo",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "loba"
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "de": "el tío",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "tía"
+          ]
+         }
+        },
+        {
+         "id": "a2e9",
+         "datos": {
+          "de": "el señor",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "señora"
+          ]
+         }
+        },
+        {
+         "id": "a2e10",
+         "datos": {
+          "de": "el chico",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "chica"
+          ]
+         }
+        },
+        {
+         "id": "a2e11",
+         "datos": {
+          "de": "el camarero",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "camarera"
+          ]
+         }
+        },
+        {
+         "id": "a2e12",
+         "datos": {
+          "de": "el doctor",
+          "art": "la",
+          "sentido": "femenino"
+         },
+         "solucion": {
+          "huecos": [
+           "doctora"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 3,
+       "tipo": "gram.adjetivo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "concuerda",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Rodea la palabra que va bien\ncon el nombre.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "texto": "las nubes ____",
+          "opciones": [
+           "delgados",
+           "delgadas",
+           "delgado"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "texto": "la hermana ____",
+          "opciones": [
+           "contenta",
+           "contento",
+           "contentas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "texto": "el tambor ____",
+          "opciones": [
+           "mala",
+           "malo",
+           "malas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "texto": "los lápices ____",
+          "opciones": [
+           "listas",
+           "listo",
+           "listos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a3e5",
+         "datos": {
+          "texto": "las abejas ____",
+          "opciones": [
+           "largos",
+           "largo",
+           "largas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a3e6",
+         "datos": {
+          "texto": "las bicicletas ____",
+          "opciones": [
+           "pequeños",
+           "pequeña",
+           "pequeñas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "tipo": "gram.verbo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "tiempo",
+        "respuesta": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Rodea la palabra que va bien\ncon ayer, hoy o mañana.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a4e1",
+         "datos": {
+          "texto": "Mañana yo ____ (comer)",
+          "opciones": [
+           "como",
+           "comí",
+           "comeré"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a4e2",
+         "datos": {
+          "texto": "Ayer yo ____ (hacer)",
+          "opciones": [
+           "hice",
+           "haré",
+           "hago"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a4e3",
+         "datos": {
+          "texto": "Hoy yo ____ (poder)",
+          "opciones": [
+           "pude",
+           "podré",
+           "puedo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a4e4",
+         "datos": {
+          "texto": "Hoy yo ____ (ser)",
+          "opciones": [
+           "fui",
+           "soy",
+           "seré"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a4e5",
+         "datos": {
+          "texto": "Mañana yo ____ (cantar)",
+          "opciones": [
+           "canto",
+           "canté",
+           "cantaré"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a4e6",
+         "datos": {
+          "texto": "Ayer yo ____ (subir)",
+          "opciones": [
+           "subí",
+           "subiré",
+           "subo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 5,
+       "tipo": "gram.concordancia",
+       "tipoVersion": 1,
+       "params": {
+        "clase": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Rodea la que está bien escrita.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a5e1",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "quesos amarilla",
+           "quesos amarillos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a5e2",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "las vacas ríen",
+           "las vacas ríe"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e3",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "amigas nueva",
+           "amigas nuevas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a5e4",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "el amigo gritan",
+           "el amigo grita"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a5e5",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "silla enfadada",
+           "silla enfadados"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e6",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "las vasos",
+           "los vasos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a5e7",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "los hermanos saltan",
+           "los hermanos salta"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e8",
+         "datos": {
+          "clase": "verbo",
+          "opciones": [
+           "el maestro corre",
+           "el maestro corren"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e9",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "el tren",
+           "los tren"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e10",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "los tambores",
+           "los tambor"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e11",
+         "datos": {
+          "clase": "articulo",
+          "opciones": [
+           "las casas",
+           "la casas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a5e12",
+         "datos": {
+          "clase": "adjetivo",
+          "opciones": [
+           "falda redonda",
+           "falda redondo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "6765b45037649e75",
+   "ada51606df1728ef",
+   "6d7fd89c245fcc85"
+  ],
+  "svgSolucion": [
+   "aff37a77a1c7bc02",
+   "684ae500822f4dac",
+   "e0792fa09cad9f7c"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

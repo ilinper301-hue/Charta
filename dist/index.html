@@ -4410,7 +4410,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get mulberry32
 },
 "nucleo/catalogo.js": (__exp) => {
 // GENERADO por tools/catalogo.py desde motor/modelos.py. No editar a mano.
-const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3.º de Primaria"},"materias":{"matematicas":"Matemáticas","lengua":"Lengua"},"bloques":{"matematicas":{"1":"Los números y sus representaciones","2":"Contar y series","3":"Orden y comparación","4":"Valor posicional","5":"Sumar","6":"Restar","7":"Juegos numéricos","8":"Problemas","9":"Geometría","10":"Medida","11":"Estadística y patrones","12":"Trucos de cálculo mental","13":"Multiplicar y repartir","14":"Dividir","15":"Fracciones","16":"Pensamiento computacional"},"lengua":{"1":"Conciencia fonológica","2":"Letras y sonidos","3":"Sílabas","4":"Palabras","5":"Frases","6":"Ortografía básica","7":"Comprensión lectora","8":"Escritura y caligrafía"}},"fuentes":{"lengua":"fredoka"},"modelos":[
+const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3.º de Primaria"},"materias":{"matematicas":"Matemáticas","lengua":"Lengua"},"bloques":{"matematicas":{"1":"Los números y sus representaciones","2":"Contar y series","3":"Orden y comparación","4":"Valor posicional","5":"Sumar","6":"Restar","7":"Juegos numéricos","8":"Problemas","9":"Geometría","10":"Medida","11":"Estadística y patrones","12":"Trucos de cálculo mental","13":"Multiplicar y repartir","14":"Dividir","15":"Fracciones","16":"Pensamiento computacional"},"lengua":{"1":"Conciencia fonológica","2":"Letras y sonidos","3":"Sílabas","4":"Palabras","5":"Frases","6":"Ortografía básica","7":"Comprensión lectora","8":"Escritura y caligrafía","9":"Gramática"}},"fuentes":{"lengua":"fredoka"},"modelos":[
 {"id":"rep.dedos","curso":1,"materia":"matematicas","bloque":1,"familia":"rep","clave":"dedos","nombre":"Los dedos","descripcion":"Leer y dibujar números con los dedos de las manos.","opciones":[{"id":"lectura","etiqueta":"Solo leer (sin la fila de dibujar)","tipo":"si_no","defecto":false}],"rangos":[10],"rango":10,"tamanos":["completa","media"],"titulo":"LOS DEDOS","color":"azul","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["números","representación","dedos"]}},
 {"id":"rep.dado","curso":1,"materia":"matematicas","bloque":1,"familia":"rep","clave":"dado","nombre":"El dado","descripcion":"Leer y dibujar números con puntos de uno o dos dados.","opciones":[{"id":"lectura","etiqueta":"Solo leer (sin la fila de dibujar)","tipo":"si_no","defecto":false}],"rangos":[10,20],"rango":10,"tamanos":["completa","media"],"titulo":"EL DADO","color":"azul","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["números","representación","dado","puntos"]}},
 {"id":"rep.domino","curso":1,"materia":"matematicas","bloque":1,"familia":"rep","clave":"domino","nombre":"El dominó","descripcion":"Leer y dibujar números como fichas de dominó.","opciones":[{"id":"lectura","etiqueta":"Solo leer (sin la fila de dibujar)","tipo":"si_no","defecto":false}],"rangos":[10,20],"rango":10,"tamanos":["completa","media"],"titulo":"EL DOMINÓ","color":"azul","metadatos":{"dificultad":1,"minutos":10,"etiquetas":["números","representación","dominó","puntos"]}},
@@ -4540,8 +4540,8 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"palabra.clasifica","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"clasifica","nombre":"Cada palabra en su caja","descripcion":"Un banco de palabras y dos o tres cajas con el nombre del grupo: escribir cada palabra donde va.","opciones":[{"id":"cajas","etiqueta":"Cajas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"2 cajas"},{"valor":3,"etiqueta":"3 cajas"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa"],"titulo":"CADA PALABRA EN SU CAJA","color":"verde","metadatos":{"dificultad":2,"minutos":12,"etiquetas":["lengua","palabras","campos léxicos","clasificar","escribir"]},"cursos":{"2":{"rangos":[],"rango":null}}},
 {"id":"palabra.letras","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"letras","nombre":"Ordena las letras","descripcion":"Letras desordenadas (o · g · t · a): escribir la palabra, con la primera letra marcada o sin marcar.","opciones":[{"id":"letras","etiqueta":"Letras de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"3 a 5 (variadas)"},{"valor":3,"etiqueta":"3 letras"},{"valor":4,"etiqueta":"4 letras"},{"valor":5,"etiqueta":"5 letras"}]},{"id":"marca","etiqueta":"Primera letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Sin marcar"},{"valor":"primera","etiqueta":"Marcada"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ORDENA LAS LETRAS","color":"azul","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","letras","ordenar","escribir"]},"cursos":{"2":{"rangos":[],"rango":null}}},
 {"id":"palabra.cuenta","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"cuenta","nombre":"¿Cuántas letras?","descripcion":"Una palabra y un hueco para el número de letras, o casillas (una por letra) y el número.","opciones":[{"id":"letras","etiqueta":"Letras de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"3 a 7 (variadas)"},{"valor":3,"etiqueta":"3 letras"},{"valor":4,"etiqueta":"4 letras"},{"valor":5,"etiqueta":"5 letras"},{"valor":6,"etiqueta":"6 letras"}]},{"id":"respuesta","etiqueta":"Respuesta","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Solo el número"},{"valor":"casillas","etiqueta":"Casillas y número"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿CUÁNTAS LETRAS?","color":"amarillo","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["lengua","palabras","letras","contar"]}},
-{"id":"palabra.articulo","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"articulo","nombre":"el, la, los, las","descripcion":"Poner el artículo que va con cada nombre (___ gato).","opciones":[{"id":"articulos","etiqueta":"Artículos","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"el, la"},{"valor":"un","etiqueta":"un, una"},{"valor":"plural","etiqueta":"el, la, los, las"},{"valor":"unplural","etiqueta":"un, una, unos, unas"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"EL, LA, LOS, LAS","color":"rosa","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","artículos","género","número"]},"cursos":{"2":{"rangos":[],"rango":null}}},
-{"id":"palabra.plural","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"plural","nombre":"Uno y muchos","descripcion":"Escribir el plural de cada nombre (gato, gatos; flor, flores), o el singular a partir del plural.","opciones":[{"id":"plural","etiqueta":"Plurales","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Solo -s"},{"valor":"es","etiqueta":"-s y -es"}]},{"id":"sentido","etiqueta":"Sentido","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"De uno a muchos"},{"valor":"alreves","etiqueta":"De muchos a uno"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"UNO Y MUCHOS","color":"verde","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","plural","singular","escribir"]},"cursos":{"2":{"rangos":[],"rango":null}}},
+{"id":"palabra.articulo","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"articulo","nombre":"el, la, los, las","descripcion":"Poner el artículo que va con cada nombre (___ gato).","opciones":[{"id":"articulos","etiqueta":"Artículos","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"el, la"},{"valor":"un","etiqueta":"un, una"},{"valor":"plural","etiqueta":"el, la, los, las"},{"valor":"unplural","etiqueta":"un, una, unos, unas"},{"valor":"todos","etiqueta":"el, la, los, las, un, una, unos, unas (con pista)","curso":2}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"EL, LA, LOS, LAS","color":"rosa","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","artículos","género","número"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"articulos":"todos"}}}},
+{"id":"palabra.plural","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"plural","nombre":"Uno y muchos","descripcion":"Escribir el plural de cada nombre (gato, gatos; flor, flores), o el singular a partir del plural.","opciones":[{"id":"plural","etiqueta":"Plurales","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Solo -s"},{"valor":"es","etiqueta":"-s y -es"}]},{"id":"sentido","etiqueta":"Sentido","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"De uno a muchos"},{"valor":"alreves","etiqueta":"De muchos a uno"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"UNO Y MUCHOS","color":"verde","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","plural","singular","escribir"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"plural":"es"}}}},
 {"id":"palabra.contrarios","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"contrarios","nombre":"Los contrarios","descripcion":"Unir cada palabra con su contrario (grande, pequeño) o escribirlo. Banco fijo de unos 40 pares.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Unir con flechas"},{"valor":"escribe","etiqueta":"Escribir el contrario"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LOS CONTRARIOS","color":"azul","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","vocabulario","contrarios","unir"]},"cursos":{"2":{"rangos":[],"rango":null}}},
 {"id":"palabra.sopa","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"sopa","nombre":"Sopa de letras","descripcion":"Una sopa de letras con 6 a 8 palabras de un campo; horizontal y vertical (y diagonal si se quiere).","opciones":[{"id":"campo","etiqueta":"Campo de las palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Al azar"},{"valor":"animales","etiqueta":"Animales"},{"valor":"comida","etiqueta":"Comida"},{"valor":"ropa","etiqueta":"Ropa"},{"valor":"casa","etiqueta":"Casa"},{"valor":"escuela","etiqueta":"Escuela"},{"valor":"cuerpo","etiqueta":"Cuerpo"},{"valor":"juguetes","etiqueta":"Juguetes"},{"valor":"transportes","etiqueta":"Transportes"},{"valor":"familia","etiqueta":"Familia"},{"valor":"naturaleza","etiqueta":"Naturaleza"},{"valor":"colores","etiqueta":"Colores"}]},{"id":"palabras","etiqueta":"Palabras escondidas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"8 palabras"},{"valor":7,"etiqueta":"7 palabras"},{"valor":6,"etiqueta":"6 palabras"},{"valor":9,"etiqueta":"9 palabras","curso":2},{"valor":10,"etiqueta":"10 palabras","curso":2}]},{"id":"direcciones","etiqueta":"Direcciones","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Horizontal y vertical"},{"valor":"diagonal","etiqueta":"También en diagonal"}]},{"id":"minus","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"MAYÚSCULAS"},{"valor":"minus","etiqueta":"minúscula"}]}],"rangos":[],"rango":null,"tamanos":["completa"],"titulo":"SOPA DE LETRAS","color":"amarillo","metadatos":{"dificultad":2,"minutos":15,"etiquetas":["lengua","palabras","sopa de letras","vocabulario"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"direcciones":"diagonal"}}}},
 {"id":"palabra.dibuja","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"dibuja","nombre":"Leo y dibujo","descripcion":"Una palabra y un recuadro vacío: leer la palabra y dibujar lo que dice (solo nombres que se pueden dibujar). Sin corrección.","opciones":[{"id":"largo","etiqueta":"Sílabas de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variadas"},{"valor":1,"etiqueta":"1 sílaba"},{"valor":2,"etiqueta":"2 sílabas"},{"valor":3,"etiqueta":"3 sílabas"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LEO Y DIBUJO","color":"verde","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["lengua","palabras","leer","dibujar"]}},
@@ -4624,7 +4624,12 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"palabra.sinonimos","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"sinonimos","nombre":"Dicen lo mismo","descripcion":"Palabras con el mismo significado (contento – alegre): unirlas o escribir una que diga lo mismo.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Unir"},{"valor":"escribe","etiqueta":"Escribir"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"DICEN LO MISMO","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","vocabulario","sinónimos","significado"]}},
 {"id":"palabra.familia","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"familia","nombre":"Familias de palabras","descripcion":"Palabras de la misma familia (pan, panadero, panadería): rodear las de la familia o la que no lo es.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear las de la familia"},{"valor":"intrusa","etiqueta":"Rodear la que no es de la familia"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"FAMILIAS DE PALABRAS","color":"rosa","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","vocabulario","familia","de","palabras"]}},
 {"id":"palabra.compuesta","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"compuesta","nombre":"Palabras compuestas","descripcion":"Juntar dos palabras para formar una compuesta (saca + puntas = sacapuntas) o separar una compuesta.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Juntar las dos palabras"},{"valor":"separa","etiqueta":"Separar la palabra compuesta"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"PALABRAS COMPUESTAS","color":"azul","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","vocabulario","palabras","compuestas"]}},
-{"id":"palabra.diminutivo","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"diminutivo","nombre":"Pequeño y grande","descripcion":"Diminutivos con -ito y -ita (gato → gatito) y aumentativos con -azo y -aza (perro → perrazo).","opciones":[{"id":"tarea","etiqueta":"Con","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"-ito, -ita (pequeño)"},{"valor":"azo","etiqueta":"-azo, -aza (grande)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"PEQUEÑO Y GRANDE","color":"verde","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","vocabulario","diminutivos","aumentativos","sufijos"]}}
+{"id":"palabra.diminutivo","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"diminutivo","nombre":"Pequeño y grande","descripcion":"Diminutivos con -ito y -ita (gato → gatito) y aumentativos con -azo y -aza (perro → perrazo).","opciones":[{"id":"tarea","etiqueta":"Con","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"-ito, -ita (pequeño)"},{"valor":"azo","etiqueta":"-azo, -aza (grande)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"PEQUEÑO Y GRANDE","color":"verde","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","vocabulario","diminutivos","aumentativos","sufijos"]}},
+{"id":"gram.nombre","curso":2,"materia":"lengua","bloque":9,"familia":"gram","clave":"nombre","nombre":"Nombres comunes y propios","descripcion":"Rodear los nombres de una fila de seis palabras (con verbos y adjetivos que no lo son), o decidir si cada nombre es común o propio.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear los nombres"},{"valor":"clasifica","etiqueta":"Común o propio"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"NOMBRES COMUNES Y PROPIOS","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","gramática","nombres","comunes","propios"]}},
+{"id":"gram.genero","curso":2,"materia":"lengua","bloque":9,"familia":"gram","clave":"genero","nombre":"Masculino y femenino","descripcion":"El niño → la ___: escribir el femenino (o el masculino) de cada palabra, con parejas regulares (león, leona) o distintas (caballo, yegua).","opciones":[{"id":"pares","etiqueta":"Parejas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Regulares (niño, niña)"},{"valor":"distintas","etiqueta":"Distintas (caballo, yegua)"}]},{"id":"sentido","etiqueta":"Escribir","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"El femenino"},{"valor":"masculino","etiqueta":"El masculino"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"MASCULINO Y FEMENINO","color":"rosa","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","gramática","género","masculino","femenino"]}},
+{"id":"gram.adjetivo","curso":2,"materia":"lengua","bloque":9,"familia":"gram","clave":"adjetivo","nombre":"¿Cómo es?","descripcion":"Rodear en una frase la palabra que dice cómo es, o elegir la forma del adjetivo que va bien con el nombre (la casa alta).","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear cómo es"},{"valor":"concuerda","etiqueta":"Elegir la que va bien (alto, alta, altos)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿CÓMO ES?","color":"azul","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","gramática","adjetivos","cómo","es"]}},
+{"id":"gram.verbo","curso":2,"materia":"lengua","bloque":9,"familia":"gram","clave":"verbo","nombre":"Palabras que dicen acciones","descripcion":"Rodear la acción en una frase, o completar con el verbo en pasado, presente o futuro (ayer comí, hoy como, mañana comeré).","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear la acción"},{"valor":"tiempo","etiqueta":"Ayer, hoy, mañana"}]},{"id":"respuesta","etiqueta":"En «Ayer, hoy, mañana»","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Elegir entre tres formas"},{"valor":"escribe","etiqueta":"Escribir la forma"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"PALABRAS QUE DICEN ACCIONES","color":"verde","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","gramática","verbos","acciones","tiempos","ayer","hoy","mañana"]}},
+{"id":"gram.concordancia","curso":2,"materia":"lengua","bloque":9,"familia":"gram","clave":"concordancia","nombre":"¿Cuál va bien?","descripcion":"Rodear la que concuerda entre dos opciones: artículo y nombre (los gatos), nombre y adjetivo (perro blanco) o quién y qué hace (el niño corre).","opciones":[{"id":"clase","etiqueta":"Concuerdan","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezclados"},{"valor":"articulo","etiqueta":"Artículo y nombre"},{"valor":"adjetivo","etiqueta":"Nombre y adjetivo"},{"valor":"verbo","etiqueta":"Quién y qué hace"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿CUÁL VA BIEN?","color":"rosa","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","gramática","concordancia","artículo","nombre","adjetivo","verbo"]}}
 ]};
 const POR_ID = Object.fromEntries(CATALOGO.modelos.map((m) => [m.id, m]));
 
@@ -7120,6 +7125,154 @@ function elegirVerdades(azar, n, { id = "frase.verdad" } = {}) {
 }
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get VERBOS() { return VERBOS; }, get ADJETIVOS() { return ADJETIVOS; }, get formaAdj() { return formaAdj; }, get BANCO() { return BANCO; }, get INERTES() { return INERTES; }, get EXTRAS() { return EXTRAS; }, get extraDe() { return extraDe; }, get todasFrases() { return todasFrases; }, get frasePorId() { return frasePorId; }, get sinMayusculas() { return sinMayusculas; }, get textoFrase() { return textoFrase; }, get frAlCaso() { return frAlCaso; }, get largosFrase() { return largosFrase; }, get elegirFrases() { return elegirFrases; }, get validas() { return validas; }, get ordenUnico() { return ordenUnico; }, get desordenar() { return desordenar; }, get cortesLimpios() { return cortesLimpios; }, get distractoras() { return distractoras; }, get NO_COMIBLE() { return NO_COMIBLE; }, get hechosVerdad() { return hechosVerdad; }, get elegirVerdades() { return elegirVerdades; } }));
+},
+"tipos/_gram.js": (__exp) => {
+// Charta · bancos de Gramática de Lengua 2.º (lote 4; LENGUA_2.md, bloque 4): gram.nombre, .genero, .adjetivo, .verbo y .concordancia.
+// Todo hecho a mano, con palabras sencillas de 2.º y sin casos dudosos (palabras que sean a la vez nombre y verbo o adjetivo: canto, pinta, dulce, frío…).
+// `tests/inv/gram.js` comprueba el banco (ninguna palabra repetida, una sola respuesta por ejercicio, tabla de verbos contra las reglas).
+const lista = (t) => t.trim().split(/\s+/);
+
+// ---------------------------------------------------------------- gram.nombre
+/** Nombres comunes (sin ninguna palabra que sea también verbo, adjetivo o nombre propio). */
+const COMUNES = lista(`perro gato casa mesa silla libro lápiz niño niña árbol flor pez oso león rana vaca caballo pájaro abeja mariposa
+  hormiga tortuga zapato camisa falda mochila goma cuaderno pelota muñeca coche tren barco avión bicicleta puerta ventana cama escuela parque playa montaña
+  río ciudad pueblo nube estrella luna sol manzana naranja pera plátano pan leche queso huevo galleta pastel reloj bolsa tijeras maestra maestro
+  abuelo abuela amigo amiga hermano hermana bebé jirafa ratón pollito conejo`);
+
+/** Nombres propios: [palabra, clase] (clase: persona, ciudad, río, mascota, lugar). Ninguno empieza por «I» (la «I» de Fredoka se confunde con la «l») ni es también una palabra común. */
+const prop = (clase, t) => lista(t).map((p) => [p, clase]);
+const PROPIOS = [
+  ...prop("persona", "Lucía Mateo Carmen Pablo Álvaro Daniel Sara Hugo Elena Manuel Laura Lola Javier Paula Carlos Nuria Diego Sofía Pedro Raúl Teresa Jorge Noa Eva Luis"),
+  ...prop("ciudad", "Sevilla Granada Córdoba Málaga Cádiz Huelva Jaén Almería Madrid Ronda Jerez Antequera Barcelona Valencia Bilbao Toledo Marbella Motril"),
+  ...prop("río", "Guadalquivir Genil Ebro Tajo Duero Guadalete Guadiana"),
+  ...prop("mascota", "Toby Coco Bruno Nala Kira Misi Mimi Pipo Rufo Félix Peta"),
+  ...prop("lugar", "España Andalucía Portugal Francia Doñana Alhambra Teide Mulhacén"),
+];
+
+/** Palabras que no son nombres: verbos en infinitivo y adjetivos (masculino singular). */
+const VERBOS_INF = lista(`saltar correr comer jugar dormir leer cantar bailar escribir mirar beber subir abrir pintar nadar volar reír dibujar caminar gritar
+  viajar cocinar lavar comprar llamar ayudar pensar soñar escuchar descansar cruzar`);
+const ADJETIVOS = lista(`grande pequeño bonito rápido alto feo contento triste suave nuevo viejo simpático alegre tranquilo cansado caliente redondo lento
+  listo valiente bueno malo feliz sucio ancho estrecho divertido amable enfadado fácil`);
+
+// ---------------------------------------------------------------- gram.genero
+/** Parejas regulares [masculino, femenino]: -o/-a y consonante + a. */
+const par = (t) => t.trim().split(/\s*,\s*/).map((s) => s.split(/\s+/));
+const REGULARES = par(`niño niña, gato gata, perro perra, hijo hija, amigo amiga, vecino vecina, primo prima, tío tía, abuelo abuela, maestro maestra,
+  cocinero cocinera, panadero panadera, payaso payasa, compañero compañera, hermano hermana, chico chica, oso osa, lobo loba, conejo coneja, burro burra,
+  pastelero pastelera, médico médica, enfermero enfermera, peluquero peluquera, granjero granjera, camarero camarera, dueño dueña,
+  león leona, profesor profesora, doctor doctora, pintor pintora, escritor escritora, jugador jugadora, director directora, vendedor vendedora,
+  campeón campeona, señor señora, ladrón ladrona, trabajador trabajadora, bailarín bailarina, pastor pastora, cazador cazadora, nadador nadadora, corredor corredora`);
+/** Parejas distintas [masculino, femenino] que conoce un niño de 7 años. */
+const DISTINTAS = par(`caballo yegua, toro vaca, padre madre, papá mamá, hombre mujer, rey reina, gallo gallina, príncipe princesa`);
+
+// ---------------------------------------------------------------- nombres y adjetivos para gram.adjetivo y gram.concordancia
+/** Nombres de cosas, animales y personas: [singular, plural, género]. Sin los que existen en los dos géneros (el/la pez, el/la mar, el/la radio…). */
+const NOMBRES_GN = [
+  ["gato", "gatos", "m"], ["perro", "perros", "m"], ["libro", "libros", "m"], ["niño", "niños", "m"], ["árbol", "árboles", "m"], ["coche", "coches", "m"],
+  ["zapato", "zapatos", "m"], ["pájaro", "pájaros", "m"], ["caballo", "caballos", "m"], ["queso", "quesos", "m"], ["plato", "platos", "m"], ["vaso", "vasos", "m"],
+  ["globo", "globos", "m"], ["juguete", "juguetes", "m"], ["tren", "trenes", "m"], ["barco", "barcos", "m"], ["pastel", "pasteles", "m"],
+  ["tambor", "tambores", "m"], ["balón", "balones", "m"], ["lápiz", "lápices", "m"], ["reloj", "relojes", "m"], ["abuelo", "abuelos", "m"], ["amigo", "amigos", "m"],
+  ["hermano", "hermanos", "m"], ["maestro", "maestros", "m"],
+  ["casa", "casas", "f"], ["mesa", "mesas", "f"], ["silla", "sillas", "f"], ["puerta", "puertas", "f"], ["ventana", "ventanas", "f"], ["flor", "flores", "f"],
+  ["pelota", "pelotas", "f"], ["manzana", "manzanas", "f"], ["galleta", "galletas", "f"], ["camisa", "camisas", "f"], ["mochila", "mochilas", "f"], ["goma", "gomas", "f"],
+  ["vaca", "vacas", "f"], ["rana", "ranas", "f"], ["tortuga", "tortugas", "f"], ["nube", "nubes", "f"], ["playa", "playas", "f"], ["bicicleta", "bicicletas", "f"],
+  ["cama", "camas", "f"], ["naranja", "naranjas", "f"], ["pera", "peras", "f"], ["estrella", "estrellas", "f"], ["falda", "faldas", "f"], ["niña", "niñas", "f"],
+  ["abuela", "abuelas", "f"], ["amiga", "amigas", "f"], ["hermana", "hermanas", "f"], ["maestra", "maestras", "f"], ["abeja", "abejas", "f"],
+];
+/** Los que pueden hacer de sujeto (personas y animales). */
+const ANIMADOS = ["gato", "perro", "niño", "pájaro", "caballo", "abuelo", "amigo", "hermano", "maestro", "vaca", "rana", "tortuga", "niña", "abuela", "amiga", "hermana", "maestra", "abeja"];
+/** Adjetivos de cuatro formas: se dan en masculino singular acabado en -o (alto, alta, altos, altas). */
+const ADJETIVOS_O = lista(`alto bonito pequeño nuevo viejo largo rápido lento listo contento cansado redondo blanco negro rojo amarillo simpático malo feo sucio
+  delgado divertido enfadado`);
+/** Las cuatro formas de un adjetivo en -o: [masc. sing., fem. sing., masc. pl., fem. pl.]. */
+const formasAdj = (a) => [a, a.slice(0, -1) + "a", a + "s", a.slice(0, -1) + "as"];
+
+/** Artículos: [género][número]. */
+const ARTICULOS = { m: { s: "el", p: "los" }, f: { s: "la", p: "las" } };
+const INDEFINIDOS = { m: { s: "un", p: "unos" }, f: { s: "una", p: "unas" } };
+
+// ---------------------------------------------------------------- frases con una sola palabra marcada (*)
+/** Frases con UN solo adjetivo (marcado con *…*): se rodea la palabra que dice cómo es. Ninguna otra palabra de la frase es adjetivo (tests/inv/gram.js). */
+const FRASES_ADJETIVO = [
+  "La casa es *grande*.", "El perro *negro* corre.", "Tengo un gato *pequeño*.", "La niña *alta* salta.", "El pastel está *rico*.", "La abuela es *simpática*.",
+  "Leo un libro *nuevo*.", "La flor *roja* huele bien.", "El niño *cansado* duerme.", "La mesa *redonda* está en la cocina.", "El coche *rápido* pasa.",
+  "La tortuga *lenta* camina.", "El payaso es *alegre*.", "La pelota *amarilla* rueda.", "Un caballo *blanco* come hierba.", "El mar está *tranquilo*.",
+  "Mamá compra pan *fresco*.", "El agua está *fría*.", "La sopa está *caliente*.", "El perro *feliz* mueve la cola.", "Pablo tiene un lápiz *largo*.",
+  "La silla *vieja* se rompe.", "El niño *valiente* salta el charco.", "La mochila *pesada* cae.", "El árbol *alto* da sombra.", "La luna *llena* brilla.",
+  "El helado *dulce* se derrite.", "El gato *gordo* duerme.", "Una mariposa *bonita* vuela.", "La camisa *blanca* está en el armario.", "El bebé está *contento*.",
+  "Una nube *gris* tapa el sol.", "El río es *ancho*.", "La ventana *pequeña* da al patio.", "Un pájaro *azul* canta.", "El camino *estrecho* sube.",
+  "La maestra *amable* lee un cuento.", "La lluvia *fuerte* moja la calle.", "El oso *marrón* come miel.", "La niña *lista* hace los deberes.", "La rana *verde* salta.",
+  "El gato *travieso* salta la valla.", "La leche está *fría*.", "Un elefante *enorme* camina.", "El payaso *divertido* hace reír.", "La bici *nueva* brilla.",
+];
+
+/** Frases con UN solo verbo conjugado (marcado con *…*): se rodea la acción. Ninguna otra palabra de la frase es un verbo (tests/inv/gram.js). */
+const FRASES_VERBO = [
+  "El niño *come* una manzana.", "La niña *salta* en el patio.", "El perro *corre* por el parque.", "El gato *duerme* en el sofá.", "La maestra *lee* un cuento.",
+  "El pájaro *canta* en el árbol.", "Los niños *juegan* con la pelota.", "La abuela *cose* una camisa.", "El pez *nada* en el río.", "Las abejas *vuelan* sobre las flores.",
+  "Papá *abre* la puerta.", "El bebé *llora* en la cuna.", "La niña *escribe* su nombre.", "Los pájaros *cantan* por la mañana.", "El niño *dibuja* una casa.",
+  "Ana *pinta* un árbol.", "El caballo *bebe* agua.", "El tren *sale* de la estación.", "La vaca *come* hierba.", "Los gatos *duermen* al sol.",
+  "Mamá *cocina* una tortilla.", "El maestro *explica* la lección.", "La niña *mira* el cielo.", "Pedro *toma* un vaso de leche.", "Los amigos *ríen* en el patio.",
+  "El perro *ladra* a la luna.", "La tortuga *camina* despacio.", "Luis *sube* la escalera.", "El sol *brilla* en el cielo.", "La lluvia *moja* la calle.",
+  "Las niñas *bailan* en la fiesta.", "El barco *navega* por el mar.", "La mariposa *vuela* sobre la flor.", "El niño *ayuda* a su madre.", "El abuelo *pasea* por el parque.",
+  "La maestra *escribe* en la pizarra.", "Los niños *aplauden* en la fiesta.", "El gallo *canta* al amanecer.", "Yo *leo* un libro de animales.", "La profesora *corrige* los cuadernos.",
+];
+
+/** Una frase con * → { palabras: [con su signo final], k: posición de la marcada }. */
+function partirFrase(f) {
+  const palabras = f.split(" ").map((w) => w.replace(/\*/g, "")), k = f.split(" ").findIndex((w) => w.includes("*"));
+  return { palabras, k };
+}
+
+// ---------------------------------------------------------------- gram.verbo · «Ayer, hoy, mañana»
+/** Verbos en 1.ª persona del singular: [infinitivo, pretérito perfecto simple (ayer), presente (hoy), futuro (mañana)].
+ *  Regulares en -ar, -er e -ir y los irregulares más usados. Hechos a mano; tests/inv/gram.js los comprueba con las reglas de la conjugación regular y con una copia aparte de los irregulares. */
+const VERBOS = [
+  ["cantar", "canté", "canto", "cantaré"], ["saltar", "salté", "salto", "saltaré"], ["pintar", "pinté", "pinto", "pintaré"], ["bailar", "bailé", "bailo", "bailaré"],
+  ["nadar", "nadé", "nado", "nadaré"], ["comprar", "compré", "compro", "compraré"], ["dibujar", "dibujé", "dibujo", "dibujaré"],
+  ["comer", "comí", "como", "comeré"], ["beber", "bebí", "bebo", "beberé"], ["correr", "corrí", "corro", "correré"], ["leer", "leí", "leo", "leeré"],
+  ["aprender", "aprendí", "aprendo", "aprenderé"],
+  ["vivir", "viví", "vivo", "viviré"], ["subir", "subí", "subo", "subiré"], ["escribir", "escribí", "escribo", "escribiré"], ["abrir", "abrí", "abro", "abriré"],
+  ["ser", "fui", "soy", "seré"], ["ir", "fui", "voy", "iré"], ["tener", "tuve", "tengo", "tendré"], ["hacer", "hice", "hago", "haré"], ["poder", "pude", "puedo", "podré"],
+  ["decir", "dije", "digo", "diré"], ["venir", "vine", "vengo", "vendré"], ["poner", "puse", "pongo", "pondré"], ["estar", "estuve", "estoy", "estaré"], ["ver", "vi", "veo", "veré"],
+];
+const TIEMPOS = [["Ayer", 1], ["Hoy", 2], ["Mañana", 3]];
+
+// ---------------------------------------------------------------- gram.concordancia
+/** Verbos de acción de 3.ª persona [singular, plural] que sirven con cualquier persona o animal. */
+const VERBOS_3 = [["corre", "corren"], ["come", "comen"], ["salta", "saltan"], ["duerme", "duermen"], ["juega", "juegan"], ["mira", "miran"], ["camina", "caminan"],
+  ["ríe", "ríen"], ["grita", "gritan"], ["descansa", "descansan"]];
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get COMUNES() { return COMUNES; }, get PROPIOS() { return PROPIOS; }, get VERBOS_INF() { return VERBOS_INF; }, get ADJETIVOS() { return ADJETIVOS; }, get REGULARES() { return REGULARES; }, get DISTINTAS() { return DISTINTAS; }, get NOMBRES_GN() { return NOMBRES_GN; }, get ANIMADOS() { return ANIMADOS; }, get ADJETIVOS_O() { return ADJETIVOS_O; }, get formasAdj() { return formasAdj; }, get ARTICULOS() { return ARTICULOS; }, get INDEFINIDOS() { return INDEFINIDOS; }, get FRASES_ADJETIVO() { return FRASES_ADJETIVO; }, get FRASES_VERBO() { return FRASES_VERBO; }, get partirFrase() { return partirFrase; }, get VERBOS() { return VERBOS; }, get TIEMPOS() { return TIEMPOS; }, get VERBOS_3() { return VERBOS_3; } }));
+},
+"tipos/_gram_dibujo.js": (__exp) => {
+// Charta · dibujo común de los tipos gram.* (Lengua 2.º, lote 4). Sin DOM.
+const { rodear } = __req("lengua/dibujo.js");
+const X = 1.1;   // los textos junto a otros elementos se miden ×1,1 (los PNG de prueba usan otra letra y se pisaban)
+
+/** Un texto a la izquierda («la casa ____», «Ayer yo ____ (comer)») y a su derecha las opciones para rodear, todo en una fila centrada en la tarjeta (x, y, w, ch).
+ *  La letra baja hasta que cabe (mínimo 12); las opciones van un poco más pequeñas que el texto. */
+function textoYOpciones(p, x, y, w, ch, texto, opciones, rodea, k = 1) {
+  let fs = Math.min(22 * k, ch * 0.4);
+  const anchoOp = (f) => opciones.reduce((t, o) => t + (p.ancho(o, "PB", f) + f * 0.9) * X, 0) + 12 * (opciones.length - 1);
+  while (fs > 12 && p.ancho(texto, "PB", fs) * X + anchoOp(fs * 0.85) + 50 > w) fs -= 0.5;
+  const tw = p.ancho(texto, "PB", fs) * X, x0 = x + 18;
+  p.text(x0, y + ch / 2 - fs * 0.35, texto, fs, { f: "PB" });
+  rodear(p, x0 + tw + 8, y, w - (x0 - x) - tw - 8 - 6, ch, opciones, rodea, { fs: fs * 0.85, gap: 12, tarjeta: true });
+}
+
+/** Una frase con sus palabras para rodear (una fila centrada; la letra baja hasta que cabe, mínimo 12). */
+function frasePalabras(p, x, y, w, ch, palabras, rodeadas, k = 1) {
+  const ancho = w - 40, anchoDe = (fs) => palabras.reduce((t, q) => t + p.ancho(q, "PB", fs) + fs * 0.9, 0) + 14 * (palabras.length - 1);
+  let fs = Math.min(24 * k, ch * 0.42); while (fs > 12 && anchoDe(fs) > ancho) fs -= 0.5;
+  // El signo final se dibuja fuera del círculo («grande» rodeada y el punto detrás).
+  const ult = palabras.length - 1, m = palabras[ult].match(/^(.*?)([.,!?¡¿…]+)$/);
+  const limpias = m ? [...palabras.slice(0, ult), m[1]] : palabras;
+  const cajas = rodear(p, x + 30, y, ancho, ch, limpias, rodeadas, { fs, gap: 14 });
+  if (m) { const c = cajas[ult]; p.text(c.x + c.w + 2, y + ch / 2 - fs * 0.35, m[2], fs, { f: "PB" }); }
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get textoYOpciones() { return textoYOpciones; }, get frasePalabras() { return frasePalabras; } }));
 },
 "tipos/_lectura.js": (__exp) => {
 // Charta · ayudantes de los tipos lectura.* (Lengua 1.º, lote 5; LENGUA_1.md §3, bloque 7). Sin DOM.
@@ -10709,6 +10862,15 @@ __req("tipos/geometria.perimetro.js");
 __req("tipos/geometria.traslada.js");
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({  }));
 },
+"tipos/familia.gram.js": (__exp) => {
+// Charta · tipos de la familia «gram» (Gramática, Lengua 2.º, lote 4). Añadir aquí cada módulo nuevo de la familia.
+__req("tipos/gram.nombre.js");
+__req("tipos/gram.genero.js");
+__req("tipos/gram.adjetivo.js");
+__req("tipos/gram.verbo.js");
+__req("tipos/gram.concordancia.js");
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({  }));
+},
 "tipos/familia.juegos.js": (__exp) => {
 // Charta · tipos de la familia «juegos». Añadir aquí cada módulo nuevo de la familia.
 __req("tipos/juegos.cuadrado.js");
@@ -12978,6 +13140,309 @@ const __default = registrar({
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get GC() { return GC; }, get GR() { return GR; }, get mover() { return mover; }, get default() { return __default; } }));
 },
+"tipos/gram.adjetivo.js": (__exp) => {
+// gram.adjetivo · ¿Cómo es? (Lengua 2.º, lote 4; LENGUA_2.md, bloque 4). Bancos de _gram.js (FRASES_ADJETIVO, NOMBRES_GN, ADJETIVOS_O), hechos a mano.
+// Tarea «rodea» (por defecto)  datos: { palabras: ["El", "perro", "negro", "corre."] }  solucion: { huecos: [], rodea: [2] }
+//     Frase corta con UN solo adjetivo (la invariante lo comprueba con el léxico): se rodea la palabra que dice cómo es. 1 columna: 8 frases (media 4); «Más ejercicios» las que caben con 46 pt.
+// Tarea «concuerda»  datos: { texto: "la casa ____", opciones: ["alto", "alta", "altos"] }  solucion: { huecos: [], rodea: [1] }
+//     Nombre con su artículo y tres formas del adjetivo (de las cuatro: alto, alta, altos, altas; la correcta y dos que no): se rodea la que va bien. Un nombre y un adjetivo distintos en cada ejercicio.
+//     1 columna: 8 (media 4); «Más ejercicios» las que caben con 50 pt. Opciones: tarea.
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla } = __req("render/papel.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { FRASES_ADJETIVO, NOMBRES_GN, ADJETIVOS_O, ARTICULOS, formasAdj, partirFrase } = __req("tipos/_gram.js");
+const { textoYOpciones, frasePalabras } = __req("tipos/_gram_dibujo.js");
+const MIN_ALTO = { rodea: 46, concuerda: 50 };
+
+const __default = registrar({
+  id: "gram.adjetivo",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    const rodea = params.tarea !== "concuerda";
+    return conTope(cuantosRejilla(ctx, 1, MIN_ALTO[rodea ? "rodea" : "concuerda"], [8, 4]), cuantas(ctx.tamano, 8), (n) => (rodea ? elegirRodea(azar, n) : elegirConcuerda(azar, n)));
+  },
+  dibujar(p, act) {
+    const rodea = act.ejercicios[0].datos.palabras !== undefined;
+    const { cel, cw, ch } = p.rejilla(TOP, 1, act.ejercicios.length), k = crece(ch, 70);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos;
+      p.marco(x, y, cw, ch, i);
+      if (rodea) frasePalabras(p, x, y, cw, ch, d.palabras, e.solucion.rodea, k);
+      else textoYOpciones(p, x, y, cw, ch, d.texto, d.opciones, e.solucion.rodea, k);
+    }));
+  },
+});
+
+function elegirRodea(azar, n) {
+  const fs = azar.barajar(FRASES_ADJETIVO);
+  if (fs.length < n) throw new Error(`«gram.adjetivo» necesita más frases: solo hay ${fs.length} y hacen falta ${n}.`);
+  return {
+    enunciado: "Rodea la palabra que dice cómo es.",
+    ejercicios: fs.slice(0, n).map((f) => { const { palabras, k } = partirFrase(f); return { datos: { palabras }, solucion: { huecos: [], rodea: [k] } }; }),
+  };
+}
+
+function elegirConcuerda(azar, n) {
+  const nombres = azar.barajar(NOMBRES_GN), adjs = azar.barajar(ADJETIVOS_O.filter((a) => a.length <= 9));
+  if (nombres.length < n || adjs.length < n) throw new Error(`«gram.adjetivo» necesita más palabras: hacen falta ${n}.`);
+  return {
+    enunciado: "Rodea la palabra que va bien\ncon el nombre.",
+    ejercicios: nombres.slice(0, n).map(([sg, pl, g], i) => {
+      const num = azar.elegir(["s", "p"]), formas = formasAdj(adjs[i]), bien = (g === "f" ? 1 : 0) + (num === "p" ? 2 : 0);
+      const otras = azar.barajar([0, 1, 2, 3].filter((j) => j !== bien)).slice(0, 2), idx = azar.barajar([bien, ...otras]);
+      return { datos: { texto: `${ARTICULOS[g][num]} ${num === "p" ? pl : sg} ____`, opciones: idx.map((j) => formas[j]) }, solucion: { huecos: [], rodea: [idx.indexOf(bien)] } };
+    }),
+  };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
+"tipos/gram.concordancia.js": (__exp) => {
+// gram.concordancia · ¿Cuál va bien? (Lengua 2.º, lote 4; LENGUA_2.md, bloque 4). Bancos de _gram.js (NOMBRES_GN, ANIMADOS, ADJETIVOS_O, VERBOS_3), hechos a mano.
+// datos:    { clase: "articulo" | "adjetivo" | "verbo", opciones: ["los gatos", "los gato"] }   solucion: { huecos: [], rodea: [índice de la que concuerda] }
+// artículo + nombre (los gatos / los gato, la gato: se cambia el número del nombre, el género o el número del artículo) · nombre + adjetivo (perro blanco / perro blanca: se cambia el género o el número del adjetivo)
+// · sujeto + verbo (el niño corre / el niño corren: se cambia el número del verbo). Solo una concuerda; en cada ficha, un nombre distinto en cada ejercicio. Opciones: clase (mezcladas por defecto: un tercio de cada).
+// 1 columna: 8 (media 4); «Más ejercicios» las que caben con 46 pt.
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla } = __req("render/papel.js");
+const { rodear } = __req("lengua/dibujo.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { NOMBRES_GN, ANIMADOS, ADJETIVOS_O, VERBOS_3, ARTICULOS, formasAdj } = __req("tipos/_gram.js");
+const MIN_ALTO = 46, CLASES = ["articulo", "adjetivo", "verbo"];
+const otro = (x, a, b) => (x === a ? b : a);
+
+const __default = registrar({
+  id: "gram.concordancia",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
+  },
+  dibujar(p, act) {
+    const { cel, cw, ch } = p.rejilla(TOP, 1, act.ejercicios.length), k = crece(ch, 70);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], ops = e.datos.opciones;
+      p.marco(x, y, cw, ch, i);
+      let fs = Math.min(26 * k, ch * 0.45);
+      const total = (f) => ops.reduce((t, o) => t + (p.ancho(o, "PB", f) + f * 0.9) * 1.1, 0) + 60;
+      while (fs > 12 && total(fs) > cw - 50) fs -= 0.5;
+      rodear(p, x + 20, y, cw - 40, ch, ops, e.solucion.rodea, { fs, gap: 60, tarjeta: true });
+    }));
+  },
+});
+
+function elegir(params, azar, n) {
+  const clases = params.clase ? Array(n).fill(params.clase) : azar.barajar(Array.from({ length: n }, (_, i) => CLASES[i % 3]));
+  const noms = azar.barajar(NOMBRES_GN), usados = new Set(), adjs = azar.barajar(ADJETIVOS_O.filter((a) => a.length <= 9)), vs = azar.barajar(VERBOS_3);
+  const nombre = (animado) => {
+    const e = noms.find((x) => !usados.has(x[0]) && (!animado || ANIMADOS.includes(x[0])));
+    if (!e) throw new Error("«gram.concordancia» necesita más nombres.");
+    usados.add(e[0]); return e;
+  };
+  let ia = 0, iv = 0;
+  const ejercicios = clases.map((clase) => {
+    const [sg, pl, g] = nombre(clase === "verbo"), num = azar.elegir(["s", "p"]), nom = num === "p" ? pl : sg;
+    let bien, mal;
+    if (clase === "articulo") {
+      bien = `${ARTICULOS[g][num]} ${nom}`;
+      mal = azar.elegir([`${ARTICULOS[g][num]} ${otro(num, "s", "p") === "p" ? pl : sg}`, `${ARTICULOS[otro(g, "m", "f")][num]} ${nom}`, `${ARTICULOS[g][otro(num, "s", "p")]} ${nom}`]);
+    } else if (clase === "adjetivo") {
+      const a = adjs[ia++], f = formasAdj(a), j = (g === "f" ? 1 : 0) + (num === "p" ? 2 : 0);
+      if (!a) throw new Error("«gram.concordancia» necesita más adjetivos.");
+      bien = `${nom} ${f[j]}`; mal = `${nom} ${f[azar.elegir([0, 1, 2, 3].filter((x) => x !== j))]}`;
+    } else {
+      const v = vs[iv++ % vs.length], art = ARTICULOS[g][num];
+      bien = `${art} ${nom} ${v[num === "p" ? 1 : 0]}`; mal = `${art} ${nom} ${v[num === "p" ? 0 : 1]}`;
+    }
+    const ops = azar.barajar([bien, mal]);
+    return { datos: { clase, opciones: ops }, solucion: { huecos: [], rodea: [ops.indexOf(bien)] } };
+  });
+  return { enunciado: "Rodea la que está bien escrita.", ejercicios };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
+"tipos/gram.genero.js": (__exp) => {
+// gram.genero · Masculino y femenino (Lengua 2.º, lote 4; LENGUA_2.md, bloque 4). Bancos de _gram.js (REGULARES, DISTINTAS), hechos a mano.
+// datos:    { de: "el niño", art: "la", sentido: "femenino" | "masculino" }   «el niño → la ___»: el artículo ya está puesto y se escribe la palabra.
+// solucion: { huecos: ["niña"] }
+// Pares «regulares» (por defecto): -o/-a (niño, niña) y consonante + a (león, leona; profesor, profesora). Pares «distintas»: caballo – yegua, toro – vaca, padre – madre, papá – mamá,
+// hombre – mujer, rey – reina, gallo – gallina, príncipe – princesa (8, los que conoce un niño de 7 años). Sin repetir. Cada hueco tiene una sola respuesta: el banco no repite ni masculinos ni femeninos.
+// Cantidad: 2 columnas, 12 (media 6); con «distintas», 8 (media 4); «Más ejercicios» las que caben con 44 pt (con «distintas», siempre 8 como mucho). Opciones: pares · sentido (escribir el femenino / el masculino).
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, B, T, cuantosRejilla } = __req("render/papel.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { REGULARES, DISTINTAS } = __req("tipos/_gram.js");
+const MIN_ALTO = 44;
+
+const __default = registrar({
+  id: "gram.genero",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    const dis = params.pares === "distintas", base = dis ? [8, 4] : [12, 6];
+    return conTope(cuantosRejilla(ctx, 2, MIN_ALTO, base), cuantas(ctx.tamano, base[0]), (n) => elegir(params, azar, n));
+  },
+  dibujar(p, act) {
+    const { cel, cw, ch } = p.rejilla(TOP, 2, Math.ceil(act.ejercicios.length / 2)), k = crece(ch, 70);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos, fs = Math.min(24 * k, ch * 0.45);
+      p.marco(x, y, cw, ch, i);
+      p.linea(x + 8, y, cw - 8, ch, [T(d.de, fs), T("→", fs), T(d.art, fs), B(Math.min(112 * k, cw * 0.4), Math.min(38 * k, ch * 0.7), e.solucion.huecos[0])], 16);
+    }));
+  },
+});
+
+function elegir(params, azar, n) {
+  const banco = params.pares === "distintas" ? DISTINTAS : REGULARES, fem = params.sentido !== "masculino";
+  if (banco.length < n) throw new Error(`«gram.genero» necesita más parejas: solo hay ${banco.length} y hacen falta ${n}.`);
+  return {
+    enunciado: fem ? "Escribe el femenino de cada palabra:\nel pato, la pata." : "Escribe el masculino de cada palabra:\nla pata, el pato.",
+    ejercicios: azar.barajar(banco).slice(0, n).map(([m, f]) => (fem
+      ? { datos: { de: `el ${m}`, art: "la", sentido: "femenino" }, solucion: { huecos: [f] } }
+      : { datos: { de: `la ${f}`, art: "el", sentido: "masculino" }, solucion: { huecos: [m] } })),
+  };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
+"tipos/gram.nombre.js": (__exp) => {
+// gram.nombre · Nombres comunes y propios (Lengua 2.º, lote 4; LENGUA_2.md, bloque 4). Bancos de _gram.js (COMUNES, PROPIOS, VERBOS_INF, ADJETIVOS), hechos a mano.
+// Tarea «rodea» (por defecto)  datos: { palabras: [6] }  solucion: { huecos: [], rodea: [posiciones de los nombres] }
+//     Seis palabras por fila: 3 o 4 nombres (1 o 2 propios, el resto comunes) y 2 o 3 que no lo son (verbos en infinitivo y adjetivos). 1 columna: 8 filas (media 4); «Más ejercicios» las que caben con 44 pt.
+// Tarea «clasifica»  datos: { palabra, opciones: ["común", "propio"] }  solucion: { huecos: [], rodea: [0 | 1] }   se rodea la caja. Mitad comunes y mitad propios. 2 columnas: 12 (media 6); «Más ejercicios» las que caben con 52 pt.
+// Sin palabras repetidas en la ficha. Si el banco no llega para tantas filas, salen las que haya (mínimo las de siempre). Opciones: tarea.
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla } = __req("render/papel.js");
+const { rodear } = __req("lengua/dibujo.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { COMUNES, PROPIOS, VERBOS_INF, ADJETIVOS } = __req("tipos/_gram.js");
+const { frasePalabras } = __req("tipos/_gram_dibujo.js");
+const MIN_ALTO = { rodea: 44, clasifica: 52 }, CLASES = ["común", "propio"];
+
+const __default = registrar({
+  id: "gram.nombre",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    const rodea = params.tarea !== "clasifica", t = rodea ? "rodea" : "clasifica", doble = rodea ? 1 : 2;
+    return conTope(cuantosRejilla(ctx, doble, MIN_ALTO[t], rodea ? [8, 4] : [12, 6]), cuantas(ctx.tamano, rodea ? 8 : 12), (n) => (rodea ? elegirRodea(azar, n) : elegirClasifica(azar, n)));
+  },
+  dibujar(p, act) {
+    const rodea = act.ejercicios[0].datos.palabras !== undefined, cols = rodea ? 1 : 2;
+    const { cel, cw, ch } = p.rejilla(TOP, cols, Math.ceil(act.ejercicios.length / cols)), k = crece(ch, rodea ? 60 : 80);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos;
+      p.marco(x, y, cw, ch, i);
+      if (rodea) frasePalabras(p, x, y, cw, ch, d.palabras, e.solucion.rodea, k);
+      else {
+        const hb = Math.min(32 * k, ch * 0.42);
+        let fs = Math.min(26 * k, (ch - hb) * 0.5); while (fs > 14 && p.ancho(d.palabra, "PB", fs) > cw - 30) fs -= 1;
+        p.text(x + cw / 2, y + hb + (ch - hb) / 2 - fs * 0.35, d.palabra, fs, { f: "PB", anchor: "middle" });
+        rodear(p, x + 8, y + 2, cw - 16, hb + 4, d.opciones, e.solucion.rodea, { fs: Math.min(16 * k, hb * 0.55), gap: 14, tarjeta: true });
+      }
+    }));
+  },
+});
+
+const toma = (banco, k, q) => {
+  if (banco.length < k) throw new Error(`«gram.nombre» necesita más palabras (${q}).`);
+  return banco.splice(0, k);
+};
+
+function elegirRodea(azar, n) {
+  const com = azar.barajar(COMUNES), pro = azar.barajar(PROPIOS.map((x) => x[0])), ver = azar.barajar(VERBOS_INF), adj = azar.barajar(ADJETIVOS);
+  const ejercicios = Array.from({ length: n }, () => {
+    const nn = azar.elegir([3, 4]), np = azar.elegir([1, 2]), nv = nn === 3 ? azar.elegir([1, 2]) : 1, na = 6 - nn - nv;
+    const ps = [...toma(pro, np, "propios").map((w) => ({ w, nombre: true })), ...toma(com, nn - np, "comunes").map((w) => ({ w, nombre: true })),
+      ...toma(ver, nv, "verbos").map((w) => ({ w, nombre: false })), ...toma(adj, na, "adjetivos").map((w) => ({ w, nombre: false }))];
+    const fila = azar.barajar(ps);
+    return { datos: { palabras: fila.map((x) => x.w) }, solucion: { huecos: [], rodea: fila.flatMap((x, j) => (x.nombre ? [j] : [])) } };
+  });
+  return { enunciado: "Rodea en cada fila las palabras\nque son nombres.", ejercicios };
+}
+
+function elegirClasifica(azar, n) {
+  const np = Math.floor(n / 2), pro = azar.barajar(PROPIOS.map((x) => x[0])), com = azar.barajar(COMUNES);
+  const fichas = [...toma(com, n - np, "comunes").map((w) => ({ w, c: 0 })), ...toma(pro, np, "propios").map((w) => ({ w, c: 1 }))];
+  return {
+    enunciado: "Rodea si es un nombre común\no un nombre propio.",
+    ejercicios: azar.barajar(fichas).map(({ w, c }) => ({ datos: { palabra: w, opciones: CLASES }, solucion: { huecos: [], rodea: [c] } })),
+  };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
+"tipos/gram.verbo.js": (__exp) => {
+// gram.verbo · Palabras que dicen acciones (Lengua 2.º, lote 4; LENGUA_2.md, bloque 4). Bancos de _gram.js (FRASES_VERBO, VERBOS), hechos a mano.
+// Tarea «rodea» (por defecto)  datos: { palabras: ["El", "niño", "come", "pan."] }  solucion: { huecos: [], rodea: [2] }
+//     Frase corta con UN solo verbo conjugado (la invariante lo comprueba con el léxico): se rodea la acción. 1 columna: 8 frases (media 4); «Más ejercicios» las que caben con 46 pt.
+// Tarea «tiempo» («Ayer, hoy, mañana»): verbo en 1.ª persona del singular, de la tabla VERBOS de _gram.js (26: regulares en -ar, -er, -ir y los irregulares más usados),
+//     pretérito perfecto simple (comí), presente (como) y futuro (comeré). Un tercio de cada tiempo; ningún verbo repetido (ni «ser» e «ir» juntos: los dos hacen «fui»).
+//     respuesta «elige» (por defecto)  datos: { texto: "Ayer yo ____ (comer)", opciones: ["como", "comí", "comeré"] }  solucion: { huecos: [], rodea: [1] }   las tres formas del mismo verbo, en otro orden.
+//     respuesta «escribe»              datos: { tiempo: "Ayer", verbo: "comer" }  solucion: { huecos: ["comí"] }
+//     1 columna: 8 (media 4); «Más ejercicios» las que caben con 46 pt. Opciones: tarea · respuesta (solo con «Ayer, hoy, mañana»).
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, B, T, cuantosRejilla } = __req("render/papel.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { FRASES_VERBO, VERBOS, TIEMPOS, partirFrase } = __req("tipos/_gram.js");
+const { textoYOpciones, frasePalabras } = __req("tipos/_gram_dibujo.js");
+const MIN_ALTO = 46;
+
+const __default = registrar({
+  id: "gram.verbo",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => (params.tarea === "tiempo" ? elegirTiempo(params, azar, n) : elegirRodea(azar, n)));
+  },
+  dibujar(p, act) {
+    const { cel, cw, ch } = p.rejilla(TOP, 1, act.ejercicios.length), k = crece(ch, 70);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos;
+      p.marco(x, y, cw, ch, i);
+      if (d.palabras) frasePalabras(p, x, y, cw, ch, d.palabras, e.solucion.rodea, k);
+      else if (d.opciones) textoYOpciones(p, x, y, cw, ch, d.texto, d.opciones, e.solucion.rodea, k);
+      else {
+        const fs = Math.min(24 * k, ch * 0.45);
+        p.linea(x + 10, y, cw - 10, ch, [T(`${d.tiempo} yo`, fs), B(Math.min(150 * k, cw * 0.35), Math.min(38 * k, ch * 0.7), e.solucion.huecos[0]), T(`(${d.verbo})`, fs)], 14);
+      }
+    }));
+  },
+});
+
+function elegirRodea(azar, n) {
+  const fs = azar.barajar(FRASES_VERBO);
+  if (fs.length < n) throw new Error(`«gram.verbo» necesita más frases: solo hay ${fs.length} y hacen falta ${n}.`);
+  return {
+    enunciado: "Rodea la palabra que dice\nqué hace.",
+    ejercicios: fs.slice(0, n).map((f) => { const { palabras, k } = partirFrase(f); return { datos: { palabras }, solucion: { huecos: [], rodea: [k] } }; }),
+  };
+}
+
+function elegirTiempo(params, azar, n) {
+  const escribe = params.respuesta === "escribe", vs = [];
+  for (const v of azar.barajar(VERBOS)) {
+    if (vs.length === n) break;
+    if ((v[0] === "ser" && vs.some((x) => x[0] === "ir")) || (v[0] === "ir" && vs.some((x) => x[0] === "ser"))) continue;
+    vs.push(v);
+  }
+  if (vs.length < n) throw new Error(`«gram.verbo» necesita más verbos: solo hay ${vs.length} y hacen falta ${n}.`);
+  const tiempos = azar.barajar(Array.from({ length: n }, (_, i) => TIEMPOS[i % 3]));
+  return {
+    enunciado: escribe ? "Escribe el verbo en el tiempo que va bien\ncon ayer, hoy o mañana." : "Rodea la palabra que va bien\ncon ayer, hoy o mañana.",
+    ejercicios: vs.map((v, i) => {
+      const [tiempo, j] = tiempos[i];
+      if (escribe) return { datos: { tiempo, verbo: v[0] }, solucion: { huecos: [v[j]] } };
+      const ops = azar.barajar([1, 2, 3]);
+      return { datos: { texto: `${tiempo} yo ____ (${v[0]})`, opciones: ops.map((o) => v[o]) }, solucion: { huecos: [], rodea: [ops.indexOf(j)] } };
+    }),
+  };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
 "tipos/index.js": (__exp) => {
 // Charta · todos los tipos disponibles en la app, por familias (src/tipos/familia.<f>.js).
 __req("tipos/familia.rep.js");
@@ -13001,6 +13466,7 @@ __req("tipos/familia.letra.js");
 __req("tipos/familia.silaba.js");
 __req("tipos/familia.fono.js");
 __req("tipos/familia.palabra.js");
+__req("tipos/familia.gram.js");
 __req("tipos/familia.orto.js");
 __req("tipos/familia.frase.js");
 __req("tipos/familia.lectura.js");
@@ -16728,7 +17194,10 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() 
 //         femeninos; con plurales, mitad singular y mitad plural. Sin repetidos. Nombres de 3 a 9 letras.
 // Con letras elegidas (vistas.js): el nombre (y su plural, si la ficha lleva plurales) y el artículo que escribe el alumno usan solo ellas; si el artículo
 // no se puede escribir (p. ej. «un» sin la «n»), error.
-// Opciones: artículos (el, la · un, una · el, la, los, las · un, una, unos, unas) · letra (minúscula / MAYÚSCULA). Cantidad: «Más grandes» 12 (2 × 6; media: 6), «Más ejercicios» las que caben con tarjetas ≥ 46 pt.
+// 2.º (lote 4), «todos» (por defecto en 2.º): el, la, los, las, un, una, unos y unas mezclados. En «___ gato» valen «el» y «un», así que cada tarjeta lleva una PISTA pequeña
+//         arriba con los cuatro artículos que se pueden usar («el, la, los, las» o «un, una, unos, unas»); dentro de ese grupo solo vale uno (género y número del nombre).
+//         Los ocho casos (género × número × grupo) salen por igual (se reparten en tandas de ocho). datos lleva además `grupo: "def" | "indef"` (solo en este modo; los demás no cambian).
+// Opciones: artículos (el, la · un, una · el, la, los, las · un, una, unos, unas · todos, solo 2.º) · letra (minúscula / MAYÚSCULA). Cantidad: «Más grandes» 12 (2 × 6; media: 6), «Más ejercicios» las que caben con tarjetas ≥ 46 pt.
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, B, T, cuantosRejilla } = __req("render/papel.js");
 const { articulo, plural } = __req("lengua/reglas.js");
@@ -16747,31 +17216,44 @@ const __default = registrar({
   dibujar(p, act) {
     const { cel, cw, ch } = p.rejilla(TOP, 2, Math.ceil(act.ejercicios.length / 2)), k = crece(ch, 110), bw = 92 * k;
     act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
-      const [x, y] = cel[i];
+      const [x, y] = cel[i], g = e.datos.grupo;
       p.marco(x, y, cw, ch, i);
-      const fs = ajusta(p, (q) => p.ancho(e.datos.palabra, "PB", q) + bw + 10, cw - 36, Math.min(26 * k, ch * 0.5), 14);
-      p.linea(x + 14, y, cw - 14, ch, [B(bw, Math.min(40 * k, ch - 10), e.solucion.huecos[0]), T(e.datos.palabra, fs)], 10);
+      let h = ch;
+      if (g) {   // «todos»: la pista con los artículos que se pueden usar, arriba y pequeña
+        const pista = g === "indef" ? "un, una, unos, unas" : "el, la, los, las", fp = Math.min(13, Math.max(11, ch * 0.16));
+        p.text(x + cw / 2, y + ch - fp - 6, act.params.caso === "mayus" ? pista.toUpperCase() : pista, fp, { f: "PM", anchor: "middle", gris: 0.3 });
+        h = ch - fp - 8;
+      }
+      const fs = ajusta(p, (q) => p.ancho(e.datos.palabra, "PB", q) + bw + 10, cw - 36, Math.min(26 * k, h * 0.5), 14);
+      p.linea(x + 14, y, cw - 14, h, [B(bw, Math.min(40 * k, h - 10), e.solucion.huecos[0]), T(e.datos.palabra, fs)], 10);
     }));
   },
 });
 
 function elegir(params, azar, n) {
-  const mod = params.articulos || "el", indef = mod === "un" || mod === "unplural", conPl = mod === "plural" || mod === "unplural";
+  const mod = params.articulos || "el", todos = mod === "todos", indef = mod === "un" || mod === "unplural", conPl = mod === "plural" || mod === "unplural" || todos;
   const lista = filtrarVistas(nombres(), (e) => (conPl ? e.p + " " + plural(e.p) : e.p));
   const bolsa = { m: azar.barajar(lista.filter((e) => e.g === "m")), f: azar.barajar(lista.filter((e) => e.g === "f")) };
   const fichas = [];
-  for (let i = 0; i < n; i++) fichas.push({ g: i % 2 ? "f" : "m", pl: conPl && i >= n / 2 });
-  for (const { g, pl } of fichas) {
-    const art = articulo(g, { plural: pl, indefinido: indef });
+  if (todos) {   // los ocho casos (género × número × grupo) por tandas, cada tanda en otro orden
+    const casos = [0, 1].flatMap((d) => [0, 1].flatMap((f) => [0, 1].map((pl) => ({ g: f ? "f" : "m", pl: !!pl, indef: !!d }))));
+    while (fichas.length < n) fichas.push(...azar.barajar(casos));
+    fichas.length = n;
+  } else for (let i = 0; i < n; i++) fichas.push({ g: i % 2 ? "f" : "m", pl: conPl && i >= n / 2, indef });
+  for (const { g, pl, indef: ind } of fichas) {
+    const art = articulo(g, { plural: pl, indefinido: ind });
     if (!permitida(art)) throw new Error(`«palabra.articulo» necesita poder escribir «${art}»: usa otros artículos o más letras.` + avisoVistas());
   }
   return {
-    enunciado: `Escribe ${indef ? "un, una" + (conPl ? ", unos o unas" : "") : conPl ? "el, la, los o las" : "el o la"} delante de cada nombre.`,
-    ejercicios: azar.barajar(fichas).map(({ g, pl }) => {
+    enunciado: todos ? "Escribe el artículo que va delante de cada nombre.\nLa pista pequeña te dice cuáles puedes usar."
+      : `Escribe ${indef ? "un, una" + (conPl ? ", unos o unas" : "") : conPl ? "el, la, los o las" : "el o la"} delante de cada nombre.`,
+    ejercicios: azar.barajar(fichas).map(({ g, pl, indef: ind }) => {
       const e = bolsa[g].pop();
       if (!e) throw new Error("«palabra.articulo» necesita más nombres en el léxico." + avisoVistas());
-      const art = articulo(g, { plural: pl, indefinido: indef }), pal = pl ? plural(e.p) : e.p, mayus = params.caso === "mayus";
-      return { datos: { palabra: mayus ? pal.toUpperCase() : pal, numero: pl ? "p" : "s", genero: g }, solucion: { huecos: [mayus ? art.toUpperCase() : art] } };
+      const art = articulo(g, { plural: pl, indefinido: ind }), pal = pl ? plural(e.p) : e.p, mayus = params.caso === "mayus";
+      const datos = { palabra: mayus ? pal.toUpperCase() : pal, numero: pl ? "p" : "s", genero: g };
+      if (todos) datos.grupo = ind ? "indef" : "def";
+      return { datos, solucion: { huecos: [mayus ? art.toUpperCase() : art] } };
     }),
   };
 }

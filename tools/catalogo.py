@@ -33,7 +33,7 @@ for m in modelos:
     m["opciones"] = L2.opciones_l2({**m, "opciones": M2.opciones_2(m)})   # 2.º: opciones solo con tres cifras (rmin); Lengua 2.º: valores `curso: 2`
 # Bloques por materia (cada materia numera los suyos) y letra por defecto de cada materia (Andika si no se dice).
 datos = {"cursos": {**MOD.CURSOS, M2.CURSO: M2.NOMBRE, M3.CURSO: M3.NOMBRE}, "materias": {**MOD.MATERIAS, LEN.MATERIA: LEN.NOMBRE},
-         "bloques": {"matematicas": dict(sorted({**MOD.BLOQUES, **APP.BLOQUES, **M2.BLOQUES_2, **M3.BLOQUES_3}.items())), LEN.MATERIA: LEN.BLOQUES},
+         "bloques": {"matematicas": dict(sorted({**MOD.BLOQUES, **APP.BLOQUES, **M2.BLOQUES_2, **M3.BLOQUES_3}.items())), LEN.MATERIA: {**LEN.BLOQUES, **L2.BLOQUES_L2}},
          "fuentes": {LEN.MATERIA: LEN.FUENTE}, "modelos": modelos}
 # Fase 7 (R9): JSON compacto (sin espacios ni sangrías, −36 %); un modelo por línea para que los cambios se lean en git.
 compacto = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))

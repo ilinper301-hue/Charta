@@ -112,20 +112,25 @@ export default {
   },
 
   "palabra.articulo"(act, tam) {
-    const es = act.ejercicios, p = act.params, mod = p.articulos || "el", indef = mod === "un" || mod === "unplural", conPl = mod === "plural" || mod === "unplural";
+    const es = act.ejercicios, p = act.params, mod = p.articulos || "el", todos = mod === "todos", indef = mod === "un" || mod === "unplural", conPl = mod === "plural" || mod === "unplural";
     cuantos(es, tam === "media" ? 6 : 12);
     unicos(es, (e) => e.datos.palabra.toLowerCase(), "palabras repetidas");
     const mayus = p.caso === "mayus", pls = es.filter((e) => e.datos.numero === "p").length;
-    assert.equal(pls, conPl ? es.length / 2 : 0, "mitad plurales");
-    assert.equal(es.filter((e) => e.datos.genero === "f").length, es.length / 2, "mitad femeninos");
+    if (todos) {   // 2.º: los ocho casos (género × número × grupo) por tandas de ocho; la pista (grupo) deja una sola respuesta
+      assert.ok(sesion.curso >= 2, "«todos» es de 2.º");
+      const cuenta = {}; for (const e of es) { const c = `${e.datos.genero}${e.datos.numero}${e.datos.grupo}`; cuenta[c] = (cuenta[c] || 0) + 1; }
+      for (const c of Object.values(cuenta)) assert.ok(c <= Math.ceil(es.length / 8), "casos repetidos: " + JSON.stringify(cuenta));
+      if (es.length === 12) assert.equal(Object.keys(cuenta).length, 8, "faltan casos: " + JSON.stringify(cuenta));
+    } else { assert.equal(pls, conPl ? es.length / 2 : 0, "mitad plurales"); assert.equal(es.filter((e) => e.datos.genero === "f").length, es.length / 2, "mitad femeninos"); }
     for (const e of es) {
       const { palabra, numero, genero } = e.datos, m = enCaso(palabra, mayus ? "mayus" : null, "palabra");
+      assert.equal(e.datos.grupo, todos ? (e.solucion.huecos[0].toLowerCase().startsWith("un") ? "indef" : "def") : undefined, "grupo (pista) solo en «todos»");
       const s = numero === "p" ? LEXICO.find((o) => plural(o.p) === m) : ENT.get(m);
       assert.ok(s, `«${m}» no sale de un nombre del léxico`); assert.equal(s.c, "n"); assert.equal(s.g, genero);
       if (numero === "p") assert.equal(plural(s.p), m);
       assert.equal(tildes(plural(s.p)), tildes(s.p), "cambio de tilde");
       if (genero === "f") assert.ok(!/^h?[aá]/.test(s.p), `«${s.p}»: femenino con a tónica (el agua)`);
-      const art = articulo(genero, { plural: numero === "p", indefinido: indef });
+      const art = articulo(genero, { plural: numero === "p", indefinido: todos ? e.datos.grupo === "indef" : indef });
       assert.deepEqual(e.solucion.huecos, [mayus ? art.toUpperCase() : art]);
     }
   },
