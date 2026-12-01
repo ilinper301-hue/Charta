@@ -197,6 +197,11 @@ const CASOS = [
   { nombre: "2.º frases de 8 palabras: separa (reescribir) y puntua (escribir)", semilla: 8, opciones: { actividades: [{ tipo: "frase.separa", curso: 2, params: { palabras: 8, tarea: "escribe" } }, { tipo: "frase.puntua", curso: 2, params: { palabras: 8, tarea: "escribe" } }] } },
   { nombre: "2.º puntua: dos frases seguidas", semilla: 8, opciones: { actividades: [{ tipo: "frase.puntua", curso: 2, params: { falta: "dos" } }] } },
   { nombre: "2.º adivinanzas con una casilla por letra y verdad en MAYÚSCULAS", semilla: 8, opciones: { actividades: [{ tipo: "lectura.adivinanza", curso: 2, params: { ayuda: "letras" } }, { tipo: "frase.verdad", curso: 2, params: { caso: "mayus" } }] } },
+  { nombre: "2.º orto.elige: reglas nuevas mezcladas y güe", semilla: 8, opciones: { actividades: [{ tipo: "orto.elige", curso: 2, params: {} }] } },
+  { nombre: "2.º orto.elige: güe y y final en media", semilla: 8, opciones: { actividades: [{ tipo: "orto.elige", curso: 2, params: { regla: "gue" } }, { tipo: "orto.elige", curso: 2, params: { regla: "y", ayuda: "sin" } }] } },
+  { nombre: "2.º orto.mayuscula: después de punto", semilla: 8, opciones: { actividades: [{ tipo: "orto.mayuscula", curso: 2, params: { tarea: "punto" } }] } },
+  { nombre: "2.º orto.signos: pregunta o exclamación y escribir signos", semilla: 8, opciones: { actividades: [{ tipo: "orto.signos", curso: 2, params: {} }, { tipo: "orto.signos", curso: 2, params: { tarea: "exclama" } }] } },
+  { nombre: "2.º orto.clasifica: güe y br/bl en media", semilla: 8, opciones: { actividades: [{ tipo: "orto.clasifica", curso: 2, params: { pareja: "gue" } }, { tipo: "orto.clasifica", curso: 2, params: { pareja: "brbl" } }] } },
   { nombre: "más ejercicios en media: 2.º larga (5 sílabas) y quita", semilla: 4, opciones: { cantidad: "mas", actividades: [{ tipo: "fono.larga", curso: 2, params: { caso: "mayus", cual: "mezcla" } }, { tipo: "fono.quita", curso: 2, params: { largo: 5 } }] } },
 ];
 

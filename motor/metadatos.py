@@ -215,6 +215,8 @@ META = {
     "fono.larga": (1, 8, "lengua conciencia_fonológica sílabas comparar rodear"),
     "orto.elige": (2, 10, "lengua ortografía letras palabras completar"),
     "orto.mayuscula": (2, 8, "lengua ortografía mayúsculas nombres propios"),
+    "orto.signos": (2, 8, "lengua ortografía signos interrogación exclamación pregunta"),
+    "orto.clasifica": (2, 8, "lengua ortografía clasificar palabras reglas"),
     "frase.ordena": (2, 10, "lengua frases ordenar palabras escribir"),
     "frase.separa": (2, 8, "lengua frases separar palabras"),
     "frase.completa": (2, 10, "lengua frases completar palabras"),

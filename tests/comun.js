@@ -27,7 +27,7 @@ export function combinaciones(id, curso) {
 export const tope = (cs, n = 300) => (cs.length <= n ? cs : cs.filter((_, i) => i % Math.ceil(cs.length / n) === 0));
 
 /** Cursos en los que se prueba un tipo: los de Lengua con 2.º (LENGUA_2.md), uno y otro por separado; el resto, sin curso (como siempre). */
-export const cursosDePrueba = (id) => (modelo(id).materia === "lengua" && modelo(id).cursos?.["2"] ? [1, 2] : [undefined]);
+export const cursosDePrueba = (id) => { const m = modelo(id); return m.materia !== "lengua" ? [undefined] : m.curso === 2 ? [2] : m.cursos?.["2"] ? [1, 2] : [undefined]; };   // los nuevos de 2.º (curso 2): solo 2.º
 
 /** Contador de pruebas: prueba(nombre, f) no detiene el resto si una falla. */
 export function contador() {

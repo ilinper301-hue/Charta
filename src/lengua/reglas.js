@@ -174,6 +174,13 @@ export function huecosOrto(palabra, regla) {
       if (p.startsWith("gu", i) && "ei".includes(delante) && delante) { h.push({ pos: i, largo: 2, correcta: "gu", opciones: ["g", "gu"] }); i++; }
       else if (p[i] === "g" && "aouáóú".includes(sig) && sig) h.push({ pos: i, largo: 1, correcta: "g", opciones: ["g", "gu"] });
     }
+    // 2.º (LENGUA_2.md, lote 2)
+    if (regla === "gue" && p[i] === "ü") h.push({ pos: i, largo: 1, correcta: "ü", opciones: ["u", "ü"] });   // pingüino, cigüeña
+    if (regla === "brbl" && (p.startsWith("br", i) || p.startsWith("bl", i))) { h.push({ pos: i, largo: 2, correcta: p.slice(i, i + 2), opciones: ["br", "bl"] }); i++; }   // libro, tabla
+    if (regla === "y" && p[i] === "y" && i === p.length - 1 && i > 0) h.push({ pos: i, largo: 1, correcta: "y", opciones: ["y", "i"] });   // rey, hoy
+    if (regla === "h" && i === 0 && p[0] === "h" && /^h[ui]e/.test(sinTildes(p))) h.push({ pos: 0, largo: 1, correcta: "h", opciones: ["h", "j"] });   // huevo, hielo
+    if (regla === "gj" && (p[i] === "g" || p[i] === "j") && "ei".includes(sinTildes(sig)) && sig) h.push({ pos: i, largo: 1, correcta: p[i], opciones: ["g", "j"] });   // gente, jirafa (por el banco)
+    if (regla === "rn" && p[i] === "r" && "nls".includes(ant) && ant && VOCALES.includes(sig)) h.push({ pos: i, largo: 1, correcta: "r", opciones: ["r", "rr"] });   // honra, enredo
     if (regla === "cz") {
       const s = sinTildes(sig);
       if (p[i] === "z" && "aouáóú".includes(sig) && sig) h.push({ pos: i, largo: 1, correcta: "z", opciones: ["c", "z"] });
@@ -183,3 +190,5 @@ export function huecosOrto(palabra, regla) {
   return h;
 }
 export const REGLAS_ORTO = ["mpb", "r", "cqu", "ggu", "cz"];
+/** Reglas de 2.º (mezcladas): las de 1.º y las nuevas: gue = güe/güi, brbl = br/bl, y = y final, h = hue-/hie-, gj = ge-gi/je-ji, rn = r tras n, l o s. */
+export const REGLAS_ORTO_2 = [...REGLAS_ORTO, "gue", "brbl", "y", "h", "gj", "rn"];

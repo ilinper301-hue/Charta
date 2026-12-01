@@ -1,23 +1,25 @@
 // Charta · invariantes de la familia «orto» (Lengua 1.º, bloque 6; ver tests/invariantes.js).
 import assert from "node:assert/strict";
-import { unicos, cuantos } from "./_ayuda.js";
-import { enCaso, palabraValida, PALABRAS } from "./_lengua.js";
-import { huecosOrto, REGLAS_ORTO } from "../../src/lengua/reglas.js";
-import { NOMBRES, nombresDe } from "../../src/tipos/_orto.js";
+import { unicos, cuantos, cuantosEntre } from "./_ayuda.js";
+import { enCaso, palabraValida, PALABRAS, sesion } from "./_lengua.js";
+import { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2 } from "../../src/lengua/reglas.js";
+import { NOMBRES, nombresDe, PREGUNTAS, EXCLAMACIONES, PAREJAS, cajaDe } from "../../src/tipos/_orto.js";
+import { todasFrases } from "../../src/tipos/_frase.js";
 
-const OPC = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"] };
+const OPC = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"] };
 const NOMBRE = new Map(NOMBRES.map((x) => [x.n, x]));
 
 export default {
   "orto.elige"(act, tam) {
     const es = act.ejercicios, p = act.params, ayuda = p.ayuda !== "sin";
-    cuantos(es, tam === "media" ? 8 : 16);
+    // 2.º: con una sola regla de banco pequeño (güe, y final, h, rn…) salen las palabras que haya (mínimo 4 o 2 en media)
+    if (sesion.curso >= 2 && p.regla && !REGLAS_ORTO.includes(p.regla) && p.regla !== "brbl" && p.regla !== "gj") cuantosEntre(es, tam === "media" ? 8 : 16, tam === "media" ? 2 : 4); else cuantos(es, tam === "media" ? 8 : 16);
     unicos(es, (e) => e.datos.palabra.toLowerCase(), "palabras repetidas");
     const porRegla = {};
     for (const e of es) {
       const { palabra, pos, largo, regla, opciones } = e.datos, m = enCaso(palabra, p.caso, "palabra");
       palabraValida(m, { ...p, tipo: "mixtas" }, { maxLetras: 8 });
-      assert.ok(REGLAS_ORTO.includes(regla)); if (p.regla) assert.equal(regla, p.regla, "regla distinta de la pedida");
+      assert.ok(REGLAS_ORTO_2.includes(regla)); if (!REGLAS_ORTO.includes(regla)) assert.ok(Number(sesion.curso) >= 2, `«${regla}» es solo de 2.º`); if (p.regla) assert.equal(regla, p.regla, "regla distinta de la pedida");
       porRegla[regla] = (porRegla[regla] || 0) + 1;
       // La solución sale de la regla ortográfica (huecosOrto), no de lo que escribe el generador.
       const h = huecosOrto(m, regla).find((x) => x.pos === pos);
@@ -26,8 +28,14 @@ export default {
       const hacia = (t) => (p.caso === "mayus" ? t.toUpperCase() : p.caso === "inicial" && pos === 0 ? t[0].toUpperCase() + t.slice(1) : t);
       assert.deepEqual(e.solucion.huecos, [hacia(h.correcta)], "la solución no es la que dice la regla");
       assert.equal(palabra.slice(pos, pos + largo), e.solucion.huecos[0], "la solución no es lo que quitamos de la palabra");
-      if (regla === "r") assert.ok(pos + largo < m.length, "r: el hueco no puede ir al final de la palabra");
+      if (regla === "r" || regla === "rn") assert.ok(pos + largo < m.length, "r: el hueco no puede ir al final de la palabra");
       if (regla === "mpb") assert.ok("pb".includes(m[pos + 1]), "mpb: no es ante p o b");
+      if (regla === "gue") assert.ok(m[pos] === "ü" && "ei".includes(m[pos + 1]), "gue: la ü va ante e o i");
+      if (regla === "brbl") assert.ok(["br", "bl"].includes(m.slice(pos, pos + 2)), "brbl: no es br ni bl");
+      if (regla === "y") assert.ok(pos === m.length - 1 && m[pos] === "y", "y: no es la y final");
+      if (regla === "h") assert.ok(pos === 0 && /^h[ui]e/.test(m), "h: no es hue-/hie-");
+      if (regla === "gj") assert.ok("gj".includes(m[pos]) && "eéií".includes(m[pos + 1]), "gj: ge, gi, je o ji");
+      if (regla === "rn") assert.ok("nls".includes(m[pos - 1]) && m[pos] === "r", "rn: r tras n, l o s");
       // Solo una opción forma una palabra del léxico.
       const otra = h.opciones.find((o) => o !== h.correcta);
       assert.ok(!PALABRAS.has(m.slice(0, pos) + otra + m.slice(pos + largo)), `«${m}»: con «${otra}» también es una palabra`);
@@ -37,11 +45,25 @@ export default {
       assert.ok(opciones.includes(e.solucion.huecos[0]), "falta la correcta entre las opciones");
       for (const o of opciones) assert.equal(o, hacia(o.toLowerCase()), "opción en otro caso");
     }
-    if (!p.regla && tam === "completa") assert.ok(Object.keys(porRegla).length >= 4, `mezcladas: solo ${Object.keys(porRegla)}`);
+    if (!p.regla && tam === "completa") assert.ok(Object.keys(porRegla).length >= (Number(sesion.curso) >= 2 ? 6 : 4), `mezcladas: solo ${Object.keys(porRegla)}`);
   },
 
   "orto.mayuscula"(act, tam) {
     const es = act.ejercicios, p = act.params, escribe = p.tarea === "escribe", cat = p.nombres || null;
+    if (p.tarea === "punto") {   // 2.º: dos frases seguidas; se rodea la primera palabra de la segunda
+      assert.ok(sesion.curso >= 2, "«punto» es solo de 2.º"); cuantos(es, tam === "media" ? 4 : 8);
+      const FRASES = new Set(todasFrases().map((f) => f.palabras.join(" ")));
+      for (const e of es) {
+        const w = e.datos.palabras, i = w.findIndex((x) => x.endsWith("."));
+        assert.deepEqual(e.solucion.huecos, []); assert.deepEqual(e.solucion.rodea, [i + 1], "rodea ≠ la palabra que sigue al punto");
+        assert.ok(w.slice(0, i + 1).join(" ").endsWith(".") && w[w.length - 1].endsWith(".") && w.filter((x) => x.endsWith(".")).length === 2, "dos frases con su punto");
+        assert.ok(/^[A-ZÁÉÍÓÚÑ]/.test(w[0]) && w.slice(1).every((x) => x === x.toLowerCase()), "solo la primera palabra lleva mayúscula");
+        assert.ok(FRASES.has(w[0].toLowerCase() + " " + w.slice(1, i + 1).join(" ").replace(".", "")), "la primera frase no es del banco");
+        assert.ok(FRASES.has(w.slice(i + 1).join(" ").replace(".", "")), "la segunda frase no es del banco");
+      }
+      unicos(es, (e) => e.datos.palabras.join(" "), "parejas repetidas");
+      return;
+    }
     cuantos(es, tam === "media" ? 6 : 12);
     for (const n of NOMBRES) {
       assert.ok(!/^[IÍ]/.test(n.n), `«${n.n}» empieza por I`);
@@ -72,5 +94,44 @@ export default {
         });
       }
     }
+  },
+
+  "orto.signos"(act, tam) {
+    const es = act.ejercicios, p = act.params, tarea = p.tarea || "tipo";
+    assert.ok(sesion.curso >= 2, "orto.signos es de 2.º"); cuantos(es, tarea === "tipo" ? (tam === "media" ? 6 : 12) : (tam === "media" ? 4 : 8));
+    for (const t of [...PREGUNTAS, ...EXCLAMACIONES]) assert.ok(/^[A-ZÁÉÍÓÚÑ]/.test(t) && !/[¿?¡!.,]/.test(t), `«${t}»: sin signos y con mayúscula`);
+    for (const t of PREGUNTAS) assert.ok(/^(Con quién|Por qué|Dónde|Cómo|Cuánt|Qué|Quién|Cuándo)/.test(t), `«${t}»: no empieza por una palabra interrogativa con tilde`);
+    unicos(es, (e) => e.datos.texto, "frases repetidas");
+    for (const e of es) {
+      const d = e.datos;
+      if (tarea === "tipo") {
+        assert.deepEqual(d.opciones, ["pregunta", "exclamación"]);
+        const pre = /^¿.+\?$/.test(d.texto), ex = /^¡.+!$/.test(d.texto); assert.ok(pre !== ex, "la frase lleva los dos signos de una clase");
+        const sin = d.texto.slice(1, -1); assert.ok((pre ? PREGUNTAS : EXCLAMACIONES).includes(sin), `«${sin}» no está en su banco`);
+        assert.deepEqual(e.solucion.rodea, [pre ? 0 : 1]); assert.deepEqual(e.solucion.huecos, []);
+        const n = es.filter((x) => x.datos.texto[0] === "¿").length; assert.equal(n, Math.ceil(es.length / 2), "mitad de preguntas");
+      } else {
+        const ex = tarea === "exclama";
+        assert.ok((ex ? EXCLAMACIONES : PREGUNTAS).includes(d.texto), `«${d.texto}» no es de ese tipo`);
+        assert.deepEqual(e.solucion.huecos, ex ? ["¡", "!"] : ["¿", "?"]); assert.ok(!("rodea" in e.solucion));
+      }
+    }
+  },
+
+  "orto.clasifica"(act, tam) {
+    const es = act.ejercicios, p = act.params, pareja = es[0].datos.pareja;
+    assert.ok(sesion.curso >= 2, "orto.clasifica es de 2.º"); cuantosEntre(es, tam === "media" ? 6 : 12, tam === "media" ? 4 : 6);
+    if (p.pareja) assert.equal(pareja, p.pareja); assert.ok(PAREJAS[pareja]);
+    const nombres = [PAREJAS[pareja].a.nombre, PAREJAS[pareja].b.nombre];
+    unicos(es, (e) => e.datos.palabra, "palabras repetidas");
+    let c0 = 0;
+    for (const e of es) {
+      const d = e.datos; assert.equal(d.pareja, pareja); assert.deepEqual(d.opciones, nombres);
+      palabraValida(d.palabra, { tipo: "mixtas" }, { maxLetras: 9 });
+      const caja = cajaDe(d.palabra, pareja); assert.ok(caja, `«${d.palabra}» no va en una sola caja`);
+      assert.deepEqual(e.solucion.rodea, [caja === "a" ? 0 : 1], "la caja no es la que dice la regla"); assert.deepEqual(e.solucion.huecos, []);
+      if (caja === "a") c0++;
+    }
+    assert.ok(Math.abs(c0 - (es.length - c0)) <= 2 + (pareja === "gue" ? 4 : 0), `cajas desequilibradas: ${c0} y ${es.length - c0}`);
   },
 };

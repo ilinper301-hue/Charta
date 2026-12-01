@@ -23799,6 +23799,254 @@
    "ab9defb1bdaad690"
   ]
  },
+ "orto.clasifica": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Cada palabra en su caja",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.clasifica",
+       "tipoVersion": 1,
+       "params": {
+        "pareja": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea la caja donde va cada palabra:\nbr o bl.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "problema",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "ombligo",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "tableta",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "hablar",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "abrochar",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "broche",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "fábrica",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "bloque",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "descubrir",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "blusa",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "brazo",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "abrir",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "22d54a3c1061d9ec"
+  ],
+  "svgSolucion": [
+   "15351055acdee9b1"
+  ]
+ },
  "orto.elige": {
   "ficha": {
    "schemaVersion": 1,
@@ -23819,7 +24067,7 @@
       {
        "n": 1,
        "tipo": "orto.elige",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "regla": null,
         "ayuda": null,
@@ -24153,7 +24401,7 @@
       {
        "n": 1,
        "tipo": "orto.mayuscula",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "nombres": null,
@@ -24374,6 +24622,242 @@
   ],
   "svgSolucion": [
    "b9eb7ff209c12e0d"
+  ]
+ },
+ "orto.signos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿? Y ¡!",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.signos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Rodea si es una pregunta\no una exclamación.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "¡Felicidades!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "¿Cómo te llamas?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "¡Viva las vacaciones!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "¡Bienvenidos a casa!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": "¿Qué haces en el patio?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": "¿Cuántos libros tienes?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "texto": "¡Qué susto me diste!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "texto": "¡Gracias por todo!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "texto": "¿Qué hora es?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "texto": "¿Qué quieres comer?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "texto": "¿Quién me ayuda?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "texto": "¡Hola amigos!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "2b3064fb9bda4907"
+  ],
+  "svgSolucion": [
+   "8428ce64cf4b7b68"
   ]
  },
  "palabra.articulo": {
@@ -112838,7 +113322,7 @@
       {
        "n": 1,
        "tipo": "orto.elige",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "regla": null,
         "ayuda": null,
@@ -113209,7 +113693,7 @@
       {
        "n": 1,
        "tipo": "orto.mayuscula",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "nombres": null,
@@ -117308,7 +117792,7 @@
       {
        "n": 1,
        "tipo": "orto.elige",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "regla": null,
         "ayuda": "sin",
@@ -117505,7 +117989,7 @@
       {
        "n": 2,
        "tipo": "orto.mayuscula",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": "escribe",
         "nombres": null,
@@ -125335,6 +125819,1292 @@
   ],
   "svgSolucion": [
    "cfd6e65ee089a7c4"
+  ]
+ },
+ "2.º orto.elige: reglas nuevas mezcladas y güe": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Elige la letra",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.elige",
+       "tipoVersion": 3,
+       "params": {
+        "regla": null,
+        "ayuda": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Elige lo que falta y escríbelo\nen el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "hielo",
+          "pos": 0,
+          "largo": 1,
+          "regla": "h",
+          "opciones": [
+           "j",
+           "h"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "h"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "enroscar",
+          "pos": 2,
+          "largo": 1,
+          "regla": "rn",
+          "opciones": [
+           "r",
+           "rr"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "convoy",
+          "pos": 5,
+          "largo": 1,
+          "regla": "y",
+          "opciones": [
+           "i",
+           "y"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "encina",
+          "pos": 2,
+          "largo": 1,
+          "regla": "cz",
+          "opciones": [
+           "z",
+           "c"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "abrigo",
+          "pos": 4,
+          "largo": 1,
+          "regla": "ggu",
+          "opciones": [
+           "g",
+           "gu"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "g"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "camarero",
+          "pos": 4,
+          "largo": 1,
+          "regla": "r",
+          "opciones": [
+           "r",
+           "rr"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "zócalo",
+          "pos": 2,
+          "largo": 1,
+          "regla": "cqu",
+          "opciones": [
+           "c",
+           "qu"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "genio",
+          "pos": 0,
+          "largo": 1,
+          "regla": "gj",
+          "opciones": [
+           "g",
+           "j"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "g"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "domingo",
+          "pos": 5,
+          "largo": 1,
+          "regla": "ggu",
+          "opciones": [
+           "g",
+           "gu"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "g"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "palabra": "lógico",
+          "pos": 4,
+          "largo": 1,
+          "regla": "cqu",
+          "opciones": [
+           "c",
+           "qu"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "palabra": "karate",
+          "pos": 2,
+          "largo": 1,
+          "regla": "r",
+          "opciones": [
+           "rr",
+           "r"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "r"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "palabra": "difícil",
+          "pos": 4,
+          "largo": 1,
+          "regla": "cz",
+          "opciones": [
+           "z",
+           "c"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "c"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "palabra": "témpera",
+          "pos": 2,
+          "largo": 1,
+          "regla": "mpb",
+          "opciones": [
+           "m",
+           "n"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "m"
+          ]
+         }
+        },
+        {
+         "id": "a1e14",
+         "datos": {
+          "palabra": "sombrero",
+          "pos": 2,
+          "largo": 1,
+          "regla": "mpb",
+          "opciones": [
+           "m",
+           "n"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "m"
+          ]
+         }
+        },
+        {
+         "id": "a1e15",
+         "datos": {
+          "palabra": "pingüino",
+          "pos": 4,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "u",
+           "ü"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        },
+        {
+         "id": "a1e16",
+         "datos": {
+          "palabra": "nombre",
+          "pos": 3,
+          "largo": 2,
+          "regla": "brbl",
+          "opciones": [
+           "bl",
+           "br"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "br"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "bbaf86ba55df89e2"
+  ],
+  "svgSolucion": [
+   "229f26f116d74210"
+  ]
+ },
+ "2.º orto.elige: güe y y final en media": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Elige la letra",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.elige",
+       "tipoVersion": 3,
+       "params": {
+        "regla": "gue",
+        "ayuda": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Elige lo que falta y escríbelo\nen el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "ungüento",
+          "pos": 3,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "u",
+           "ü"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "cigüeña",
+          "pos": 3,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "u",
+           "ü"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "bilingüe",
+          "pos": 6,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "u",
+           "ü"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "lengüeta",
+          "pos": 4,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "u",
+           "ü"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "pingüino",
+          "pos": 4,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "u",
+           "ü"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "desagüe",
+          "pos": 5,
+          "largo": 1,
+          "regla": "gue",
+          "opciones": [
+           "ü",
+           "u"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "ü"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "orto.elige",
+       "tipoVersion": 3,
+       "params": {
+        "regla": "y",
+        "ayuda": "sin",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe lo que falta\nen el cuadro gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "convoy",
+          "pos": 5,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "espray",
+          "pos": 5,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "buey",
+          "pos": 3,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "rey",
+          "pos": 2,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "carey",
+          "pos": 4,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "ley",
+          "pos": 2,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "jersey",
+          "pos": 5,
+          "largo": 1,
+          "regla": "y",
+          "opciones": null
+         },
+         "solucion": {
+          "huecos": [
+           "y"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "4e7d1073d4ed53a2"
+  ],
+  "svgSolucion": [
+   "6563fb95325a5626"
+  ]
+ },
+ "2.º orto.mayuscula: después de punto": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Nombres con mayúscula",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.mayuscula",
+       "tipoVersion": 4,
+       "params": {
+        "tarea": "punto",
+        "nombres": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Rodea la palabra que debe empezar\ncon mayúscula después del punto.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "Las",
+           "niñas",
+           "saltan.",
+           "el",
+           "oso",
+           "camina."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "Las",
+           "amigas",
+           "saltan.",
+           "el",
+           "amigo",
+           "es",
+           "simpático."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "Los",
+           "hermanos",
+           "corren",
+           "mucho.",
+           "la",
+           "madre",
+           "duerme",
+           "mucho."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabras": [
+           "La",
+           "gallina",
+           "camina",
+           "mucho.",
+           "el",
+           "ratón",
+           "come",
+           "queso."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabras": [
+           "El",
+           "padre",
+           "cocina.",
+           "el",
+           "elefante",
+           "nada."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabras": [
+           "Los",
+           "maestros",
+           "cantan.",
+           "el",
+           "niño",
+           "camina."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabras": [
+           "Los",
+           "perros",
+           "caminan",
+           "mucho.",
+           "las",
+           "ovejas",
+           "duermen",
+           "mucho."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabras": [
+           "La",
+           "hermana",
+           "come",
+           "sopa.",
+           "el",
+           "caballo",
+           "es",
+           "rápido."
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "6e8b64aa7bff18f2"
+  ],
+  "svgSolucion": [
+   "58e8164e0f5e4463"
+  ]
+ },
+ "2.º orto.signos: pregunta o exclamación y escribir signos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿? Y ¡!",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.signos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea si es una pregunta\no una exclamación.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "¡Qué alegría verte!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "¡Hola amigos!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "¿Cómo se llama tu perro?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "¿Qué haces en el patio?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": "¿Cuántos libros tienes?",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": "¡Qué frío hace hoy!",
+          "opciones": [
+           "pregunta",
+           "exclamación"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "orto.signos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "exclama",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe los signos de exclamación\nque faltan.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": "Qué grande es el mar",
+          "signos": "exclamacion"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": "Felicidades",
+          "signos": "exclamacion"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": "Viva las vacaciones",
+          "signos": "exclamacion"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": "Qué bonito dibujo",
+          "signos": "exclamacion"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "b583a51bff985850"
+  ],
+  "svgSolucion": [
+   "dcf74b9f87971416"
+  ]
+ },
+ "2.º orto.clasifica: güe y br/bl en media": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Cada palabra en su caja",
+   "curso": 2,
+   "area": "lengua",
+   "semilla": 8,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.clasifica",
+       "tipoVersion": 1,
+       "params": {
+        "pareja": "gue",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Rodea la caja donde va cada palabra:\ngue, gui o güe, güi.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "cigüeñita",
+          "pareja": "gue",
+          "opciones": [
+           "gue, gui",
+           "güe, güi"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "trilingüe",
+          "pareja": "gue",
+          "opciones": [
+           "gue, gui",
+           "güe, güi"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "anguila",
+          "pareja": "gue",
+          "opciones": [
+           "gue, gui",
+           "güe, güi"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "guepardo",
+          "pareja": "gue",
+          "opciones": [
+           "gue, gui",
+           "güe, güi"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "amiguita",
+          "pareja": "gue",
+          "opciones": [
+           "gue, gui",
+           "güe, güi"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "paragüero",
+          "pareja": "gue",
+          "opciones": [
+           "gue, gui",
+           "güe, güi"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "orto.clasifica",
+       "tipoVersion": 1,
+       "params": {
+        "pareja": "brbl",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea la caja donde va cada palabra:\nbr o bl.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "favorable",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "visible",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "saludable",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "fabricar",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "cumbre",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "libre",
+          "pareja": "brbl",
+          "opciones": [
+           "br",
+           "bl"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1cb412e42c1cb0ff"
+  ],
+  "svgSolucion": [
+   "5904f724579903e5"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

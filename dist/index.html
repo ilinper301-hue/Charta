@@ -3844,6 +3844,13 @@ function huecosOrto(palabra, regla) {
       if (p.startsWith("gu", i) && "ei".includes(delante) && delante) { h.push({ pos: i, largo: 2, correcta: "gu", opciones: ["g", "gu"] }); i++; }
       else if (p[i] === "g" && "aouáóú".includes(sig) && sig) h.push({ pos: i, largo: 1, correcta: "g", opciones: ["g", "gu"] });
     }
+    // 2.º (LENGUA_2.md, lote 2)
+    if (regla === "gue" && p[i] === "ü") h.push({ pos: i, largo: 1, correcta: "ü", opciones: ["u", "ü"] });   // pingüino, cigüeña
+    if (regla === "brbl" && (p.startsWith("br", i) || p.startsWith("bl", i))) { h.push({ pos: i, largo: 2, correcta: p.slice(i, i + 2), opciones: ["br", "bl"] }); i++; }   // libro, tabla
+    if (regla === "y" && p[i] === "y" && i === p.length - 1 && i > 0) h.push({ pos: i, largo: 1, correcta: "y", opciones: ["y", "i"] });   // rey, hoy
+    if (regla === "h" && i === 0 && p[0] === "h" && /^h[ui]e/.test(sinTildes(p))) h.push({ pos: 0, largo: 1, correcta: "h", opciones: ["h", "j"] });   // huevo, hielo
+    if (regla === "gj" && (p[i] === "g" || p[i] === "j") && "ei".includes(sinTildes(sig)) && sig) h.push({ pos: i, largo: 1, correcta: p[i], opciones: ["g", "j"] });   // gente, jirafa (por el banco)
+    if (regla === "rn" && p[i] === "r" && "nls".includes(ant) && ant && VOCALES.includes(sig)) h.push({ pos: i, largo: 1, correcta: "r", opciones: ["r", "rr"] });   // honra, enredo
     if (regla === "cz") {
       const s = sinTildes(sig);
       if (p[i] === "z" && "aouáóú".includes(sig) && sig) h.push({ pos: i, largo: 1, correcta: "z", opciones: ["c", "z"] });
@@ -3853,8 +3860,10 @@ function huecosOrto(palabra, regla) {
   return h;
 }
 const REGLAS_ORTO = ["mpb", "r", "cqu", "ggu", "cz"];
+/** Reglas de 2.º (mezcladas): las de 1.º y las nuevas: gue = güe/güi, brbl = br/bl, y = y final, h = hue-/hie-, gj = ge-gi/je-ji, rn = r tras n, l o s. */
+const REGLAS_ORTO_2 = [...REGLAS_ORTO, "gue", "brbl", "y", "h", "gj", "rn"];
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get sinTildes() { return sinTildes; }, get silabas() { return silabas; }, get tipoSilaba() { return tipoSilaba; }, get TIPOS_SILABA() { return TIPOS_SILABA; }, get cabeTipo() { return cabeTipo; }, get tonica() { return tonica; }, get acentuacion() { return acentuacion; }, get rima() { return rima; }, get riman() { return riman; }, get plural() { return plural; }, get articulo() { return articulo; }, get letras() { return letras; }, get ABECEDARIO() { return ABECEDARIO; }, get soloLetras() { return soloLetras; }, get llevaLetra() { return llevaLetra; }, get huecosOrto() { return huecosOrto; }, get REGLAS_ORTO() { return REGLAS_ORTO; } }));
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get sinTildes() { return sinTildes; }, get silabas() { return silabas; }, get tipoSilaba() { return tipoSilaba; }, get TIPOS_SILABA() { return TIPOS_SILABA; }, get cabeTipo() { return cabeTipo; }, get tonica() { return tonica; }, get acentuacion() { return acentuacion; }, get rima() { return rima; }, get riman() { return riman; }, get plural() { return plural; }, get articulo() { return articulo; }, get letras() { return letras; }, get ABECEDARIO() { return ABECEDARIO; }, get soloLetras() { return soloLetras; }, get llevaLetra() { return llevaLetra; }, get huecosOrto() { return huecosOrto; }, get REGLAS_ORTO() { return REGLAS_ORTO; }, get REGLAS_ORTO_2() { return REGLAS_ORTO_2; } }));
 },
 "lengua/trazos.js": (__exp) => {
 // Charta · Lengua · letras de trazo (una sola línea) para la pauta Lamela (lote 4 de LENGUA_1.md).
@@ -4526,8 +4535,8 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"palabra.contrarios","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"contrarios","nombre":"Los contrarios","descripcion":"Unir cada palabra con su contrario (grande, pequeño) o escribirlo. Banco fijo de unos 40 pares.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Unir con flechas"},{"valor":"escribe","etiqueta":"Escribir el contrario"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LOS CONTRARIOS","color":"azul","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","vocabulario","contrarios","unir"]},"cursos":{"2":{"rangos":[],"rango":null}}},
 {"id":"palabra.sopa","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"sopa","nombre":"Sopa de letras","descripcion":"Una sopa de letras con 6 a 8 palabras de un campo; horizontal y vertical (y diagonal si se quiere).","opciones":[{"id":"campo","etiqueta":"Campo de las palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Al azar"},{"valor":"animales","etiqueta":"Animales"},{"valor":"comida","etiqueta":"Comida"},{"valor":"ropa","etiqueta":"Ropa"},{"valor":"casa","etiqueta":"Casa"},{"valor":"escuela","etiqueta":"Escuela"},{"valor":"cuerpo","etiqueta":"Cuerpo"},{"valor":"juguetes","etiqueta":"Juguetes"},{"valor":"transportes","etiqueta":"Transportes"},{"valor":"familia","etiqueta":"Familia"},{"valor":"naturaleza","etiqueta":"Naturaleza"},{"valor":"colores","etiqueta":"Colores"}]},{"id":"palabras","etiqueta":"Palabras escondidas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"8 palabras"},{"valor":7,"etiqueta":"7 palabras"},{"valor":6,"etiqueta":"6 palabras"},{"valor":9,"etiqueta":"9 palabras","curso":2},{"valor":10,"etiqueta":"10 palabras","curso":2}]},{"id":"direcciones","etiqueta":"Direcciones","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Horizontal y vertical"},{"valor":"diagonal","etiqueta":"También en diagonal"}]},{"id":"minus","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"MAYÚSCULAS"},{"valor":"minus","etiqueta":"minúscula"}]}],"rangos":[],"rango":null,"tamanos":["completa"],"titulo":"SOPA DE LETRAS","color":"amarillo","metadatos":{"dificultad":2,"minutos":15,"etiquetas":["lengua","palabras","sopa de letras","vocabulario"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"direcciones":"diagonal"}}}},
 {"id":"palabra.dibuja","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"dibuja","nombre":"Leo y dibujo","descripcion":"Una palabra y un recuadro vacío: leer la palabra y dibujar lo que dice (solo nombres que se pueden dibujar). Sin corrección.","opciones":[{"id":"largo","etiqueta":"Sílabas de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variadas"},{"valor":1,"etiqueta":"1 sílaba"},{"valor":2,"etiqueta":"2 sílabas"},{"valor":3,"etiqueta":"3 sílabas"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LEO Y DIBUJO","color":"verde","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["lengua","palabras","leer","dibujar"]}},
-{"id":"orto.elige","curso":1,"materia":"lengua","bloque":6,"familia":"orto","clave":"elige","nombre":"Elige la letra","descripcion":"Palabras con un hueco de ortografía (ca_po, pe_o, _eso): elegir entre dos opciones o escribir sin ayuda.","opciones":[{"id":"regla","etiqueta":"Regla","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezcladas"},{"valor":"mpb","etiqueta":"m antes de p y b"},{"valor":"r","etiqueta":"r / rr"},{"valor":"cqu","etiqueta":"c / qu"},{"valor":"ggu","etiqueta":"g / gu"},{"valor":"cz","etiqueta":"c / z"}]},{"id":"ayuda","etiqueta":"Ayuda","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Con las dos opciones para elegir"},{"valor":"sin","etiqueta":"Sin ayuda"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ELIGE LA LETRA","color":"amarillo","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","ortografía","letras","palabras","completar"]},"cursos":{"2":{"rangos":[],"rango":null}}},
-{"id":"orto.mayuscula","curso":1,"materia":"lengua","bloque":6,"familia":"orto","clave":"mayuscula","nombre":"Nombres con mayúscula","descripcion":"Nombres de personas, mascotas y pueblos: rodear las palabras que llevan mayúscula o escribirlas bien.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear los nombres con mayúscula"},{"valor":"escribe","etiqueta":"Escribirlos con mayúscula"}]},{"id":"nombres","etiqueta":"Nombres","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezclados"},{"valor":"personas","etiqueta":"De personas"},{"valor":"mascotas","etiqueta":"De mascotas"},{"valor":"lugares","etiqueta":"De pueblos y ciudades"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"NOMBRES CON MAYÚSCULA","color":"rosa","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","ortografía","mayúsculas","nombres","propios"]},"cursos":{"2":{"rangos":[],"rango":null}}},
+{"id":"orto.elige","curso":1,"materia":"lengua","bloque":6,"familia":"orto","clave":"elige","nombre":"Elige la letra","descripcion":"Palabras con un hueco de ortografía (ca_po, pe_o, _eso): elegir entre dos opciones o escribir sin ayuda.","opciones":[{"id":"regla","etiqueta":"Regla","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezcladas"},{"valor":"mpb","etiqueta":"m antes de p y b"},{"valor":"r","etiqueta":"r / rr"},{"valor":"cqu","etiqueta":"c / qu"},{"valor":"ggu","etiqueta":"g / gu"},{"valor":"cz","etiqueta":"c / z"},{"valor":"gue","etiqueta":"güe y güi (pingüino, cigüeña)","curso":2},{"valor":"brbl","etiqueta":"br y bl (libro, tabla)","curso":2},{"valor":"y","etiqueta":"y al final (rey, ley)","curso":2},{"valor":"h","etiqueta":"h de hue- y hie- (huevo, hielo)","curso":2},{"valor":"gj","etiqueta":"ge, gi y je, ji (gente, jirafa)","curso":2},{"valor":"rn","etiqueta":"r tras n, l o s (honra, enredo)","curso":2}]},{"id":"ayuda","etiqueta":"Ayuda","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Con las dos opciones para elegir"},{"valor":"sin","etiqueta":"Sin ayuda"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ELIGE LA LETRA","color":"amarillo","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","ortografía","letras","palabras","completar"]},"cursos":{"2":{"rangos":[],"rango":null}}},
+{"id":"orto.mayuscula","curso":1,"materia":"lengua","bloque":6,"familia":"orto","clave":"mayuscula","nombre":"Nombres con mayúscula","descripcion":"Nombres de personas, mascotas y pueblos: rodear las palabras que llevan mayúscula o escribirlas bien.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear los nombres con mayúscula"},{"valor":"escribe","etiqueta":"Escribirlos con mayúscula"},{"valor":"punto","etiqueta":"Rodear la mayúscula después de punto (dos frases)","curso":2}]},{"id":"nombres","etiqueta":"Nombres","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezclados"},{"valor":"personas","etiqueta":"De personas"},{"valor":"mascotas","etiqueta":"De mascotas"},{"valor":"lugares","etiqueta":"De pueblos y ciudades"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"NOMBRES CON MAYÚSCULA","color":"rosa","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","ortografía","mayúsculas","nombres","propios"]},"cursos":{"2":{"rangos":[],"rango":null}}},
 {"id":"frase.ordena","curso":1,"materia":"lengua","bloque":5,"familia":"frase","clave":"ordena","nombre":"Ordena la frase","descripcion":"Palabras desordenadas (come · gato · el): ordenarlas y escribir la frase.","opciones":[{"id":"palabras","etiqueta":"Palabras de cada frase","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variadas (3 a 5)"},{"valor":3,"etiqueta":"3 palabras"},{"valor":4,"etiqueta":"4 palabras"},{"valor":5,"etiqueta":"5 palabras"},{"valor":"v2","etiqueta":"Variadas (4 a 7)","curso":2},{"valor":6,"etiqueta":"6 palabras","curso":2},{"valor":7,"etiqueta":"7 palabras","curso":2}]},{"id":"marca","etiqueta":"Primera palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Con mayúscula (de pista)"},{"valor":"sin","etiqueta":"Sin marcar"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ORDENA LA FRASE","color":"azul","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","frases","ordenar","palabras","escribir"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"palabras":"v2"}}}},
 {"id":"frase.separa","curso":1,"materia":"lengua","bloque":5,"familia":"frase","clave":"separa","nombre":"Separa las palabras","descripcion":"Frases escritas sin espacios (elgatocome): trazar rayas entre las palabras o reescribirlas separadas.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Trazar rayas entre las palabras"},{"valor":"escribe","etiqueta":"Reescribir separando"}]},{"id":"palabras","etiqueta":"Palabras de cada frase","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variadas (3 a 5)"},{"valor":3,"etiqueta":"3 palabras"},{"valor":4,"etiqueta":"4 palabras"},{"valor":5,"etiqueta":"5 palabras"},{"valor":"v2","etiqueta":"Variadas (4 a 8)","curso":2},{"valor":6,"etiqueta":"6 palabras","curso":2},{"valor":7,"etiqueta":"7 palabras","curso":2},{"valor":8,"etiqueta":"8 palabras","curso":2}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"SEPARA LAS PALABRAS","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","frases","separar","palabras"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"palabras":"v2"}}}},
 {"id":"frase.completa","curso":1,"materia":"lengua","bloque":5,"familia":"frase","clave":"completa","nombre":"Completa la frase","descripcion":"Frases con una palabra que falta (El ___ ladra): elegir entre tres palabras o escribirla sin ayuda.","opciones":[{"id":"falta","etiqueta":"Qué falta","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"El nombre del principio (El ___ ladra)"},{"valor":"objeto","etiqueta":"El nombre del final (El gato come ___)"},{"valor":"mezcla","etiqueta":"Los dos, mezclados"}]},{"id":"ayuda","etiqueta":"Ayuda","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Con tres palabras para elegir"},{"valor":"sin","etiqueta":"Sin ayuda"}]},{"id":"palabras","etiqueta":"Palabras de cada frase","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variadas (3 a 5)"},{"valor":3,"etiqueta":"3 palabras"},{"valor":4,"etiqueta":"4 palabras"},{"valor":5,"etiqueta":"5 palabras"},{"valor":"v2","etiqueta":"Variadas (4 a 8)","curso":2},{"valor":6,"etiqueta":"6 palabras","curso":2},{"valor":7,"etiqueta":"7 palabras","curso":2},{"valor":8,"etiqueta":"8 palabras","curso":2}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"COMPLETA LA FRASE","color":"verde","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","frases","completar","palabras"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"palabras":"v2"}}}},
@@ -4597,7 +4606,9 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"multiplicar.dobletriple","curso":3,"materia":"matematicas","bloque":13,"familia":"multiplicar","clave":"dobletriple","nombre":"Doble, triple, mitad y tercio","descripcion":"Calcular el doble y el triple, la mitad y el tercio de un número.","opciones":[{"id":"modo","etiqueta":"Calcula","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"El doble y el triple"},{"valor":"mitad","etiqueta":"La mitad y el tercio"},{"valor":"todo","etiqueta":"Doble, triple, mitad y tercio"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"DOBLE, TRIPLE, MITAD Y TERCIO","color":"rosa","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["doble","triple","mitad","tercio","cálculo mental","multiplicar"]}},
 {"id":"orden.redondea","curso":3,"materia":"matematicas","bloque":3,"familia":"orden","clave":"redondea","nombre":"Redondea","descripcion":"Redondear números de cuatro cifras a la decena, a la centena o al millar.","opciones":[{"id":"a","etiqueta":"Redondea a","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezcla (decena, centena y millar)"},{"valor":"decena","etiqueta":"La decena"},{"valor":"centena","etiqueta":"La centena"},{"valor":"millar","etiqueta":"El millar"}]}],"rangos":[2000,3000,4000,5000,6000,7000,8000,9000,9999],"rango":9999,"tamanos":["completa","media"],"titulo":"REDONDEA","color":"amarillo","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["orden","redondeo","decena","centena","millar"]}},
 {"id":"orden.estima","curso":3,"materia":"matematicas","bloque":3,"familia":"orden","clave":"estima","nombre":"Estima","descripcion":"Redondear los números y sumar o restar para dar un resultado aproximado.","opciones":[{"id":"a","etiqueta":"Redondea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Al millar"},{"valor":"centena","etiqueta":"A la centena"}]},{"id":"op","etiqueta":"Operación","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Sumas y restas"},{"valor":"suma","etiqueta":"Solo sumas"},{"valor":"resta","etiqueta":"Solo restas"}]}],"rangos":[3000,4000,5000,6000,7000,8000,9000,9999],"rango":9999,"tamanos":["completa","media"],"titulo":"ESTIMA","color":"azul","metadatos":{"dificultad":3,"minutos":12,"etiquetas":["orden","estimación","redondeo","cálculo aproximado"]}},
-{"id":"rep.romanos","curso":3,"materia":"matematicas","bloque":1,"familia":"rep","clave":"romanos","nombre":"Los números romanos","descripcion":"Pasar de números romanos (I, V, X, L, C) a números y al revés, hasta 100.","opciones":[{"id":"modo","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Los dos sentidos"},{"valor":"leer","etiqueta":"Romano → número (XIV = 14)"},{"valor":"escribir","etiqueta":"Número → romano (14 = XIV)"}]},{"id":"ayuda","etiqueta":"Con la tabla de los símbolos","tipo":"si_no","defecto":true}],"rangos":[20,50,100],"rango":100,"tamanos":["completa","media"],"titulo":"LOS NÚMEROS ROMANOS","color":"verde","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["números","romanos","numeración romana","símbolos"]}}
+{"id":"rep.romanos","curso":3,"materia":"matematicas","bloque":1,"familia":"rep","clave":"romanos","nombre":"Los números romanos","descripcion":"Pasar de números romanos (I, V, X, L, C) a números y al revés, hasta 100.","opciones":[{"id":"modo","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Los dos sentidos"},{"valor":"leer","etiqueta":"Romano → número (XIV = 14)"},{"valor":"escribir","etiqueta":"Número → romano (14 = XIV)"}]},{"id":"ayuda","etiqueta":"Con la tabla de los símbolos","tipo":"si_no","defecto":true}],"rangos":[20,50,100],"rango":100,"tamanos":["completa","media"],"titulo":"LOS NÚMEROS ROMANOS","color":"verde","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["números","romanos","numeración romana","símbolos"]}},
+{"id":"orto.signos","curso":2,"materia":"lengua","bloque":6,"familia":"orto","clave":"signos","nombre":"¿? y ¡!","descripcion":"Frases con signos de interrogación y exclamación: rodear si es pregunta o exclamación, o escribir los signos que faltan.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear si es pregunta o exclamación"},{"valor":"pregunta","etiqueta":"Escribir los signos de pregunta (¿ ?)"},{"valor":"exclama","etiqueta":"Escribir los signos de exclamación (¡ !)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿? Y ¡!","color":"rosa","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","ortografía","signos","interrogación","exclamación","pregunta"]}},
+{"id":"orto.clasifica","curso":2,"materia":"lengua","bloque":6,"familia":"orto","clave":"clasifica","nombre":"Cada palabra en su caja","descripcion":"Palabras con gue y güe, r y rr, br y bl, ca-co-cu y que-qui, ge-gi y je-ji: rodear la caja donde va cada una.","opciones":[{"id":"pareja","etiqueta":"Cajas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Una pareja al azar"},{"valor":"gue","etiqueta":"gue, gui · güe, güi"},{"valor":"r","etiqueta":"r · rr"},{"valor":"brbl","etiqueta":"br · bl"},{"valor":"cqu","etiqueta":"ca, co, cu · que, qui"},{"valor":"gj","etiqueta":"ge, gi · je, ji"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"CADA PALABRA EN SU CAJA","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","ortografía","clasificar","palabras","reglas"]}}
 ]};
 const POR_ID = Object.fromEntries(CATALOGO.modelos.map((m) => [m.id, m]));
 
@@ -7757,7 +7768,28 @@ const NOMBRES = [...NINOS, ...NINAS, ...MASCOTAS, ...LUGARES];
 /** Nombres de una categoría ("personas", "mascotas", "lugares") o de todas (null). */
 const nombresDe = (cat) => (cat ? NOMBRES.filter((x) => x.cat === cat) : NOMBRES);
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get NINOS() { return NINOS; }, get NINAS() { return NINAS; }, get MASCOTAS() { return MASCOTAS; }, get LUGARES() { return LUGARES; }, get NOMBRES() { return NOMBRES; }, get nombresDe() { return nombresDe; } }));
+// ---- 2.º (LENGUA_2.md, lote 2) · orto.signos y orto.clasifica
+const lista = (t) => t.split("|").map((s) => s.trim());
+/** Preguntas sin los signos (con mayúscula inicial). Todas empiezan por una palabra interrogativa con tilde, así que sin los signos solo pueden ser preguntas. */
+const PREGUNTAS = lista("Dónde vives|Cómo te llamas|Cuántos años tienes|Qué quieres comer|Quién viene a la fiesta|Cuándo es tu cumpleaños|Dónde está mi mochila|Qué hora es|Por qué llegas tarde|Cómo se llama tu perro|Quién tiene mi lápiz|Cuántos libros tienes|Qué haces en el patio|Dónde está el gato|Cuándo vamos al parque|Qué le pasa al niño|Cómo estás hoy|Quién me ayuda|Cuánto cuesta el pan|Qué te gusta más|Dónde dejaste el abrigo|Cómo se hace la tarta|Quién abre la puerta|Con quién juegas hoy");
+/** Exclamaciones sin los signos (con mayúscula inicial). */
+const EXCLAMACIONES = lista("Qué bonito dibujo|Cuidado con el escalón|Feliz cumpleaños|Qué frío hace hoy|Corre que llegamos tarde|Viva las vacaciones|Qué rico está el pastel|Socorro|Qué susto me diste|Qué buena idea|Hola amigos|Gracias por todo|Bienvenidos a casa|Qué calor hace|Cuidado con el perro|Felicidades|Qué alegría verte|Silencio|Qué miedo|Muy bien hecho|Qué rápido corres|Ya llegamos|Qué grande es el mar|Cuánto me alegro");
+
+/** Parejas de «Cada palabra en su caja»: cada palabra del léxico va en una sola caja (la que dice `re`; las que cumplen las dos, fuera). */
+const PAREJAS = {
+  gue: { a: { nombre: "gue, gui", re: /gu[eéií]/ }, b: { nombre: "güe, güi", re: /gü[eéií]/ }, titulo: "gue, gui · güe, güi" },
+  r: { a: { nombre: "r", re: /[aeiouáéíóú]r[aeiouáéíóú]/ }, b: { nombre: "rr", re: /rr/ }, titulo: "r · rr" },
+  brbl: { a: { nombre: "br", re: /br/ }, b: { nombre: "bl", re: /bl/ }, titulo: "br · bl" },
+  cqu: { a: { nombre: "ca, co, cu", re: /c[aouáóú]/ }, b: { nombre: "que, qui", re: /qu[eéií]/ }, titulo: "ca, co, cu · que, qui" },
+  gj: { a: { nombre: "ge, gi", re: /g[eéií]/ }, b: { nombre: "je, ji", re: /j[eéií]/ }, titulo: "ge, gi · je, ji" },
+};
+/** Caja de la palabra en una pareja: "a", "b" o null (si cumple las dos o ninguna). */
+function cajaDe(palabra, pareja) {
+  const { a, b } = PAREJAS[pareja], ea = a.re.test(palabra), eb = b.re.test(palabra);
+  return ea === eb ? null : ea ? "a" : "b";
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get NINOS() { return NINOS; }, get NINAS() { return NINAS; }, get MASCOTAS() { return MASCOTAS; }, get LUGARES() { return LUGARES; }, get NOMBRES() { return NOMBRES; }, get nombresDe() { return nombresDe; }, get PREGUNTAS() { return PREGUNTAS; }, get EXCLAMACIONES() { return EXCLAMACIONES; }, get PAREJAS() { return PAREJAS; }, get cajaDe() { return cajaDe; } }));
 },
 "tipos/_palabra.js": (__exp) => {
 // Charta · ayudantes de los tipos palabra.* (Lengua 1.º, lote 2; LENGUA_1.md §3, bloque 4).
@@ -10675,9 +10707,11 @@ __req("tipos/orden.estima.js");
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({  }));
 },
 "tipos/familia.orto.js": (__exp) => {
-// Charta · tipos de la familia «orto» (Lengua 1.º, lote 2). Añadir aquí cada módulo nuevo de la familia.
+// Charta · tipos de la familia «orto» (Lengua 1.º, lote 2; 2.º, lote 2). Añadir aquí cada módulo nuevo de la familia.
 __req("tipos/orto.elige.js");
 __req("tipos/orto.mayuscula.js");
+__req("tipos/orto.signos.js");
+__req("tipos/orto.clasifica.js");
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({  }));
 },
 "tipos/familia.palabra.js": (__exp) => {
@@ -16212,6 +16246,69 @@ const __default = registrar({
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get desdeEf() { return desdeEf; }, get grupo() { return grupo; }, get pares() { return pares; }, get default() { return __default; } }));
 },
+"tipos/orto.clasifica.js": (__exp) => {
+// orto.clasifica · Cada palabra en su caja (Lengua 2.º, lote 2; LENGUA_2.md, bloque 5).
+// datos:    { palabra: "pingüino", pareja: "gue", opciones: ["gue, gui", "güe, güi"] }   se rodea la caja en la que va la palabra.
+// solucion: { huecos: [], rodea: [1] }
+// Parejas de PAREJAS (src/tipos/_orto.js): gue · güe, r · rr, br · bl, ca-co-cu · que-qui, ge-gi · je-ji. La palabra solo cumple una de las dos (cajaDe),
+// del léxico (nombres, adjetivos y verbos de hasta 9 letras), sin repetir y con la mitad (± 1) en cada caja. Con una pareja de banco pequeño (güe: 6 palabras) salen las que haya (mínimo 6; 4 en media).
+// Opciones: pareja (una o «al azar» por ficha). Cantidad: 12 tarjetas en 2 columnas (media: 6); «Más ejercicios» las que caben con 52 pt.
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla } = __req("render/papel.js");
+const { rodear } = __req("lengua/dibujo.js");
+const { buscar } = __req("lengua/palabras.js");
+const { claveLetras } = __req("lengua/vistas.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { PAREJAS, cajaDe } = __req("tipos/_orto.js");
+const MIN_ALTO = 52;
+const memo = new Map();
+function bancoClasifica(pareja) {
+  const clave = `${pareja}|${claveLetras()}`;
+  if (!memo.has(clave)) {
+    const todas = buscar({ cat: ["n", "a", "v"], tipo: "mixtas", maxLetras: 9 }), a = [], b = [];
+    for (const e of todas) { const c = cajaDe(e.p, pareja); if (c === "a") a.push(e.p); else if (c === "b") b.push(e.p); }
+    memo.set(clave, { a, b });
+  }
+  return memo.get(clave);
+}
+
+const __default = registrar({
+  id: "orto.clasifica",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    const pareja = params.pareja || azar.elegir(Object.keys(PAREJAS)), base = ctx.tamano === "media" ? 4 : 6;
+    return conTope(cuantosRejilla(ctx, 2, MIN_ALTO, [12, 6]), Math.min(base, cuantas(ctx.tamano, 12)), (n) => elegir(pareja, azar, n));
+  },
+  dibujar(p, act) {
+    const { cel, cw, ch } = p.rejilla(TOP, 2, Math.ceil(act.ejercicios.length / 2)), k = crece(ch, 80);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos;
+      p.marco(x, y, cw, ch, i);
+      const hb = Math.min(32 * k, ch * 0.42);
+      let fs = Math.min(26 * k, (ch - hb) * 0.5); while (fs > 14 && p.ancho(d.palabra, "PB", fs) > cw - 30) fs -= 1;
+      p.text(x + cw / 2, y + hb + (ch - hb) / 2 - fs * 0.35, d.palabra, fs, { f: "PB", anchor: "middle" });
+      let f2 = Math.min(15 * k, hb * 0.55);
+      while (f2 > 10 && d.opciones.reduce((t, o) => t + p.ancho(o, "PB", f2) + f2 * 0.9 + 10, 0) > cw - 16) f2 -= 0.5;
+      rodear(p, x + 8, y + 2, cw - 16, hb + 4, d.opciones, e.solucion.rodea, { fs: f2, gap: 10, tarjeta: true });
+    }));
+  },
+});
+
+function elegir(pareja, azar, n) {
+  const { a, b } = bancoClasifica(pareja), def = PAREJAS[pareja], na = Math.ceil(n / 2), nb = n - na;
+  if (a.length < Math.min(na, nb) || b.length < Math.min(na, nb) || a.length + b.length < n) throw new Error(`«orto.clasifica» necesita más palabras: con ${def.titulo} solo hay ${a.length} y ${b.length} y hacen falta ${n}.`);
+  const ca = Math.min(na, a.length), cb = Math.min(n - ca, b.length), ca2 = n - cb;
+  const sa = azar.barajar(a).slice(0, ca2).map((p) => ({ p, c: 0 })), sb = azar.barajar(b).slice(0, cb).map((p) => ({ p, c: 1 }));
+  const opciones = [def.a.nombre, def.b.nombre];
+  return {
+    enunciado: `Rodea la caja donde va cada palabra:\n${def.titulo.replace(" · ", " o ")}.`,
+    ejercicios: azar.barajar([...sa, ...sb]).map(({ p, c }) => ({ datos: { palabra: p, pareja, opciones }, solucion: { huecos: [], rodea: [c] } })),
+  };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get bancoClasifica() { return bancoClasifica; }, get default() { return __default; } }));
+},
 "tipos/orto.elige.js": (__exp) => {
 // orto.elige · Elige la letra (Lengua 1.º, lote 2; LENGUA_1.md §3, bloque 6).
 // datos:    { palabra: "campo" (en el caso elegido, con la palabra entera), pos: posición del hueco, largo: letras que ocupa el hueco (1 o 2),
@@ -16221,6 +16318,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get desdeEf() 
 //         ggu = «g» ante a, o, u y «gu» ante e, i; cz = «z» ante a, o, u y «c» ante e, i. La regla decide: solo una opción es correcta.
 // Palabras del léxico (nombres, adjetivos y verbos) de hasta 8 letras, sin repetir. Un solo hueco por palabra, y la otra opción nunca
 // forma otra palabra del léxico (pero/perro, rizo/rico…). El hueco mide lo mismo con cualquier opción para no dar pistas.
+// 2.º (LENGUA_2.md): reglas nuevas gue (u/ü), brbl (br/bl), y (y/i final), h (hue-/hie-: h/j), gj (g/j ante e, i: por el banco) y rn (r tras n, l, s: honra); «Mezcladas» las incluye.
 // Opciones: regla (una o mezcladas) · ayuda (dos opciones / sin ayuda) · caso. Mezcladas reparte las reglas a partes iguales.
 // Con letras elegidas (vistas.js): la palabra y, con ayuda, las dos opciones (la mala también se lee) usan solo ellas.
 // Cantidad: «Más grandes» 16 palabras (2 × 8; media: 8), «Más ejercicios» las que caben con tarjetas ≥ 64 pt (con ayuda) o 48 pt (sin ayuda).
@@ -16228,19 +16326,20 @@ const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
 const { rodear, palabraHuecos } = __req("lengua/dibujo.js");
 const { LEXICO } = __req("lengua/lexico.js");
-const { huecosOrto, REGLAS_ORTO } = __req("lengua/reglas.js");
+const { huecosOrto, REGLAS_ORTO, REGLAS_ORTO_2 } = __req("lengua/reglas.js");
 const { vistasActivas, permitida, avisoVistas, claveLetras } = __req("lengua/vistas.js");
-const { alCaso, candidatas, cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { alCaso, candidatas, cuantas, conTope, crece, desde2 } = __req("tipos/_lengua.js");
 const PALABRAS = new Set(LEXICO.map((e) => e.p));
+const POCAS = new Set(["gue", "y", "h", "rn"]);   // reglas de 2.º con pocas palabras en el léxico
 const MIN_ALTO = { ayuda: 64, sin: 48 };   // alto mínimo de tarjeta con «Más ejercicios»
-const OPCIONES_REGLA = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"] };
+const OPCIONES_REGLA = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"] };
 
 /** Huecos de la palabra que sirven: la regla los decide, la otra opción no forma otra palabra del léxico y no hay confusión visual. */
 function huecosBuenos(p, regla) {
   return huecosOrto(p, regla).filter((h) => {
     if (regla === "mpb" && !"pb".includes(p[h.pos + 1])) return false;          // «n» ante «v» (enviar) es otra regla
     if (regla === "ggu" && h.largo === 1 && p[h.pos + 1] === "u") return false;  // gu + a/o (guapo): no es la regla de gue/gui
-    if (regla === "r" && h.pos + h.largo >= p.length) return false;               // «r» final (abrazar) no es de esta regla
+    if ((regla === "r" || regla === "rn") && h.pos + h.largo >= p.length) return false;               // «r» final (abrazar) no es de esta regla
     const otra = h.opciones.find((o) => o !== h.correcta);
     return !PALABRAS.has(p.slice(0, h.pos) + otra + p.slice(h.pos + h.largo));
   });
@@ -16258,11 +16357,13 @@ const buenas = (params, regla, ayuda) => {
 
 const __default = registrar({
   id: "orto.elige",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const min = params.ayuda !== "sin" ? MIN_ALTO.ayuda : MIN_ALTO.sin;
-    return conTope(cuantosRejilla(ctx, 2, min, [16, 8]), cuantas(ctx.tamano, 16), (n) => elegir(params, azar, n));
+    // 2.º: con una sola regla de banco pequeño (güe, y final, h, rn) salen las palabras que haya, mínimo 4 (2 en media)
+    const base = desde2() && POCAS.has(params.regla) ? (ctx.tamano === "media" ? 2 : 4) : cuantas(ctx.tamano, 16);
+    return conTope(cuantosRejilla(ctx, 2, min, [16, 8]), base, (n) => elegir(params, azar, n));
   },
   dibujar(p, act) {
     const { cel, cw, ch } = p.rejilla(TOP, 2, Math.ceil(act.ejercicios.length / 2)), k = crece(ch, 80), fs = 28 * k;
@@ -16279,7 +16380,7 @@ const __default = registrar({
 
 function elegir(params, azar, n) {
   const ayuda = params.ayuda !== "sin";
-  const reglas = params.regla ? [params.regla] : REGLAS_ORTO;
+  const reglas = params.regla ? [params.regla] : desde2() ? REGLAS_ORTO_2 : REGLAS_ORTO;
   const bolsas = Object.fromEntries(reglas.map((r) => [r, azar.barajar(buenas(params, r, ayuda))]));
   const usadas = new Set(), out = [];
   let vacias = 0;
@@ -16309,6 +16410,8 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get OPCIONES_R
 //                solucion: { huecos: [], rodea: [0, 2] }   posiciones de las palabras con mayúscula.
 // Tarea «escribe» datos:   { palabra: "marta", pista: "una niña", nombre: "Marta" }  el nombre en minúscula y de qué es; se escribe bien en el cuadro.
 //                solucion: { huecos: ["Marta"] }
+// 2.º, tarea «punto» (LENGUA_2.md, lote 2)  datos: { palabras: ["El", "gato", "come.", "la", "niña", "lee."] }  dos frases seguidas del banco de _frase.js (3 o 4 palabras, sujetos distintos); la primera ya
+//                lleva su mayúscula y las dos su punto. solucion: { huecos: [], rodea: [3] }   la palabra que empieza la segunda frase y debe llevar mayúscula. 1 columna: 8 (media: 4).
 // Nombres: banco de src/tipos/_orto.js (niños, niñas, mascotas, pueblos y ciudades; ninguno empieza por «I» ni es una palabra común).
 // Opciones: tarea (rodear / escribir) · nombres (personas / mascotas / pueblos y ciudades / mezclados). Sin repetir ni nombres ni palabras.
 // Con letras elegidas (vistas.js): solo entran los nombres (y las palabras comunes) que se escriben con ellas; si no hay nombres para n tarjetas, error «necesita».
@@ -16319,18 +16422,21 @@ const { rodear } = __req("lengua/dibujo.js");
 const { filtrarVistas, avisoVistas } = __req("lengua/vistas.js");
 const { candidatas, cuantas, conTope, crece } = __req("tipos/_lengua.js");
 const { NOMBRES, nombresDe } = __req("tipos/_orto.js");
-const MIN_ALTO = 52;   // alto mínimo de tarjeta con «Más ejercicios»
+const { elegirFrases, sinMayusculas, textoFrase } = __req("tipos/_frase.js");
+const MIN_ALTO = 52, MIN_ALTO_PUNTO = 46;   // alto mínimo de tarjeta con «Más ejercicios»
 const COMUNES = new Set(NOMBRES.map((x) => x.n.toLowerCase()));
 
 const __default = registrar({
   id: "orto.mayuscula",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
+    if (params.tarea === "punto") return conTope(cuantosRejilla(ctx, 1, MIN_ALTO_PUNTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegirPunto(azar, n));
     return conTope(cuantosRejilla(ctx, 2, MIN_ALTO, [12, 6]), cuantas(ctx.tamano, 12), (n) => elegir(params, azar, n));
   },
   dibujar(p, act) {
-    const { cel, cw, ch } = p.rejilla(TOP, 2, Math.ceil(act.ejercicios.length / 2)), k = crece(ch, 110);
+    const cols = act.params.tarea === "punto" ? 1 : 2;
+    const { cel, cw, ch } = p.rejilla(TOP, cols, Math.ceil(act.ejercicios.length / cols)), k = crece(ch, cols === 1 ? 70 : 110);
     act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
       const [x, y] = cel[i], d = e.datos;
       p.marco(x, y, cw, ch, i);
@@ -16376,7 +16482,90 @@ function elegir(params, azar, n) {
   };
 }
 
+const PARES = [[3, 3], [3, 4], [4, 3], [4, 4]];
+/** 2.º: n parejas de frases; la segunda empieza en minúscula tras el punto y se rodea esa palabra. */
+function elegirPunto(azar, n) {
+  const ya = new Set(), sujetos = new Set(), ejercicios = [];
+  for (let i = 0; i < n; i++) {
+    const [a, b] = azar.elegir(PARES).map((l) => elegirFrases(azar, [l], { id: "orto.mayuscula", filtro: sinMayusculas, ya, sujetos })[0]);
+    const primera = textoFrase(a.palabras).split(" "), segunda = [...b.palabras]; segunda[segunda.length - 1] += ".";
+    ejercicios.push({ datos: { palabras: [...primera, ...segunda] }, solucion: { huecos: [], rodea: [primera.length] } });
+  }
+  return { enunciado: "Rodea la palabra que debe empezar\ncon mayúscula después del punto.", ejercicios };
+}
+
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
+"tipos/orto.signos.js": (__exp) => {
+// orto.signos · ¿? y ¡! (Lengua 2.º, lote 2; LENGUA_2.md, bloque 5).
+// Tarea «tipo»      datos: { texto: "¿Dónde vives?", opciones: ["pregunta", "exclamación"] }  solucion: { huecos: [], rodea: [0] }   se rodea qué es.
+// Tarea «pregunta» / «exclama»  datos: { texto: "Dónde vives", signos: "pregunta" | "exclamacion" }  dos cajas grises, una antes y otra después de la frase;
+//                   solucion: { huecos: ["¿", "?"] } (o ["¡", "!"]). En cada ficha solo hay frases de ese tipo (sin los signos puestos, «Qué bonito» puede ser pregunta o exclamación).
+// Banco: PREGUNTAS y EXCLAMACIONES de src/tipos/_orto.js (24 de cada; sin repetir). Opciones: tarea.
+// Cantidad: «tipo» 12 tarjetas en 2 columnas (media: 6); «pon» 8 filas (media: 4); «Más ejercicios» las que caben con 52 pt (tipo) o 44 pt (pon).
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla } = __req("render/papel.js");
+const { rodear } = __req("lengua/dibujo.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { PREGUNTAS, EXCLAMACIONES } = __req("tipos/_orto.js");
+const MIN_ALTO = { tipo: 52, pon: 44 };
+const CLASES = ["pregunta", "exclamación"];
+const conSignos = (t, exclama) => (exclama ? `¡${t}!` : `¿${t}?`);
+
+const __default = registrar({
+  id: "orto.signos",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    const tipo = !params.tarea || params.tarea === "tipo";
+    return conTope(cuantosRejilla(ctx, tipo ? 2 : 1, tipo ? MIN_ALTO.tipo : MIN_ALTO.pon, tipo ? [12, 6] : [8, 4]), cuantas(ctx.tamano, tipo ? 12 : 8), (n) => elegir(params, azar, n));
+  },
+  dibujar(p, act) {
+    const tipo = !act.params.tarea || act.params.tarea === "tipo", cols = tipo ? 2 : 1;
+    const { cel, cw, ch } = p.rejilla(TOP, cols, Math.ceil(act.ejercicios.length / cols)), k = crece(ch, tipo ? 80 : 56);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos;
+      p.marco(x, y, cw, ch, i);
+      if (tipo) {
+        const hb = Math.min(34 * k, ch * 0.4), fsT = Math.min(26 * k, (ch - hb) * 0.5);
+        let fs = fsT; while (fs > 14 && p.ancho(d.texto, "PB", fs) > cw - 30) fs -= 1;
+        p.text(x + cw / 2, y + hb + (ch - hb) / 2 - fs * 0.35, d.texto, fs, { f: "PB", anchor: "middle" });
+        let f2 = Math.min(16 * k, hb * 0.55);
+        while (f2 > 10 && d.opciones.reduce((t, o) => t + p.ancho(o, "PB", f2) + f2 * 0.9, 0) + 12 > cw - 20) f2 -= 0.5;
+        rodear(p, x + 8, y + 2, cw - 16, hb + 4, d.opciones, e.solucion.rodea, { fs: f2, gap: 12, tarjeta: true });
+      } else {
+        const bh = Math.min(38 * k, ch * 0.7), bw = bh * 0.9, fs = Math.min(26 * k, ch * 0.5);
+        let f = fs; while (f > 14 && p.ancho(d.texto, "PB", f) * 1.08 > cw - 40 - 2 * (bw + 10)) f -= 1;
+        const tw = p.ancho(d.texto, "PB", f) * 1.08, x0 = x + (cw - (tw + 2 * (bw + 10))) / 2;
+        p.caja(x0, y + (ch - bh) / 2, bw, bh, null, 22 * k, e.solucion.huecos[0]);
+        p.text(x0 + bw + 10, y + ch / 2 - f * 0.35, d.texto, f, { f: "PB" });
+        p.caja(x0 + bw + 20 + tw, y + (ch - bh) / 2, bw, bh, null, 22 * k, e.solucion.huecos[1]);
+      }
+    }));
+  },
+});
+
+function elegir(params, azar, n) {
+  const tarea = params.tarea || "tipo";
+  if (tarea === "tipo") {
+    const ps = azar.barajar(PREGUNTAS).slice(0, Math.ceil(n / 2)), es = azar.barajar(EXCLAMACIONES).slice(0, Math.floor(n / 2));
+    if (ps.length + es.length < n) throw new Error(`«orto.signos» necesita más frases: solo hay ${ps.length + es.length} y hacen falta ${n}.`);
+    return {
+      enunciado: "Rodea si es una pregunta\no una exclamación.",
+      ejercicios: azar.barajar([...ps.map((t) => ({ t, ex: false })), ...es.map((t) => ({ t, ex: true }))]).map(({ t, ex }) => ({
+        datos: { texto: conSignos(t, ex), opciones: CLASES }, solucion: { huecos: [], rodea: [ex ? 1 : 0] },
+      })),
+    };
+  }
+  const ex = tarea === "exclama", banco = azar.barajar(ex ? EXCLAMACIONES : PREGUNTAS);
+  if (banco.length < n) throw new Error(`«orto.signos» necesita más frases: solo hay ${banco.length} y hacen falta ${n}.`);
+  return {
+    enunciado: ex ? "Escribe los signos de exclamación\nque faltan." : "Escribe los signos de interrogación\nque faltan.",
+    ejercicios: banco.slice(0, n).map((t) => ({ datos: { texto: t, signos: ex ? "exclamacion" : "pregunta" }, solucion: { huecos: ex ? ["¡", "!"] : ["¿", "?"] } })),
+  };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get conSignos() { return conSignos; }, get default() { return __default; } }));
 },
 "tipos/palabra.articulo.js": (__exp) => {
 // palabra.articulo · el, la, los, las (Lengua 1.º, lote 2; LENGUA_1.md §3, bloque 4).

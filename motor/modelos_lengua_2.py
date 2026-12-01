@@ -7,7 +7,7 @@ Decisiones de Iván (25-11-2026): el alumnado escribe en imprenta; pauta Lamela 
 En 2.º no hay mapa de letras (esLengua1) y buscar() también da las palabras de datos/lexico_2.tsv (n: 2).
 """
 
-from modelos_lengua import MATERIA
+from modelos_lengua import MATERIA, op
 
 CURSO = 2
 PAUTA_2 = {"pauta": 4}
@@ -43,6 +43,10 @@ OPCIONES_L2 = {
     "silaba.falta": {"valores": {"largo": CINCO}},
     "silaba.junta": {"valores": {"largo": [_v(4, "4 sílabas"), _v(5, "5 sílabas"), _v("variadas2", "De 2 a 4 sílabas (al unir, de 2)")]}},
     "palabra.sopa": {"valores": {"palabras": [_v(9, "9 palabras"), _v(10, "10 palabras")]}},
+    "orto.mayuscula": {"valores": {"tarea": [_v("punto", "Rodear la mayúscula después de punto (dos frases)")]}},
+    "orto.elige": {"valores": {"regla": [
+        _v("gue", "güe y güi (pingüino, cigüeña)"), _v("brbl", "br y bl (libro, tabla)"), _v("y", "y al final (rey, ley)"),
+        _v("h", "h de hue- y hie- (huevo, hielo)"), _v("gj", "ge, gi y je, ji (gente, jirafa)"), _v("rn", "r tras n, l o s (honra, enredo)")]}},
     "frase.ordena": {"valores": {"palabras": _frases(6, 7, v2="Variadas (4 a 7)")}},
     "frase.separa": {"valores": {"palabras": _frases(6, 7, 8)}},
     "frase.completa": {"valores": {"palabras": _frases(6, 7, 8)}},
@@ -58,7 +62,22 @@ def opciones_l2(m):
         return {**o, "valores": [dict(v) for v in o["valores"]] + [dict(n) for n in nuevos]} if nuevos else o
     return [junta(o) if o["tipo"] == "opcion" else o for o in m["opciones"]]
 
-MODELOS_LENGUA_2 = []   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
+def _l2(bloque, familia, clave, nombre, desc, opciones, titulo, color):
+    """Un modelo nuevo de 2.º (sin rango; curso 2) en el formato de _l() de modelos_lengua.py."""
+    from modelos_lengua import _l
+    m = _l(bloque, familia, clave, nombre, desc, opciones, titulo, color)
+    m["curso"] = CURSO
+    return m
+
+MODELOS_LENGUA_2 = [   # ✨ nuevos de 2.º (lotes 2–7 de LENGUA_2.md)
+    # Lote 2 · ortografía (bloque 6)
+    _l2(6, "orto", "signos", "¿? y ¡!", "Frases con signos de interrogación y exclamación: rodear si es pregunta o exclamación, o escribir los signos que faltan.",
+        [op("tarea", "Tarea", [(None, "Rodear si es pregunta o exclamación"), ("pregunta", "Escribir los signos de pregunta (¿ ?)"), ("exclama", "Escribir los signos de exclamación (¡ !)")])],
+        "¿? Y ¡!", "rosa"),
+    _l2(6, "orto", "clasifica", "Cada palabra en su caja", "Palabras con gue y güe, r y rr, br y bl, ca-co-cu y que-qui, ge-gi y je-ji: rodear la caja donde va cada una.",
+        [op("pareja", "Cajas", [(None, "Una pareja al azar"), ("gue", "gue, gui · güe, güi"), ("r", "r · rr"), ("brbl", "br · bl"), ("cqu", "ca, co, cu · que, qui"), ("gj", "ge, gi · je, ji")])],
+        "CADA PALABRA EN SU CAJA", "amarillo"),
+]
 
 
 def cursos_extra(m):

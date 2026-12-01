@@ -51,7 +51,7 @@ t.prueba("ui/letras.js", () => {
 });
 
 const JUEGOS = ["aeioulms", "aeioumpslt", "aeioumpslntdcrbgf", "aeiouyñmpslntdcrbgfvjhz"];
-const ids = listaTipos().filter((id) => modelo(id).materia === "lengua" && !EXENTOS.has(id) && (!SOLO || id.startsWith(SOLO)));
+const ids = listaTipos().filter((id) => modelo(id).materia === "lengua" && modelo(id).curso === 1 && /* los nuevos de 2.º no tienen mapa de letras */ !EXENTOS.has(id) && (!SOLO || id.startsWith(SOLO)));
 let fichas = 0, errores = 0;
 
 // Primeras letras (orden de Iván: vocales, l, m, s, n…): las actividades de frases ya salen con el banco de frases iniciales.

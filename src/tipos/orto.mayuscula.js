@@ -4,6 +4,8 @@
 //                solucion: { huecos: [], rodea: [0, 2] }   posiciones de las palabras con mayúscula.
 // Tarea «escribe» datos:   { palabra: "marta", pista: "una niña", nombre: "Marta" }  el nombre en minúscula y de qué es; se escribe bien en el cuadro.
 //                solucion: { huecos: ["Marta"] }
+// 2.º, tarea «punto» (LENGUA_2.md, lote 2)  datos: { palabras: ["El", "gato", "come.", "la", "niña", "lee."] }  dos frases seguidas del banco de _frase.js (3 o 4 palabras, sujetos distintos); la primera ya
+//                lleva su mayúscula y las dos su punto. solucion: { huecos: [], rodea: [3] }   la palabra que empieza la segunda frase y debe llevar mayúscula. 1 columna: 8 (media: 4).
 // Nombres: banco de src/tipos/_orto.js (niños, niñas, mascotas, pueblos y ciudades; ninguno empieza por «I» ni es una palabra común).
 // Opciones: tarea (rodear / escribir) · nombres (personas / mascotas / pueblos y ciudades / mezclados). Sin repetir ni nombres ni palabras.
 // Con letras elegidas (vistas.js): solo entran los nombres (y las palabras comunes) que se escriben con ellas; si no hay nombres para n tarjetas, error «necesita».
@@ -14,19 +16,22 @@ import { rodear } from "../lengua/dibujo.js";
 import { filtrarVistas, avisoVistas } from "../lengua/vistas.js";
 import { candidatas, cuantas, conTope, crece } from "./_lengua.js";
 import { NOMBRES, nombresDe } from "./_orto.js";
+import { elegirFrases, sinMayusculas, textoFrase } from "./_frase.js";
 
-const MIN_ALTO = 52;   // alto mínimo de tarjeta con «Más ejercicios»
+const MIN_ALTO = 52, MIN_ALTO_PUNTO = 46;   // alto mínimo de tarjeta con «Más ejercicios»
 const COMUNES = new Set(NOMBRES.map((x) => x.n.toLowerCase()));
 
 export default registrar({
   id: "orto.mayuscula",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
+    if (params.tarea === "punto") return conTope(cuantosRejilla(ctx, 1, MIN_ALTO_PUNTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegirPunto(azar, n));
     return conTope(cuantosRejilla(ctx, 2, MIN_ALTO, [12, 6]), cuantas(ctx.tamano, 12), (n) => elegir(params, azar, n));
   },
   dibujar(p, act) {
-    const { cel, cw, ch } = p.rejilla(TOP, 2, Math.ceil(act.ejercicios.length / 2)), k = crece(ch, 110);
+    const cols = act.params.tarea === "punto" ? 1 : 2;
+    const { cel, cw, ch } = p.rejilla(TOP, cols, Math.ceil(act.ejercicios.length / cols)), k = crece(ch, cols === 1 ? 70 : 110);
     act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
       const [x, y] = cel[i], d = e.datos;
       p.marco(x, y, cw, ch, i);
@@ -70,4 +75,16 @@ function elegir(params, azar, n) {
       return { datos: { palabras }, solucion: { huecos: [], rodea: palabras.flatMap((w, i) => (w !== w.toLowerCase() ? [i] : [])) } };
     }),
   };
+}
+
+const PARES = [[3, 3], [3, 4], [4, 3], [4, 4]];
+/** 2.º: n parejas de frases; la segunda empieza en minúscula tras el punto y se rodea esa palabra. */
+function elegirPunto(azar, n) {
+  const ya = new Set(), sujetos = new Set(), ejercicios = [];
+  for (let i = 0; i < n; i++) {
+    const [a, b] = azar.elegir(PARES).map((l) => elegirFrases(azar, [l], { id: "orto.mayuscula", filtro: sinMayusculas, ya, sujetos })[0]);
+    const primera = textoFrase(a.palabras).split(" "), segunda = [...b.palabras]; segunda[segunda.length - 1] += ".";
+    ejercicios.push({ datos: { palabras: [...primera, ...segunda] }, solucion: { huecos: [], rodea: [primera.length] } });
+  }
+  return { enunciado: "Rodea la palabra que debe empezar\ncon mayúscula después del punto.", ejercicios };
 }
