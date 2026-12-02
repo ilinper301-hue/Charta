@@ -6,13 +6,13 @@ Paquete preparado el 2-12-2026. Todo lo necesario para seguir con Charta en otra
 | Carpeta / archivo | Qué es |
 |---|---|
 | `CONTINUAR_FUERA.md` | Este documento. |
-| `Charta/` | El repositorio **completo**: código, documentos y la carpeta oculta `.git` con **todo el historial** (152 commits) y las 6 ramas (`main` y 5 antiguas, ya fusionadas). |
+| `Charta/` | El repositorio **completo**: código, documentos y la carpeta oculta `.git` con **todo el historial** (153 commits) y las 6 ramas (`main` y 5 antiguas, ya fusionadas). |
 | `Charta/TRASPASO.md` | **Guía técnica**: arquitectura, qué hace cada carpeta, cómo se guardan los datos, servicios externos y reglas para modificar la app. |
 | `Charta/LENGUA_2.md`, `LENGUA_3.md`, `MATES_3.md` | Guiones de contenidos que solo estaban en los documentos del proyecto de Claude. |
 | `Charta/CONTEXT.md`, `ESTADO.md`, `CODEMAP.md`, `ESQUEMA.md`, `ECOSISTEMA.md`, `HISTORIAL.md`, `PLAN-DISENO.md`, `LENGUA_1.md`, `MATES_2.md` | Documentación que ya estaba en el repositorio (visión, estado, mapa del código, formato de datos…). |
 | `pendiente/LEEME.md` | Revisión de ramas: **no hay ninguna sin fusionar**. |
 
-> ⚠️ `TRASPASO.md`, `CONTINUAR_FUERA.md` y los tres guiones están guardados en el `.git` del ZIP (un commit local), **pero aún no en GitHub**. Súbelos (ver apartado 5) para que también estén allí.
+> Todos estos archivos están también en GitHub (subidos el 2-12-2026).
 
 ## 2. Datos clave
 - **Repositorio**: https://github.com/ilinper301-hue/Charta (público, rama `main`).
@@ -61,7 +61,7 @@ El siguiente paso es el **lote 8 de Lengua 3.º (Escritura)**, descrito en `LENG
 2. Pulsa el lápiz ✏️ («Edit this file»), cambia el texto.
 3. Pulsa «Commit changes…», escribe qué cambiaste y confirma en `main`.
 
-**Subir archivos** (por ejemplo, los nuevos de este ZIP): en la página del repositorio, «Add file» → «Upload files», arrastra los archivos (`TRASPASO.md`, `CONTINUAR_FUERA.md`, `LENGUA_2.md`, `LENGUA_3.md`, `MATES_3.md`) y «Commit changes».
+**Subir archivos nuevos**: en la página del repositorio, «Add file» → «Upload files», arrastra los archivos y «Commit changes».
 
 **Cambios en el código (`src/`)**: hay que reconstruir `dist/`. Sin ordenador, usa **GitHub Codespaces** (funciona en el navegador, también en tableta):
 1. En el repositorio: botón verde «Code» → pestaña «Codespaces» → «Create codespace on main».
