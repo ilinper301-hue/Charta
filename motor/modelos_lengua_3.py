@@ -33,6 +33,7 @@ PARAMS_3 = {
     **{i: {"palabras": "v3"} for i in ("frase.ordena", "frase.completa", "frase.puntua", "escritura.frase")},
     "palabra.sopa": {"palabras": 10},
     "lectura.ordena": {"frases": 5},
+    "palabra.diccionario": {"guias": "parecidas"},   # lote 4: en 3.º las dos palabras guía empiezan igual (misma 1.ª y 2.ª letra)
 }
 
 # Opciones y valores solo de 3.º (`curso: 3`: ficha.js visible() = «desde ese curso», así que los de `curso: 2` también se ven en 3.º).
@@ -42,6 +43,16 @@ OPCIONES_L3 = {
     **{i: {"valores": {"palabras": [_v("v3", "Variadas (5 a 10)"), _v(9, "9 palabras"), _v(10, "10 palabras")]}} for i in ("frase.completa", "frase.puntua", "escritura.frase")},
     "palabra.sopa": {"valores": {"palabras": [_v(12, "12 palabras")]}},
 }
+# Lote 4 · vocabulario (bloques 2 y 3): nivel 3 del abecedario, diccionario con guías parecidas y «¿Antes, entre o después?», campo semántico en palabra.clasifica
+OPCIONES_L3["palabra.alfabetico"] = {"valores": {"nivel": [_v(3, "Hasta la tercera letra (cama, cara, casa)")]}}
+OPCIONES_L3["palabra.diccionario"] = {"nuevas": [
+    {"id": "tarea", "tipo": "opcion", "etiqueta": "Tarea", "defecto": None, "curso": CURSO, "valores": [
+        {"valor": None, "etiqueta": "Rodear las palabras que van en la página"}, _v("situa", "¿Va antes, entre o después de las dos guías?")]},
+    {"id": "guias", "tipo": "opcion", "etiqueta": "Palabras guía", "defecto": None, "curso": CURSO, "valores": [
+        {"valor": None, "etiqueta": "Cualquiera (de letras distintas)"}, _v("parecidas", "Parecidas (misma primera y segunda letra)")]}]}
+OPCIONES_L3["palabra.clasifica"] = {"nuevas": [
+    {"id": "tarea", "tipo": "opcion", "etiqueta": "Tarea", "defecto": None, "curso": CURSO, "valores": [
+        {"valor": None, "etiqueta": "Escribir cada palabra en su caja"}, _v("campo", "Campo semántico: rodear las del campo y escribir la intrusa")]}]}
 # Lote 3 · ortografía (bloque 6): reglas nuevas de 3.º en orto.elige y escritura.dictado (mismos ids de regla), parejas de orto.clasifica y tareas de orto.mayuscula
 REGLAS_3 = [("aba", "-aba (cantaba, jugaba)"), ("bir", "-bir (escribir, subir)"), ("nv", "nv (enviar, invierno)"), ("gerg", "-ger, -gir (coger, elegir)"),
             ("aje", "-aje (viaje, garaje)"), ("hum", "h de hum- (humo, humano)"), ("illo", "-illo, -illa (cuchillo, ardilla)"), ("dz", "d o z al final (verdad, nariz)")]
@@ -60,7 +71,7 @@ def opciones_l3(m):
     def junta(o):
         nuevos = extra.get("valores", {}).get(o["id"], [])
         return {**o, "valores": [dict(v) for v in o["valores"]] + [dict(n) for n in nuevos]} if nuevos else o
-    return [junta(o) if o["tipo"] == "opcion" else o for o in m["opciones"]]
+    return [junta(o) if o["tipo"] == "opcion" else o for o in m["opciones"]] + [{**n, "valores": [dict(v) for v in n["valores"]]} for n in extra.get("nuevas", [])]   # `nuevas`: opciones enteras solo de 3.º
 
 
 def _params_2(id_):
@@ -104,4 +115,18 @@ MODELOS_LENGUA_3 = [   # ✨ nuevos de 3.º (lotes 2–8 de LENGUA_3.md)
         [op("tarea", "Tarea", [(None, "Escribir la palabra bien"), ("pon", "Poner la tilde encima")]),
          op("clase", "Palabras", [(None, "Mezcladas"), ("aguda", "Solo agudas"), ("llana", "Solo llanas"), ("esdrujula", "Solo esdrújulas")])],
         "¿LLEVA TILDE?", "rosa"),
+    # Lote 4 · vocabulario (bloque 3, el de sinónimos y familias)
+    _l3(3, "palabra", "prefijos", "Prefijos y sufijos", "Palabras con prefijo (des-, in-/im-, re-, pre-, sub-) o sufijo (-ero/-era, -ería, -dor/-dora, -oso/-osa, -al): formar la palabra (des- + hacer) o rodear la parte añadida.",
+        [op("tarea", "Tarea", [(None, "Formar la palabra (escribirla)"), ("rodea", "Rodear la parte añadida")]),
+         op("afijo", "Prefijos y sufijos", [(None, "Variados (prefijos y sufijos)"), ("prefijos", "Solo prefijos"), ("sufijos", "Solo sufijos"), ("des", "des- (deshacer)"), ("in", "in-, im- (inútil, imposible)"),
+                                           ("re", "re- (rehacer)"), ("pre", "pre- (prever)"), ("sub", "sub- (submarino)"), ("ero", "-ero, -era (zapatero)"), ("eria", "-ería (zapatería)"),
+                                           ("dor", "-dor, -dora (jugador)"), ("oso", "-oso, -osa (miedoso)"), ("al", "-al (central)")])],
+        "PREFIJOS Y SUFIJOS", "amarillo"),
+    _l3(3, "palabra", "polisemia", "Una palabra, varios significados", "Palabras con más de un significado (banco, hoja, gato…): unir cada frase corta con su significado o elegir el que va en la frase.",
+        [op("tarea", "Tarea", [(None, "Unir cada frase con su significado"), ("elige", "Elegir el significado de la frase")]),
+         op("significados", "Significados de cada palabra (al unir)", [(None, "2 significados"), (3, "3 significados (más difícil)")])],
+        "UNA PALABRA, VARIOS SIGNIFICADOS", "azul"),
+    _l3(3, "palabra", "hechas", "Frases hechas y refranes", "Unir cada frase hecha (estar en las nubes) o refrán popular con lo que quiere decir (estar distraído).",
+        [op("tipo", "Qué se une", [(None, "Frases hechas y refranes"), ("frases", "Solo frases hechas"), ("refranes", "Solo refranes")])],
+        "FRASES HECHAS Y REFRANES", "rosa"),
 ]

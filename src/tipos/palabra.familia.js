@@ -1,18 +1,21 @@
-// palabra.familia · Familias de palabras (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Banco FAMILIAS de _vocab.js (16 familias: raíz, miembros y parecidas que no lo son).
+// palabra.familia · Familias de palabras (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Banco FAMILIAS de _vocab.js (16 familias, y 20 más desde 3.º: raíz, miembros y parecidas que no lo son).
 // Tarea «rodea»  (5 ejercicios; media 3): datos { raiz, palabras: [6: 3 de la familia y 3 parecidas, barajadas] }  solucion { huecos: [], rodea: [las de la familia] }
 // Tarea «intrusa» (5 ejercicios; media 3): datos { palabras: [4: 3 de una familia y 1 que no] }  solucion { huecos: [], rodea: [la intrusa] }
 // Ninguna familia ni palabra se repite en la ficha. Opciones: tarea.
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
 import { rodear } from "../lengua/dibujo.js";
-import { cuantas, conTope, crece } from "./_lengua.js";
-import { FAMILIAS } from "./_vocab.js";
+import { cuantas, conTope, crece, desde3 } from "./_lengua.js";
+import { FAMILIAS, FAMILIAS_3 } from "./_vocab.js";
+
+/** Familias del curso activo: las 16 de 2.º y, desde 3.º, las 20 de FAMILIAS_3. */
+export const familiasDe = () => (desde3() ? [...FAMILIAS, ...FAMILIAS_3] : FAMILIAS);
 
 const MIN_ALTO = { rodea: 76, intrusa: 64 };   // en una columna las dos tareas: las palabras largas no caben en media columna
 
 export default registrar({
   id: "palabra.familia",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     const rodea = params.tarea !== "intrusa", t = rodea ? "rodea" : "intrusa";
@@ -38,7 +41,7 @@ export default registrar({
 });
 
 function elegir(azar, n, rodea) {
-  const fams = azar.barajar(FAMILIAS);
+  const fams = azar.barajar(familiasDe());
   if (fams.length < n) throw new Error(`«palabra.familia» necesita más familias: solo hay ${fams.length} y hacen falta ${n}.`);
   const ejercicios = fams.slice(0, n).map(([raiz, miembros, otras]) => {
     if (rodea) {

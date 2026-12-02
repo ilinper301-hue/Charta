@@ -2,7 +2,7 @@
 // Tarea «une»    (8 filas; media 4): datos { izq: palabra, derecha: palabra de la caja de la derecha de esta fila }
 //                                    solucion { huecos: [], une: índice de la fila cuya caja de la derecha lleva el contrario }
 // Tarea «escribe» (2 columnas; «Más grandes» 24 (media 12), «Más ejercicios» las que caben con tarjetas ≥ 40 pt): datos { palabra }   solucion { huecos: [el contrario] }
-// Banco fijo BANCO de 55 pares [a, b, grupo] y BANCO_2 con 12 más solo desde 2.º (67 en total); todas las palabras están en el léxico (lo comprueba la prueba). A cada par se le da la vuelta al azar
+// Banco fijo BANCO de 55 pares [a, b, grupo] y BANCO_2 con 12 más solo desde 2.º (67 en total; desde 3.º, 46 más en BANCO_3); todas las palabras están en el léxico (lo comprueba la prueba). A cada par se le da la vuelta al azar
 // (se ve a o b). Reglas: ninguna palabra sale dos veces en la ficha y de los pares de un mismo `grupo` (palabras casi sinónimas: gordo/grueso, alto/largo…)
 // sale como mucho uno, así cada palabra tiene un solo contrario posible. Con «Mayúscula inicial» no entra ninguna palabra que empiece por «i».
 // Con letras elegidas (vistas.js) solo entran los pares cuyas dos palabras se escriben con ellas (con pocas letras casi no hay: error «necesita»).
@@ -11,7 +11,7 @@ import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W, cuantosRejilla } from "../render/papel.js";
 import { unir } from "../lengua/dibujo.js";
 import { filtrarVistas, avisoVistas } from "../lengua/vistas.js";
-import { alCaso, cuantas, ajusta, conTope, desde2 } from "./_lengua.js";
+import { alCaso, cuantas, ajusta, conTope, desde2, desde3 } from "./_lengua.js";
 
 const MIN_ALTO = 40;   // alto mínimo de tarjeta con «Más ejercicios»
 export const BANCO = [
@@ -34,12 +34,26 @@ export const BANCO_2 = [
   ["atento", "distraído", null], ["sincero", "mentiroso", null], ["visible", "invisible", null], ["agradable", "desagradable", null], ["sano", "enfermo", null],
   ["reír", "llorar", null], ["verano", "invierno", null],
 ];
-/** Pares del curso activo: los 55 de 1.º y, desde 2.º, los 12 nuevos. */
-export const bancoDe = () => (desde2() ? [...BANCO, ...BANCO_2] : BANCO);
+/** 47 pares más, solo desde 3.º (LENGUA_3.md, lote 4): contrarios con prefijo (feliz – infeliz, hacer – deshacer) y otros más abstractos. No están en el léxico (el banco es propio, como el de sinónimos). */
+export const BANCO_3 = [
+  ["hacer", "deshacer", null], ["cargar", "descargar", null], ["armar", "desarmar", null], ["cubrir", "descubrir", "tap"], ["confiar", "desconfiar", null], ["obedecer", "desobedecer", null],
+  ["aparecer", "desaparecer", null], ["montar", "desmontar", null], ["inflar", "desinflar", null], ["congelar", "descongelar", null], ["enchufar", "desenchufar", null],
+  ["abrochar", "desabrochar", null], ["pegar", "despegar", null], ["conocido", "desconocido", null], ["leal", "desleal", null],
+  ["feliz", "infeliz", "fel"], ["capaz", "incapaz", null], ["posible", "imposible", null], ["paciente", "impaciente", "cal"], ["seguro", "inseguro", null], ["útil", "inútil", null],
+  ["cómodo", "incómodo", null], ["correcto", "incorrecto", null], ["perfecto", "imperfecto", null], ["activo", "inactivo", null], ["legal", "ilegal", null], ["real", "irreal", null],
+  ["sensible", "insensible", null], ["estable", "inestable", null], ["directo", "indirecto", null], ["dependiente", "independiente", null], ["eficaz", "ineficaz", null],
+  ["formal", "informal", null], ["móvil", "inmóvil", null], ["mortal", "inmortal", null],
+  ["comprar", "vender", null], ["recordar", "olvidar", null], ["amigo", "enemigo", null], ["preguntar", "responder", null], ["juntar", "separar", null], ["encender", "apagar", null],
+  ["construir", "destruir", null], ["mejor", "peor", "bm"], ["mayor", "menor", "cant"], ["máximo", "mínimo", "cant"], ["acercar", "alejar", "cer"], ["llenar", "vaciar", "llen"],
+];
+/** Pares de 1.º y 2.º que en 3.º se parecen demasiado a uno nuevo (feliz – infeliz ≈ alegre – triste): comparten grupo, así en una ficha sale solo uno de los dos. */
+export const GRUPOS_3 = { "alegre|triste": "fel", "tapado|destapado": "tap", "nervioso|tranquilo": "cal", "cercano|lejano": "cer", "lleno|vacío": "llen", "bueno|malo": "bm" };
+/** Pares del curso activo: los 55 de 1.º, los 12 de 2.º (desde 2.º) y los de BANCO_3 (desde 3.º). */
+export const bancoDe = () => (desde3() ? [...BANCO, ...BANCO_2, ...BANCO_3].map(([a, b, g]) => [a, b, g ?? GRUPOS_3[a + "|" + b] ?? null]) : desde2() ? [...BANCO, ...BANCO_2] : BANCO);
 
 export default registrar({
   id: "palabra.contrarios",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const une = params.tarea !== "escribe";

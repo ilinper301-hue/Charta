@@ -62,21 +62,43 @@ export function rodear(p, x, y, w, h, opciones, correcta, { fs = FS, gap = 22, t
   return cajas;
 }
 
+/** Parte `t` en las líneas (como mucho `max`) que caben en `w` con la letra `fs`, o null si no caben. */
+function enLineas(p, t, w, fs, max) {
+  const ps = t.split(" "), out = [""];
+  for (const q of ps) {
+    const prueba = out.at(-1) ? out.at(-1) + " " + q : q;
+    if (!out.at(-1) || p.ancho(prueba, "PB", fs) <= w) out[out.length - 1] = prueba;
+    else if (out.length < max) out.push(q); else return null;
+  }
+  return out.every((l) => p.ancho(l, "PB", fs) <= w) ? out : null;
+}
+/** Texto de una tarjeta de `unir` con `ancho` propio: la letra más grande (hasta `fs`, no menos de `min`) con la que cabe en hasta tres líneas. */
+export function ajustaLineas(p, t, w, fs, min = 11, max = 3, alto = Infinity) {
+  for (let f = fs; f >= min; f -= 0.5) { const l = enLineas(p, t, w, f, max); if (l && l.length * f * 1.2 <= alto) return { f, l }; }
+  return { f: min, l: enLineas(p, t, w, min, 6) || [t] };
+}
+
 /** Dos columnas para unir con flechas: izq[i] va con der[pares[i]]. Cada elemento lleva su punto de unión;
- *  en la solución, la línea en rojo. Cada fila es un ejercicio (ids[i]), para Fori. */
-export function unir(p, x, y, w, h, izq, der, pares, { fs = 22, ids = null } = {}) {
-  const n = izq.length, rh = h / n, cw = Math.min(200, w * 0.36), bh = Math.min(rh - 10, fs * 1.8);
-  const xi = x + w * 0.06, xd = x + w - w * 0.06 - cw;
+ *  en la solución, la línea en rojo. Cada fila es un ejercicio (ids[i]), para Fori.
+ *  `ancho`: ancho propio de las tarjetas (frases largas: el texto se parte en líneas y la letra baja hasta `min`); sin él, tarjetas de 200 pt como siempre. */
+export function unir(p, x, y, w, h, izq, der, pares, { fs = 22, ids = null, ancho = null, min = 11 } = {}) {
+  const n = izq.length, rh = h / n, cw = ancho ?? Math.min(200, w * 0.36), bh = ancho ? rh - 10 : Math.min(rh - 10, fs * 1.8);
+  const mg = ancho ? w * 0.03 : w * 0.06, xi = x + mg, xd = x + w - mg - cw;
   const fila = (k) => y + h - (k + 1) * rh + (rh - bh) / 2;
+  const texto = (t, cx, k) => {
+    if (!ancho) { p.text(cx, fila(k) + bh / 2 - fs * 0.35, t, fs, { f: "PB", anchor: "middle" }); return; }
+    const { f, l } = ajustaLineas(p, t, cw - 26, fs, min, 3, bh - 6), lh = f * 1.2, top = fila(k) + bh / 2 + (l.length - 1) * lh / 2;
+    l.forEach((s, j) => p.text(cx, top - j * lh - f * 0.35, s, f, { f: "PB", anchor: "middle" }));
+  };
   der.forEach((d, k) => {
     p.tarjeta(xd, fila(k), cw, bh);
-    p.text(xd + cw / 2, fila(k) + bh / 2 - fs * 0.35, d, fs, { f: "PB", anchor: "middle" });
+    texto(d, xd + cw / 2, k);
     p.circle(xd - 12, fila(k) + bh / 2, 4.5, { fill: INK, stroke: null });
   });
   izq.forEach((t, k) => {
     const dib = () => {
       p.tarjeta(xi, fila(k), cw, bh);
-      p.text(xi + cw / 2, fila(k) + bh / 2 - fs * 0.35, t, fs, { f: "PB", anchor: "middle" });
+      texto(t, xi + cw / 2, k);
       p.circle(xi + cw + 12, fila(k) + bh / 2, 4.5, { fill: INK, stroke: null });
       if (p.solucion) p.line(xi + cw + 12, fila(k) + bh / 2, xd - 12, fila(pares[k]) + bh / 2, { lw: 2.4, gris: COLOR_SOLUCION });
     };

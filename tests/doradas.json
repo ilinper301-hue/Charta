@@ -26744,7 +26744,7 @@
       {
        "n": 1,
        "tipo": "palabra.alfabetico",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "nivel": null,
         "palabras": null,
@@ -27085,7 +27085,7 @@
       {
        "n": 1,
        "tipo": "palabra.clasifica",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "cajas": null,
         "caso": null,
@@ -27268,7 +27268,7 @@
       {
        "n": 1,
        "tipo": "palabra.compuesta",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": null,
         "rango": null
@@ -27408,7 +27408,7 @@
       {
        "n": 1,
        "tipo": "palabra.contrarios",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "caso": null,
@@ -28002,7 +28002,7 @@
       {
        "n": 1,
        "tipo": "palabra.diccionario",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "rango": null
        },
@@ -28387,7 +28387,7 @@
       {
        "n": 1,
        "tipo": "palabra.familia",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": null,
         "rango": null
@@ -28519,6 +28519,138 @@
   ],
   "svgSolucion": [
    "9d35049d1c26af61"
+  ]
+ },
+ "palabra.hechas": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Frases hechas y refranes",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.hechas",
+       "tipoVersion": 1,
+       "params": {
+        "tipo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Une cada frase hecha o refrán\ncon lo que quiere decir.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "a todo gas",
+          "derecha": "muy deprisa"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "No es oro todo lo que reluce",
+          "derecha": "a veces es mejor callar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 7
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "ser uña y carne",
+          "derecha": "no poder dormir"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 5
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "Aprendiz de todo, maestro de nada",
+          "derecha": "a quien entiende no hay que explicarle mucho"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 6
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "izq": "tirar la toalla",
+          "derecha": "rendirse"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 4
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "izq": "En boca cerrada no entran moscas",
+          "derecha": "ser muy amigos"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "izq": "no pegar ojo",
+          "derecha": "quien hace de todo no es experto en nada"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "izq": "A buen entendedor, pocas palabras bastan",
+          "derecha": "las apariencias engañan"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "dba365d21e7902b0"
+  ],
+  "svgSolucion": [
+   "4c03890dd9baacf7"
   ]
  },
  "palabra.intrusa": {
@@ -29431,6 +29563,305 @@
    "b703ac9bb0a16fe0"
   ]
  },
+ "palabra.polisemia": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Una palabra, varios significados",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.polisemia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "significados": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Une cada frase con el significado\nque tiene la palabra de la tarjeta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "ala",
+          "frases": [
+           "El sombrero tiene un ala ancha.",
+           "El pájaro mueve el ala."
+          ],
+          "significados": [
+           "parte del ave para volar",
+           "parte plana de un sombrero"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           1,
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "cuenta",
+          "frases": [
+           "Pedimos la cuenta al camarero.",
+           "El collar tiene cuentas rojas."
+          ],
+          "significados": [
+           "lo que se paga en un restaurante",
+           "bolita de un collar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "estación",
+          "frases": [
+           "Esperamos el tren en la estación.",
+           "El verano es mi estación favorita."
+          ],
+          "significados": [
+           "cada parte del año",
+           "lugar donde para el tren"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           1,
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "red",
+          "frases": [
+           "El pescador tira la red.",
+           "Busco información en la red."
+          ],
+          "significados": [
+           "malla para pescar",
+           "internet"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "tabla",
+          "frases": [
+           "Clavo una tabla en la pared.",
+           "Aprendo la tabla del tres."
+          ],
+          "significados": [
+           "lista de multiplicaciones",
+           "pieza plana de madera"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           1,
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "a47f60e86d615593"
+  ],
+  "svgSolucion": [
+   "6b00e9f6012eaad5"
+  ]
+ },
+ "palabra.prefijos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Prefijos y sufijos",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "afijo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Añade el prefijo o el sufijo\ny escribe la palabra nueva.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "afijo": "-ero",
+          "lado": "suf",
+          "base": "ganado"
+         },
+         "solucion": {
+          "huecos": [
+           "ganadero"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "afijo": "sub-",
+          "lado": "pre",
+          "base": "mundo"
+         },
+         "solucion": {
+          "huecos": [
+           "submundo"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "afijo": "re-",
+          "lado": "pre",
+          "base": "calentar"
+         },
+         "solucion": {
+          "huecos": [
+           "recalentar"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "afijo": "-dor",
+          "lado": "suf",
+          "base": "pensar"
+         },
+         "solucion": {
+          "huecos": [
+           "pensador"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "probable"
+         },
+         "solucion": {
+          "huecos": [
+           "improbable"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "afijo": "-osa",
+          "lado": "suf",
+          "base": "fama"
+         },
+         "solucion": {
+          "huecos": [
+           "famosa"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "afijo": "des-",
+          "lado": "pre",
+          "base": "igual"
+         },
+         "solucion": {
+          "huecos": [
+           "desigual"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "afijo": "-al",
+          "lado": "suf",
+          "base": "continente"
+         },
+         "solucion": {
+          "huecos": [
+           "continental"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "0a661728ffd6b126"
+  ],
+  "svgSolucion": [
+   "1e300d5e1c9643c7"
+  ]
+ },
  "palabra.sinonimos": {
   "ficha": {
    "schemaVersion": 1,
@@ -29451,7 +29882,7 @@
       {
        "n": 1,
        "tipo": "palabra.sinonimos",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": null,
         "rango": null
@@ -75089,7 +75520,7 @@
       {
        "n": 1,
        "tipo": "palabra.contrarios",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "caso": null,
@@ -77353,7 +77784,7 @@
       {
        "n": 1,
        "tipo": "palabra.contrarios",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": "escribe",
         "caso": null,
@@ -125564,7 +125995,7 @@
       {
        "n": 1,
        "tipo": "palabra.contrarios",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "caso": null,
@@ -128129,7 +128560,7 @@
       {
        "n": 1,
        "tipo": "palabra.contrarios",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": null,
         "caso": null,
@@ -128189,7 +128620,7 @@
       {
        "n": 2,
        "tipo": "palabra.contrarios",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "tarea": "escribe",
         "caso": null,
@@ -130755,7 +131186,7 @@
       {
        "n": 1,
        "tipo": "palabra.alfabetico",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "nivel": null,
         "palabras": null,
@@ -130828,7 +131259,7 @@
       {
        "n": 2,
        "tipo": "palabra.alfabetico",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "nivel": 2,
         "palabras": 5,
@@ -130936,7 +131367,7 @@
       {
        "n": 1,
        "tipo": "palabra.diccionario",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "rango": null
        },
@@ -131099,7 +131530,7 @@
       {
        "n": 1,
        "tipo": "palabra.sinonimos",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": null,
         "rango": null
@@ -131158,7 +131589,7 @@
       {
        "n": 2,
        "tipo": "palabra.sinonimos",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": "escribe",
         "rango": null
@@ -131334,7 +131765,7 @@
       {
        "n": 1,
        "tipo": "palabra.familia",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": null,
         "rango": null
@@ -131415,7 +131846,7 @@
       {
        "n": 2,
        "tipo": "palabra.familia",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": "intrusa",
         "rango": null
@@ -131510,7 +131941,7 @@
       {
        "n": 1,
        "tipo": "palabra.compuesta",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": null,
         "rango": null
@@ -131573,7 +132004,7 @@
       {
        "n": 2,
        "tipo": "palabra.compuesta",
-       "tipoVersion": 1,
+       "tipoVersion": 2,
        "params": {
         "tarea": "separa",
         "rango": null
@@ -145911,6 +146342,3727 @@
    "07926588d9c6850a",
    "3439997984108276",
    "e156c76a2a7539d4"
+  ]
+ },
+ "3.º ordena por el abecedario: nivel 3 (4 y 6 palabras)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Ordena por el abecedario",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 16,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.alfabetico",
+       "tipoVersion": 2,
+       "params": {
+        "nivel": 3,
+        "palabras": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Ordena las palabras\ncomo en el diccionario: fíjate en la tercera letra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabras": [
+           "río",
+           "rizo",
+           "riqueza",
+           "riñón"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "riñón",
+           "río",
+           "riqueza",
+           "rizo"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabras": [
+           "atento",
+           "atado",
+           "atrapar",
+           "atún"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "atado",
+           "atento",
+           "atrapar",
+           "atún"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabras": [
+           "hogar",
+           "hondo",
+           "hora",
+           "hojear"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "hogar",
+           "hojear",
+           "hondo",
+           "hora"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.alfabetico",
+       "tipoVersion": 2,
+       "params": {
+        "nivel": 3,
+        "palabras": 6,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Ordena las palabras\ncomo en el diccionario: fíjate en la tercera letra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabras": [
+           "mudo",
+           "mujer",
+           "mural",
+           "mundo",
+           "muelle",
+           "musgo"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "mudo",
+           "muelle",
+           "mujer",
+           "mundo",
+           "mural",
+           "musgo"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabras": [
+           "gatito",
+           "garra",
+           "gasóleo",
+           "gallina",
+           "gaviota",
+           "gacela"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "gacela",
+           "gallina",
+           "garra",
+           "gasóleo",
+           "gatito",
+           "gaviota"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabras": [
+           "cerrojo",
+           "celos",
+           "cebra",
+           "ceguera",
+           "centro",
+           "cesta"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "cebra",
+           "ceguera",
+           "celos",
+           "centro",
+           "cerrojo",
+           "cesta"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "96326d78a0970ebb"
+  ],
+  "svgSolucion": [
+   "8e0a45bb41043816"
+  ]
+ },
+ "3.º diccionario: guías parecidas (rodear y antes-entre-después)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Entre qué palabras va?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 16,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.diccionario",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": null,
+        "guias": "parecidas",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea las palabras que irían en la página\nde diccionario que empieza y acaba con estas dos.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "guia": [
+           "nene",
+           "nevera"
+          ],
+          "palabras": [
+           "nenúfar",
+           "nata",
+           "número",
+           "nervios",
+           "nevar",
+           "nana"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           3,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "guia": [
+           "hierba",
+           "historia"
+          ],
+          "palabras": [
+           "herrero",
+           "hueso",
+           "hombro",
+           "hierro",
+           "himno",
+           "higuera"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "guia": [
+           "borrador",
+           "bote"
+          ],
+          "palabras": [
+           "barco",
+           "borrar",
+           "bostezar",
+           "borrego",
+           "bautizo",
+           "bromista"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "guia": [
+           "gris",
+           "grupo"
+          ],
+          "palabras": [
+           "gritar",
+           "guisar",
+           "gruñón",
+           "guía",
+           "grueso",
+           "guisante"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           2,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "guia": [
+           "rueda",
+           "ruidoso"
+          ],
+          "palabras": [
+           "rareza",
+           "rugoso",
+           "ruido",
+           "humillar",
+           "rodar",
+           "riñón"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.diccionario",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": "situa",
+        "guias": "parecidas",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Mira las dos palabras guía de la página.\nRodea si la palabra va antes, entre o después.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "guia": [
+           "ahijado",
+           "ahorrar"
+          ],
+          "palabra": "ardilla"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "guia": [
+           "gordo",
+           "gozo"
+          ],
+          "palabra": "gasolina"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "guia": [
+           "clavel",
+           "clima"
+          ],
+          "palabra": "clavo"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "guia": [
+           "afeitar",
+           "afligir"
+          ],
+          "palabra": "acento"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "guia": [
+           "merienda",
+           "mesa"
+          ],
+          "palabra": "mes"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "d3045b7e33ea519c",
+   "bf64ecdca45c882b"
+  ],
+  "svgSolucion": [
+   "65be7ff3e9f65d08",
+   "18da7c17920fe470"
+  ]
+ },
+ "3.º diccionario: guías cualquiera y antes-entre-después, más ejercicios": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Entre qué palabras va?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 17,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.diccionario",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": null,
+        "guias": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea las palabras que irían en la página\nde diccionario que empieza y acaba con estas dos.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "guia": [
+           "despedir",
+           "dorado"
+          ],
+          "palabras": [
+           "buscar",
+           "café",
+           "almendra",
+           "mando",
+           "doctor",
+           "donar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "guia": [
+           "chutar",
+           "ciruela"
+          ],
+          "palabras": [
+           "nene",
+           "euro",
+           "hijo",
+           "cigüeña",
+           "cifra",
+           "universo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "guia": [
+           "taladro",
+           "tejón"
+          ],
+          "palabras": [
+           "tarea",
+           "tambor",
+           "taxi",
+           "cerrado",
+           "precioso",
+           "sábana"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "guia": [
+           "bailar",
+           "bañera"
+          ],
+          "palabras": [
+           "bajo",
+           "balón",
+           "sapo",
+           "suela",
+           "juego",
+           "permiso"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "guia": [
+           "puño",
+           "rana"
+          ],
+          "palabras": [
+           "regadera",
+           "querer",
+           "ración",
+           "pupitre",
+           "zaguán",
+           "luz"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           3
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "guia": [
+           "capullo",
+           "cascada"
+          ],
+          "palabras": [
+           "paleta",
+           "párpado",
+           "cariño",
+           "cariñoso",
+           "cara",
+           "quesito"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2,
+           3,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "guia": [
+           "probar",
+           "queso"
+          ],
+          "palabras": [
+           "pueblo",
+           "profesor",
+           "tiempo",
+           "menta",
+           "pulmón",
+           "medicina"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           4
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "guia": [
+           "lógico",
+           "mano"
+          ],
+          "palabras": [
+           "terrible",
+           "cometa",
+           "olla",
+           "sociedad",
+           "maceta",
+           "maldad"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.diccionario",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": "situa",
+        "guias": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Mira las dos palabras guía de la página.\nRodea si la palabra va antes, entre o después.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "guia": [
+           "asustado",
+           "babi"
+          ],
+          "palabra": "atento"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "guia": [
+           "día",
+           "domador"
+          ],
+          "palabra": "escultor"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "guia": [
+           "mar",
+           "melodía"
+          ],
+          "palabra": "gorro"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "guia": [
+           "caliente",
+           "campeón"
+          ],
+          "palabra": "buey"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "guia": [
+           "castigo",
+           "ceniza"
+          ],
+          "palabra": "ceguera"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "guia": [
+           "colorear",
+           "concha"
+          ],
+          "palabra": "estómago"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "guia": [
+           "conejo",
+           "costilla"
+          ],
+          "palabra": "carril"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "guia": [
+           "extremo",
+           "frasco"
+          ],
+          "palabra": "hábil"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "159e7a4fd7156a37",
+   "c2b0c7288ff1fda5"
+  ],
+  "svgSolucion": [
+   "b12aeadd86eaae84",
+   "0d8fa5ed8e7729d7"
+  ]
+ },
+ "3.º sinónimos (unir y escribir) con el banco de 3.º": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Dicen lo mismo",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 16,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.sinonimos",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Une las palabras que dicen lo mismo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "permitir",
+          "derecha": "terco"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "gritar",
+          "derecha": "autorizar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "brincar",
+          "derecha": "saltar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "testarudo",
+          "derecha": "chillar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.sinonimos",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": "escribe",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe una palabra que diga lo mismo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "temeroso"
+         },
+         "solucion": {
+          "huecos": [
+           "asustado"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "gigante"
+         },
+         "solucion": {
+          "huecos": [
+           "inmenso"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "perjudicar"
+         },
+         "solucion": {
+          "huecos": [
+           "dañar"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "charco"
+         },
+         "solucion": {
+          "huecos": [
+           "poza"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "rico"
+         },
+         "solucion": {
+          "huecos": [
+           "sabroso"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "enfadado"
+         },
+         "solucion": {
+          "huecos": [
+           "enojado"
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "perro"
+         },
+         "solucion": {
+          "huecos": [
+           "can"
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "palabra": "inteligente"
+         },
+         "solucion": {
+          "huecos": [
+           "listo"
+          ]
+         }
+        },
+        {
+         "id": "a2e9",
+         "datos": {
+          "palabra": "charlar"
+         },
+         "solucion": {
+          "huecos": [
+           "hablar"
+          ]
+         }
+        },
+        {
+         "id": "a2e10",
+         "datos": {
+          "palabra": "grande"
+         },
+         "solucion": {
+          "huecos": [
+           "enorme"
+          ]
+         }
+        },
+        {
+         "id": "a2e11",
+         "datos": {
+          "palabra": "peligroso"
+         },
+         "solucion": {
+          "huecos": [
+           "arriesgado"
+          ]
+         }
+        },
+        {
+         "id": "a2e12",
+         "datos": {
+          "palabra": "caminar"
+         },
+         "solucion": {
+          "huecos": [
+           "andar"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "19120db95daf2ef9"
+  ],
+  "svgSolucion": [
+   "723b271367e5a824"
+  ]
+ },
+ "3.º contrarios con prefijos (unir y escribir)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Los contrarios",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 16,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.contrarios",
+       "tipoVersion": 3,
+       "params": {
+        "tarea": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Une cada palabra con su contrario.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "negro",
+          "derecha": "vacío"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "detrás",
+          "derecha": "blanco"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "duro",
+          "derecha": "delante"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "lleno",
+          "derecha": "blando"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.contrarios",
+       "tipoVersion": 3,
+       "params": {
+        "tarea": "escribe",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe el contrario de cada palabra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "bueno"
+         },
+         "solucion": {
+          "huecos": [
+           "malo"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "ruidoso"
+         },
+         "solucion": {
+          "huecos": [
+           "silencioso"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "blanco"
+         },
+         "solucion": {
+          "huecos": [
+           "negro"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "inmóvil"
+         },
+         "solucion": {
+          "huecos": [
+           "móvil"
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "invisible"
+         },
+         "solucion": {
+          "huecos": [
+           "visible"
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "ancho"
+         },
+         "solucion": {
+          "huecos": [
+           "estrecho"
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "desleal"
+         },
+         "solucion": {
+          "huecos": [
+           "leal"
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "palabra": "montar"
+         },
+         "solucion": {
+          "huecos": [
+           "desmontar"
+          ]
+         }
+        },
+        {
+         "id": "a2e9",
+         "datos": {
+          "palabra": "despertar"
+         },
+         "solucion": {
+          "huecos": [
+           "dormir"
+          ]
+         }
+        },
+        {
+         "id": "a2e10",
+         "datos": {
+          "palabra": "menor"
+         },
+         "solucion": {
+          "huecos": [
+           "mayor"
+          ]
+         }
+        },
+        {
+         "id": "a2e11",
+         "datos": {
+          "palabra": "útil"
+         },
+         "solucion": {
+          "huecos": [
+           "inútil"
+          ]
+         }
+        },
+        {
+         "id": "a2e12",
+         "datos": {
+          "palabra": "hoy"
+         },
+         "solucion": {
+          "huecos": [
+           "ayer"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "41a14568ce53b0c4"
+  ],
+  "svgSolucion": [
+   "a0bd4a05e2cbd0ac"
+  ]
+ },
+ "3.º familias de palabras (rodear e intrusa)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Familias de palabras",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 16,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.familia",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea las palabras que son de la misma familia\nque la palabra de abajo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "raiz": "cuerpo",
+          "palabras": [
+           "cuero",
+           "cuerno",
+           "cuervo",
+           "cuerpecito",
+           "corpulento",
+           "incorporarse"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "raiz": "diente",
+          "palabras": [
+           "dentífrico",
+           "dentadura",
+           "denso",
+           "demonio",
+           "dentro",
+           "dentista"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "raiz": "pelo",
+          "palabras": [
+           "película",
+           "peluca",
+           "peluquero",
+           "peludo",
+           "pelota",
+           "peligro"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           2,
+           3
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.familia",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": "intrusa",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Rodea la palabra que no es de la misma familia\nque las otras tres.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabras": [
+           "cielito",
+           "ciervo",
+           "celestial",
+           "celeste"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabras": [
+           "dentífrico",
+           "demonio",
+           "dentadura",
+           "dental"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabras": [
+           "papelito",
+           "papelera",
+           "empapelar",
+           "papaya"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "5cd88120f0f2db73"
+  ],
+  "svgSolucion": [
+   "dffad1ae13c0488d"
+  ]
+ },
+ "3.º palabras compuestas (juntar y separar)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Palabras compuestas",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 16,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.compuesta",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Junta las dos palabras\npara formar una palabra compuesta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "a": "cuenta",
+          "b": "kilómetros"
+         },
+         "solucion": {
+          "huecos": [
+           "cuentakilómetros"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "a": "guarda",
+          "b": "espaldas"
+         },
+         "solucion": {
+          "huecos": [
+           "guardaespaldas"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "a": "tela",
+          "b": "raña"
+         },
+         "solucion": {
+          "huecos": [
+           "telaraña"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "a": "quita",
+          "b": "manchas"
+         },
+         "solucion": {
+          "huecos": [
+           "quitamanchas"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.compuesta",
+       "tipoVersion": 2,
+       "params": {
+        "tarea": "separa",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Separa cada palabra compuesta\nen las dos palabras que la forman.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "compuesta": "cuentagotas"
+         },
+         "solucion": {
+          "huecos": [
+           "cuenta",
+           "gotas"
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "compuesta": "pasatiempo"
+         },
+         "solucion": {
+          "huecos": [
+           "pasa",
+           "tiempo"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "compuesta": "mirasol"
+         },
+         "solucion": {
+          "huecos": [
+           "mira",
+           "sol"
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "compuesta": "hojalata"
+         },
+         "solucion": {
+          "huecos": [
+           "hoja",
+           "lata"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f4987e67ee6a887c"
+  ],
+  "svgSolucion": [
+   "69f932e9ed6b0245"
+  ]
+ },
+ "3.º prefijos y sufijos: formar y rodear (mezcla)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Prefijos y sufijos",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 18,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "afijo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Añade el prefijo o el sufijo\ny escribe la palabra nueva.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "afijo": "-ería",
+          "lado": "suf",
+          "base": "pájaro"
+         },
+         "solucion": {
+          "huecos": [
+           "pajarería"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "afijo": "-al",
+          "lado": "suf",
+          "base": "inicio"
+         },
+         "solucion": {
+          "huecos": [
+           "inicial"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "afijo": "re-",
+          "lado": "pre",
+          "base": "pasar"
+         },
+         "solucion": {
+          "huecos": [
+           "repasar"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "afijo": "sub-",
+          "lado": "pre",
+          "base": "conjunto"
+         },
+         "solucion": {
+          "huecos": [
+           "subconjunto"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "afijo": "des-",
+          "lado": "pre",
+          "base": "atar"
+         },
+         "solucion": {
+          "huecos": [
+           "desatar"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "afijo": "-era",
+          "lado": "suf",
+          "base": "cocina"
+         },
+         "solucion": {
+          "huecos": [
+           "cocinera"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "afijo": "pre-",
+          "lado": "pre",
+          "base": "calentar"
+         },
+         "solucion": {
+          "huecos": [
+           "precalentar"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "afijo": "-dora",
+          "lado": "suf",
+          "base": "grabar"
+         },
+         "solucion": {
+          "huecos": [
+           "grabadora"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "rodea",
+        "afijo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea la parte que se ha añadido\nal principio o al final de la palabra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "preadolescente",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "frutería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "reiniciar",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "sopera",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "desenrollar",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1,
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "secadora",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "inmóvil",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "palabra": "tradicional",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           9,
+           10
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8a0189303b718724",
+   "7c63024d6eb8df53"
+  ],
+  "svgSolucion": [
+   "91e92717c64e5091",
+   "4146cb2e675e0963"
+  ]
+ },
+ "3.º prefijos y sufijos: solo -dor y solo re- en media": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Prefijos y sufijos",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 18,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "afijo": "dor",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Añade el sufijo y escribe la palabra nueva.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "afijo": "-dora",
+          "lado": "suf",
+          "base": "calcular"
+         },
+         "solucion": {
+          "huecos": [
+           "calculadora"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "afijo": "-dora",
+          "lado": "suf",
+          "base": "grabar"
+         },
+         "solucion": {
+          "huecos": [
+           "grabadora"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "afijo": "-dor",
+          "lado": "suf",
+          "base": "cazar"
+         },
+         "solucion": {
+          "huecos": [
+           "cazador"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "afijo": "-dora",
+          "lado": "suf",
+          "base": "secar"
+         },
+         "solucion": {
+          "huecos": [
+           "secadora"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "rodea",
+        "afijo": "re",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea el prefijo de cada palabra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "reunir",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "retocar",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "recalentar",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "reaparecer",
+          "lado": "pre"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0,
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "0ce1ce612de6a19f"
+  ],
+  "svgSolucion": [
+   "dbdc2cb3b629cdad"
+  ]
+ },
+ "3.º prefijos y sufijos: in-/im- y -ería, más ejercicios": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Prefijos y sufijos",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 19,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "afijo": "in",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Añade el prefijo y escribe la palabra nueva.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "prudente"
+         },
+         "solucion": {
+          "huecos": [
+           "imprudente"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "humano"
+         },
+         "solucion": {
+          "huecos": [
+           "inhumano"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "previsto"
+         },
+         "solucion": {
+          "huecos": [
+           "imprevisto"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "cómodo"
+         },
+         "solucion": {
+          "huecos": [
+           "incómodo"
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "completo"
+         },
+         "solucion": {
+          "huecos": [
+           "incompleto"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "feliz"
+         },
+         "solucion": {
+          "huecos": [
+           "infeliz"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "pensable"
+         },
+         "solucion": {
+          "huecos": [
+           "impensable"
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "probable"
+         },
+         "solucion": {
+          "huecos": [
+           "improbable"
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "paciente"
+         },
+         "solucion": {
+          "huecos": [
+           "impaciente"
+          ]
+         }
+        },
+        {
+         "id": "a1e10",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "estable"
+         },
+         "solucion": {
+          "huecos": [
+           "inestable"
+          ]
+         }
+        },
+        {
+         "id": "a1e11",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "móvil"
+         },
+         "solucion": {
+          "huecos": [
+           "inmóvil"
+          ]
+         }
+        },
+        {
+         "id": "a1e12",
+         "datos": {
+          "afijo": "im-",
+          "lado": "pre",
+          "base": "preciso"
+         },
+         "solucion": {
+          "huecos": [
+           "impreciso"
+          ]
+         }
+        },
+        {
+         "id": "a1e13",
+         "datos": {
+          "afijo": "in-",
+          "lado": "pre",
+          "base": "visible"
+         },
+         "solucion": {
+          "huecos": [
+           "invisible"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.prefijos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "rodea",
+        "afijo": "eria",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea el sufijo de cada palabra.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "pizzería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "librería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "perfumería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           6,
+           7,
+           8,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "dulcería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "palabra": "relojería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "palabra": "papelería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "palabra": "lechería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "palabra": "juguetería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           6,
+           7,
+           8,
+           9
+          ]
+         }
+        },
+        {
+         "id": "a2e9",
+         "datos": {
+          "palabra": "zapatería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a2e10",
+         "datos": {
+          "palabra": "pajarería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a2e11",
+         "datos": {
+          "palabra": "joyería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        {
+         "id": "a2e12",
+         "datos": {
+          "palabra": "heladería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        },
+        {
+         "id": "a2e13",
+         "datos": {
+          "palabra": "sastrería",
+          "lado": "suf"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           5,
+           6,
+           7,
+           8
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "783dcd4282df8238",
+   "319eba5a7a7bdd60"
+  ],
+  "svgSolucion": [
+   "2af8a2faeca0dde0",
+   "ea03ff8b5330b21f"
+  ]
+ },
+ "3.º una palabra, varios significados: unir (2 y 3 significados)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Una palabra, varios significados",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 20,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.polisemia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "significados": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Une cada frase con el significado\nque tiene la palabra de la tarjeta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "fuente",
+          "frases": [
+           "Bebo agua en la fuente de la plaza.",
+           "Pongo la ensalada en una fuente."
+          ],
+          "significados": [
+           "plato grande para servir",
+           "sitio de donde sale agua"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           1,
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "copa",
+          "frases": [
+           "Nuestro equipo ganó la copa.",
+           "El pájaro está en la copa del pino."
+          ],
+          "significados": [
+           "premio de una competición",
+           "parte alta de un árbol"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "ficha",
+          "frases": [
+           "La maestra reparte una ficha.",
+           "Muevo la ficha del parchís."
+          ],
+          "significados": [
+           "hoja con ejercicios",
+           "pieza de un juego de mesa"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "boca",
+          "frases": [
+           "La boca del metro está cerca.",
+           "Abro la boca para comer."
+          ],
+          "significados": [
+           "entrada de un lugar",
+           "parte de la cara para comer"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "vela",
+          "frases": [
+           "Soplo la vela de la tarta.",
+           "El barco tiene una vela blanca."
+          ],
+          "significados": [
+           "barra de cera que se enciende",
+           "tela grande de un barco"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.polisemia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "significados": 3,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Une cada frase con el significado\nque tiene la palabra de la tarjeta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "palabra": "banco",
+          "frases": [
+           "Un banco de peces nada en el mar.",
+           "Me siento en el banco del parque.",
+           "Mamá saca dinero en el banco."
+          ],
+          "significados": [
+           "sitio donde se guarda el dinero",
+           "asiento largo de un parque",
+           "grupo grande de peces"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           2,
+           1,
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "palabra": "cola",
+          "frases": [
+           "El perro mueve la cola.",
+           "Hay cola en la taquilla.",
+           "Pego el papel con cola."
+          ],
+          "significados": [
+           "parte de atrás de un animal",
+           "pegamento",
+           "fila de personas que esperan"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           0,
+           2,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "palabra": "pila",
+          "frases": [
+           "El mando necesita una pila.",
+           "Hay una pila de libros.",
+           "Lavo los platos en la pila."
+          ],
+          "significados": [
+           "montón de cosas",
+           "lavabo para fregar",
+           "aparato que da electricidad"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           2,
+           0,
+           1
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "palabra": "hoja",
+          "frases": [
+           "Escribo en una hoja del cuaderno.",
+           "Una hoja cae del árbol.",
+           "La hoja del cuchillo está afilada."
+          ],
+          "significados": [
+           "parte verde de un árbol",
+           "papel de un cuaderno",
+           "parte de un cuchillo que corta"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "une": [
+           1,
+           0,
+           2
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "3d93602fb01db173",
+   "87d570a7ff875981"
+  ],
+  "svgSolucion": [
+   "3c34436e79691148",
+   "99d775d3ceee031b"
+  ]
+ },
+ "3.º una palabra, varios significados: elegir, más ejercicios": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Una palabra, varios significados",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 20,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.polisemia",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "elige",
+        "significados": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Rodea lo que quiere decir la palabra\nen cada frase.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "palabra": "fuente",
+          "frase": "Bebo agua en la fuente de la plaza.",
+          "opciones": [
+           "sitio de donde sale agua",
+           "plato grande para servir"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "palabra": "copa",
+          "frase": "Nuestro equipo ganó la copa.",
+          "opciones": [
+           "premio de una competición",
+           "parte alta de un árbol"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "palabra": "ficha",
+          "frase": "La maestra reparte una ficha.",
+          "opciones": [
+           "hoja con ejercicios",
+           "pieza de un juego de mesa"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "palabra": "boca",
+          "frase": "La boca del metro está cerca.",
+          "opciones": [
+           "parte de la cara para comer",
+           "entrada de un lugar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "palabra": "vela",
+          "frase": "Soplo la vela de la tarta.",
+          "opciones": [
+           "barra de cera que se enciende",
+           "tela grande de un barco"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "palabra": "barra",
+          "frase": "Compro una barra de pan.",
+          "opciones": [
+           "pan alargado",
+           "mostrador de un bar"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "palabra": "falda",
+          "frase": "La casa está en la falda del monte.",
+          "opciones": [
+           "parte baja de un monte",
+           "prenda que cubre las piernas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "palabra": "hoja",
+          "frase": "La hoja del cuchillo está afilada.",
+          "opciones": [
+           "parte de un cuchillo que corta",
+           "papel de un cuaderno"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e9",
+         "datos": {
+          "palabra": "tapa",
+          "frase": "Pedimos una tapa de tortilla.",
+          "opciones": [
+           "comida pequeña de un bar",
+           "cubierta de un bote"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "3b3cb1accf1dde2d"
+  ],
+  "svgSolucion": [
+   "2c4daa866161def2"
+  ]
+ },
+ "3.º frases hechas y refranes (mezcla) y solo refranes": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Frases hechas y refranes",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 21,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.hechas",
+       "tipoVersion": 1,
+       "params": {
+        "tipo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Une cada frase hecha o refrán\ncon lo que quiere decir.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "dar la lata",
+          "derecha": "conviene evitar los problemas antes de que lleguen"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 5
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "Ojos que no ven, corazón que no siente",
+          "derecha": "estar con gente buena nos beneficia"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 4
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "dormir como un lirón",
+          "derecha": "dejar caer las cosas"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 7
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "Quien a buen árbol se arrima, buena sombra le cobija",
+          "derecha": "los hijos se parecen a sus padres"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "izq": "ser como dos gotas de agua",
+          "derecha": "lo que no se sabe no hace sufrir"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 6
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "izq": "De tal palo, tal astilla",
+          "derecha": "molestar"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "izq": "tener manos de mantequilla",
+          "derecha": "ser iguales"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "izq": "Más vale prevenir que curar",
+          "derecha": "dormir muy bien"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.hechas",
+       "tipoVersion": 1,
+       "params": {
+        "tipo": "refranes",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Une cada refrán\ncon lo que quiere decir.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "izq": "En casa del herrero, cuchillo de palo",
+          "derecha": "conviene evitar los problemas antes de que lleguen"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 6
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "izq": "Zapatero, a tus zapatos",
+          "derecha": "los amigos dicen cómo es una persona"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 7
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "izq": "Más vale prevenir que curar",
+          "derecha": "a quien entiende no hay que explicarle mucho"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "izq": "Dime con quién andas y te diré quién eres",
+          "derecha": "hasta lo bueno tiene algo malo"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "izq": "No hay rosa sin espinas",
+          "derecha": "juntos conseguimos más"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "izq": "A buen entendedor, pocas palabras bastan",
+          "derecha": "el cariño se demuestra con hechos"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "izq": "Obras son amores y no buenas razones",
+          "derecha": "a veces falta en casa lo que mejor se sabe hacer"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 5
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "izq": "La unión hace la fuerza",
+          "derecha": "cada uno debe ocuparse de lo suyo"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 4
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f87a8fd5a6121416",
+   "9b6c683cfcefa8b1"
+  ],
+  "svgSolucion": [
+   "0ff483eee0fcb7fc",
+   "66ea6c3a990652be"
+  ]
+ },
+ "3.º frases hechas en media (y solo frases)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Frases hechas y refranes",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 21,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.hechas",
+       "tipoVersion": 1,
+       "params": {
+        "tipo": "frases",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Une cada frase hecha\ncon lo que quiere decir.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "izq": "de higos a brevas",
+          "derecha": "ser muy fácil"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "izq": "estar con el agua al cuello",
+          "derecha": "muy de vez en cuando"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "izq": "no pegar ojo",
+          "derecha": "tener muchos problemas"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "izq": "ser pan comido",
+          "derecha": "no poder dormir"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "palabra.hechas",
+       "tipoVersion": 1,
+       "params": {
+        "tipo": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Une cada frase hecha o refrán\ncon lo que quiere decir.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "izq": "dejar plantado",
+          "derecha": "hay que adaptarse a las costumbres de cada sitio"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 1
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "izq": "No hay mal que por bien no venga",
+          "derecha": "no ir a una cita"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 2
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "izq": "tirar la toalla",
+          "derecha": "de algo malo puede salir algo bueno"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 3
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "izq": "Donde fueres, haz lo que vieres",
+          "derecha": "rendirse"
+         },
+         "solucion": {
+          "huecos": [],
+          "une": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1b924576f8ad9fcf"
+  ],
+  "svgSolucion": [
+   "df05b81cefe3c3f9"
+  ]
+ },
+ "3.º campo semántico (y en MAYÚSCULA)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Cada palabra en su caja",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 22,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "palabra.clasifica",
+       "tipoVersion": 2,
+       "params": {
+        "cajas": null,
+        "caso": null,
+        "tarea": "campo",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea las palabras que son del campo.\nEscribe la intrusa en su hueco.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "campo": "Animales de la granja",
+          "palabras": [
+           "oveja",
+           "conejo",
+           "sorpresa",
+           "caballo",
+           "cerdo",
+           "vaca",
+           "burro",
+           "gallina"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "sorpresa"
+          ],
+          "rodea": [
+           0,
+           1,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "campo": "Deportes",
+          "palabras": [
+           "lirio",
+           "esquí",
+           "natación",
+           "atletismo",
+           "ciclismo",
+           "balonmano",
+           "judo",
+           "voleibol"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "lirio"
+          ],
+          "rodea": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "campo": "Profesiones",
+          "palabras": [
+           "bombero",
+           "panadero",
+           "médico",
+           "electricista",
+           "kiwi",
+           "carpintero",
+           "albañil",
+           "pescador"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "kiwi"
+          ],
+          "rodea": [
+           0,
+           1,
+           2,
+           3,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "campo": "Partes del cuerpo",
+          "palabras": [
+           "rodilla",
+           "pierna",
+           "cabeza",
+           "tobillo",
+           "muñeca",
+           "garaje",
+           "brazo",
+           "codo"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "garaje"
+          ],
+          "rodea": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           6,
+           7
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "palabra.clasifica",
+       "tipoVersion": 2,
+       "params": {
+        "cajas": null,
+        "caso": "mayus",
+        "tarea": "campo",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Rodea las palabras que son del campo.\nEscribe la intrusa en su hueco.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "campo": "MATERIAL ESCOLAR",
+          "palabras": [
+           "BURRO",
+           "GOMA",
+           "CUADERNO",
+           "PINCEL",
+           "REGLA",
+           "PEGAMENTO",
+           "ESTUCHE",
+           "LÁPIZ"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "BURRO"
+          ],
+          "rodea": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "campo": "ANIMALES DEL MAR",
+          "palabras": [
+           "SAXOFÓN",
+           "DELFÍN",
+           "CALAMAR",
+           "FOCA",
+           "MEDUSA",
+           "CANGREJO",
+           "BALLENA",
+           "TIBURÓN"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "SAXOFÓN"
+          ],
+          "rodea": [
+           1,
+           2,
+           3,
+           4,
+           5,
+           6,
+           7
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "campo": "PRENDAS DE ROPA",
+          "palabras": [
+           "VESTIDO",
+           "ABRIGO",
+           "GORRO",
+           "PANTALÓN",
+           "JERSEY",
+           "CAMISA",
+           "CHAQUETA",
+           "CEREZA"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "CEREZA"
+          ],
+          "rodea": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "campo": "MUEBLES",
+          "palabras": [
+           "ESCRITORIO",
+           "CAMA",
+           "MESILLA",
+           "ARMARIO",
+           "MESA",
+           "SILLÓN",
+           "CÓMODA",
+           "PATINAJE"
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "PATINAJE"
+          ],
+          "rodea": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "aff735d8c860d022",
+   "4dd0dda9f2fc3445"
+  ],
+  "svgSolucion": [
+   "927d7ee415cda79c",
+   "aa6b134719020dcf"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {

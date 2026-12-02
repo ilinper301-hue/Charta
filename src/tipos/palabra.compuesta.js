@@ -4,14 +4,17 @@
 // 1 columna: 8 filas (media 4); «Más ejercicios» las que caben con 44 pt. Sin repetir. Opciones: tarea.
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
-import { cuantas, conTope, crece } from "./_lengua.js";
-import { COMPUESTAS } from "./_vocab.js";
+import { cuantas, conTope, crece, desde3 } from "./_lengua.js";
+import { COMPUESTAS, COMPUESTAS_3 } from "./_vocab.js";
+
+/** Compuestas del curso activo: las 23 de 2.º y, desde 3.º, las de COMPUESTAS_3. */
+export const compuestasDe = () => (desde3() ? [...COMPUESTAS, ...COMPUESTAS_3] : COMPUESTAS);
 
 const MIN_ALTO = 44;
 
 export default registrar({
   id: "palabra.compuesta",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
@@ -37,7 +40,7 @@ export default registrar({
 });
 
 function elegir(params, azar, n) {
-  const separa = params.tarea === "separa", ps = azar.barajar(COMPUESTAS).slice(0, n);
+  const separa = params.tarea === "separa", ps = azar.barajar(compuestasDe()).slice(0, n);
   if (ps.length < n) throw new Error(`«palabra.compuesta» necesita más palabras: solo hay ${ps.length} y hacen falta ${n}.`);
   return {
     enunciado: separa ? "Separa cada palabra compuesta\nen las dos palabras que la forman." : "Junta las dos palabras\npara formar una palabra compuesta.",

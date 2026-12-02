@@ -14,3 +14,6 @@ import "./palabra.sinonimos.js";
 import "./palabra.familia.js";
 import "./palabra.compuesta.js";
 import "./palabra.diminutivo.js";
+import "./palabra.prefijos.js";
+import "./palabra.polisemia.js";
+import "./palabra.hechas.js";

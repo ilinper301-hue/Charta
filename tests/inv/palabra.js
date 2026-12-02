@@ -4,8 +4,10 @@ import { unicos, cuantos, cuantosEntre } from "./_ayuda.js";
 import { enCaso, palabraValida, PALABRAS, lexicoCurso, sesion } from "./_lengua.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
 import { articulo, plural, sinTildes, compararAbc } from "../../src/lengua/reglas.js";
-import { BANCO, BANCO_2 } from "../../src/tipos/palabra.contrarios.js";
-import { SINONIMOS, FAMILIAS, COMPUESTAS, AUMENTATIVOS } from "../../src/tipos/_vocab.js";
+import { BANCO, BANCO_2, BANCO_3, GRUPOS_3 } from "../../src/tipos/palabra.contrarios.js";
+import { SINONIMOS, SINONIMOS_3, FAMILIAS, FAMILIAS_3, COMPUESTAS, COMPUESTAS_3, AUMENTATIVOS } from "../../src/tipos/_vocab.js";
+import { AFIJOS, FORMAS_PRE, FORMAS_SUF, POLISEMIA, HECHAS, CAMPOS_SEM, afines } from "../../src/tipos/_vocab3.js";
+import { confusa } from "../../src/tipos/palabra.prefijos.js";
 
 const ENT = new Map(LEXICO.map((e) => [e.p, e]));
 const CAMPOS = ["animales", "comida", "ropa", "casa", "escuela", "cuerpo", "juguetes", "transportes", "familia", "naturaleza", "colores"];
@@ -49,6 +51,23 @@ export default {
 
   "palabra.clasifica"(act) {
     const es = act.ejercicios, p = act.params, nc = p.cajas === 3 ? 3 : 2, n = nc === 2 ? 4 : 3;
+    if (p.tarea === "campo") {   // 3.º · campo semántico: rodear las 7 palabras del campo y escribir la intrusa
+      assert.ok(sesion.curso >= 3, "«campo» es solo de 3.º"); cuantos(es, 4);
+      assert.ok(CAMPOS_SEM.length >= 10 && CAMPOS_SEM.every(([, , ws]) => ws.length >= 8), "banco CAMPOS_SEM: ≥ 10 campos de ≥ 8 palabras");
+      const bw = CAMPOS_SEM.flatMap(([, , ws]) => ws); assert.equal(new Set(bw).size, bw.length, "una palabra en dos campos"); assert.equal(new Set(CAMPOS_SEM.map((c) => c[0])).size, CAMPOS_SEM.length);
+      const mayus = p.caso === "mayus", bajo = (t) => t.toLowerCase(), todas = es.flatMap((e) => e.datos.palabras.map(bajo)); assert.equal(new Set(todas).size, todas.length, "palabras repetidas en la ficha");
+      assert.equal(new Set(es.map((e) => bajo(e.datos.campo))).size, es.length, "campos repetidos");
+      for (const e of es) {
+        const { campo, palabras } = e.datos, r = e.solucion.rodea, c = CAMPOS_SEM.find((x) => x[0] === bajo(campo)); assert.ok(c, `campo «${campo}» no está en el banco`);
+        assert.equal(palabras.length, 8); assert.equal(r.length, 7); assert.equal(e.solucion.huecos.length, 1); assert.ok(!("clasifica" in e.solucion));
+        if (mayus) { assert.equal(campo, campo.toUpperCase()); palabras.forEach((w) => assert.equal(w, w.toUpperCase())); } else { assert.equal(campo, campo[0].toUpperCase() + campo.slice(1)); palabras.forEach((w) => assert.equal(w, p.caso === "inicial" ? w[0].toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase())); }
+        palabras.forEach((w, j) => assert.equal(c[2].includes(bajo(w)), r.includes(j), `«${w}» ${r.includes(j) ? "no es" : "es"} de «${campo}»`));
+        const k = palabras.findIndex((_, j) => !r.includes(j)), intr = palabras[k], otro = CAMPOS_SEM.find((x) => x[2].includes(bajo(intr)));
+        assert.deepEqual(e.solucion.huecos, [intr], "el hueco no es la intrusa"); assert.ok(otro && !afines(otro[1], c[1]), `«${intr}» es de un campo parecido a «${campo}»`);
+        assert.deepEqual(e.solucion.rodea, [...r].sort((x, y) => x - y)); assert.deepEqual(Object.keys(e.datos), ["campo", "palabras"]);
+      }
+      return;
+    }
     cuantos(es, 3);
     const todas = es.flatMap((e) => e.datos.banco);
     assert.equal(new Set(todas.map((w) => w.toLowerCase())).size, todas.length, "palabras repetidas en la ficha");
@@ -154,14 +173,17 @@ export default {
 
   "palabra.contrarios"(act, tam) {
     const es = act.ejercicios, p = act.params, une = p.tarea !== "escribe";
-    const TODOS = [...BANCO, ...BANCO_2], banco = sesion.curso >= 2 ? TODOS : BANCO;   // los 14 de BANCO_2 solo desde 2.º
+    const TODOS = [...BANCO, ...BANCO_2], conGrupo = ([a, b, g]) => [a, b, g ?? (sesion.curso >= 3 ? GRUPOS_3[a + "|" + b] : null) ?? null];
+    const TODOS_3 = [...TODOS, ...BANCO_3].map(conGrupo), banco = (sesion.curso >= 3 ? TODOS_3 : sesion.curso >= 2 ? TODOS : BANCO).map(conGrupo);   // BANCO_2 solo desde 2.º y BANCO_3 solo desde 3.º
     assert.equal(BANCO.length, 55); assert.equal(BANCO_2.length, 12); assert.equal(TODOS.length, 67, "67 pares en total");
     for (const [a, b] of TODOS) { enLexico(a, "banco"); enLexico(b, "banco"); assert.ok((ENT.get(a).n || 1) <= 2 && (ENT.get(b).n || 1) <= 2); }
     for (const [a, b] of BANCO_2) assert.ok(!ENT.get(a).n || ENT.get(a).n === 2, `«${a}»`);
     assert.equal(new Set(TODOS.map(([a, b]) => [a, b].sort().join())).size, TODOS.length, "pares repetidos en el banco");
+    assert.ok(BANCO_3.length >= 40 && new Set(BANCO_3.map(([a, b]) => [a, b].sort().join())).size === BANCO_3.length, "BANCO_3: pares repetidos"); assert.ok(BANCO_3.every(([a, b]) => a !== b && /^[a-záéíóúñ]+$/.test(a + b)));
+    assert.ok(BANCO_3.filter(([a, b]) => /^(in|im|des)/.test(b) && b.endsWith(a.replace(/^(in|im|des)/, "")) || /^(in|im|des|i)/.test(a)).length >= 25, "BANCO_3: faltan pares con prefijo in-/des-");
     // un solo contrario por palabra: si una palabra está en dos pares, esos pares son del mismo grupo (casi sinónimos)
-    for (const w of new Set(TODOS.flat().filter((x) => x))) {
-      const ps = TODOS.filter(([a, b]) => a === w || b === w);
+    for (const w of new Set(TODOS_3.flatMap(([a, b]) => [a, b]))) {
+      const ps = TODOS_3.filter(([a, b]) => a === w || b === w);
       if (ps.length > 1) assert.ok(ps.every((x) => x[2] && x[2] === ps[0][2]), `«${w}» tiene más de un contrario posible: ${ps.map((x) => x[0] + "–" + x[1])}`);
     }
     const par = (a, b) => banco.find(([x, y]) => (x === a && y === b) || (x === b && y === a));
@@ -207,8 +229,8 @@ export default {
   },
 
   "palabra.alfabetico"(act, tam) {
-    const es = act.ejercicios, p = act.params, nivel = Number(p.nivel) === 2 ? 2 : 1, n = Number(p.palabras) || 4;
-    assert.ok(sesion.curso >= 2, "palabra.alfabetico es de 2.º"); cuantos(es, tam === "media" ? 3 : 5);
+    const es = act.ejercicios, p = act.params, nivel = [2, 3].includes(Number(p.nivel)) ? Number(p.nivel) : 1, n = Number(p.palabras) || 4;
+    assert.ok(sesion.curso >= 2, "palabra.alfabetico es de 2.º"); if (nivel === 3) assert.ok(sesion.curso >= 3, "el nivel 3 es solo de 3.º"); cuantos(es, tam === "media" ? 3 : 5);
     const todas = es.flatMap((e) => e.datos.palabras); assert.equal(new Set(todas).size, todas.length, "palabras repetidas en la ficha");
     for (const e of es) {
       const ps = e.datos.palabras, orden = e.solucion.huecos; assert.equal(ps.length, n); assert.deepEqual([...ps].sort(), [...orden].sort());
@@ -216,27 +238,42 @@ export default {
       assert.notDeepEqual(ps, orden, "ya vienen ordenadas");
       const a = ps.map((q) => sinTildes(q)[0]), b = ps.map((q) => sinTildes(q)[1]);
       if (nivel === 1) assert.equal(new Set(a).size, n, "iniciales repetidas");
-      else { assert.equal(new Set(a).size, 1, "no todas empiezan igual"); assert.equal(new Set(b).size, n, "segundas letras repetidas"); }
+      else if (nivel === 3) {   // 3.º: las dos primeras letras iguales; la tercera las ordena (la cuarta nunca decide)
+        assert.equal(new Set(ps.map((q) => sinTildes(q).slice(0, 2))).size, 1, "no todas empiezan por las mismas dos letras");
+        assert.equal(new Set(ps.map((q) => sinTildes(q)[2])).size, n, "terceras letras repetidas");
+      } else { assert.equal(new Set(a).size, 1, "no todas empiezan igual"); assert.equal(new Set(b).size, n, "segundas letras repetidas"); }
       for (const q of ps) palabraValida(q, { tipo: "mixtas" }, { maxLetras: 7 });
     }
   },
 
   "palabra.diccionario"(act, tam) {
-    const es = act.ejercicios;
-    assert.ok(sesion.curso >= 2, "palabra.diccionario es de 2.º"); cuantos(es, tam === "media" ? 3 : 5);
-    const todas = es.flatMap((e) => [...e.datos.guia, ...e.datos.palabras]); assert.equal(new Set(todas).size, todas.length, "palabras repetidas en la ficha");
+    const es = act.ejercicios, p = act.params, situa = p.tarea === "situa", parecidas = p.guias === "parecidas";
+    assert.ok(sesion.curso >= 2, "palabra.diccionario es de 2.º"); if (situa || parecidas) assert.ok(sesion.curso >= 3, "«¿antes, entre o después?» y las guías parecidas son de 3.º");
+    cuantos(es, tam === "media" ? 3 : 5);
+    const todas = es.flatMap((e) => [...e.datos.guia, ...(situa ? [e.datos.palabra] : e.datos.palabras)]); assert.equal(new Set(todas).size, todas.length, "palabras repetidas en la ficha");
+    const dos = (q) => sinTildes(q).slice(0, 2);
     for (const e of es) {
-      const [a, b] = e.datos.guia, ps = e.datos.palabras, r = e.solucion.rodea;
-      assert.ok(compararAbc(a, b) < 0); assert.equal(ps.length, 6); assert.ok(r.length >= 2 && r.length <= 3, "2 o 3 palabras de la página");
+      const [a, b] = e.datos.guia, r = e.solucion.rodea;
+      assert.ok(compararAbc(a, b) < 0); assert.deepEqual(e.solucion.huecos, []);
+      for (const q of [a, b, ...(situa ? [e.datos.palabra] : e.datos.palabras)]) palabraValida(q, { tipo: "mixtas" }, { maxLetras: 8 });
+      if (parecidas) assert.equal(dos(a), dos(b), "guías que no empiezan igual");
+      if (situa) {   // la palabra va antes, entre o después de las guías (0, 1 o 2)
+        const q = e.datos.palabra; assert.deepEqual(Object.keys(e.datos), ["guia", "palabra"]); assert.equal(r.length, 1);
+        assert.equal(r[0], compararAbc(q, a) < 0 ? 0 : compararAbc(q, b) > 0 ? 2 : 1, `«${q}» entre «${a}» y «${b}»: mal situada`);
+        if (compararAbc(q, a) > 0 && compararAbc(q, b) < 0) assert.equal(r[0], 1);
+        continue;
+      }
+      const ps = e.datos.palabras;
+      assert.equal(ps.length, 6); assert.ok(r.length >= 2 && r.length <= 3, "2 o 3 palabras de la página");
       ps.forEach((q, j) => assert.equal(r.includes(j), compararAbc(a, q) < 0 && compararAbc(q, b) < 0, `«${q}» entre «${a}» y «${b}»: mal rodeada`));
-      assert.deepEqual(e.solucion.huecos, []);
     }
+    if (situa && es.length >= 3) assert.equal(new Set(es.map((e) => e.solucion.rodea[0])).size, 3, "las tres respuestas (antes, entre y después) tienen que salir");
   },
 
   "palabra.sinonimos"(act, tam) {
-    const es = act.ejercicios, p = act.params, une = p.tarea !== "escribe", par = new Map();
-    for (const [a, b] of SINONIMOS) { par.set(a, b); par.set(b, a); }
-    assert.equal(par.size, SINONIMOS.length * 2, "palabras repetidas en el banco");
+    const es = act.ejercicios, p = act.params, une = p.tarea !== "escribe", par = new Map(), BANCO_S = sesion.curso >= 3 ? [...SINONIMOS, ...SINONIMOS_3] : SINONIMOS;
+    for (const [a, b] of BANCO_S) { par.set(a, b); par.set(b, a); }
+    assert.equal(par.size, BANCO_S.length * 2, "palabras repetidas en el banco"); assert.ok(SINONIMOS_3.length >= 30);   // los de 3.º solo desde 3.º
     if (une) {
       cuantos(es, tam === "media" ? 4 : 8);
       const der = es.map((e) => e.datos.derecha); assert.equal(new Set(der).size, der.length);
@@ -250,17 +287,19 @@ export default {
   },
 
   "palabra.familia"(act, tam) {
-    const es = act.ejercicios, rodea = act.params.tarea !== "intrusa";
+    const es = act.ejercicios, rodea = act.params.tarea !== "intrusa", FAM = sesion.curso >= 3 ? [...FAMILIAS, ...FAMILIAS_3] : FAMILIAS;
     cuantos(es, tam === "media" ? 3 : 5);
+    const miembros = FAM.flatMap(([, m]) => m); assert.equal(new Set(miembros).size, miembros.length, "una palabra en dos familias");
+    for (const [r, m, x] of FAMILIAS_3) { assert.ok(m.length >= 4 && x.length >= 4 || m.length >= 4 && x.length >= 3, `familia «${r}»: pocas palabras`); assert.ok(x.every((q) => !miembros.includes(q)), `familia «${r}»: una parecida es de otra familia`); }
     const todas = es.flatMap((e) => e.datos.palabras); assert.equal(new Set(todas).size, todas.length, "palabras repetidas");
     for (const e of es) {
       const ps = e.datos.palabras, r = e.solucion.rodea;
       if (rodea) {
-        const f = FAMILIAS.find(([x]) => x === e.datos.raiz); assert.ok(f); assert.equal(ps.length, 6); assert.equal(r.length, 3);
+        const f = FAM.find(([x]) => x === e.datos.raiz); assert.ok(f); assert.equal(ps.length, 6); assert.equal(r.length, 3);
         ps.forEach((q, j) => assert.equal(r.includes(j), f[1].includes(q), `«${q}» de la familia de «${f[0]}»: mal rodeada`)); ps.forEach((q) => assert.ok(f[1].includes(q) || f[2].includes(q)));
       } else {
         assert.equal(ps.length, 4); assert.equal(r.length, 1);
-        const f = FAMILIAS.find(([, m]) => ps.filter((q) => m.includes(q)).length === 3); assert.ok(f, "tres de la misma familia");
+        const f = FAM.find(([, m]) => ps.filter((q) => m.includes(q)).length === 3); assert.ok(f, "tres de la misma familia");
         assert.ok(!f[1].includes(ps[r[0]]) && f[2].includes(ps[r[0]]), "la intrusa no es de las parecidas");
       }
       assert.deepEqual(e.solucion.huecos, []);
@@ -268,12 +307,12 @@ export default {
   },
 
   "palabra.compuesta"(act, tam) {
-    const es = act.ejercicios, separa = act.params.tarea === "separa";
+    const es = act.ejercicios, separa = act.params.tarea === "separa", COMP = sesion.curso >= 3 ? [...COMPUESTAS, ...COMPUESTAS_3] : COMPUESTAS;
     cuantos(es, tam === "media" ? 4 : 8, true);
-    for (const [a, b, c] of COMPUESTAS) assert.equal(a + b, c);
+    for (const [a, b, c] of COMP) assert.equal(a + b, c); assert.equal(new Set(COMP.map((x) => x[2])).size, COMP.length, "compuestas repetidas en el banco"); assert.ok(COMPUESTAS_3.length >= 30);
     const cs = es.map((e) => (separa ? e.datos.compuesta : e.solucion.huecos[0])); assert.equal(new Set(cs).size, cs.length, "repetidas");
     for (const e of es) {
-      const c = separa ? e.datos.compuesta : e.solucion.huecos[0], f = COMPUESTAS.find((x) => x[2] === c); assert.ok(f);
+      const c = separa ? e.datos.compuesta : e.solucion.huecos[0], f = COMP.find((x) => x[2] === c); assert.ok(f);
       if (separa) assert.deepEqual(e.solucion.huecos, [f[0], f[1]]); else assert.deepEqual([e.datos.a, e.datos.b], [f[0], f[1]]);
     }
   },
@@ -290,5 +329,90 @@ export default {
         assert.ok(PALABRAS.has(q)); assert.ok(!/it[oa]$/.test(q), "ya es un diminutivo");
       }
     }
+  },
+  // 3.º · prefijos y sufijos (lote 4 de LENGUA_3.md): formar la palabra o rodear la parte añadida; banco a mano en _vocab3.js
+  "palabra.prefijos"(act, tam) {
+    const es = act.ejercicios, p = act.params, rodea = p.tarea === "rodea", af = p.afijo, ids = Object.keys(AFIJOS), todos = ids.flatMap((i) => AFIJOS[i].items.map(([forma, base, palabra]) => ({ id: i, tipo: AFIJOS[i].tipo, forma, base, palabra })));
+    assert.ok(sesion.curso >= 3, "palabra.prefijos es de 3.º"); cuantos(es, tam === "media" ? 4 : 8);
+    // banco: ≥ 12 palabras por afijo; la palabra sale de la base y el afijo; una sola palabra por (afijo, base); sin repetidos dentro de un afijo
+    for (const id of ids) {
+      const its = AFIJOS[id].items, ws = its.map((x) => x[2]); assert.ok(ws.length >= 12, `${id}: solo ${ws.length} palabras`); assert.equal(new Set(ws).size, ws.length, `${id}: palabras repetidas`);
+      assert.equal(new Set(its.map((x) => x[0] + "|" + x[1])).size, its.length, `${id}: dos palabras para un mismo hueco`);
+    }
+    assert.deepEqual([...new Set(todos.map((x) => x.forma))].sort(), ["-al", "-dor", "-dora", "-era", "-ero", "-osa", "-oso", "-ería", "des-", "im-", "in-", "pre-", "re-", "sub-"].sort());
+    for (const { forma, base, palabra, tipo } of todos) {
+      assert.ok(/^[a-záéíóúñ]+$/.test(base + palabra), `«${base}»/«${palabra}»: letras raras`); assert.equal(tipo === "pre", forma.endsWith("-"), `${forma}: guion mal`);
+      if (tipo === "pre") assert.equal(palabra, forma.slice(0, -1) + base, `${forma} + ${base}`);
+      else {
+        const f = forma.slice(1), tronco = f.startsWith("d") ? (assert.ok(base.endsWith("r"), `${base}: infinitivo`), base.slice(0, -1)) : /[aeiou]$/.test(base) ? base.slice(0, -1) : base;
+        assert.equal(sinTildes(palabra), sinTildes(tronco + f), `${base} + ${forma}`); assert.ok(palabra.endsWith(f.replace("eria", "ería")) || sinTildes(palabra).endsWith(f), `${palabra} no acaba en ${forma}`);
+      }
+      assert.ok(!todos.some((x) => x.forma === forma && x.palabra === base), `${base}: base que es palabra del banco`);
+    }
+    const bases = es.map((e) => (rodea ? null : e.datos.base)).filter(Boolean), ws = es.map((e) => (rodea ? e.datos.palabra : e.solucion.huecos[0])); assert.equal(new Set(ws).size, ws.length, "palabras repetidas"); if (!rodea) assert.equal(new Set(bases).size, bases.length, "bases repetidas");
+    const lados = new Set(); const afijosVistos = new Set();
+    for (const e of es) {
+      const d = e.datos; lados.add(d.lado);
+      if (rodea) {
+        assert.deepEqual(Object.keys(d), ["palabra", "lado"]); assert.deepEqual(e.solucion.huecos, []);
+        const cands = todos.filter((x) => x.palabra === d.palabra && x.tipo === d.lado); assert.equal(cands.length, 1, `«${d.palabra}»: no está en el banco o está dos veces`);
+        const c = cands[0], r = e.solucion.rodea; afijosVistos.add(c.forma);
+        assert.deepEqual(r, Array.from({ length: r.length }, (_, i) => r[0] + i), "rodea no es un trozo seguido"); assert.equal(r.length, c.forma.replace("-", "").length);
+        assert.equal(d.palabra.slice(r[0], r.at(-1) + 1), c.forma.replace("-", ""), "lo rodeado no es el afijo"); assert.equal(c.tipo === "pre" ? r[0] : r.at(-1), c.tipo === "pre" ? 0 : d.palabra.length - 1);
+        if (!af) assert.ok(!confusa(c.tipo, d.palabra), `«${d.palabra}» se confunde con un afijo del otro lado`);   // prefijos y sufijos mezclados
+      } else {
+        assert.deepEqual(Object.keys(d), ["afijo", "lado", "base"]); const c = todos.filter((x) => x.forma === d.afijo && x.base === d.base && x.tipo === d.lado); assert.equal(c.length, 1, `«${d.afijo} + ${d.base}» no está en el banco`);
+        assert.deepEqual(e.solucion.huecos, [c[0].palabra]); afijosVistos.add(d.afijo);
+        const otros = todos.filter((x) => x.forma === d.afijo && x.base === d.base); assert.equal(otros.length, 1, "dos respuestas para el hueco");
+      }
+      if (AFIJOS[af]) assert.equal(AFIJOS[af].tipo, d.lado), assert.ok(AFIJOS[af].items.some(([f]) => f === (rodea ? todos.find((x) => x.palabra === d.palabra && x.tipo === d.lado).forma : d.afijo)), "afijo que no es el pedido");
+    }
+    if (af === "prefijos") assert.deepEqual([...lados], ["pre"]); if (af === "sufijos") assert.deepEqual([...lados], ["suf"]);
+    if (!af && tam === "completa") { assert.ok(lados.size === 2, "mezcla sin prefijos o sin sufijos"); assert.ok(afijosVistos.size >= 5, `poca variedad de afijos: ${[...afijosVistos]}`); }
+  },
+
+  // 3.º · una palabra, varios significados (lote 4): unir cada frase con su significado o elegir el de la frase; banco a mano en _vocab3.js
+  "palabra.polisemia"(act, tam) {
+    const es = act.ejercicios, p = act.params, elige = p.tarea === "elige", k = Number(p.significados) === 3 ? 3 : 2, BANCO_P = new Map(POLISEMIA);
+    assert.ok(sesion.curso >= 3, "palabra.polisemia es de 3.º"); assert.ok(POLISEMIA.length >= 25 && POLISEMIA.every(([, ss]) => ss.length >= 2 && ss.length <= 3), "banco: ≥ 25 palabras con 2 o 3 significados");
+    assert.equal(BANCO_P.size, POLISEMIA.length, "palabras repetidas en el banco"); assert.ok(POLISEMIA.filter(([, ss]) => ss.length === 3).length >= 8, "pocas palabras con 3 significados");
+    const frases = POLISEMIA.flatMap(([, ss]) => ss.map((x) => x[1])); assert.equal(new Set(frases).size, frases.length, "frases repetidas");
+    for (const [w, ss] of POLISEMIA) {
+      assert.equal(new Set(ss.map((x) => x[0])).size, ss.length, `«${w}»: significados repetidos`);
+      for (const [sig, fr] of ss) { assert.ok(sig && fr && sig.length <= 36 && fr.length <= 42, `«${w}»: texto vacío o largo`); assert.ok(new RegExp(`\\b${w.replace(/[áéíóú]/g, ".")}`, "i").test(fr.replace(/[ÁÉÍÓÚ]/g, ".")) || fr.toLowerCase().includes(w.slice(0, -1)), `«${w}» no está en «${fr}»`); }
+    }
+    cuantos(es, elige ? (tam === "media" ? 4 : 8) : k === 3 ? (tam === "media" ? 2 : 4) : (tam === "media" ? 2 : 5));
+    unicos(es, (e) => e.datos.palabra, "palabras repetidas");
+    for (const e of es) {
+      const d = e.datos, ss = BANCO_P.get(d.palabra); assert.ok(ss, `«${d.palabra}» no está en el banco`); assert.deepEqual(e.solucion.huecos, []);
+      if (elige) {
+        assert.deepEqual(Object.keys(d), ["palabra", "frase", "opciones"]); assert.equal(d.opciones.length, 2); assert.equal(new Set(d.opciones).size, 2);
+        d.opciones.forEach((o) => assert.ok(ss.some((x) => x[0] === o), `«${o}» no es un significado de «${d.palabra}»`));
+        const s = ss.filter((x) => x[1] === d.frase); assert.equal(s.length, 1, "la frase no es de la palabra"); assert.equal(e.solucion.rodea.length, 1); assert.equal(d.opciones[e.solucion.rodea[0]], s[0][0], "rodea ≠ significado de la frase");
+      } else {
+        assert.deepEqual(Object.keys(d), ["palabra", "frases", "significados"]); assert.equal(d.frases.length, k); assert.equal(d.significados.length, k); assert.equal(new Set(d.significados).size, k);
+        assert.deepEqual([...e.solucion.une].sort(), d.frases.map((_, i) => i), "une no es una permutación");
+        d.frases.forEach((f, j) => { const s = ss.find((x) => x[1] === f); assert.ok(s, `«${f}» no es una frase de «${d.palabra}»`); assert.equal(d.significados[e.solucion.une[j]], s[0], `«${f}» mal unida`); });
+        d.significados.forEach((s) => assert.ok(ss.some((x) => x[0] === s)));
+        assert.equal(new Set(d.frases).size, k);
+      }
+    }
+    if (!elige && es.length > 2) assert.ok(es.some((e) => e.solucion.une.some((u, j) => u !== j)), "significados sin mezclar");
+  },
+
+  // 3.º · frases hechas y refranes (lote 4): unir con lo que quieren decir; una sola correspondencia (grupos de significados casi iguales)
+  "palabra.hechas"(act, tam) {
+    const es = act.ejercicios, p = act.params, tipo = p.tipo === "frases" ? "f" : p.tipo === "refranes" ? "r" : null;
+    assert.ok(sesion.curso >= 3, "palabra.hechas es de 3.º"); cuantos(es, tam === "media" ? 4 : 8);
+    assert.ok(HECHAS.length >= 40 && HECHAS.filter((h) => h[2] === "f").length >= 20 && HECHAS.filter((h) => h[2] === "r").length >= 20, "banco: ≥ 40, con al menos 20 de cada");
+    const fr = HECHAS.map((h) => h[0]); assert.equal(new Set(fr).size, fr.length, "frases repetidas en el banco");
+    const mg = new Map(); for (const [, s, , g] of HECHAS) { if (mg.has(s)) assert.ok(g && mg.get(s) === g, `«${s}» con dos frases fuera de su grupo`); mg.set(s, g); }
+    for (const [f, s, t, g] of HECHAS) { assert.ok(["f", "r"].includes(t)); assert.ok(f.length >= 6 && s.length >= 4 && s.length <= 60, `«${f}»`); assert.equal(f, f.trim()); assert.ok(!/ — |\(|autor/i.test(f)); assert.ok(g === null || /^[a-z]+$/.test(g)); }
+    const der = es.map((e) => e.datos.derecha); assert.equal(new Set(der).size, der.length, "significados repetidos"); assert.deepEqual([...es.map((e) => e.solucion.une)].sort(), es.map((_, i) => i), "une no es una permutación");
+    assert.notDeepEqual(es.map((e) => e.solucion.une), es.map((_, i) => i), "columnas sin mezclar");
+    const usadas = es.map((e, i) => { const h = HECHAS.filter((x) => x[0] === e.datos.izq); assert.equal(h.length, 1, `«${e.datos.izq}» no está en el banco`); assert.deepEqual(e.solucion.huecos, []); assert.equal(es[e.solucion.une].datos.derecha, h[0][1], "la solución no es el significado"); assert.deepEqual(Object.keys(e.datos), ["izq", "derecha"]); return h[0]; });
+    if (tipo) usadas.forEach((h) => assert.equal(h[2], tipo)); else assert.deepEqual(new Set(usadas.map((h) => h[2])), new Set(["f", "r"]), "faltan frases hechas o refranes");
+    const gs = usadas.map((h) => h[3]).filter(Boolean); assert.equal(new Set(gs).size, gs.length, "dos frases del mismo grupo (significado parecido) en la ficha");
+    assert.equal(new Set(usadas.map((h) => h[1])).size, usadas.length);
   },
 };

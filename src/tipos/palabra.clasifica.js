@@ -6,8 +6,12 @@
 //         tarjetas); 4 palabras por caja con 2 cajas, 3 con 3 cajas. Sin repetidos.
 // Con letras elegidas (vistas.js) solo entran palabras que se escriben con ellas y campos con palabras de sobra; si no llegan para 3 tarjetas, lleva menos.
 // Opciones: cajas (2 o 3) · letra. Solo completa: 3 tarjetas.
+// 3.º (LENGUA_3.md, lote 4) tarea «campo» (Campo semántico; CAMPOS_SEM de _vocab3.js, hecho a mano): 4 tarjetas con el nombre de un campo («frutas») y 8 palabras (7 del campo y una intrusa de otro tema): se rodean las del campo
+//   y se escribe la intrusa. datos { campo, palabras: [8, barajadas] }  solucion { huecos: [la intrusa], rodea: [índices de las 7 del campo] }. Ni campos ni palabras se repiten en la ficha. Con «Letra» en MAYÚSCULA.
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W } from "../render/papel.js";
+import { rodear } from "../lengua/dibujo.js";
+import { CAMPOS_SEM, afines } from "./_vocab3.js";
 import { vistasActivas, avisoVistas } from "../lengua/vistas.js";
 import { alCaso } from "./_lengua.js";
 import { CAMPOS_P, deCampo, rotuloCampo } from "./_palabra.js";
@@ -16,8 +20,9 @@ const SLOT = 24, SGAP = 3, TIT = 20, INK_CAJA = 0.35;
 
 export default registrar({
   id: "palabra.clasifica",
-  version: 1,
+  version: 2,
   generar(params, azar) {
+    if (params.tarea === "campo") return elegirCampos(params, azar);
     const nc = params.cajas === 3 ? 3 : 2, por = nc === 2 ? 4 : 3, caso = params.caso;
     const viables = vistasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= por) : CAMPOS_P;
     const orden = azar.barajar(viables), usadas = new Set(), ejercicios = [];
@@ -39,6 +44,7 @@ export default registrar({
     return { enunciado: "Escribe cada palabra en su caja.", ejercicios };
   },
   dibujar(p, act) {
+    if (act.ejercicios[0].datos.campo !== undefined) return dibujarCampos(p, act);
     const es = act.ejercicios, gy = 8, ch = (TOP - M - 2 * gy) / es.length, cw = W - 2 * M;
     es.forEach((e, i) => p.ejercicio(e.id, () => {
       const x = M, y = TOP - (i + 1) * ch - i * gy, { banco, cajas, n } = e.datos;
@@ -78,3 +84,38 @@ export default registrar({
     }));
   },
 });
+
+/** 3.º · Campo semántico: 4 tarjetas de 8 palabras (7 del campo y la intrusa). */
+function elegirCampos(params, azar) {
+  const caso = params.caso, tp = (w) => alCaso(w, caso), campos = azar.barajar(CAMPOS_SEM), usados = new Set(), ejercicios = [];
+  for (const [campo, tema, ws] of campos) {
+    if (ejercicios.length === 4) break;
+    const otras = CAMPOS_SEM.filter((c) => !afines(c[1], tema)).flatMap((c) => c[2]).filter((w) => !usados.has(w));
+    const dentro = azar.muestra(ws.filter((w) => !usados.has(w)), 7);
+    if (dentro.length < 7 || !otras.length) continue;
+    const intrusa = azar.elegir(otras), palabras = azar.barajar([...dentro, intrusa]);
+    [...dentro, intrusa].forEach((w) => usados.add(w));
+    ejercicios.push({ datos: { campo: alCaso(campo.charAt(0).toUpperCase() + campo.slice(1), caso), palabras: palabras.map(tp) }, solucion: { huecos: [tp(intrusa)], rodea: palabras.map((w, j) => (w === intrusa ? -1 : j)).filter((j) => j >= 0) } });
+  }
+  if (ejercicios.length < 4) throw new Error("«palabra.clasifica» necesita más campos con palabras.");
+  return { enunciado: "Rodea las palabras que son del campo.\nEscribe la intrusa en su hueco.", ejercicios };
+}
+
+function dibujarCampos(p, act) {
+  const es = act.ejercicios, gy = 8, ch = (TOP - M - (es.length - 1) * gy) / es.length, cw = W - 2 * M;
+  es.forEach((e, i) => p.ejercicio(e.id, () => {
+    const x = M, y = TOP - (i + 1) * ch - i * gy, d = e.datos, r = new Set(e.solucion.rodea), mitad = d.palabras.length / 2;
+    p.marco(x, y, cw, ch, i);
+    p.text(x + 34, y + ch - 24, d.campo, Math.min(18, ch * 0.13), { f: "PB" });
+    let fs = Math.min(19, ch * 0.14);
+    const fila = (a, b) => d.palabras.slice(a, b).reduce((t, q) => t + p.ancho(q, "PB", fs) + fs * 0.9 + 22, 0);
+    while (fs > 10 && Math.max(fila(0, mitad), fila(mitad, d.palabras.length)) > cw - 28) fs -= 0.5;
+    const zona = (ch - 50) * 0.8, hh = zona / 2;
+    [[0, mitad, 0], [mitad, d.palabras.length, 1]].forEach(([a, b, k]) => {
+      rodear(p, x + 14, y + ch - 36 - (k + 1) * hh, cw - 28, hh, d.palabras.slice(a, b), [...r].filter((j) => j >= a && j < b).map((j) => j - a), { fs, gap: 16, tarjeta: false });
+    });
+    const bw = Math.min(190, cw * 0.4), bh = Math.min(34, ch * 0.2), by = y + 8;
+    p.text(x + cw - 14 - bw - 12, by + bh / 2 - 6, "La intrusa:", 13, { f: "PB", anchor: "end", gris: 0.3 });
+    p.caja(x + cw - 14 - bw, by, bw, bh, null, 18, e.solucion.huecos[0]);
+  }));
+}

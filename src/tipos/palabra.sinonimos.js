@@ -1,18 +1,21 @@
-// palabra.sinonimos · Dicen lo mismo (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Como palabra.contrarios, con el banco SINONIMOS de _vocab.js (46 pares).
+// palabra.sinonimos · Dicen lo mismo (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Como palabra.contrarios, con el banco SINONIMOS de _vocab.js (46 pares; desde 3.º, SINONIMOS_3: 35 más).
 // Tarea «une» (8 filas; media 4): datos { izq, derecha } solucion { huecos: [], une } · tarea «escribe» (2 columnas; 24 (media 12)): datos { palabra } solucion { huecos: [el sinónimo] }.
 // A cada par se le da la vuelta al azar. Ninguna palabra sale dos veces en la ficha y de cada grupo sale como mucho un par (un solo sinónimo posible entre los de la ficha).
 // En «escribe» la respuesta puede ser otra palabra que también diga lo mismo (se corrige en pantalla con la clave). Opciones: tarea (unir / escribir).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W, cuantosRejilla } from "../render/papel.js";
 import { unir } from "../lengua/dibujo.js";
-import { cuantas, ajusta, conTope } from "./_lengua.js";
-import { SINONIMOS } from "./_vocab.js";
+import { cuantas, ajusta, conTope, desde3 } from "./_lengua.js";
+import { SINONIMOS, SINONIMOS_3 } from "./_vocab.js";
+
+/** Pares del curso activo: los 46 de 2.º y, desde 3.º, los 35 más abstractos de SINONIMOS_3. */
+export const bancoDe = () => (desde3() ? [...SINONIMOS, ...SINONIMOS_3] : SINONIMOS);
 
 const MIN_ALTO = 40;
 
 export default registrar({
   id: "palabra.sinonimos",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     const une = params.tarea !== "escribe";
@@ -39,7 +42,7 @@ export default registrar({
 
 function pares(azar, n, une) {
   const usadas = new Set(), grupos = new Set(), elegidos = [];
-  for (const [a, b, g] of azar.barajar(SINONIMOS)) {
+  for (const [a, b, g] of azar.barajar(bancoDe())) {
     if (usadas.has(a) || usadas.has(b) || (g && grupos.has(g))) continue;
     usadas.add(a); usadas.add(b); if (g) grupos.add(g);
     elegidos.push(azar.real() < 0.5 ? [a, b] : [b, a]);

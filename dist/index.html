@@ -905,21 +905,43 @@ function rodear(p, x, y, w, h, opciones, correcta, { fs = FS, gap = 22, tarjeta 
   return cajas;
 }
 
+/** Parte `t` en las líneas (como mucho `max`) que caben en `w` con la letra `fs`, o null si no caben. */
+function enLineas(p, t, w, fs, max) {
+  const ps = t.split(" "), out = [""];
+  for (const q of ps) {
+    const prueba = out.at(-1) ? out.at(-1) + " " + q : q;
+    if (!out.at(-1) || p.ancho(prueba, "PB", fs) <= w) out[out.length - 1] = prueba;
+    else if (out.length < max) out.push(q); else return null;
+  }
+  return out.every((l) => p.ancho(l, "PB", fs) <= w) ? out : null;
+}
+/** Texto de una tarjeta de `unir` con `ancho` propio: la letra más grande (hasta `fs`, no menos de `min`) con la que cabe en hasta tres líneas. */
+function ajustaLineas(p, t, w, fs, min = 11, max = 3, alto = Infinity) {
+  for (let f = fs; f >= min; f -= 0.5) { const l = enLineas(p, t, w, f, max); if (l && l.length * f * 1.2 <= alto) return { f, l }; }
+  return { f: min, l: enLineas(p, t, w, min, 6) || [t] };
+}
+
 /** Dos columnas para unir con flechas: izq[i] va con der[pares[i]]. Cada elemento lleva su punto de unión;
- *  en la solución, la línea en rojo. Cada fila es un ejercicio (ids[i]), para Fori. */
-function unir(p, x, y, w, h, izq, der, pares, { fs = 22, ids = null } = {}) {
-  const n = izq.length, rh = h / n, cw = Math.min(200, w * 0.36), bh = Math.min(rh - 10, fs * 1.8);
-  const xi = x + w * 0.06, xd = x + w - w * 0.06 - cw;
+ *  en la solución, la línea en rojo. Cada fila es un ejercicio (ids[i]), para Fori.
+ *  `ancho`: ancho propio de las tarjetas (frases largas: el texto se parte en líneas y la letra baja hasta `min`); sin él, tarjetas de 200 pt como siempre. */
+function unir(p, x, y, w, h, izq, der, pares, { fs = 22, ids = null, ancho = null, min = 11 } = {}) {
+  const n = izq.length, rh = h / n, cw = ancho ?? Math.min(200, w * 0.36), bh = ancho ? rh - 10 : Math.min(rh - 10, fs * 1.8);
+  const mg = ancho ? w * 0.03 : w * 0.06, xi = x + mg, xd = x + w - mg - cw;
   const fila = (k) => y + h - (k + 1) * rh + (rh - bh) / 2;
+  const texto = (t, cx, k) => {
+    if (!ancho) { p.text(cx, fila(k) + bh / 2 - fs * 0.35, t, fs, { f: "PB", anchor: "middle" }); return; }
+    const { f, l } = ajustaLineas(p, t, cw - 26, fs, min, 3, bh - 6), lh = f * 1.2, top = fila(k) + bh / 2 + (l.length - 1) * lh / 2;
+    l.forEach((s, j) => p.text(cx, top - j * lh - f * 0.35, s, f, { f: "PB", anchor: "middle" }));
+  };
   der.forEach((d, k) => {
     p.tarjeta(xd, fila(k), cw, bh);
-    p.text(xd + cw / 2, fila(k) + bh / 2 - fs * 0.35, d, fs, { f: "PB", anchor: "middle" });
+    texto(d, xd + cw / 2, k);
     p.circle(xd - 12, fila(k) + bh / 2, 4.5, { fill: INK, stroke: null });
   });
   izq.forEach((t, k) => {
     const dib = () => {
       p.tarjeta(xi, fila(k), cw, bh);
-      p.text(xi + cw / 2, fila(k) + bh / 2 - fs * 0.35, t, fs, { f: "PB", anchor: "middle" });
+      texto(t, xi + cw / 2, k);
       p.circle(xi + cw + 12, fila(k) + bh / 2, 4.5, { fill: INK, stroke: null });
       if (p.solucion) p.line(xi + cw + 12, fila(k) + bh / 2, xd - 12, fila(pares[k]) + bh / 2, { lw: 2.4, gris: COLOR_SOLUCION });
     };
@@ -932,7 +954,7 @@ function rotulo(p, x, y, h, texto, { fs = FS, anchor = "start", gris = INK } = {
   p.text(x, y + h / 2 - fs * 0.35, texto, fs, { f: "PB", anchor, gris });
 }
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get palabraHuecos() { return palabraHuecos; }, get casillas() { return casillas; }, get rodear() { return rodear; }, get unir() { return unir; }, get rotulo() { return rotulo; } }));
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get palabraHuecos() { return palabraHuecos; }, get casillas() { return casillas; }, get rodear() { return rodear; }, get ajustaLineas() { return ajustaLineas; }, get unir() { return unir; }, get rotulo() { return rotulo; } }));
 },
 "lengua/escolar.js": (__exp) => {
 // GENERADO por tools/escolar.py desde referencia/fuentes/Escolar_G.ttf — no editar.
@@ -5060,7 +5082,7 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"fono.quita","curso":1,"materia":"lengua","bloque":1,"familia":"fono","clave":"quita","nombre":"Quita una sílaba","descripcion":"«Si a ca-sa le quito ca, queda…»: escribir lo que queda al quitar la primera o la última sílaba.","opciones":[{"id":"quitar","etiqueta":"Sílaba que se quita","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"La primera"},{"valor":"ultima","etiqueta":"La última"},{"valor":"mezcla","etiqueta":"La primera o la última"}]},{"id":"largo","etiqueta":"Sílabas de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variadas"},{"valor":2,"etiqueta":"2 sílabas"},{"valor":3,"etiqueta":"3 sílabas"},{"valor":4,"etiqueta":"4 sílabas"},{"valor":5,"etiqueta":"5 sílabas","curso":2}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"QUITA UNA SÍLABA","color":"azul","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","conciencia fonológica","sílabas","quitar","palabras"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"tipo":"mixtas"}}}},
 {"id":"fono.larga","curso":1,"materia":"lengua","bloque":1,"familia":"fono","clave":"larga","nombre":"La palabra más larga","descripcion":"Grupos de tres palabras: rodear la que tiene más (o menos) sílabas.","opciones":[{"id":"cual","etiqueta":"Rodear la que tiene","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Más sílabas"},{"valor":"menos","etiqueta":"Menos sílabas"},{"valor":"mezcla","etiqueta":"Más o menos (se indica en cada grupo)"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LA PALABRA MÁS LARGA","color":"rosa","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["lengua","conciencia fonológica","sílabas","comparar","rodear"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"tipo":"mixtas"}}}},
 {"id":"palabra.intrusa","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"intrusa","nombre":"La que no es del grupo","descripcion":"Filas de cuatro palabras de un campo (animales, comida…) con una intrusa: rodearla.","opciones":[{"id":"campo","etiqueta":"Campo de las palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Varios (uno distinto en cada fila)"},{"valor":"animales","etiqueta":"Animales"},{"valor":"comida","etiqueta":"Comida"},{"valor":"ropa","etiqueta":"Ropa"},{"valor":"casa","etiqueta":"Casa"},{"valor":"escuela","etiqueta":"Escuela"},{"valor":"cuerpo","etiqueta":"Cuerpo"},{"valor":"juguetes","etiqueta":"Juguetes"},{"valor":"transportes","etiqueta":"Transportes"},{"valor":"familia","etiqueta":"Familia"},{"valor":"naturaleza","etiqueta":"Naturaleza"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LA QUE NO ES DEL GRUPO","color":"rosa","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","palabras","campos léxicos","rodear","clasificar"]},"cursos":{"2":{"rangos":[],"rango":null},"3":{"rangos":[],"rango":null}}},
-{"id":"palabra.clasifica","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"clasifica","nombre":"Cada palabra en su caja","descripcion":"Un banco de palabras y dos o tres cajas con el nombre del grupo: escribir cada palabra donde va.","opciones":[{"id":"cajas","etiqueta":"Cajas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"2 cajas"},{"valor":3,"etiqueta":"3 cajas"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa"],"titulo":"CADA PALABRA EN SU CAJA","color":"verde","metadatos":{"dificultad":2,"minutos":12,"etiquetas":["lengua","palabras","campos léxicos","clasificar","escribir"]},"cursos":{"2":{"rangos":[],"rango":null},"3":{"rangos":[],"rango":null}}},
+{"id":"palabra.clasifica","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"clasifica","nombre":"Cada palabra en su caja","descripcion":"Un banco de palabras y dos o tres cajas con el nombre del grupo: escribir cada palabra donde va.","opciones":[{"id":"cajas","etiqueta":"Cajas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"2 cajas"},{"valor":3,"etiqueta":"3 cajas"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]},{"id":"tarea","tipo":"opcion","etiqueta":"Tarea","defecto":null,"curso":3,"valores":[{"valor":null,"etiqueta":"Escribir cada palabra en su caja"},{"valor":"campo","etiqueta":"Campo semántico: rodear las del campo y escribir la intrusa","curso":3}]}],"rangos":[],"rango":null,"tamanos":["completa"],"titulo":"CADA PALABRA EN SU CAJA","color":"verde","metadatos":{"dificultad":2,"minutos":12,"etiquetas":["lengua","palabras","campos léxicos","clasificar","escribir"]},"cursos":{"2":{"rangos":[],"rango":null},"3":{"rangos":[],"rango":null}}},
 {"id":"palabra.letras","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"letras","nombre":"Ordena las letras","descripcion":"Letras desordenadas (o · g · t · a): escribir la palabra, con la primera letra marcada o sin marcar.","opciones":[{"id":"letras","etiqueta":"Letras de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"3 a 5 (variadas)"},{"valor":3,"etiqueta":"3 letras"},{"valor":4,"etiqueta":"4 letras"},{"valor":5,"etiqueta":"5 letras"}]},{"id":"marca","etiqueta":"Primera letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Sin marcar"},{"valor":"primera","etiqueta":"Marcada"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ORDENA LAS LETRAS","color":"azul","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","letras","ordenar","escribir"]},"cursos":{"2":{"rangos":[],"rango":null}}},
 {"id":"palabra.cuenta","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"cuenta","nombre":"¿Cuántas letras?","descripcion":"Una palabra y un hueco para el número de letras, o casillas (una por letra) y el número.","opciones":[{"id":"letras","etiqueta":"Letras de cada palabra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"3 a 7 (variadas)"},{"valor":3,"etiqueta":"3 letras"},{"valor":4,"etiqueta":"4 letras"},{"valor":5,"etiqueta":"5 letras"},{"valor":6,"etiqueta":"6 letras"}]},{"id":"respuesta","etiqueta":"Respuesta","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Solo el número"},{"valor":"casillas","etiqueta":"Casillas y número"}]},{"id":"tipo","etiqueta":"Tipo de sílabas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Directas (ma, pe)"},{"valor":"inversas","etiqueta":"Con inversas (al, en)"},{"valor":"trabadas","etiqueta":"Con trabadas (pla, bra)"},{"valor":"mixtas","etiqueta":"Con mixtas (con, sol)"}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"inicial","etiqueta":"Mayúscula inicial"},{"valor":"mayus","etiqueta":"MAYÚSCULAS"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿CUÁNTAS LETRAS?","color":"amarillo","metadatos":{"dificultad":1,"minutos":8,"etiquetas":["lengua","palabras","letras","contar"]}},
 {"id":"palabra.articulo","curso":1,"materia":"lengua","bloque":4,"familia":"palabra","clave":"articulo","nombre":"el, la, los, las","descripcion":"Poner el artículo que va con cada nombre (___ gato).","opciones":[{"id":"articulos","etiqueta":"Artículos","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"el, la"},{"valor":"un","etiqueta":"un, una"},{"valor":"plural","etiqueta":"el, la, los, las"},{"valor":"unplural","etiqueta":"un, una, unos, unas"},{"valor":"todos","etiqueta":"el, la, los, las, un, una, unos, unas (con pista)","curso":2}]},{"id":"caso","etiqueta":"Letra","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"minúscula"},{"valor":"mayus","etiqueta":"MAYÚSCULA"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"EL, LA, LOS, LAS","color":"rosa","metadatos":{"dificultad":2,"minutos":10,"etiquetas":["lengua","palabras","artículos","género","número"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"articulos":"todos"}},"3":{"rangos":[],"rango":null,"params":{"articulos":"todos"}}}},
@@ -5142,8 +5164,8 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"rep.romanos","curso":3,"materia":"matematicas","bloque":1,"familia":"rep","clave":"romanos","nombre":"Los números romanos","descripcion":"Pasar de números romanos (I, V, X, L, C) a números y al revés, hasta 100.","opciones":[{"id":"modo","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Los dos sentidos"},{"valor":"leer","etiqueta":"Romano → número (XIV = 14)"},{"valor":"escribir","etiqueta":"Número → romano (14 = XIV)"}]},{"id":"ayuda","etiqueta":"Con la tabla de los símbolos","tipo":"si_no","defecto":true}],"rangos":[20,50,100],"rango":100,"tamanos":["completa","media"],"titulo":"LOS NÚMEROS ROMANOS","color":"verde","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["números","romanos","numeración romana","símbolos"]}},
 {"id":"orto.signos","curso":2,"materia":"lengua","bloque":6,"familia":"orto","clave":"signos","nombre":"¿? y ¡!","descripcion":"Frases con signos de interrogación y exclamación: rodear si es pregunta o exclamación, o escribir los signos que faltan.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear si es pregunta o exclamación"},{"valor":"pregunta","etiqueta":"Escribir los signos de pregunta (¿ ?)"},{"valor":"exclama","etiqueta":"Escribir los signos de exclamación (¡ !)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿? Y ¡!","color":"rosa","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","ortografía","signos","interrogación","exclamación","pregunta"]},"cursos":{"3":{"rangos":[],"rango":null}}},
 {"id":"orto.clasifica","curso":2,"materia":"lengua","bloque":6,"familia":"orto","clave":"clasifica","nombre":"Cada palabra en su caja","descripcion":"Palabras con gue y güe, r y rr, br y bl, ca-co-cu y que-qui, ge-gi y je-ji: rodear la caja donde va cada una.","opciones":[{"id":"pareja","etiqueta":"Cajas","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Una pareja al azar"},{"valor":"gue","etiqueta":"gue, gui · güe, güi"},{"valor":"r","etiqueta":"r · rr"},{"valor":"brbl","etiqueta":"br · bl"},{"valor":"cqu","etiqueta":"ca, co, cu · que, qui"},{"valor":"gj","etiqueta":"ge, gi · je, ji"},{"valor":"dz","etiqueta":"d final · z final","curso":3},{"valor":"gj3","etiqueta":"-ger, -gir · -aje","curso":3},{"valor":"bv","etiqueta":"-bir, -aba · -vir","curso":3}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"CADA PALABRA EN SU CAJA","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","ortografía","clasificar","palabras","reglas"]},"cursos":{"3":{"rangos":[],"rango":null}}},
-{"id":"palabra.alfabetico","curso":2,"materia":"lengua","bloque":2,"familia":"palabra","clave":"alfabetico","nombre":"Ordena por el abecedario","descripcion":"Ordenar 4, 5 o 6 palabras como en el diccionario: por la primera letra o también por la segunda.","opciones":[{"id":"nivel","etiqueta":"Fíjate en","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"La primera letra"},{"valor":2,"etiqueta":"La primera y la segunda letra"}]},{"id":"palabras","etiqueta":"Palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"4 palabras"},{"valor":5,"etiqueta":"5 palabras"},{"valor":6,"etiqueta":"6 palabras"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ORDENA POR EL ABECEDARIO","color":"azul","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","abecedario","orden","alfabético","diccionario"]},"cursos":{"3":{"rangos":[],"rango":null}}},
-{"id":"palabra.diccionario","curso":2,"materia":"lengua","bloque":2,"familia":"palabra","clave":"diccionario","nombre":"¿Entre qué palabras va?","descripcion":"Dos palabras guía de una página de diccionario: rodear las palabras que irían en esa página.","opciones":[],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿ENTRE QUÉ PALABRAS VA?","color":"verde","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","abecedario","diccionario","orden","alfabético"]},"cursos":{"3":{"rangos":[],"rango":null}}},
+{"id":"palabra.alfabetico","curso":2,"materia":"lengua","bloque":2,"familia":"palabra","clave":"alfabetico","nombre":"Ordena por el abecedario","descripcion":"Ordenar 4, 5 o 6 palabras como en el diccionario: por la primera letra o también por la segunda.","opciones":[{"id":"nivel","etiqueta":"Fíjate en","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"La primera letra"},{"valor":2,"etiqueta":"La primera y la segunda letra"},{"valor":3,"etiqueta":"Hasta la tercera letra (cama, cara, casa)","curso":3}]},{"id":"palabras","etiqueta":"Palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"4 palabras"},{"valor":5,"etiqueta":"5 palabras"},{"valor":6,"etiqueta":"6 palabras"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"ORDENA POR EL ABECEDARIO","color":"azul","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","abecedario","orden","alfabético","diccionario"]},"cursos":{"3":{"rangos":[],"rango":null}}},
+{"id":"palabra.diccionario","curso":2,"materia":"lengua","bloque":2,"familia":"palabra","clave":"diccionario","nombre":"¿Entre qué palabras va?","descripcion":"Dos palabras guía de una página de diccionario: rodear las palabras que irían en esa página.","opciones":[{"id":"tarea","tipo":"opcion","etiqueta":"Tarea","defecto":null,"curso":3,"valores":[{"valor":null,"etiqueta":"Rodear las palabras que van en la página"},{"valor":"situa","etiqueta":"¿Va antes, entre o después de las dos guías?","curso":3}]},{"id":"guias","tipo":"opcion","etiqueta":"Palabras guía","defecto":null,"curso":3,"valores":[{"valor":null,"etiqueta":"Cualquiera (de letras distintas)"},{"valor":"parecidas","etiqueta":"Parecidas (misma primera y segunda letra)","curso":3}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿ENTRE QUÉ PALABRAS VA?","color":"verde","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","abecedario","diccionario","orden","alfabético"]},"cursos":{"3":{"rangos":[],"rango":null,"params":{"guias":"parecidas"}}}},
 {"id":"palabra.sinonimos","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"sinonimos","nombre":"Dicen lo mismo","descripcion":"Palabras con el mismo significado (contento – alegre): unirlas o escribir una que diga lo mismo.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Unir"},{"valor":"escribe","etiqueta":"Escribir"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"DICEN LO MISMO","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","vocabulario","sinónimos","significado"]},"cursos":{"3":{"rangos":[],"rango":null}}},
 {"id":"palabra.familia","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"familia","nombre":"Familias de palabras","descripcion":"Palabras de la misma familia (pan, panadero, panadería): rodear las de la familia o la que no lo es.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear las de la familia"},{"valor":"intrusa","etiqueta":"Rodear la que no es de la familia"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"FAMILIAS DE PALABRAS","color":"rosa","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","vocabulario","familia","de","palabras"]},"cursos":{"3":{"rangos":[],"rango":null}}},
 {"id":"palabra.compuesta","curso":2,"materia":"lengua","bloque":3,"familia":"palabra","clave":"compuesta","nombre":"Palabras compuestas","descripcion":"Juntar dos palabras para formar una compuesta (saca + puntas = sacapuntas) o separar una compuesta.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Juntar las dos palabras"},{"valor":"separa","etiqueta":"Separar la palabra compuesta"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"PALABRAS COMPUESTAS","color":"azul","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","vocabulario","palabras","compuestas"]},"cursos":{"3":{"rangos":[],"rango":null}}},
@@ -5161,7 +5183,10 @@ const CATALOGO = {"cursos":{"1":"1.º de Primaria","2":"2.º de Primaria","3":"3
 {"id":"escritura.cuento","curso":2,"materia":"lengua","bloque":8,"familia":"escritura","clave":"cuento","nombre":"Mi cuento","descripcion":"Tres partes (Había una vez…, Un día…, Al final…), cada una con un recuadro para la viñeta y renglones para escribirla. Corrección abierta. Solo página completa.","opciones":[{"id":"pauta","etiqueta":"Tamaño de pauta","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"5 mm"},{"valor":4,"etiqueta":"4 mm"},{"valor":3.5,"etiqueta":"3,5 mm"}]}],"rangos":[],"rango":null,"tamanos":["completa"],"titulo":"MI CUENTO","color":"rosa","metadatos":{"dificultad":3,"minutos":20,"etiquetas":["lengua","escritura","expresión escrita","cuento","dibujo","pauta"]},"cursos":{"2":{"rangos":[],"rango":null,"params":{"pauta":4}},"3":{"rangos":[],"rango":null,"params":{"pauta":3.5}}}},
 {"id":"silaba.tonica","curso":3,"materia":"lengua","bloque":3,"familia":"silaba","clave":"tonica","nombre":"La sílaba que suena más fuerte","descripcion":"Rodear en cada palabra la sílaba tónica, ya separada en sílabas o después de separarla en casillas.","opciones":[{"id":"modo","etiqueta":"Cómo","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Rodear la sílaba (ya separada)"},{"valor":"separa","etiqueta":"Separar en casillas y rodear la que suena más fuerte"}]},{"id":"palabras","etiqueta":"Palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Con y sin tilde"},{"valor":"sin","etiqueta":"Solo sin tilde (más difícil)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"LA SÍLABA QUE SUENA MÁS FUERTE","color":"amarillo","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","sílabas","sílaba","tónica","acento"]}},
 {"id":"silaba.clasifica","curso":3,"materia":"lengua","bloque":3,"familia":"silaba","clave":"clasifica","nombre":"Agudas, llanas y esdrújulas","descripcion":"Rodear si cada palabra es aguda, llana o esdrújula, o cuántas sílabas tiene (de 1 a 4).","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Aguda, llana o esdrújula"},{"valor":"silabas","etiqueta":"¿Cuántas sílabas tiene? (1 a 4)"}]},{"id":"palabras","etiqueta":"Palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Con y sin tilde"},{"valor":"sin","etiqueta":"Solo sin tilde (más difícil)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"AGUDAS, LLANAS Y ESDRÚJULAS","color":"azul","metadatos":{"dificultad":2,"minutos":8,"etiquetas":["lengua","sílabas","agudas","llanas","esdrújulas","contar","sílabas"]}},
-{"id":"orto.tilde","curso":3,"materia":"lengua","bloque":6,"familia":"orto","clave":"tilde","nombre":"¿Lleva tilde?","descripcion":"Nombres escritos sin tilde: escribirlos bien (o poner la tilde encima) y rodear si son agudos, llanos o esdrújulos. Reglas generales; sin hiatos ni tilde diacrítica.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Escribir la palabra bien"},{"valor":"pon","etiqueta":"Poner la tilde encima"}]},{"id":"clase","etiqueta":"Palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezcladas"},{"valor":"aguda","etiqueta":"Solo agudas"},{"valor":"llana","etiqueta":"Solo llanas"},{"valor":"esdrujula","etiqueta":"Solo esdrújulas"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿LLEVA TILDE?","color":"rosa","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["lengua","ortografía","tilde","acentuación","agudas","llanas","esdrújulas"]}}
+{"id":"orto.tilde","curso":3,"materia":"lengua","bloque":6,"familia":"orto","clave":"tilde","nombre":"¿Lleva tilde?","descripcion":"Nombres escritos sin tilde: escribirlos bien (o poner la tilde encima) y rodear si son agudos, llanos o esdrújulos. Reglas generales; sin hiatos ni tilde diacrítica.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Escribir la palabra bien"},{"valor":"pon","etiqueta":"Poner la tilde encima"}]},{"id":"clase","etiqueta":"Palabras","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Mezcladas"},{"valor":"aguda","etiqueta":"Solo agudas"},{"valor":"llana","etiqueta":"Solo llanas"},{"valor":"esdrujula","etiqueta":"Solo esdrújulas"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"¿LLEVA TILDE?","color":"rosa","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["lengua","ortografía","tilde","acentuación","agudas","llanas","esdrújulas"]}},
+{"id":"palabra.prefijos","curso":3,"materia":"lengua","bloque":3,"familia":"palabra","clave":"prefijos","nombre":"Prefijos y sufijos","descripcion":"Palabras con prefijo (des-, in-/im-, re-, pre-, sub-) o sufijo (-ero/-era, -ería, -dor/-dora, -oso/-osa, -al): formar la palabra (des- + hacer) o rodear la parte añadida.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Formar la palabra (escribirla)"},{"valor":"rodea","etiqueta":"Rodear la parte añadida"}]},{"id":"afijo","etiqueta":"Prefijos y sufijos","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Variados (prefijos y sufijos)"},{"valor":"prefijos","etiqueta":"Solo prefijos"},{"valor":"sufijos","etiqueta":"Solo sufijos"},{"valor":"des","etiqueta":"des- (deshacer)"},{"valor":"in","etiqueta":"in-, im- (inútil, imposible)"},{"valor":"re","etiqueta":"re- (rehacer)"},{"valor":"pre","etiqueta":"pre- (prever)"},{"valor":"sub","etiqueta":"sub- (submarino)"},{"valor":"ero","etiqueta":"-ero, -era (zapatero)"},{"valor":"eria","etiqueta":"-ería (zapatería)"},{"valor":"dor","etiqueta":"-dor, -dora (jugador)"},{"valor":"oso","etiqueta":"-oso, -osa (miedoso)"},{"valor":"al","etiqueta":"-al (central)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"PREFIJOS Y SUFIJOS","color":"amarillo","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","vocabulario","prefijos","sufijos","formar","palabras","derivadas"]}},
+{"id":"palabra.polisemia","curso":3,"materia":"lengua","bloque":3,"familia":"palabra","clave":"polisemia","nombre":"Una palabra, varios significados","descripcion":"Palabras con más de un significado (banco, hoja, gato…): unir cada frase corta con su significado o elegir el que va en la frase.","opciones":[{"id":"tarea","etiqueta":"Tarea","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Unir cada frase con su significado"},{"valor":"elige","etiqueta":"Elegir el significado de la frase"}]},{"id":"significados","etiqueta":"Significados de cada palabra (al unir)","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"2 significados"},{"valor":3,"etiqueta":"3 significados (más difícil)"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"UNA PALABRA, VARIOS SIGNIFICADOS","color":"azul","metadatos":{"dificultad":3,"minutos":8,"etiquetas":["lengua","vocabulario","polisemia","significados","palabras","con","varios","significados"]}},
+{"id":"palabra.hechas","curso":3,"materia":"lengua","bloque":3,"familia":"palabra","clave":"hechas","nombre":"Frases hechas y refranes","descripcion":"Unir cada frase hecha (estar en las nubes) o refrán popular con lo que quiere decir (estar distraído).","opciones":[{"id":"tipo","etiqueta":"Qué se une","tipo":"opcion","defecto":null,"valores":[{"valor":null,"etiqueta":"Frases hechas y refranes"},{"valor":"frases","etiqueta":"Solo frases hechas"},{"valor":"refranes","etiqueta":"Solo refranes"}]}],"rangos":[],"rango":null,"tamanos":["completa","media"],"titulo":"FRASES HECHAS Y REFRANES","color":"rosa","metadatos":{"dificultad":3,"minutos":10,"etiquetas":["lengua","vocabulario","frases","hechas","refranes","significado"]}}
 ]};
 const POR_ID = Object.fromEntries(CATALOGO.modelos.map((m) => [m.id, m]));
 
@@ -9920,7 +9945,279 @@ const NO_DIM = new Set(["mano", "foto", "moto", "señora", "persona", "radio", "
 /** ¿Se acepta como ejercicio de «Pequeño y grande»? Palabras de los campos de 1.º que no son ya diminutivos y se forman sin más. */
 const vale = (e) => !NO_DIM.has(e.p) && !/it[oa]$/.test(e.p) && !/ista$/.test(e.p) && !!diminutivo(e.p);
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get SINONIMOS() { return SINONIMOS; }, get FAMILIAS() { return FAMILIAS; }, get COMPUESTAS() { return COMPUESTAS; }, get AUMENTATIVOS() { return AUMENTATIVOS; }, get diminutivo() { return diminutivo; }, get vale() { return vale; } }));
+// ---- Lengua 3.º, lote 4 (LENGUA_3.md): bancos ampliados solo desde 3.º (en 2.º no salen). Hechos a mano, como los de 2.º.
+
+/** Sinónimos más abstractos, solo desde 3.º (ninguna palabra está en SINONIMOS: cada palabra tiene un solo sinónimo en el banco). */
+const SINONIMOS_3 = [
+  ["miedo", "temor", null], ["escoger", "elegir", null], ["lograr", "conseguir", null], ["necesitar", "precisar", null], ["difícil", "complicado", null],
+  ["importante", "fundamental", null], ["antiguo", "viejo", null], ["peligroso", "arriesgado", null], ["frágil", "delicado", null], ["extraño", "raro", null],
+  ["increíble", "asombroso", null], ["verdadero", "cierto", null], ["molestar", "fastidiar", null], ["esconder", "ocultar", null], ["comprender", "entender", null],
+  ["reunir", "juntar", null], ["avisar", "informar", null], ["dañar", "perjudicar", null], ["demorar", "tardar", null], ["permitir", "autorizar", null],
+  ["suceder", "ocurrir", null], ["pelea", "riña", null], ["cercano", "próximo", null], ["lejano", "distante", null], ["liviano", "ligero", null],
+  ["educado", "cortés", null], ["terco", "testarudo", null], ["silencioso", "callado", null], ["cobarde", "miedoso", null], ["resistente", "robusto", null],
+  ["entusiasmo", "ilusión", null], ["cansancio", "fatiga", null], ["alegría", "felicidad", null], ["tristeza", "pena", null], ["valor", "coraje", null],
+];
+
+/** Familias de palabras más difíciles, solo desde 3.º [raíz, miembros, parecidas que NO son de la familia]. */
+const FAMILIAS_3 = [
+  ["luz", lista("luminoso|iluminar|iluminación|lucir|lucero"), lista("lujo|lupa|lunes|luna")],
+  ["tierra", lista("terrestre|enterrar|terreno|terrenal|aterrizar"), lista("terco|terrible|termo|termita|ternera")],
+  ["agua", lista("acuático|acuario|aguacero|aguado|desaguar"), lista("aguja|águila|agujero|aguinaldo|agudo")],
+  ["vida", lista("vivir|vivo|viviente|vivienda|sobrevivir"), lista("vidrio|vídeo|vista|viga")],
+  ["tiempo", lista("temporal|temporada|contemporáneo|pasatiempo"), lista("tiento|tienda|tierno|tibio")],
+  ["noche", lista("nocturno|anochecer|medianoche|nochebuena|trasnochar"), lista("nogal|nocivo|nómada|noticia")],
+  ["día", lista("diario|diurno|mediodía|diariamente"), lista("dial|diablo|diadema|diamante")],
+  ["fuerza", lista("fuerte|fortaleza|fortalecer|esforzarse|reforzar"), lista("fuente|fuego|fuera|furgón")],
+  ["corazón", lista("corazonada|cordial|coraje|descorazonar"), lista("corral|cordero|cordón|corona")],
+  ["cabeza", lista("cabezón|cabezazo|cabecera|cabecilla|encabezar"), lista("cabaña|cabo|cabra|caballo|cable")],
+  ["pie", lista("pedal|peatón|pedestal|pedicura"), lista("pieza|piedra|piel|pierna")],
+  ["ojo", lista("ojear|ojera|ojazo|ojeada|anteojos"), lista("ojalá|oler|olla|ola")],
+  ["leche", lista("lechero|lechería|lechera|lechoso"), lista("lecho|lechuza|lechuga|lección")],
+  ["pelo", lista("peludo|peluca|peluquero|peluquería|pelusa"), lista("pelota|pelea|película|peligro")],
+  ["trabajo", lista("trabajar|trabajador|trabajadora|trabajoso"), lista("trabar|trabilla|traje|tragar")],
+  ["fuego", lista("fogata|fogón|fogonazo|fogoso"), lista("fuente|fueron|fuera|fugaz")],
+  ["campo", lista("campesino|campestre|acampar|campamento|campista"), lista("campana|campanilla|camión|camisa|cámara")],
+  ["cielo", lista("celeste|celestial|cielito|cielorraso"), lista("ciego|ciervo|cierto|ciento")],
+  ["calle", lista("callejero|callejón|calleja|callejuela|callejear"), lista("callo|callar|calzar|calzado")],
+  ["cuerpo", lista("corporal|corpulento|incorporarse|cuerpecito"), lista("cuerda|cuerno|cuero|cuervo")],
+].map(([r, m, x]) => [r, [...new Set(m)], x]);
+
+/** Palabras compuestas más (verbo + nombre y nombre + nombre), solo desde 3.º [primera parte, segunda parte, compuesta]. */
+const COMPUESTAS_3 = [
+  ["tela", "raña", "telaraña"], ["agua", "nieve", "aguanieve"], ["hoja", "lata", "hojalata"], ["sordo", "mudo", "sordomudo"], ["boca", "calle", "bocacalle"],
+  ["madre", "selva", "madreselva"], ["claro", "oscuro", "claroscuro"], ["pasa", "puré", "pasapuré"], ["pasa", "montañas", "pasamontañas"], ["corta", "fuegos", "cortafuegos"],
+  ["corta", "césped", "cortacésped"], ["marca", "páginas", "marcapáginas"], ["traga", "luz", "tragaluz"], ["traga", "perras", "tragaperras"], ["limpia", "parabrisas", "limpiaparabrisas"],
+  ["guarda", "barros", "guardabarros"], ["guarda", "costas", "guardacostas"], ["guarda", "espaldas", "guardaespaldas"], ["guarda", "ropa", "guardarropa"], ["salva", "vidas", "salvavidas"],
+  ["porta", "monedas", "portamonedas"], ["porta", "equipajes", "portaequipajes"], ["pisa", "papeles", "pisapapeles"], ["quita", "manchas", "quitamanchas"], ["quita", "sol", "quitasol"],
+  ["mira", "sol", "mirasol"], ["cuenta", "kilómetros", "cuentakilómetros"], ["lava", "vajillas", "lavavajillas"], ["mata", "sanos", "matasanos"], ["tira", "chinas", "tirachinas"],
+  ["rompe", "olas", "rompeolas"], ["rompe", "hielos", "rompehielos"], ["casca", "nueces", "cascanueces"], ["agua", "fiestas", "aguafiestas"], ["agua", "marina", "aguamarina"],
+  ["alto", "voz", "altavoz"], ["sobre", "mesa", "sobremesa"], ["medio", "día", "mediodía"], ["ante", "brazo", "antebrazo"], ["contra", "luz", "contraluz"],
+].filter(([a, b, c]) => a + b === c);
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get SINONIMOS() { return SINONIMOS; }, get FAMILIAS() { return FAMILIAS; }, get COMPUESTAS() { return COMPUESTAS; }, get AUMENTATIVOS() { return AUMENTATIVOS; }, get diminutivo() { return diminutivo; }, get vale() { return vale; }, get SINONIMOS_3() { return SINONIMOS_3; }, get FAMILIAS_3() { return FAMILIAS_3; }, get COMPUESTAS_3() { return COMPUESTAS_3; } }));
+},
+"tipos/_vocab3.js": (__exp) => {
+// Bancos de vocabulario de Lengua 3.º (lote 4; LENGUA_3.md): prefijos y sufijos, polisemia, frases hechas y refranes, campos semánticos.
+// Todo hecho a mano; `tests/inv/palabra.js` comprueba que no se repiten palabras y que las reglas se cumplen. Solo se leen desde 3.º.
+const lista = (t) => t.split(",").map((s) => s.trim());
+const pares = (t) => lista(t).map((s) => s.split(">"));
+
+/**
+ * Prefijos y sufijos. AFIJOS[id] = { tipo: "pre" | "suf", items: [[forma, base, palabra], …] }; forma = el afijo tal como se ve («des-», «-ero»).
+ * Prefijo: palabra = forma sin guion + base. Sufijo: palabra = base sin su última vocal (o sin la -r del infinitivo en -dor) + forma sin guion.
+ * Una sola respuesta por hueco: cada (forma, base) da una sola palabra. Las bases y las palabras no se repiten dentro de un afijo (sí entre afijos: hacer → deshacer, rehacer).
+ */
+const pre = (forma, t) => pares(t).map(([b, p]) => [forma, b, p]);
+const suf = (forma, t) => pares(t).map(([b, p]) => [forma, b, p]);
+const AFIJOS = {
+  des: { tipo: "pre", items: pre("des-", "hacer>deshacer,armar>desarmar,atar>desatar,cubrir>descubrir,pegar>despegar,confiar>desconfiar,obedecer>desobedecer,ordenar>desordenar,aparecer>desaparecer,montar>desmontar,enchufar>desenchufar,congelar>descongelar,cargar>descargar,abrochar>desabrochar,peinar>despeinar,tapar>destapar,conocido>desconocido,contento>descontento,atento>desatento,calzar>descalzar,inflar>desinflar,enrollar>desenrollar,igual>desigual,leal>desleal") },
+  in: { tipo: "pre", items: [
+    ...pre("in-", "útil>inútil,capaz>incapaz,feliz>infeliz,seguro>inseguro,correcto>incorrecto,completo>incompleto,activo>inactivo,visible>invisible,justo>injusto,cómodo>incómodo,humano>inhumano,decente>indecente,sensible>insensible,estable>inestable,directo>indirecto,dependiente>independiente,eficaz>ineficaz,móvil>inmóvil,mortal>inmortal,formal>informal"),
+    ...pre("im-", "posible>imposible,paciente>impaciente,perfecto>imperfecto,puro>impuro,probable>improbable,previsto>imprevisto,parcial>imparcial,propio>impropio,pensable>impensable,prudente>imprudente,puntual>impuntual,preciso>impreciso"),
+  ] },
+  re: { tipo: "pre", items: pre("re-", "hacer>rehacer,leer>releer,escribir>reescribir,pasar>repasar,cargar>recargar,llenar>rellenar,construir>reconstruir,unir>reunir,calentar>recalentar,pintar>repintar,doblar>redoblar,formar>reformar,mojar>remojar,cortar>recortar,coger>recoger,tocar>retocar,abrir>reabrir,aparecer>reaparecer,elegir>reelegir,iniciar>reiniciar,utilizar>reutilizar,ordenar>reordenar,organizar>reorganizar") },
+  pre: { tipo: "pre", items: pre("pre-", "ver>prever,decir>predecir,historia>prehistoria,escolar>preescolar,calentar>precalentar,juicio>prejuicio,aviso>preaviso,estreno>preestreno,venta>preventa,natal>prenatal,cocinado>precocinado,fabricado>prefabricado,seleccionar>preseleccionar,sentir>presentir,adolescente>preadolescente,lavado>prelavado,ceder>preceder,juzgar>prejuzgar") },
+  sub: { tipo: "pre", items: pre("sub-", "marino>submarino,suelo>subsuelo,título>subtítulo,rayar>subrayar,director>subdirector,campeón>subcampeón,conjunto>subconjunto,grupo>subgrupo,dividir>subdividir,tema>subtema,tropical>subtropical,acuático>subacuático,apartado>subapartado,urbano>suburbano,especie>subespecie,mundo>submundo") },
+  ero: { tipo: "suf", items: [
+    ...suf("-ero", "zapato>zapatero,leche>lechero,carta>cartero,joya>joyero,cocina>cocinero,pastel>pastelero,libro>librero,fruta>frutero,basura>basurero,ganado>ganadero,barba>barbero,jardín>jardinero,reloj>relojero"),
+    ...suf("-era", "pan>panera,ensalada>ensaladera,sopa>sopera,huevo>huevera,carta>cartera,leche>lechera,cocina>cocinera,zapato>zapatera,pastel>pastelera,joya>joyera,fruta>frutera,libro>librera,jardín>jardinera"),
+  ] },
+  eria: { tipo: "suf", items: suf("-ería", "zapato>zapatería,libro>librería,fruta>frutería,papel>papelería,pastel>pastelería,joya>joyería,reloj>relojería,juguete>juguetería,perfume>perfumería,sastre>sastrería,helado>heladería,pizza>pizzería,leche>lechería,dulce>dulcería,pájaro>pajarería") },
+  dor: { tipo: "suf", items: [
+    ...suf("-dor", "jugar>jugador,nadar>nadador,trabajar>trabajador,ganar>ganador,soñar>soñador,vender>vendedor,correr>corredor,perder>perdedor,vencer>vencedor,cazar>cazador,pescar>pescador,patinar>patinador,luchar>luchador,pensar>pensador,bailar>bailador"),
+    ...suf("-dora", "lavar>lavadora,secar>secadora,batir>batidora,aspirar>aspiradora,calcular>calculadora,grabar>grabadora,jugar>jugadora,correr>corredora,trabajar>trabajadora,cazar>cazadora,pescar>pescadora,patinar>patinadora,luchar>luchadora"),
+  ] },
+  oso: { tipo: "suf", items: [
+    ...suf("-oso", "miedo>miedoso,peligro>peligroso,nube>nuboso,lluvia>lluvioso,gusto>gustoso,cariño>cariñoso,orgullo>orgulloso,ruido>ruidoso,mentira>mentiroso,fama>famoso,furia>furioso,maravilla>maravilloso,gracia>gracioso,cuidado>cuidadoso,lujo>lujoso,misterio>misterioso,milagro>milagroso"),
+    ...suf("-osa", "pereza>perezosa,lluvia>lluviosa,nube>nubosa,cariño>cariñosa,ruido>ruidosa,rabia>rabiosa,mentira>mentirosa,fama>famosa,gracia>graciosa,maravilla>maravillosa,espacio>espaciosa,peligro>peligrosa,furia>furiosa"),
+  ] },
+  al: { tipo: "suf", items: suf("-al", "centro>central,fruta>frutal,música>musical,persona>personal,tradición>tradicional,socio>social,oficio>oficial,inicio>inicial,cultura>cultural,materia>material,espacio>espacial,ambiente>ambiental,oriente>oriental,provincia>provincial,continente>continental,comercio>comercial,especie>especial") },
+};
+/** Todos los afijos (lista de pares [id, tipo]) y los trozos que se confunden con un afijo del otro lado (se evitan al mezclar prefijos y sufijos). */
+const FORMAS_PRE = ["des", "in", "im", "re", "pre", "sub"];
+const FORMAS_SUF = ["ero", "era", "eria", "dor", "dora", "oso", "osa", "al"];
+
+/** Polisemia: [palabra, [[significado, frase corta], …]]. Con 2 o 3 significados claros; la frase solo encaja con uno de ellos. */
+const POLISEMIA = [
+  ["banco", [["asiento largo de un parque", "Me siento en el banco del parque."], ["sitio donde se guarda el dinero", "Mamá saca dinero en el banco."], ["grupo grande de peces", "Un banco de peces nada en el mar."]]],
+  ["hoja", [["parte verde de un árbol", "Una hoja cae del árbol."], ["papel de un cuaderno", "Escribo en una hoja del cuaderno."], ["parte de un cuchillo que corta", "La hoja del cuchillo está afilada."]]],
+  ["gato", [["animal que maúlla", "El gato duerme en el sofá."], ["aparato para subir el coche", "Con el gato se cambia la rueda."]]],
+  ["vela", [["barra de cera que se enciende", "Soplo la vela de la tarta."], ["tela grande de un barco", "El barco tiene una vela blanca."]]],
+  ["copa", [["vaso con pie", "Bebo zumo en una copa."], ["parte alta de un árbol", "El pájaro está en la copa del pino."], ["premio de una competición", "Nuestro equipo ganó la copa."]]],
+  ["llave", [["sirve para abrir una puerta", "Abro la puerta con la llave."], ["sirve para abrir el agua", "Cierro la llave del agua."]]],
+  ["pie", [["parte del cuerpo para andar", "Me duele el pie."], ["parte de abajo de algo", "Acampamos al pie de la montaña."]]],
+  ["ratón", [["animal pequeño de cola larga", "El ratón come queso."], ["aparato del ordenador", "Muevo el ratón del ordenador."]]],
+  ["sierra", [["herramienta para cortar madera", "El carpintero corta con una sierra."], ["conjunto de montañas", "Vamos de excursión a la sierra."]]],
+  ["cola", [["parte de atrás de un animal", "El perro mueve la cola."], ["fila de personas que esperan", "Hay cola en la taquilla."], ["pegamento", "Pego el papel con cola."]]],
+  ["plato", [["recipiente para comer", "Pongo la sopa en el plato."], ["comida preparada", "Mi plato favorito es la paella."]]],
+  ["lengua", [["parte de la boca", "El médico me mira la lengua."], ["idioma", "El español es una lengua."]]],
+  ["ala", [["parte del ave para volar", "El pájaro mueve el ala."], ["parte plana de un sombrero", "El sombrero tiene un ala ancha."]]],
+  ["cabo", [["trozo de cuerda", "Ato el barco con un cabo."], ["punta de tierra en el mar", "El faro está en el cabo."]]],
+  ["nota", [["sonido musical", "Toco una nota en el piano."], ["calificación", "Saqué buena nota en el examen."], ["mensaje corto", "Dejo una nota en la nevera."]]],
+  ["tabla", [["pieza plana de madera", "Clavo una tabla en la pared."], ["lista de multiplicaciones", "Aprendo la tabla del tres."]]],
+  ["mono", [["animal que trepa", "El mono come un plátano."], ["prenda de trabajo de una pieza", "El mecánico lleva un mono azul."], ["bonito", "¡Qué mono es tu gorrito!"]]],
+  ["pico", [["boca de un ave", "El pájaro abre el pico."], ["punta de una montaña", "Subimos al pico más alto."], ["herramienta para cavar", "El obrero cava con el pico."]]],
+  ["pila", [["aparato que da electricidad", "El mando necesita una pila."], ["montón de cosas", "Hay una pila de libros."], ["lavabo para fregar", "Lavo los platos en la pila."]]],
+  ["tronco", [["parte gruesa de un árbol", "El leñador corta el tronco."], ["cuerpo sin cabeza ni miembros", "Giro el tronco a la derecha."]]],
+  ["tapa", [["cubierta de un bote", "Cierro el bote con la tapa."], ["comida pequeña de un bar", "Pedimos una tapa de tortilla."]]],
+  ["diente", [["pieza blanca de la boca", "Me lavo los dientes."], ["trozo de la cabeza del ajo", "Pelo un diente de ajo."]]],
+  ["carta", [["papel que se envía", "Escribo una carta a mi abuela."], ["lista de comidas de un restaurante", "El camarero trae la carta."], ["cartulina de la baraja", "Saco una carta del mazo."]]],
+  ["mina", [["lugar de donde se saca carbón", "Los mineros trabajan en la mina."], ["barra del lápiz que pinta", "Se rompió la mina del lápiz."]]],
+  ["regla", [["sirve para medir y trazar rectas", "Trazo una raya con la regla."], ["norma que hay que cumplir", "Esa es una regla del juego."]]],
+  ["pasta", [["comida como los macarrones", "Hoy comemos pasta con tomate."], ["crema para lavarse los dientes", "Pongo pasta en el cepillo."]]],
+  ["estación", [["cada parte del año", "El verano es mi estación favorita."], ["lugar donde para el tren", "Esperamos el tren en la estación."]]],
+  ["falda", [["prenda que cubre las piernas", "Lleva una falda roja."], ["parte baja de un monte", "La casa está en la falda del monte."]]],
+  ["ojo", [["órgano de la vista", "Me entró una pestaña en el ojo."], ["agujero de la aguja", "El hilo no pasa por el ojo de la aguja."]]],
+  ["red", [["malla para pescar", "El pescador tira la red."], ["internet", "Busco información en la red."]]],
+  ["planta", [["ser vivo con raíces y hojas", "Riego la planta del salón."], ["cada piso de un edificio", "Vivo en la tercera planta."], ["parte de abajo del pie", "Me duele la planta del pie."]]],
+  ["cuenta", [["operación de matemáticas", "Hago la cuenta con la calculadora."], ["bolita de un collar", "El collar tiene cuentas rojas."], ["lo que se paga en un restaurante", "Pedimos la cuenta al camarero."]]],
+  ["ficha", [["pieza de un juego de mesa", "Muevo la ficha del parchís."], ["hoja con ejercicios", "La maestra reparte una ficha."]]],
+  ["boca", [["parte de la cara para comer", "Abro la boca para comer."], ["entrada de un lugar", "La boca del metro está cerca."]]],
+  ["pata", [["pierna de un animal", "El perro tiene cuatro patas."], ["pie de un mueble", "A la mesa se le rompió una pata."]]],
+  ["mango", [["parte por donde se agarra", "Cojo la sartén por el mango."], ["fruta tropical", "El mango es una fruta dulce."]]],
+  ["barra", [["pan alargado", "Compro una barra de pan."], ["mostrador de un bar", "Me siento en la barra del bar."]]],
+  ["rosa", [["flor con espinas", "La rosa tiene espinas."], ["color entre el rojo y el blanco", "Mi camiseta es rosa."]]],
+  ["lima", [["fruta parecida al limón", "Echo zumo de lima al agua."], ["herramienta para arreglar las uñas", "Me arreglo las uñas con la lima."]]],
+  ["fuente", [["sitio de donde sale agua", "Bebo agua en la fuente de la plaza."], ["plato grande para servir", "Pongo la ensalada en una fuente."]]],
+  ["pluma", [["pelo suave de un ave", "El pájaro pierde una pluma."], ["sirve para escribir con tinta", "Escribo con una pluma."]]],
+];
+
+/** Frases hechas («f») y refranes («r»): [frase, significado, tipo, grupo]. De un mismo grupo (significados casi iguales) sale como mucho una en la ficha. */
+const H = (tipo, t) => t.split("\n").filter(Boolean).map((l) => { const [a, b, g] = l.split("|").map((s) => s.trim()); return [a, b, tipo, g || null]; });
+const HECHAS = [
+  ...H("f", `
+estar en las nubes|estar distraído|dist
+tirar la toalla|rendirse|rend
+ser pan comido|ser muy fácil|fac
+echar una mano|ayudar|ayu
+arrimar el hombro|trabajar con los demás en lo mismo|ayu
+meter la pata|equivocarse|equi
+costar un ojo de la cara|ser muy caro|caro
+no tener pelos en la lengua|decir lo que se piensa|hab
+ponerse las pilas|esforzarse con muchas ganas|esf
+hacer la vista gorda|fingir que no se ve algo|ign
+dar en el clavo|acertar|acert
+estar hecho polvo|estar muy cansado|cans
+ser uña y carne|ser muy amigos|amis
+hacer buenas migas|llevarse bien|amis
+tener mala pata|tener mala suerte|suer
+dormir como un lirón|dormir muy bien|dorm
+no pegar ojo|no poder dormir|dorm
+llover a cántaros|llover muchísimo|llov
+perder los papeles|enfadarse mucho|enf
+quedarse de piedra|quedarse muy sorprendido|sorp
+estar sin blanca|no tener dinero|din
+hablar por los codos|hablar mucho|hab
+tomar el pelo|gastar una broma o burlarse|burla
+andarse por las ramas|no ir al grano|ram
+romper el hielo|empezar a hablar con alguien|hielo
+estar como una cabra|estar un poco loco|loco
+ser un lince|ser muy listo|listo
+tener manos de mantequilla|dejar caer las cosas|caer
+estar en el séptimo cielo|estar muy feliz|feliz
+ver todo de color de rosa|ser muy optimista|opt
+hacer castillos en el aire|soñar con cosas imposibles|imp
+pedir la luna|pedir algo imposible|imp
+ahogarse en un vaso de agua|agobiarse por muy poco|agob
+tener la mosca detrás de la oreja|sospechar|sosp
+cantar las cuarenta|regañar a alguien|reg
+tener paciencia de santo|tener mucha paciencia|pac
+pasarlo en grande|divertirse mucho|feliz
+quemarse las pestañas|estudiar mucho|esf
+dejar plantado|no ir a una cita|plant
+echar de menos|sentir que alguien nos falta|menos
+llevarse como el perro y el gato|llevarse muy mal|mal
+ser como dos gotas de agua|ser iguales|igual
+en un abrir y cerrar de ojos|muy deprisa|rap
+a todo gas|muy deprisa|rap
+de higos a brevas|muy de vez en cuando|veces
+hacer oídos sordos|no hacer caso|ign
+estar de bote en bote|estar lleno de gente|lleno
+con pelos y señales|con todos los detalles|detalle
+tener un nudo en la garganta|sentir mucha pena|pena
+estar con el agua al cuello|tener muchos problemas|din
+dar la lata|molestar|molest
+ir de punta en blanco|ir muy elegante|eleg
+poner los pelos de punta|dar mucho miedo|miedo
+morirse de risa|reírse mucho|feliz
+tener sangre fría|mantener la calma|calma
+no dar un palo al agua|no trabajar nada|vago
+pillar con las manos en la masa|descubrir a alguien haciendo algo malo|masa
+`),
+  ...H("r", `
+A buen entendedor, pocas palabras bastan|a quien entiende no hay que explicarle mucho
+Más vale pájaro en mano que ciento volando|es mejor lo seguro que lo que quizá llegue
+No hay mal que por bien no venga|de algo malo puede salir algo bueno|bien
+Después de la tempestad viene la calma|tras los problemas llega la tranquilidad|bien
+Camarón que se duerme se lo lleva la corriente|quien se descuida pierde la ocasión
+A caballo regalado no le mires el diente|a un regalo no se le ponen peros
+Quien mucho abarca poco aprieta|quien hace demasiado no lo hace bien|abarca
+Aprendiz de todo, maestro de nada|quien hace de todo no es experto en nada|abarca
+En casa del herrero, cuchillo de palo|a veces falta en casa lo que mejor se sabe hacer
+Dime con quién andas y te diré quién eres|los amigos dicen cómo es una persona|amigos
+Del dicho al hecho hay mucho trecho|decir es fácil y hacer cuesta más
+No por mucho madrugar amanece más temprano|las cosas llegan a su hora aunque tengas prisa
+Al mal tiempo, buena cara|ante los problemas hay que tener buen ánimo|bien
+Perro ladrador, poco mordedor|quien grita mucho suele hacer poco daño
+Ojos que no ven, corazón que no siente|lo que no se sabe no hace sufrir
+Más vale tarde que nunca|es mejor hacer algo tarde que no hacerlo
+El que la sigue la consigue|quien insiste logra lo que quiere|const
+Poco a poco se va lejos|con paciencia y constancia se llega a la meta|const
+Cada oveja con su pareja|cada uno se junta con los que se le parecen|amigos
+Donde fueres, haz lo que vieres|hay que adaptarse a las costumbres de cada sitio
+La unión hace la fuerza|juntos conseguimos más|union
+Dos cabezas piensan mejor que una|entre dos se encuentran mejores ideas|union
+No dejes para mañana lo que puedas hacer hoy|no hay que dejar las tareas para más tarde
+Quien a buen árbol se arrima, buena sombra le cobija|estar con gente buena nos beneficia
+En boca cerrada no entran moscas|a veces es mejor callar|callar
+Por la boca muere el pez|quien habla de más se mete en líos|callar
+Cuando el río suena, agua lleva|si se dice algo, algo de verdad habrá
+No es oro todo lo que reluce|las apariencias engañan|apar
+El hábito no hace al monje|no hay que fiarse de cómo viste alguien|apar
+Zapatero, a tus zapatos|cada uno debe ocuparse de lo suyo|cada
+Obras son amores y no buenas razones|el cariño se demuestra con hechos
+Gato escaldado del agua fría huye|quien lo pasó mal teme repetirlo
+Más vale prevenir que curar|conviene evitar los problemas antes de que lleguen
+Quien guarda, halla|ahorrar sirve para cuando hace falta
+De tal palo, tal astilla|los hijos se parecen a sus padres
+Lo prometido es deuda|hay que cumplir lo que se promete
+No hay rosa sin espinas|hasta lo bueno tiene algo malo|bien
+A palabras necias, oídos sordos|no hay que hacer caso de tonterías|ign
+Haz bien y no mires a quién|hay que ayudar a todos|ayu
+Cada maestrillo tiene su librillo|cada uno tiene su forma de hacer las cosas|cada
+Quien siembra vientos recoge tempestades|las malas acciones traen malas consecuencias|callar
+`),
+];
+
+/** Campos semánticos: [campo, tema, palabras]. Ninguna palabra está en dos campos; la intrusa sale de un campo de otro tema. */
+const C = (campo, tema, t) => [campo, tema, lista(t)];
+const CAMPOS_SEM = [
+  C("animales de la granja", "animales", "vaca,cerdo,gallina,oveja,caballo,pato,burro,conejo,cabra,pavo"),
+  C("animales del mar", "animales", "delfín,ballena,tiburón,pulpo,medusa,cangrejo,calamar,foca"),
+  C("frutas", "alimentos", "manzana,pera,plátano,naranja,fresa,uva,sandía,melón,cereza,melocotón,limón,kiwi"),
+  C("verduras", "alimentos", "zanahoria,lechuga,cebolla,patata,judía,calabacín,espinaca,pimiento,coliflor,berenjena,guisante,brócoli"),
+  C("instrumentos musicales", "objetos", "guitarra,violín,flauta,tambor,trompeta,piano,arpa,clarinete,batería,saxofón,xilófono,pandereta"),
+  C("prendas de ropa", "objetos", "camisa,pantalón,falda,jersey,calcetín,bufanda,abrigo,chaqueta,vestido,gorro,guante,camiseta"),
+  C("herramientas", "objetos", "martillo,destornillador,sierra,taladro,alicates,pala,rastrillo,hacha,tenazas,serrucho"),
+  C("material escolar", "objetos", "lápiz,goma,regla,sacapuntas,cuaderno,tijeras,rotulador,pegamento,compás,mochila,estuche,pincel"),
+  C("muebles", "objetos", "silla,mesa,sofá,armario,cama,estantería,cómoda,sillón,escritorio,mesilla"),
+  C("profesiones", "personas", "médico,maestro,panadero,bombero,policía,cocinero,albañil,pintor,carpintero,electricista,cartero,pescador"),
+  C("deportes", "actividades", "fútbol,baloncesto,tenis,natación,ciclismo,balonmano,voleibol,atletismo,gimnasia,judo,esquí,patinaje"),
+  C("partes del cuerpo", "cuerpo", "brazo,pierna,cabeza,rodilla,codo,hombro,tobillo,muñeca,cuello,espalda"),
+  C("el cielo y el espacio", "espacio", "sol,luna,estrella,planeta,cometa,galaxia,asteroide,satélite"),
+  C("fenómenos del tiempo", "naturaleza", "lluvia,nieve,viento,niebla,tormenta,granizo,rayo,trueno,relámpago,escarcha"),
+  C("partes de la casa", "lugares", "cocina,salón,dormitorio,baño,pasillo,terraza,garaje,buhardilla,sótano,balcón,comedor,azotea"),
+  C("flores", "plantas", "margarita,tulipán,clavel,girasol,violeta,amapola,lirio,orquídea,azucena,jazmín,geranio,rosa"),
+  C("árboles", "plantas", "pino,encina,roble,olivo,abeto,álamo,nogal,almendro,haya,palmera,sauce"),
+  C("medios de transporte", "vehículos", "coche,tren,avión,barco,bicicleta,autobús,moto,tranvía,metro,helicóptero,camión,patinete"),
+  C("sentimientos", "sentimientos", "alegría,tristeza,miedo,rabia,sorpresa,vergüenza,cariño,envidia,celos,orgullo"),
+];
+/** Temas que se parecen demasiado para sacar la intrusa de uno cuando el campo es del otro (cama en las partes de la casa, ciclismo entre los transportes…). */
+const AFINES = [["animales", "alimentos"], ["alimentos", "plantas"], ["plantas", "naturaleza"], ["espacio", "naturaleza"], ["vehículos", "actividades"],
+  ["personas", "objetos"], ["cuerpo", "objetos"], ["lugares", "objetos"], ["personas", "actividades"], ["cuerpo", "actividades"], ["animales", "naturaleza"]];
+const afines = (a, b) => a === b || AFINES.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get AFIJOS() { return AFIJOS; }, get FORMAS_PRE() { return FORMAS_PRE; }, get FORMAS_SUF() { return FORMAS_SUF; }, get POLISEMIA() { return POLISEMIA; }, get HECHAS() { return HECHAS; }, get CAMPOS_SEM() { return CAMPOS_SEM; }, get AFINES() { return AFINES; }, get afines() { return afines; } }));
 },
 "tipos/algoritmo.sigue.js": (__exp) => {
 // algoritmo.sigue · Sigue las instrucciones (3.º, lote 8, bloque 16 «Pensamiento computacional»; solo curso 3, sin rango).
@@ -12196,6 +12493,9 @@ __req("tipos/palabra.sinonimos.js");
 __req("tipos/palabra.familia.js");
 __req("tipos/palabra.compuesta.js");
 __req("tipos/palabra.diminutivo.js");
+__req("tipos/palabra.prefijos.js");
+__req("tipos/palabra.polisemia.js");
+__req("tipos/palabra.hechas.js");
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({  }));
 },
 "tipos/familia.problemas.js": (__exp) => {
@@ -18657,7 +18957,8 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() 
 // datos:    { palabras: [las n palabras, barajadas] }
 // solucion: { huecos: [las n palabras en orden alfabético] }   n cajas bajo las palabras, en el orden de lectura.
 // Nivel 1: letras iniciales distintas. Nivel 2: todas empiezan por la misma letra y la segunda las ordena (casa, cama, cine); la tercera nunca decide.
-// Palabras del léxico (nombres, adjetivos y verbos, 3–7 letras), sin repetir en la ficha. Opciones: nivel · palabras (4, 5 o 6).
+// Nivel 3 (solo 3.º, LENGUA_3.md lote 4): las dos primeras letras iguales y la tercera las ordena (cama, cara, casa); la cuarta nunca decide.
+// Palabras del léxico (nombres, adjetivos y verbos, 3–7 letras), sin repetir en la ficha. Opciones: nivel (1, 2 o 3) · palabras (4, 5 o 6).
 // Cantidad: 5 ejercicios en una columna (media: 3); «Más ejercicios» los que caben con 84 pt.
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
@@ -18676,7 +18977,7 @@ const ini = (p) => sinTildes(p)[0];
 
 const __default = registrar({
   id: "palabra.alfabetico",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [5, 3]), cuantas(ctx.tamano, 5), (n) => elegir(params, azar, n));
@@ -18696,13 +18997,16 @@ const __default = registrar({
 });
 
 function elegir(params, azar, n) {
-  const nivel = Number(params.nivel) === 2 ? 2 : 1, cuantas = Number(params.palabras) || 4, usadas = new Set(), ejercicios = [], B = banco();
+  const nivel = [2, 3].includes(Number(params.nivel)) ? Number(params.nivel) : 1, cuantas = Number(params.palabras) || 4, usadas = new Set(), ejercicios = [], B = banco();
   for (let i = 0; i < n; i++) {
     let grupo = null;
     for (let intento = 0; intento < 200 && !grupo; intento++) {
       let c;
       if (nivel === 1) { const vistas = new Set(), pool = azar.barajar(B.filter((q) => !usadas.has(q))); c = pool.filter((q) => !vistas.has(ini(q)) && vistas.add(ini(q))).slice(0, cuantas); }
-      else {
+      else if (nivel === 3) {
+        const par = azar.elegir([...new Set(B.map((q) => sinTildes(q).slice(0, 2)))]), ter = new Set(), pool = azar.barajar(B.filter((q) => sinTildes(q).startsWith(par) && !usadas.has(q)));
+        c = pool.filter((q) => !ter.has(sinTildes(q)[2]) && ter.add(sinTildes(q)[2])).slice(0, cuantas);
+      } else {
         const letra = azar.elegir([...new Set(B.map(ini))]), seg = new Set(), pool = azar.barajar(B.filter((q) => ini(q) === letra && !usadas.has(q)));
         c = pool.filter((q) => !seg.has(sinTildes(q)[1]) && seg.add(sinTildes(q)[1])).slice(0, cuantas);
       }
@@ -18714,7 +19018,7 @@ function elegir(params, azar, n) {
     while (mez.every((q, j) => q === orden[j])) mez = azar.barajar(grupo);
     ejercicios.push({ datos: { palabras: mez }, solucion: { huecos: orden } });
   }
-  return { enunciado: `Ordena las palabras\n${nivel === 2 ? "como en el diccionario: fíjate en la segunda letra" : "por el orden del abecedario"}.`, ejercicios };
+  return { enunciado: `Ordena las palabras\n${nivel === 3 ? "como en el diccionario: fíjate en la tercera letra" : nivel === 2 ? "como en el diccionario: fíjate en la segunda letra" : "por el orden del abecedario"}.`, ejercicios };
 }
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
@@ -18803,8 +19107,12 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() 
 //         tarjetas); 4 palabras por caja con 2 cajas, 3 con 3 cajas. Sin repetidos.
 // Con letras elegidas (vistas.js) solo entran palabras que se escriben con ellas y campos con palabras de sobra; si no llegan para 3 tarjetas, lleva menos.
 // Opciones: cajas (2 o 3) · letra. Solo completa: 3 tarjetas.
+// 3.º (LENGUA_3.md, lote 4) tarea «campo» (Campo semántico; CAMPOS_SEM de _vocab3.js, hecho a mano): 4 tarjetas con el nombre de un campo («frutas») y 8 palabras (7 del campo y una intrusa de otro tema): se rodean las del campo
+//   y se escribe la intrusa. datos { campo, palabras: [8, barajadas] }  solucion { huecos: [la intrusa], rodea: [índices de las 7 del campo] }. Ni campos ni palabras se repiten en la ficha. Con «Letra» en MAYÚSCULA.
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, M, W } = __req("render/papel.js");
+const { rodear } = __req("lengua/dibujo.js");
+const { CAMPOS_SEM, afines } = __req("tipos/_vocab3.js");
 const { vistasActivas, avisoVistas } = __req("lengua/vistas.js");
 const { alCaso } = __req("tipos/_lengua.js");
 const { CAMPOS_P, deCampo, rotuloCampo } = __req("tipos/_palabra.js");
@@ -18812,8 +19120,9 @@ const SLOT = 24, SGAP = 3, TIT = 20, INK_CAJA = 0.35;
 
 const __default = registrar({
   id: "palabra.clasifica",
-  version: 1,
+  version: 2,
   generar(params, azar) {
+    if (params.tarea === "campo") return elegirCampos(params, azar);
     const nc = params.cajas === 3 ? 3 : 2, por = nc === 2 ? 4 : 3, caso = params.caso;
     const viables = vistasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= por) : CAMPOS_P;
     const orden = azar.barajar(viables), usadas = new Set(), ejercicios = [];
@@ -18835,6 +19144,7 @@ const __default = registrar({
     return { enunciado: "Escribe cada palabra en su caja.", ejercicios };
   },
   dibujar(p, act) {
+    if (act.ejercicios[0].datos.campo !== undefined) return dibujarCampos(p, act);
     const es = act.ejercicios, gy = 8, ch = (TOP - M - 2 * gy) / es.length, cw = W - 2 * M;
     es.forEach((e, i) => p.ejercicio(e.id, () => {
       const x = M, y = TOP - (i + 1) * ch - i * gy, { banco, cajas, n } = e.datos;
@@ -18875,6 +19185,41 @@ const __default = registrar({
   },
 });
 
+/** 3.º · Campo semántico: 4 tarjetas de 8 palabras (7 del campo y la intrusa). */
+function elegirCampos(params, azar) {
+  const caso = params.caso, tp = (w) => alCaso(w, caso), campos = azar.barajar(CAMPOS_SEM), usados = new Set(), ejercicios = [];
+  for (const [campo, tema, ws] of campos) {
+    if (ejercicios.length === 4) break;
+    const otras = CAMPOS_SEM.filter((c) => !afines(c[1], tema)).flatMap((c) => c[2]).filter((w) => !usados.has(w));
+    const dentro = azar.muestra(ws.filter((w) => !usados.has(w)), 7);
+    if (dentro.length < 7 || !otras.length) continue;
+    const intrusa = azar.elegir(otras), palabras = azar.barajar([...dentro, intrusa]);
+    [...dentro, intrusa].forEach((w) => usados.add(w));
+    ejercicios.push({ datos: { campo: alCaso(campo.charAt(0).toUpperCase() + campo.slice(1), caso), palabras: palabras.map(tp) }, solucion: { huecos: [tp(intrusa)], rodea: palabras.map((w, j) => (w === intrusa ? -1 : j)).filter((j) => j >= 0) } });
+  }
+  if (ejercicios.length < 4) throw new Error("«palabra.clasifica» necesita más campos con palabras.");
+  return { enunciado: "Rodea las palabras que son del campo.\nEscribe la intrusa en su hueco.", ejercicios };
+}
+
+function dibujarCampos(p, act) {
+  const es = act.ejercicios, gy = 8, ch = (TOP - M - (es.length - 1) * gy) / es.length, cw = W - 2 * M;
+  es.forEach((e, i) => p.ejercicio(e.id, () => {
+    const x = M, y = TOP - (i + 1) * ch - i * gy, d = e.datos, r = new Set(e.solucion.rodea), mitad = d.palabras.length / 2;
+    p.marco(x, y, cw, ch, i);
+    p.text(x + 34, y + ch - 24, d.campo, Math.min(18, ch * 0.13), { f: "PB" });
+    let fs = Math.min(19, ch * 0.14);
+    const fila = (a, b) => d.palabras.slice(a, b).reduce((t, q) => t + p.ancho(q, "PB", fs) + fs * 0.9 + 22, 0);
+    while (fs > 10 && Math.max(fila(0, mitad), fila(mitad, d.palabras.length)) > cw - 28) fs -= 0.5;
+    const zona = (ch - 50) * 0.8, hh = zona / 2;
+    [[0, mitad, 0], [mitad, d.palabras.length, 1]].forEach(([a, b, k]) => {
+      rodear(p, x + 14, y + ch - 36 - (k + 1) * hh, cw - 28, hh, d.palabras.slice(a, b), [...r].filter((j) => j >= a && j < b).map((j) => j - a), { fs, gap: 16, tarjeta: false });
+    });
+    const bw = Math.min(190, cw * 0.4), bh = Math.min(34, ch * 0.2), by = y + 8;
+    p.text(x + cw - 14 - bw - 12, by + bh / 2 - 6, "La intrusa:", 13, { f: "PB", anchor: "end", gris: 0.3 });
+    p.caja(x + cw - 14 - bw, by, bw, bh, null, 18, e.solucion.huecos[0]);
+  }));
+}
+
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
 },
 "tipos/palabra.compuesta.js": (__exp) => {
@@ -18884,13 +19229,16 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() 
 // 1 columna: 8 filas (media 4); «Más ejercicios» las que caben con 44 pt. Sin repetir. Opciones: tarea.
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
-const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
-const { COMPUESTAS } = __req("tipos/_vocab.js");
+const { cuantas, conTope, crece, desde3 } = __req("tipos/_lengua.js");
+const { COMPUESTAS, COMPUESTAS_3 } = __req("tipos/_vocab.js");
+/** Compuestas del curso activo: las 23 de 2.º y, desde 3.º, las de COMPUESTAS_3. */
+const compuestasDe = () => (desde3() ? [...COMPUESTAS, ...COMPUESTAS_3] : COMPUESTAS);
+
 const MIN_ALTO = 44;
 
 const __default = registrar({
   id: "palabra.compuesta",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
@@ -18916,7 +19264,7 @@ const __default = registrar({
 });
 
 function elegir(params, azar, n) {
-  const separa = params.tarea === "separa", ps = azar.barajar(COMPUESTAS).slice(0, n);
+  const separa = params.tarea === "separa", ps = azar.barajar(compuestasDe()).slice(0, n);
   if (ps.length < n) throw new Error(`«palabra.compuesta» necesita más palabras: solo hay ${ps.length} y hacen falta ${n}.`);
   return {
     enunciado: separa ? "Separa cada palabra compuesta\nen las dos palabras que la forman." : "Junta las dos palabras\npara formar una palabra compuesta.",
@@ -18924,14 +19272,14 @@ function elegir(params, azar, n) {
   };
 }
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get compuestasDe() { return compuestasDe; }, get default() { return __default; } }));
 },
 "tipos/palabra.contrarios.js": (__exp) => {
 // palabra.contrarios · Los contrarios (Lengua 1.º, lote 2; LENGUA_1.md §3, bloque 4).
 // Tarea «une»    (8 filas; media 4): datos { izq: palabra, derecha: palabra de la caja de la derecha de esta fila }
 //                                    solucion { huecos: [], une: índice de la fila cuya caja de la derecha lleva el contrario }
 // Tarea «escribe» (2 columnas; «Más grandes» 24 (media 12), «Más ejercicios» las que caben con tarjetas ≥ 40 pt): datos { palabra }   solucion { huecos: [el contrario] }
-// Banco fijo BANCO de 55 pares [a, b, grupo] y BANCO_2 con 12 más solo desde 2.º (67 en total); todas las palabras están en el léxico (lo comprueba la prueba). A cada par se le da la vuelta al azar
+// Banco fijo BANCO de 55 pares [a, b, grupo] y BANCO_2 con 12 más solo desde 2.º (67 en total; desde 3.º, 46 más en BANCO_3); todas las palabras están en el léxico (lo comprueba la prueba). A cada par se le da la vuelta al azar
 // (se ve a o b). Reglas: ninguna palabra sale dos veces en la ficha y de los pares de un mismo `grupo` (palabras casi sinónimas: gordo/grueso, alto/largo…)
 // sale como mucho uno, así cada palabra tiene un solo contrario posible. Con «Mayúscula inicial» no entra ninguna palabra que empiece por «i».
 // Con letras elegidas (vistas.js) solo entran los pares cuyas dos palabras se escriben con ellas (con pocas letras casi no hay: error «necesita»).
@@ -18940,7 +19288,7 @@ const { registrar } = __req("nucleo/tipos.js");
 const { TOP, M, W, cuantosRejilla } = __req("render/papel.js");
 const { unir } = __req("lengua/dibujo.js");
 const { filtrarVistas, avisoVistas } = __req("lengua/vistas.js");
-const { alCaso, cuantas, ajusta, conTope, desde2 } = __req("tipos/_lengua.js");
+const { alCaso, cuantas, ajusta, conTope, desde2, desde3 } = __req("tipos/_lengua.js");
 const MIN_ALTO = 40;   // alto mínimo de tarjeta con «Más ejercicios»
 const BANCO = [
   ["grande", "pequeño", "tam"], ["alto", "bajo", "alt"], ["largo", "corto", "alt"], ["gordo", "delgado", "gru"], ["grueso", "fino", "gru"], ["ancho", "estrecho", "gru"],
@@ -18962,12 +19310,26 @@ const BANCO_2 = [
   ["atento", "distraído", null], ["sincero", "mentiroso", null], ["visible", "invisible", null], ["agradable", "desagradable", null], ["sano", "enfermo", null],
   ["reír", "llorar", null], ["verano", "invierno", null],
 ];
-/** Pares del curso activo: los 55 de 1.º y, desde 2.º, los 12 nuevos. */
-const bancoDe = () => (desde2() ? [...BANCO, ...BANCO_2] : BANCO);
+/** 47 pares más, solo desde 3.º (LENGUA_3.md, lote 4): contrarios con prefijo (feliz – infeliz, hacer – deshacer) y otros más abstractos. No están en el léxico (el banco es propio, como el de sinónimos). */
+const BANCO_3 = [
+  ["hacer", "deshacer", null], ["cargar", "descargar", null], ["armar", "desarmar", null], ["cubrir", "descubrir", "tap"], ["confiar", "desconfiar", null], ["obedecer", "desobedecer", null],
+  ["aparecer", "desaparecer", null], ["montar", "desmontar", null], ["inflar", "desinflar", null], ["congelar", "descongelar", null], ["enchufar", "desenchufar", null],
+  ["abrochar", "desabrochar", null], ["pegar", "despegar", null], ["conocido", "desconocido", null], ["leal", "desleal", null],
+  ["feliz", "infeliz", "fel"], ["capaz", "incapaz", null], ["posible", "imposible", null], ["paciente", "impaciente", "cal"], ["seguro", "inseguro", null], ["útil", "inútil", null],
+  ["cómodo", "incómodo", null], ["correcto", "incorrecto", null], ["perfecto", "imperfecto", null], ["activo", "inactivo", null], ["legal", "ilegal", null], ["real", "irreal", null],
+  ["sensible", "insensible", null], ["estable", "inestable", null], ["directo", "indirecto", null], ["dependiente", "independiente", null], ["eficaz", "ineficaz", null],
+  ["formal", "informal", null], ["móvil", "inmóvil", null], ["mortal", "inmortal", null],
+  ["comprar", "vender", null], ["recordar", "olvidar", null], ["amigo", "enemigo", null], ["preguntar", "responder", null], ["juntar", "separar", null], ["encender", "apagar", null],
+  ["construir", "destruir", null], ["mejor", "peor", "bm"], ["mayor", "menor", "cant"], ["máximo", "mínimo", "cant"], ["acercar", "alejar", "cer"], ["llenar", "vaciar", "llen"],
+];
+/** Pares de 1.º y 2.º que en 3.º se parecen demasiado a uno nuevo (feliz – infeliz ≈ alegre – triste): comparten grupo, así en una ficha sale solo uno de los dos. */
+const GRUPOS_3 = { "alegre|triste": "fel", "tapado|destapado": "tap", "nervioso|tranquilo": "cal", "cercano|lejano": "cer", "lleno|vacío": "llen", "bueno|malo": "bm" };
+/** Pares del curso activo: los 55 de 1.º, los 12 de 2.º (desde 2.º) y los de BANCO_3 (desde 3.º). */
+const bancoDe = () => (desde3() ? [...BANCO, ...BANCO_2, ...BANCO_3].map(([a, b, g]) => [a, b, g ?? GRUPOS_3[a + "|" + b] ?? null]) : desde2() ? [...BANCO, ...BANCO_2] : BANCO);
 
 const __default = registrar({
   id: "palabra.contrarios",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     const une = params.tarea !== "escribe";
@@ -19018,7 +19380,7 @@ function pares(params, azar, n, une) {
   };
 }
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get BANCO() { return BANCO; }, get BANCO_2() { return BANCO_2; }, get bancoDe() { return bancoDe; }, get default() { return __default; } }));
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get BANCO() { return BANCO; }, get BANCO_2() { return BANCO_2; }, get BANCO_3() { return BANCO_3; }, get GRUPOS_3() { return GRUPOS_3; }, get bancoDe() { return bancoDe; }, get default() { return __default; } }));
 },
 "tipos/palabra.cuenta.js": (__exp) => {
 // palabra.cuenta · ¿Cuántas letras? (Lengua 1.º, lote 2; LENGUA_1.md §3, bloque 4).
@@ -19133,14 +19495,16 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get VERDE_RECU
 // solucion: { huecos: [], rodea: [índices de las palabras que van en esa página] }   las que están entre las dos guías (sin ser ellas), por orden alfabético.
 // Palabras del léxico (3–8 letras). Entre las guías hay al menos 15 palabras del banco; dentro: 2 o 3, fuera: las demás (antes o después, sin pegarse a las guías).
 // Cantidad: 5 ejercicios en una columna (media: 3); «Más ejercicios» los que caben con 76 pt.
+// 3.º (LENGUA_3.md, lote 4): opción «Palabras guía» = «parecidas» (por defecto en 3.º): las dos guías empiezan igual (cama — canto) y las palabras de fuera, siempre que se pueda, por la misma letra;
+//   y tarea «situa» (¿antes, entre o después?): datos { guia: [a, b], palabra }  solucion { huecos: [], rodea: [0 antes, 1 entre, 2 después] }, 5 ejercicios (media: 3) con las tres respuestas mezcladas.
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
-const { compararAbc } = __req("lengua/reglas.js");
+const { compararAbc, sinTildes } = __req("lengua/reglas.js");
 const { buscar } = __req("lengua/palabras.js");
 const { claveLetras } = __req("lengua/vistas.js");
 const { rodear } = __req("lengua/dibujo.js");
 const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
-const MIN_ALTO = 76, TOTAL = 6;
+const MIN_ALTO = 76, MIN_ALTO_SITUA = 70, TOTAL = 6, CUANDO = ["antes", "entre", "después"];
 const memo = new Map();
 const banco = () => {
   const k = claveLetras();
@@ -19150,13 +19514,15 @@ const banco = () => {
 
 const __default = registrar({
   id: "palabra.diccionario",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
-    return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [5, 3]), cuantas(ctx.tamano, 5), (n) => elegir(azar, n));
+    const situa = params.tarea === "situa", parecidas = params.guias === "parecidas";
+    return conTope(cuantosRejilla(ctx, 1, situa ? MIN_ALTO_SITUA : MIN_ALTO, [5, 3]), cuantas(ctx.tamano, 5), (n) => (situa ? elegirSitua(azar, n, parecidas) : elegir(azar, n, parecidas)));
   },
   dibujar(p, act) {
     const { cel, cw, ch } = p.rejilla(TOP, 1, act.ejercicios.length), k = crece(ch, 100);
+    if (act.ejercicios[0].datos.palabra !== undefined) return dibujarSitua(p, act, cel, cw, ch, k);
     act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
       const [x, y] = cel[i], d = e.datos, hg = Math.min(30 * k, ch * 0.35);
       p.marco(x, y, cw, ch, i);
@@ -19169,15 +19535,39 @@ const __default = registrar({
   },
 });
 
-function elegir(azar, n) {
+/** Dos guías (a < b) con al menos `min` palabras entre ellas; con `parecidas`, las dos empiezan igual (misma 1.ª y 2.ª letra). Devuelve los índices en B.
+ *  Sin `parecidas` consume el azar como siempre (2.º no cambia). */
+function guias(B, azar, parecidas, min) {
+  if (parecidas) {
+    const grupos = new Map();
+    B.forEach((q, i) => { const k = sinTildes(q).slice(0, 2); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(i); });
+    const vivos = [...grupos.values()].filter((g) => g.length >= min + 2);
+    if (!vivos.length) return null;
+    const g = azar.elegir(vivos), a = azar.entero(0, g.length - min - 2), b = a + min + 1 + azar.entero(0, Math.min(6, g.length - a - min - 2));
+    return [g[a], g[b]];
+  }
+  const a = azar.entero(2, B.length - 22);
+  return [a, a + azar.entero(15, Math.min(40, B.length - 2 - a))];
+}
+/** `k` palabras de fuera de [a, b], la mitad (y una más) por la misma letra inicial que las guías si hay. */
+function fueraParecidas(B, a, azar, fuera, k) {
+  const mismas = fuera.filter((q) => sinTildes(q)[0] === sinTildes(B[a])[0]), otras = fuera.filter((q) => !mismas.includes(q));
+  const m = azar.muestra(mismas, Math.min(mismas.length, Math.ceil(k / 2) + 1)).slice(0, k);
+  return [...m, ...azar.muestra(otras, k - m.length)];
+}
+
+function elegir(azar, n, parecidas) {
   const B = banco(), usadas = new Set(), ejercicios = [];
   for (let i = 0; i < n; i++) {
     let hecho = null;
     for (let intento = 0; intento < 300 && !hecho; intento++) {
-      const a = azar.entero(2, B.length - 22), b = a + azar.entero(15, Math.min(40, B.length - 2 - a)), dentro = B.slice(a + 1, b), nd = azar.entero(2, 3);
+      const gs = guias(B, azar, parecidas, 3);
+      if (!gs) break;
+      const [a, b] = gs, dentro = B.slice(a + 1, b), nd = azar.entero(2, 3);
       const fuera = [...B.slice(0, Math.max(0, a - 1)), ...B.slice(b + 2)];
-      if (dentro.length < 5 || fuera.length < TOTAL) continue;
-      const di = azar.muestra(dentro.filter((q) => !usadas.has(q)), nd), fu = azar.muestra(fuera.filter((q) => !usadas.has(q)), TOTAL - nd);
+      if (dentro.length < (parecidas ? 3 : 5) || fuera.length < TOTAL) continue;
+      const di = azar.muestra(dentro.filter((q) => !usadas.has(q)), nd), libres = fuera.filter((q) => !usadas.has(q));
+      const fu = parecidas ? fueraParecidas(B, a, azar, libres, TOTAL - nd) : azar.muestra(libres, TOTAL - nd);
       if (di.length < nd || fu.length < TOTAL - nd || usadas.has(B[a]) || usadas.has(B[b])) continue;
       hecho = { guia: [B[a], B[b]], di, fu };
     }
@@ -19187,6 +19577,45 @@ function elegir(azar, n) {
     ejercicios.push({ datos: { guia: hecho.guia, palabras }, solucion: { huecos: [], rodea: palabras.map((q, j) => (hecho.di.includes(q) ? j : -1)).filter((j) => j >= 0) } });
   }
   return { enunciado: "Rodea las palabras que irían en la página\nde diccionario que empieza y acaba con estas dos.", ejercicios };
+}
+
+/** 3.º · «¿Antes, entre o después?»: una palabra y las dos guías; las tres respuestas salen por tandas (se mezclan). */
+function elegirSitua(azar, n, parecidas) {
+  const B = banco(), usadas = new Set(), ejercicios = [];
+  let tanda = [];
+  for (let i = 0; i < n; i++) {
+    if (!tanda.length) tanda = azar.barajar([0, 1, 2]);
+    const quiero = tanda.pop();
+    let hecho = null;
+    for (let intento = 0; intento < 400 && !hecho; intento++) {
+      const gs = guias(B, azar, parecidas, 1);
+      if (!gs) break;
+      const [a, b] = gs;
+      if (usadas.has(B[a]) || usadas.has(B[b])) continue;
+      let q = null;
+      if (quiero === 1) q = azar.elegir(B.slice(a + 1, b).filter((x) => !usadas.has(x)).concat([null]));
+      else {
+        const ini = sinTildes(B[a])[0], lado = quiero === 0 ? B.slice(0, Math.max(0, a - 1)) : B.slice(b + 2), libres = lado.filter((x) => !usadas.has(x)), mismas = libres.filter((x) => sinTildes(x)[0] === ini);
+        q = azar.elegir(parecidas && mismas.length ? mismas : libres.length ? libres : [null]);
+      }
+      if (q) hecho = { guia: [B[a], B[b]], q, k: quiero };
+    }
+    if (!hecho) throw new Error(`«palabra.diccionario» necesita más palabras para ${n} páginas.`);
+    [...hecho.guia, hecho.q].forEach((q) => usadas.add(q));
+    ejercicios.push({ datos: { guia: hecho.guia, palabra: hecho.q }, solucion: { huecos: [], rodea: [hecho.k] } });
+  }
+  return { enunciado: "Mira las dos palabras guía de la página.\nRodea si la palabra va antes, entre o después.", ejercicios };
+}
+
+function dibujarSitua(p, act, cel, cw, ch, k) {
+  act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+    const [x, y] = cel[i], d = e.datos, fs = Math.min(20 * k, ch * 0.3), fo = Math.min(18 * k, ch * 0.26), w1 = cw * 0.42;
+    p.marco(x, y, cw, ch, i);
+    p.text(x + 18 + (w1 - 18) / 2, y + ch * 0.62 - fs * 0.35, `${d.guia[0]}  —  ${d.guia[1]}`, fs, { f: "PB", anchor: "middle", gris: 0.35 });
+    p.text(x + 18 + (w1 - 18) / 2, y + ch * 0.28 - fs * 0.35, d.palabra, fs * 1.15, { f: "PB", anchor: "middle" });
+    let f2 = fo; while (f2 > 10 && CUANDO.reduce((t, q) => t + p.ancho(q, "PB", f2) + f2 * 0.9 + 16, 0) > cw - w1 - 24) f2 -= 0.5;
+    rodear(p, x + w1 + 8, y + 6, cw - w1 - 16, ch - 12, CUANDO, e.solucion.rodea, { fs: f2, gap: 16, tarjeta: false });
+  }));
 }
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
@@ -19245,20 +19674,23 @@ function elegir(azar, n, azo) {
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
 },
 "tipos/palabra.familia.js": (__exp) => {
-// palabra.familia · Familias de palabras (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Banco FAMILIAS de _vocab.js (16 familias: raíz, miembros y parecidas que no lo son).
+// palabra.familia · Familias de palabras (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Banco FAMILIAS de _vocab.js (16 familias, y 20 más desde 3.º: raíz, miembros y parecidas que no lo son).
 // Tarea «rodea»  (5 ejercicios; media 3): datos { raiz, palabras: [6: 3 de la familia y 3 parecidas, barajadas] }  solucion { huecos: [], rodea: [las de la familia] }
 // Tarea «intrusa» (5 ejercicios; media 3): datos { palabras: [4: 3 de una familia y 1 que no] }  solucion { huecos: [], rodea: [la intrusa] }
 // Ninguna familia ni palabra se repite en la ficha. Opciones: tarea.
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
 const { rodear } = __req("lengua/dibujo.js");
-const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
-const { FAMILIAS } = __req("tipos/_vocab.js");
+const { cuantas, conTope, crece, desde3 } = __req("tipos/_lengua.js");
+const { FAMILIAS, FAMILIAS_3 } = __req("tipos/_vocab.js");
+/** Familias del curso activo: las 16 de 2.º y, desde 3.º, las 20 de FAMILIAS_3. */
+const familiasDe = () => (desde3() ? [...FAMILIAS, ...FAMILIAS_3] : FAMILIAS);
+
 const MIN_ALTO = { rodea: 76, intrusa: 64 };   // en una columna las dos tareas: las palabras largas no caben en media columna
 
 const __default = registrar({
   id: "palabra.familia",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     const rodea = params.tarea !== "intrusa", t = rodea ? "rodea" : "intrusa";
@@ -19284,7 +19716,7 @@ const __default = registrar({
 });
 
 function elegir(azar, n, rodea) {
-  const fams = azar.barajar(FAMILIAS);
+  const fams = azar.barajar(familiasDe());
   if (fams.length < n) throw new Error(`«palabra.familia» necesita más familias: solo hay ${fams.length} y hacen falta ${n}.`);
   const ejercicios = fams.slice(0, n).map(([raiz, miembros, otras]) => {
     if (rodea) {
@@ -19296,6 +19728,47 @@ function elegir(azar, n, rodea) {
   });
   return { enunciado: rodea ? "Rodea las palabras que son de la misma familia\nque la palabra de abajo." : "Rodea la palabra que no es de la misma familia\nque las otras tres.", ejercicios };
 }
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get familiasDe() { return familiasDe; }, get default() { return __default; } }));
+},
+"tipos/palabra.hechas.js": (__exp) => {
+// palabra.hechas · Frases hechas y refranes (Lengua 3.º, lote 4; LENGUA_3.md, bloque 3). Banco HECHAS de _vocab3.js: 57 frases hechas y 41 refranes populares, sin autor, hechos a mano.
+// datos { izq: frase o refrán, derecha: lo que quiere decir en esta fila (barajado) }  solucion { huecos: [], une: índice de la fila cuya tarjeta de la derecha lleva el significado }.
+// 8 filas (media 4), como contrarios y sinónimos; las tarjetas son anchas y el texto se parte en líneas. Ninguna frase ni significado se repite y de un mismo grupo (significados casi iguales:
+// ayudar, muy fácil, muy deprisa…) sale como mucho una: cada frase tiene una sola correspondencia. Opciones: tipo (mezcla / solo frases hechas / solo refranes).
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, M, W } = __req("render/papel.js");
+const { unir } = __req("lengua/dibujo.js");
+const { cuantas } = __req("tipos/_lengua.js");
+const { HECHAS } = __req("tipos/_vocab3.js");
+const __default = registrar({
+  id: "palabra.hechas",
+  version: 1,
+  generar(params, azar, ctx) {
+    const tipo = params.tipo === "frases" ? "f" : params.tipo === "refranes" ? "r" : null, n = cuantas(ctx.tamano, 8);
+    const usadas = new Set(), grupos = new Set(), elegidas = [];
+    const mezcla = azar.barajar(HECHAS.filter((h) => !tipo || h[2] === tipo));
+    // sin tipo, la mitad de cada (frases hechas y refranes alternados)
+    const orden = tipo ? mezcla : [...mezcla.filter((h) => h[2] === "f").flatMap((h, i) => [h, mezcla.filter((r) => r[2] === "r")[i]].filter(Boolean))];
+    for (const h of orden) {
+      const [f, s, , g] = h;
+      if (usadas.has(s) || (g && grupos.has(g))) continue;
+      usadas.add(s); if (g) grupos.add(g); elegidas.push(h);
+      if (elegidas.length === n) break;
+    }
+    if (elegidas.length < n) throw new Error(`«palabra.hechas» necesita más frases: solo hay ${elegidas.length} y hacen falta ${n}.`);
+    let der = azar.barajar(elegidas.map((h) => h[1]));
+    while (der.every((s, i) => s === elegidas[i][1])) der = azar.barajar(der);
+    return {
+      enunciado: tipo === "f" ? "Une cada frase hecha\ncon lo que quiere decir." : tipo === "r" ? "Une cada refrán\ncon lo que quiere decir." : "Une cada frase hecha o refrán\ncon lo que quiere decir.",
+      ejercicios: elegidas.map(([f, s], i) => ({ datos: { izq: f, derecha: der[i] }, solucion: { huecos: [], une: der.indexOf(s) } })),
+    };
+  },
+  dibujar(p, act) {
+    const es = act.ejercicios, h = (TOP - M) * p.parte, w = W - 2 * M;
+    unir(p, M, TOP - h, w, h, es.map((e) => e.datos.izq), es.map((e) => e.datos.derecha), es.map((e) => e.solucion.une), { fs: 17, ids: es.map((e) => e.id), ancho: w * 0.38, min: 10 });
+  },
+});
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
 },
@@ -19482,21 +19955,190 @@ function elegir(params, azar, n) {
 
 Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
 },
+"tipos/palabra.polisemia.js": (__exp) => {
+// palabra.polisemia · Una palabra, varios significados (Lengua 3.º, lote 4; LENGUA_3.md, bloque 3). Banco POLISEMIA de _vocab3.js (41 palabras con 2 o 3 significados claros; hecho a mano).
+// Tarea «une» (tarjetas de una palabra; 5 (media 2) con 2 significados, 4 (media 2) con 3): datos { palabra, frases: [k frases], significados: [k significados, barajados] }
+//   solucion { huecos: [], une: [para cada frase, índice de su significado] }  (cada frase solo encaja con uno).
+// Tarea «elige» (8 (media 4)): datos { palabra, frase, opciones: [2 significados de la palabra, barajados] }  solucion { huecos: [], rodea: [índice del que va en la frase] }.
+// Ninguna palabra sale dos veces en la ficha. Opciones: tarea · significados (2 o 3, solo al unir; con 3 solo entran las palabras que tienen tres).
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla, COLOR_SOLUCION, INK } = __req("render/papel.js");
+const { rodear, ajustaLineas } = __req("lengua/dibujo.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { POLISEMIA } = __req("tipos/_vocab3.js");
+const MIN_ALTO = { une2: 120, une3: 156, elige: 64 };
+
+const __default = registrar({
+  id: "palabra.polisemia",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    if (params.tarea === "elige") return conTope(cuantosRejilla(ctx, 1, MIN_ALTO.elige, [8, 4]), cuantas(ctx.tamano, 8), (n) => elige(azar, n));
+    const k = Number(params.significados) === 3 ? 3 : 2;
+    return conTope(cuantosRejilla(ctx, 1, MIN_ALTO["une" + k], k === 3 ? [4, 2] : [5, 2]), k === 3 ? cuantas(ctx.tamano, 4) : ctx.tamano === "media" ? 2 : 5, (n) => une(azar, n, k));
+  },
+  dibujar(p, act) {
+    const es = act.ejercicios, elige = es[0].datos.frase !== undefined;
+    const { cel, cw, ch } = p.rejilla(TOP, 1, es.length), k = crece(ch, elige ? 70 : 125);
+    es.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos;
+      p.marco(x, y, cw, ch, i);
+      if (elige) {
+        const fs = Math.min(19 * k, ch * 0.28);
+        let { f, l } = ajustaLineas(p, d.frase, cw - 70, fs, 10, 1);
+        p.text(x + 36, y + ch - 18 - f * 0.85, d.frase, f, { f: "PB" });
+        let fo = Math.min(16 * k, ch * 0.22); while (fo > 10 && d.opciones.reduce((t, q) => t + p.ancho(q, "PB", fo) + fo * 0.9 + 14, 0) > cw - 56) fo -= 0.5;
+        rodear(p, x + 14, y + 4, cw - 28, ch * 0.5, d.opciones, e.solucion.rodea, { fs: fo, gap: 14, tarjeta: true, relleno: 0.4 });
+        return;
+      }
+      const n = d.frases.length, tit = Math.min(22 * k, 24), fa = y + 6, ha = ch - tit - 16, rh = ha / n, bh = Math.min(rh - 6, 52 * k), wL = cw * 0.46, wR = cw * 0.40, xL = x + 16, xR = x + cw - 16 - wR;
+      p.text(x + 34, y + ch - 12 - tit * 0.8, d.palabra, tit, { f: "PB" });
+      const fila = (j) => fa + ha - (j + 1) * rh + (rh - bh) / 2;
+      const texto = (t, cx, cy, w) => {
+        const { f, l } = ajustaLineas(p, t, w - 22, Math.min(15 * k, 17), 10, 3, bh - 4), lh = f * 1.2, top = cy + (l.length - 1) * lh / 2;
+        l.forEach((s, j) => p.text(cx, top - j * lh - f * 0.35, s, f, { f: "PB", anchor: "middle" }));
+      };
+      d.significados.forEach((t, j) => { p.tarjeta(xR, fila(j), wR, bh); texto(t, xR + wR / 2, fila(j) + bh / 2, wR); p.circle(xR - 10, fila(j) + bh / 2, 4, { fill: INK, stroke: null }); });
+      d.frases.forEach((t, j) => {
+        p.tarjeta(xL, fila(j), wL, bh); texto(t, xL + wL / 2, fila(j) + bh / 2, wL); p.circle(xL + wL + 10, fila(j) + bh / 2, 4, { fill: INK, stroke: null });
+        if (p.solucion) p.line(xL + wL + 10, fila(j) + bh / 2, xR - 10, fila(e.solucion.une[j]) + bh / 2, { lw: 2.4, gris: COLOR_SOLUCION });
+      });
+    }));
+  },
+});
+
+function une(azar, n, k) {
+  const ws = azar.barajar(POLISEMIA.filter(([, ss]) => ss.length >= k));
+  if (ws.length < n) throw new Error(`«palabra.polisemia» necesita más palabras: solo hay ${ws.length} con ${k} significados y hacen falta ${n}.`);
+  const ejercicios = ws.slice(0, n).map(([palabra, ss], i) => {
+    const dos = azar.muestra(ss, k); let sig = azar.barajar(dos.map(([s]) => s));
+    while (i === 0 && sig.every((s, j) => s === dos[j][0])) sig = azar.barajar(sig);   // la primera tarjeta nunca sale con las dos columnas en el mismo orden
+    return { datos: { palabra, frases: dos.map(([, f]) => f), significados: sig }, solucion: { huecos: [], une: dos.map(([s]) => sig.indexOf(s)) } };
+  });
+  return { enunciado: "Une cada frase con el significado\nque tiene la palabra de la tarjeta.", ejercicios };
+}
+
+function elige(azar, n) {
+  const ws = azar.barajar(POLISEMIA);
+  if (ws.length < n) throw new Error(`«palabra.polisemia» necesita más palabras: solo hay ${ws.length} y hacen falta ${n}.`);
+  const ejercicios = ws.slice(0, n).map(([palabra, ss]) => {
+    const [a, b] = azar.muestra(ss, 2), orden = azar.barajar([a, b]), c = azar.real() < 0.5 ? a : b;   // la frase es de uno de los dos
+    return { datos: { palabra, frase: c[1], opciones: orden.map(([s]) => s) }, solucion: { huecos: [], rodea: [orden.indexOf(c)] } };
+  });
+  return { enunciado: "Rodea lo que quiere decir la palabra\nen cada frase.", ejercicios };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+},
+"tipos/palabra.prefijos.js": (__exp) => {
+// palabra.prefijos · Prefijos y sufijos (Lengua 3.º, lote 4; LENGUA_3.md, bloque 3). Banco AFIJOS de _vocab3.js, hecho a mano.
+// Afijos: des-, in-/im-, re-, pre-, sub- (prefijos) y -ero/-era, -ería, -dor/-dora, -oso/-osa, -al (sufijos); ≥ 12 palabras de cada uno.
+// Tarea «forma» (prefijo + base = ☐; base + sufijo = ☐): datos { afijo: "des-", lado: "pre" | "suf", base: "hacer" }  solucion { huecos: ["deshacer"] }
+//   (con -dor el infinitivo pierde la -r: jugar + -dor = jugador; con -ero, -oso, -al, la vocal final: zapato + -ero = zapatero).
+// Tarea «rodea» (rodear la parte añadida): datos { palabra, lado }  solucion { huecos: [], rodea: [índices de las letras del afijo] }; el dibujo rodea esas letras en rojo en la solución.
+//   Al mezclar prefijos y sufijos no entran las palabras que pueden confundirse (inicial empieza por «in», informal acaba en «al»): el afijo es uno solo.
+// 1 columna: 8 ejercicios (media: 4); «Más ejercicios» los que caben con 44 pt. Ninguna base ni palabra sale dos veces en la ficha. Opciones: tarea · afijo.
+const { registrar } = __req("nucleo/tipos.js");
+const { TOP, cuantosRejilla } = __req("render/papel.js");
+const { COLOR_SOLUCION } = __req("render/papel.js");
+const { sinTildes } = __req("lengua/reglas.js");
+const { cuantas, conTope, crece } = __req("tipos/_lengua.js");
+const { AFIJOS, FORMAS_PRE, FORMAS_SUF } = __req("tipos/_vocab3.js");
+const MIN_ALTO = 44;
+const PRE = Object.keys(AFIJOS).filter((k) => AFIJOS[k].tipo === "pre"), SUF = Object.keys(AFIJOS).filter((k) => AFIJOS[k].tipo === "suf");
+
+/** ¿Se confunde el afijo de esta palabra con el del otro lado? (para «rodea» con prefijos y sufijos mezclados) */
+const confusa = (lado, palabra) => {
+  const q = sinTildes(palabra.toLowerCase());
+  return lado === "suf" ? FORMAS_PRE.some((f) => q.startsWith(f)) : FORMAS_SUF.some((f) => q.endsWith(f));
+};
+/** Letras del afijo en la palabra (índices). */
+const partes = (lado, forma, palabra) => {
+  const n = forma.replace("-", "").length;
+  return Array.from({ length: n }, (_, i) => (lado === "pre" ? i : palabra.length - n + i));
+};
+
+const __default = registrar({
+  id: "palabra.prefijos",
+  version: 1,
+  cantidad: true,
+  generar(params, azar, ctx) {
+    return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
+  },
+  dibujar(p, act) {
+    const { cel, cw, ch } = p.rejilla(TOP, 1, act.ejercicios.length), k = crece(ch, 60), bh = Math.min(38 * k, ch * 0.7), fs = Math.min(22 * k, ch * 0.42);
+    act.ejercicios.forEach((e, i) => p.ejercicio(e.id, () => {
+      const [x, y] = cel[i], d = e.datos, anch = (t) => p.ancho(t, "PB", fs) * 1.1, ty = y + ch / 2 - fs * 0.35;
+      p.marco(x, y, cw, ch, i);
+      if (d.palabra !== undefined) {   // rodear la parte añadida
+        let f = Math.min(30 * k, ch * 0.5); while (f > 11 && p.ancho(d.palabra, "PB", f) > cw - 60) f -= 0.5;
+        const r = e.solucion.rodea, a0 = r[0], a1 = r.at(-1) + 1, trozos = [d.palabra.slice(0, a0), d.palabra.slice(a0, a1), d.palabra.slice(a1)];   // tres trozos: el óvalo rojo coincide con el afijo
+        const anchos = trozos.map((t) => p.ancho(t, "PB", f)), x0 = x + (cw - anchos.reduce((a, b) => a + b, 0)) / 2, ty2 = y + ch / 2 - f * 0.35;
+        let cx = x0;
+        trozos.forEach((t, j) => { if (t) p.text(cx, ty2, t, f, { f: "PB" }); if (j === 1 && p.solucion) { const h = f * 1.5; p.rrect(cx - 4, y + ch / 2 - h / 2 - f * 0.1, anchos[1] + 8, h, h / 2, { lw: 2.4, stroke: COLOR_SOLUCION }); } cx += anchos[j]; });
+        return;
+      }
+      const pieza = (t, cx) => {   // el afijo va en una píldora gris para que se vea que es lo que se añade
+        const w = anch(t) + 14;
+        p.rrect(cx, y + (ch - fs * 1.7) / 2, w, fs * 1.7, fs * 0.85, { lw: 1, fill: 0.9, stroke: 0.5 });
+        p.text(cx + w / 2, ty, t, fs, { f: "PB", anchor: "middle" });
+        return w;
+      };
+      const izq = d.lado === "pre" ? d.afijo : d.base, der = d.lado === "pre" ? d.base : d.afijo, tot = 30;
+      let cx = x + 24;
+      cx += (d.lado === "pre" ? pieza(izq, cx) : anch(izq)); if (d.lado !== "pre") p.text(x + 24, ty, izq, fs, { f: "PB" });
+      p.text(cx + tot / 2, ty, "+", fs, { f: "PB", anchor: "middle", gris: 0.4 }); cx += tot;
+      if (d.lado === "pre") { p.text(cx, ty, der, fs, { f: "PB" }); cx += anch(der); } else cx += pieza(der, cx);
+      p.text(cx + tot / 2, ty, "=", fs, { f: "PB", anchor: "middle", gris: 0.4 }); cx += tot;
+      p.caja(cx, y + (ch - bh) / 2, Math.max(120, x + cw - 14 - cx), bh, null, 22 * k, e.solucion.huecos[0]);
+    }));
+  },
+});
+
+function elegir(params, azar, n) {
+  const rodea = params.tarea === "rodea", af = params.afijo;
+  const ids = af === "prefijos" ? PRE : af === "sufijos" ? SUF : AFIJOS[af] ? [af] : [...PRE, ...SUF];
+  const mezcla = ids.some((i) => AFIJOS[i].tipo === "pre") && ids.some((i) => AFIJOS[i].tipo === "suf");
+  const bases = new Set(), palabras = new Set(), ejercicios = [];
+  let ronda = [];
+  for (let i = 0; i < n; i++) {
+    let item = null;
+    for (let intento = 0; intento < ids.length * 2 && !item; intento++) {
+      if (!ronda.length) ronda = azar.barajar(ids);
+      const id = ronda.pop(), { tipo, items } = AFIJOS[id];
+      const libres = items.filter(([, b, w]) => !bases.has(b) && !palabras.has(w) && !(rodea && mezcla && confusa(tipo, w)));
+      if (libres.length) { const [forma, base, palabra] = azar.elegir(libres); item = { tipo, forma, base, palabra }; }
+    }
+    if (!item) throw new Error(`«palabra.prefijos» necesita más palabras: con esas opciones solo hay ${ejercicios.length} y hacen falta ${n}.`);
+    bases.add(item.base); palabras.add(item.palabra);
+    ejercicios.push(rodea
+      ? { datos: { palabra: item.palabra, lado: item.tipo }, solucion: { huecos: [], rodea: partes(item.tipo, item.forma, item.palabra) } }
+      : { datos: { afijo: item.forma, lado: item.tipo, base: item.base }, solucion: { huecos: [item.palabra] } });
+  }
+  const que = af === "prefijos" || (AFIJOS[af] && AFIJOS[af].tipo === "pre") ? "prefijo" : af === "sufijos" || AFIJOS[af] ? "sufijo" : null;
+  return { enunciado: rodea ? (que ? `Rodea el ${que} de cada palabra.` : "Rodea la parte que se ha añadido\nal principio o al final de la palabra.") : (que ? `Añade el ${que} y escribe la palabra nueva.` : "Añade el prefijo o el sufijo\ny escribe la palabra nueva."), ejercicios };
+}
+
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get confusa() { return confusa; }, get partes() { return partes; }, get default() { return __default; } }));
+},
 "tipos/palabra.sinonimos.js": (__exp) => {
-// palabra.sinonimos · Dicen lo mismo (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Como palabra.contrarios, con el banco SINONIMOS de _vocab.js (46 pares).
+// palabra.sinonimos · Dicen lo mismo (Lengua 2.º, lote 3; LENGUA_2.md, bloque 3). Como palabra.contrarios, con el banco SINONIMOS de _vocab.js (46 pares; desde 3.º, SINONIMOS_3: 35 más).
 // Tarea «une» (8 filas; media 4): datos { izq, derecha } solucion { huecos: [], une } · tarea «escribe» (2 columnas; 24 (media 12)): datos { palabra } solucion { huecos: [el sinónimo] }.
 // A cada par se le da la vuelta al azar. Ninguna palabra sale dos veces en la ficha y de cada grupo sale como mucho un par (un solo sinónimo posible entre los de la ficha).
 // En «escribe» la respuesta puede ser otra palabra que también diga lo mismo (se corrige en pantalla con la clave). Opciones: tarea (unir / escribir).
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, M, W, cuantosRejilla } = __req("render/papel.js");
 const { unir } = __req("lengua/dibujo.js");
-const { cuantas, ajusta, conTope } = __req("tipos/_lengua.js");
-const { SINONIMOS } = __req("tipos/_vocab.js");
+const { cuantas, ajusta, conTope, desde3 } = __req("tipos/_lengua.js");
+const { SINONIMOS, SINONIMOS_3 } = __req("tipos/_vocab.js");
+/** Pares del curso activo: los 46 de 2.º y, desde 3.º, los 35 más abstractos de SINONIMOS_3. */
+const bancoDe = () => (desde3() ? [...SINONIMOS, ...SINONIMOS_3] : SINONIMOS);
+
 const MIN_ALTO = 40;
 
 const __default = registrar({
   id: "palabra.sinonimos",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     const une = params.tarea !== "escribe";
@@ -19523,7 +20165,7 @@ const __default = registrar({
 
 function pares(azar, n, une) {
   const usadas = new Set(), grupos = new Set(), elegidos = [];
-  for (const [a, b, g] of azar.barajar(SINONIMOS)) {
+  for (const [a, b, g] of azar.barajar(bancoDe())) {
     if (usadas.has(a) || usadas.has(b) || (g && grupos.has(g))) continue;
     usadas.add(a); usadas.add(b); if (g) grupos.add(g);
     elegidos.push(azar.real() < 0.5 ? [a, b] : [b, a]);
@@ -19536,7 +20178,7 @@ function pares(azar, n, une) {
   return { enunciado: "Une las palabras que dicen lo mismo.", ejercicios: elegidos.map(([a, b], i) => ({ datos: { izq: a, derecha: der[i] }, solucion: { huecos: [], une: der.indexOf(b) } })) };
 }
 
-Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() { return __default; } }));
+Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get bancoDe() { return bancoDe; }, get default() { return __default; } }));
 },
 "tipos/palabra.sopa.js": (__exp) => {
 // palabra.sopa · Sopa de letras (Lengua 1.º, lote 2; LENGUA_1.md §3, bloque 4).

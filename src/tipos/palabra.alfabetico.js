@@ -2,7 +2,8 @@
 // datos:    { palabras: [las n palabras, barajadas] }
 // solucion: { huecos: [las n palabras en orden alfabético] }   n cajas bajo las palabras, en el orden de lectura.
 // Nivel 1: letras iniciales distintas. Nivel 2: todas empiezan por la misma letra y la segunda las ordena (casa, cama, cine); la tercera nunca decide.
-// Palabras del léxico (nombres, adjetivos y verbos, 3–7 letras), sin repetir en la ficha. Opciones: nivel · palabras (4, 5 o 6).
+// Nivel 3 (solo 3.º, LENGUA_3.md lote 4): las dos primeras letras iguales y la tercera las ordena (cama, cara, casa); la cuarta nunca decide.
+// Palabras del léxico (nombres, adjetivos y verbos, 3–7 letras), sin repetir en la ficha. Opciones: nivel (1, 2 o 3) · palabras (4, 5 o 6).
 // Cantidad: 5 ejercicios en una columna (media: 3); «Más ejercicios» los que caben con 84 pt.
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
@@ -22,7 +23,7 @@ const ini = (p) => sinTildes(p)[0];
 
 export default registrar({
   id: "palabra.alfabetico",
-  version: 1,
+  version: 2,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [5, 3]), cuantas(ctx.tamano, 5), (n) => elegir(params, azar, n));
@@ -42,13 +43,16 @@ export default registrar({
 });
 
 function elegir(params, azar, n) {
-  const nivel = Number(params.nivel) === 2 ? 2 : 1, cuantas = Number(params.palabras) || 4, usadas = new Set(), ejercicios = [], B = banco();
+  const nivel = [2, 3].includes(Number(params.nivel)) ? Number(params.nivel) : 1, cuantas = Number(params.palabras) || 4, usadas = new Set(), ejercicios = [], B = banco();
   for (let i = 0; i < n; i++) {
     let grupo = null;
     for (let intento = 0; intento < 200 && !grupo; intento++) {
       let c;
       if (nivel === 1) { const vistas = new Set(), pool = azar.barajar(B.filter((q) => !usadas.has(q))); c = pool.filter((q) => !vistas.has(ini(q)) && vistas.add(ini(q))).slice(0, cuantas); }
-      else {
+      else if (nivel === 3) {
+        const par = azar.elegir([...new Set(B.map((q) => sinTildes(q).slice(0, 2)))]), ter = new Set(), pool = azar.barajar(B.filter((q) => sinTildes(q).startsWith(par) && !usadas.has(q)));
+        c = pool.filter((q) => !ter.has(sinTildes(q)[2]) && ter.add(sinTildes(q)[2])).slice(0, cuantas);
+      } else {
         const letra = azar.elegir([...new Set(B.map(ini))]), seg = new Set(), pool = azar.barajar(B.filter((q) => ini(q) === letra && !usadas.has(q)));
         c = pool.filter((q) => !seg.has(sinTildes(q)[1]) && seg.add(sinTildes(q)[1])).slice(0, cuantas);
       }
@@ -60,5 +64,5 @@ function elegir(params, azar, n) {
     while (mez.every((q, j) => q === orden[j])) mez = azar.barajar(grupo);
     ejercicios.push({ datos: { palabras: mez }, solucion: { huecos: orden } });
   }
-  return { enunciado: `Ordena las palabras\n${nivel === 2 ? "como en el diccionario: fíjate en la segunda letra" : "por el orden del abecedario"}.`, ejercicios };
+  return { enunciado: `Ordena las palabras\n${nivel === 3 ? "como en el diccionario: fíjate en la tercera letra" : nivel === 2 ? "como en el diccionario: fíjate en la segunda letra" : "por el orden del abecedario"}.`, ejercicios };
 }

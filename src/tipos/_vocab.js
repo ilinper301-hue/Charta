@@ -55,3 +55,52 @@ export const diminutivo = (p) => {
 const NO_DIM = new Set(["mano", "foto", "moto", "señora", "persona", "radio", "dálmata", "pijama", "mapa", "día", "baraja"]);
 /** ¿Se acepta como ejercicio de «Pequeño y grande»? Palabras de los campos de 1.º que no son ya diminutivos y se forman sin más. */
 export const vale = (e) => !NO_DIM.has(e.p) && !/it[oa]$/.test(e.p) && !/ista$/.test(e.p) && !!diminutivo(e.p);
+
+// ---- Lengua 3.º, lote 4 (LENGUA_3.md): bancos ampliados solo desde 3.º (en 2.º no salen). Hechos a mano, como los de 2.º.
+
+/** Sinónimos más abstractos, solo desde 3.º (ninguna palabra está en SINONIMOS: cada palabra tiene un solo sinónimo en el banco). */
+export const SINONIMOS_3 = [
+  ["miedo", "temor", null], ["escoger", "elegir", null], ["lograr", "conseguir", null], ["necesitar", "precisar", null], ["difícil", "complicado", null],
+  ["importante", "fundamental", null], ["antiguo", "viejo", null], ["peligroso", "arriesgado", null], ["frágil", "delicado", null], ["extraño", "raro", null],
+  ["increíble", "asombroso", null], ["verdadero", "cierto", null], ["molestar", "fastidiar", null], ["esconder", "ocultar", null], ["comprender", "entender", null],
+  ["reunir", "juntar", null], ["avisar", "informar", null], ["dañar", "perjudicar", null], ["demorar", "tardar", null], ["permitir", "autorizar", null],
+  ["suceder", "ocurrir", null], ["pelea", "riña", null], ["cercano", "próximo", null], ["lejano", "distante", null], ["liviano", "ligero", null],
+  ["educado", "cortés", null], ["terco", "testarudo", null], ["silencioso", "callado", null], ["cobarde", "miedoso", null], ["resistente", "robusto", null],
+  ["entusiasmo", "ilusión", null], ["cansancio", "fatiga", null], ["alegría", "felicidad", null], ["tristeza", "pena", null], ["valor", "coraje", null],
+];
+
+/** Familias de palabras más difíciles, solo desde 3.º [raíz, miembros, parecidas que NO son de la familia]. */
+export const FAMILIAS_3 = [
+  ["luz", lista("luminoso|iluminar|iluminación|lucir|lucero"), lista("lujo|lupa|lunes|luna")],
+  ["tierra", lista("terrestre|enterrar|terreno|terrenal|aterrizar"), lista("terco|terrible|termo|termita|ternera")],
+  ["agua", lista("acuático|acuario|aguacero|aguado|desaguar"), lista("aguja|águila|agujero|aguinaldo|agudo")],
+  ["vida", lista("vivir|vivo|viviente|vivienda|sobrevivir"), lista("vidrio|vídeo|vista|viga")],
+  ["tiempo", lista("temporal|temporada|contemporáneo|pasatiempo"), lista("tiento|tienda|tierno|tibio")],
+  ["noche", lista("nocturno|anochecer|medianoche|nochebuena|trasnochar"), lista("nogal|nocivo|nómada|noticia")],
+  ["día", lista("diario|diurno|mediodía|diariamente"), lista("dial|diablo|diadema|diamante")],
+  ["fuerza", lista("fuerte|fortaleza|fortalecer|esforzarse|reforzar"), lista("fuente|fuego|fuera|furgón")],
+  ["corazón", lista("corazonada|cordial|coraje|descorazonar"), lista("corral|cordero|cordón|corona")],
+  ["cabeza", lista("cabezón|cabezazo|cabecera|cabecilla|encabezar"), lista("cabaña|cabo|cabra|caballo|cable")],
+  ["pie", lista("pedal|peatón|pedestal|pedicura"), lista("pieza|piedra|piel|pierna")],
+  ["ojo", lista("ojear|ojera|ojazo|ojeada|anteojos"), lista("ojalá|oler|olla|ola")],
+  ["leche", lista("lechero|lechería|lechera|lechoso"), lista("lecho|lechuza|lechuga|lección")],
+  ["pelo", lista("peludo|peluca|peluquero|peluquería|pelusa"), lista("pelota|pelea|película|peligro")],
+  ["trabajo", lista("trabajar|trabajador|trabajadora|trabajoso"), lista("trabar|trabilla|traje|tragar")],
+  ["fuego", lista("fogata|fogón|fogonazo|fogoso"), lista("fuente|fueron|fuera|fugaz")],
+  ["campo", lista("campesino|campestre|acampar|campamento|campista"), lista("campana|campanilla|camión|camisa|cámara")],
+  ["cielo", lista("celeste|celestial|cielito|cielorraso"), lista("ciego|ciervo|cierto|ciento")],
+  ["calle", lista("callejero|callejón|calleja|callejuela|callejear"), lista("callo|callar|calzar|calzado")],
+  ["cuerpo", lista("corporal|corpulento|incorporarse|cuerpecito"), lista("cuerda|cuerno|cuero|cuervo")],
+].map(([r, m, x]) => [r, [...new Set(m)], x]);
+
+/** Palabras compuestas más (verbo + nombre y nombre + nombre), solo desde 3.º [primera parte, segunda parte, compuesta]. */
+export const COMPUESTAS_3 = [
+  ["tela", "raña", "telaraña"], ["agua", "nieve", "aguanieve"], ["hoja", "lata", "hojalata"], ["sordo", "mudo", "sordomudo"], ["boca", "calle", "bocacalle"],
+  ["madre", "selva", "madreselva"], ["claro", "oscuro", "claroscuro"], ["pasa", "puré", "pasapuré"], ["pasa", "montañas", "pasamontañas"], ["corta", "fuegos", "cortafuegos"],
+  ["corta", "césped", "cortacésped"], ["marca", "páginas", "marcapáginas"], ["traga", "luz", "tragaluz"], ["traga", "perras", "tragaperras"], ["limpia", "parabrisas", "limpiaparabrisas"],
+  ["guarda", "barros", "guardabarros"], ["guarda", "costas", "guardacostas"], ["guarda", "espaldas", "guardaespaldas"], ["guarda", "ropa", "guardarropa"], ["salva", "vidas", "salvavidas"],
+  ["porta", "monedas", "portamonedas"], ["porta", "equipajes", "portaequipajes"], ["pisa", "papeles", "pisapapeles"], ["quita", "manchas", "quitamanchas"], ["quita", "sol", "quitasol"],
+  ["mira", "sol", "mirasol"], ["cuenta", "kilómetros", "cuentakilómetros"], ["lava", "vajillas", "lavavajillas"], ["mata", "sanos", "matasanos"], ["tira", "chinas", "tirachinas"],
+  ["rompe", "olas", "rompeolas"], ["rompe", "hielos", "rompehielos"], ["casca", "nueces", "cascanueces"], ["agua", "fiestas", "aguafiestas"], ["agua", "marina", "aguamarina"],
+  ["alto", "voz", "altavoz"], ["sobre", "mesa", "sobremesa"], ["medio", "día", "mediodía"], ["ante", "brazo", "antebrazo"], ["contra", "luz", "contraluz"],
+].filter(([a, b, c]) => a + b === c);
