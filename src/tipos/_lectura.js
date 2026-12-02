@@ -67,6 +67,11 @@ export const JUGUETES = "pelota globo bicicleta patinete peluche tambor muñeco 
 export const COMIDAS = "pescado carne pan queso fruta lechuga arroz pasta sopa galletas hierba semillas zanahorias".split(" ");
 export const ESTADOS = "contento cansado alegre dormido asustado despierto".split(" ");
 export const MOMENTOS = "mañana tarde noche".split(" ");
+/** 3.º, nivel 7: cómo está el segundo personaje (sin «dormido» ni «despierto»: también hace cosas en el texto). */
+const ESTADOS_PERSONA = "contento cansado alegre asustado".split(" ");
+/** 3.º · «¿Qué quiere decir «asustado» en el texto?»: lo que significa cada estado. «contento» y «alegre» se parecen: nunca salen juntos como opciones. */
+export const SIGNIFICADOS = { contento: "que está feliz", alegre: "que tiene ganas de reír", cansado: "que necesita descansar", dormido: "que está durmiendo", asustado: "que tiene miedo", despierto: "que ya no duerme" };
+const PARECIDOS = { contento: "alegre", alegre: "contento" };
 export const LUGARES = { casa: "en casa", jardín: "en el jardín", parque: "en el parque", patio: "en el patio", campo: "en el campo", playa: "en la playa", granja: "en la granja" };
 /** Verbo → lugares donde tiene sentido. */
 export const VERBO_LUGAR = {
@@ -162,9 +167,21 @@ export function crearTexto(azar, nivel) {
     const otros = fv(COLORES).filter((c) => c !== color);
     const verboP = azar.elegir(fv(VERBOS_PERSONA).filter((x) => x !== verbo));
     hechos = [tieneMascota, ropa(azar.elegir(otros)), lugarMascota(azar.elegir(fv(MOMENTOS))), { kind: "accion", vals: { suj: persona, verbo: verboP } }, comida, estado];
-    if (nivel >= 4) hechos.push(...masHechos(azar, nivel, { persona, verbo, lugar, hechos, ropa, fv, lugaresDe, verbosOk }));
+    if (nivel >= 4) hechos.push(...masHechos(azar, Math.min(nivel, 5), { persona, verbo, lugar, hechos, ropa, fv, lugaresDe, verbosOk }));
   }
-  return { hechos: hechos.map((h) => ({ ...h, ...CONSTRUCTORES[h.kind](h.vals) })) };
+  // 3.º, niveles 6 y 7: el texto del nivel 5 en párrafos; el 7 suma lo que hace el segundo personaje y cómo está (12 frases)
+  let parrafos = null;
+  if (nivel >= 6) {
+    const [base, [lugar2, causa, ropa2, juguete2]] = [hechos.slice(0, 6), hechos.slice(6)], persona2 = lugar2.vals.suj;
+    if (nivel === 6) { hechos = [...base, causa, lugar2, ropa2, juguete2]; parrafos = [6, 4]; }
+    else {
+      const usados = new Set([verbo, lugar2.vals.verbo, base[3].vals.verbo]);
+      const accion2 = { kind: "accion", vals: { suj: persona2, verbo: azar.elegir(fv(VERBOS_PERSONA).filter((x) => !usados.has(x))) } };
+      const estado2 = { kind: "estado", vals: { suj: persona2, estado: azar.elegir(fv(ESTADOS_PERSONA).filter((x) => x !== base[5].vals.estado)) } };
+      hechos = [...base.slice(0, 4), base[4], base[5], causa, lugar2, ropa2, juguete2, accion2, estado2]; parrafos = [4, 3, 5];
+    }
+  }
+  return { hechos: hechos.map((h) => ({ ...h, ...CONSTRUCTORES[h.kind](h.vals) })), parrafos };
 }
 
 // ---------------------------------------------------------------- preguntas
@@ -283,6 +300,23 @@ export function preguntaTitulo(azar, hechos, textoPal) {
   const [a, b] = azar.muestra(otros, 2), col = (m, mismo) => (mismo && MASCOTAS[m].colores.includes(color) ? color : azar.elegir(fv(MASCOTAS[m].colores).filter((c) => c !== color)));
   const ops = azar.barajar([de(item, color), de(a, col(a, true)), de(b, col(b, false))]);
   return { datos: { tipo: "elegir", sub: "titulo", fuente: 0, pregunta: "¿Qué título le va mejor al texto?", opciones: ops }, solucion: { huecos: [], rodea: ops.indexOf(de(item, color)) } };
+}
+
+/** 3.º · idea principal: «¿De quién habla sobre todo el texto?» → «el niño y su gato» (el personaje y la mascota del principio); las otras, con animales que no salen. */
+export function preguntaIdea(azar, hechos, textoPal) {
+  const { suj, item } = hechos[0].vals, de = (m) => `${def(suj)} ${suj} y su ${m}`;
+  const otros = Object.keys(MASCOTAS).filter((m) => m !== item && !textoPal.has(m) && permitida(m));
+  if (otros.length < 2) throw new Error("«lectura.texto» necesita más animales para la idea principal." + avisoVistas());
+  const ok = de(item), ops = azar.barajar([ok, ...azar.muestra(otros, 2).map(de)]);
+  return { datos: { tipo: "elegir", sub: "idea", fuente: 0, pregunta: "¿De quién habla sobre todo el texto?", opciones: ops }, solucion: { huecos: [], rodea: ops.indexOf(ok) } };
+}
+/** 3.º · vocabulario en contexto: «¿Qué quiere decir «asustada» en el texto?» con el significado de un estado del texto y dos de estados que no salen. */
+export function preguntaVocab(azar, hechos, textoPal) {
+  const est = azar.elegir(hechos.filter((h) => h.kind === "estado")), e = est.vals.estado, palabra = est.t[est.idx.estado];
+  const enTexto = new Set(hechos.filter((h) => h.kind === "estado").map((h) => h.vals.estado));
+  const malas = azar.muestra(Object.keys(SIGNIFICADOS).filter((x) => !enTexto.has(x) && x !== PARECIDOS[e]), 2).map((x) => SIGNIFICADOS[x]);
+  const ops = azar.barajar([SIGNIFICADOS[e], ...malas]);
+  return { datos: { tipo: "elegir", sub: "vocab", fuente: hechos.indexOf(est), pregunta: `¿Qué quiere decir «${palabra}» en el texto?`, opciones: ops }, solucion: { huecos: [], rodea: ops.indexOf(SIGNIFICADOS[e]) } };
 }
 
 // ================================================================ ORDENA: secuencias (📚)

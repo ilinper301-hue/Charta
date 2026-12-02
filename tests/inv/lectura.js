@@ -9,7 +9,8 @@ import { analiza as analizaFrase } from "./frase.js";
 import { LEXICO } from "../../src/lengua/lexico.js";
 import { plural, sinTildes, cabeTipo, silabas, tonica } from "../../src/lengua/reglas.js";
 import { SECUENCIAS, ADIVINANZAS, TEMAS_SEC, PINTURAS, FORMAS, COLORES_INSTR, MASCOTAS, PRENDAS, COLORES, LUGARES, CAUSAS } from "../../src/tipos/_lectura.js";
-import { PLANTILLAS, TIPOS_TEXTO } from "../../src/tipos/_textos.js";
+import { NINOS, NINAS } from "../../src/tipos/_orto.js";
+import { PLANTILLAS, TIPOS_TEXTO, TEXTOS_3 } from "../../src/tipos/_textos.js";
 import { PALABRAS_FLUIDEZ, FRASES_FLUIDEZ, PALABRAS_LINEA } from "../../src/tipos/lectura.fluidez.js";
 
 const N = (tam, c) => (tam === "media" ? c / 2 : c);
@@ -17,7 +18,7 @@ const unidades = (m) => m.match(/ch|ll|rr|qu|gu(?=[eéií])|./g);
 
 // ---------------------------------------------------------------- reconocer palabras
 /** Palabras gramaticales que no están (todas) en el léxico: artículos, preposiciones, pronombres, interrogativos. */
-const FUNCION = new Set("el la los las un una unos unas y o de del al a en con sin por para se su sus lo le les me te no sí qué cómo dónde cuándo que cuando donde si muy mucho mucha muchos muchas ya después antes hoy siempre también todo toda todos todas más menos hacia ella él".split(" "));
+const FUNCION = new Set("quién quiénes el la los las un una unos unas y o de del al a en con sin por para se su sus lo le les me te no sí qué cómo dónde cuándo que cuando donde si muy mucho mucha muchos muchas ya después antes hoy siempre también todo toda todos todas más menos hacia ella él".split(" "));
 /** Tercera persona que el léxico trae mal (tools/lexico.py guarda «dorme», «juga», «cerra»): la forma correcta del verbo. */
 const IRREGULAR_V3 = { duerme: "dormir", juega: "jugar", cierra: "cerrar" };
 const FORMAS_LEX = new Map();                   // forma sin tildes → [{ cat, g, num, lema }]
@@ -130,11 +131,12 @@ export default {
     comprobarBancos();
     const es = act.ejercicios, p = act.params, nivel = p.nivel ?? 1, mayus = p.caso === "mayus", dos = sesion.curso >= 2;
     if (tam === "media") assert.equal(nivel, 1, "media página solo con el nivel 1");
-    if (nivel > 3) assert.ok(dos, "niveles 4 y 5 solo desde 2.º");
-    cuantos(es, tam === "media" ? 2 : { 1: 3, 2: 4, 3: 5, 4: 6, 5: 6 }[nivel]);
+    if (nivel > 3) assert.ok(dos, "niveles 4 y 5 solo desde 2.º"); if (nivel > 5) assert.ok(sesion.curso >= 3, "niveles 6 y 7 solo en 3.º");
+    cuantos(es, tam === "media" ? 2 : { 1: 3, 2: 4, 3: 5, 4: 6, 5: 6, 6: 6, 7: 7 }[nivel]);
     const texto = es[0].datos.texto;
     es.forEach((e) => assert.deepEqual(e.datos.texto, texto, "el texto cambia entre ejercicios"));
-    assert.equal(texto.length, { 1: 2, 2: 4, 3: 6, 4: 8, 5: 10 }[nivel], "nº de frases del texto");
+    assert.equal(texto.length, { 1: 2, 2: 4, 3: 6, 4: 8, 5: 10, 6: 10, 7: 12 }[nivel], "nº de frases del texto");
+    es.forEach((e) => assert.deepEqual(e.datos.parrafos, nivel === 6 ? [6, 4] : nivel === 7 ? [4, 3, 5] : undefined, "párrafos"));
     texto.forEach((f) => ck(f, mayus, "frase"));
     const bajo = texto.map((f) => f.toLowerCase());
     const normal = bajo.map((f) => f[0].toUpperCase() + f.slice(1));
@@ -153,6 +155,9 @@ export default {
     es.filter((e) => e.datos.tipo === "sino").forEach((e) => assert.equal(!!e.datos.vf, dos && p.preguntas !== "sino", "Verdadero/Falso solo en 2.º (con «sí o no», Sí/No)"));
     assert.equal(es.filter((e) => e.datos.sub === "deducir").length, dos && nivel >= 4 && p.preguntas == null ? 1 : 0, "pregunta «¿Por qué…?»");
     assert.equal(es.filter((e) => e.datos.sub === "titulo").length, dos && p.titulo === "elige" ? 1 : 0, "pregunta del título");
+    const especiales = nivel >= 6 && p.preguntas == null;
+    assert.equal(es.filter((e) => e.datos.sub === "vocab").length, especiales ? 1 : 0, "vocabulario en contexto");
+    assert.equal(es.filter((e) => e.datos.sub === "idea").length, especiales && p.titulo !== "elige" ? 1 : 0, "idea principal");
     if (!dos) es.forEach((e) => assert.ok(!e.datos.sub && !e.datos.vf, "preguntas de 2.º en 1.º"));
     const claves = new Set();
     es.forEach((e, i) => {
@@ -160,6 +165,7 @@ export default {
       assert.ok(Number.isInteger(fuente) && fuente >= 0 && fuente < texto.length);
       if (tipo === "elegir") {
         const { pregunta, opciones } = e.datos; assert.deepEqual(s.huecos, []);
+        if (e.datos.sub === "idea" || e.datos.sub === "vocab") { especial3(e, bajo, palabrasTexto, mayus); claves.add(pregunta.toLowerCase()); return; }
         assert.match(pregunta, mayus ? /^¿[A-ZÁÉÍÓÚÑ ]+\?$/ : /^¿[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\?$/, "la pregunta no es «¿…?»"); if (e.datos.sub !== "titulo") analizaTexto(pregunta, pregunta);
         ck(pregunta.replace(/^¿/, "").replace(/\?$/, ""), mayus, "pregunta");
         assert.equal(opciones.length, 3); assert.equal(new Set(opciones.map((o) => o.toLowerCase())).size, 3, "opciones repetidas");
@@ -301,7 +307,7 @@ export default {
       const { cuentas } = e.datos; assert.equal(cuentas.length, items.length); let n = 0;
       items.forEach((l, i) => { const k = l.split(" ").length; assert.ok(k === PALABRAS_LINEA || (i === items.length - 1 && k <= PALABRAS_LINEA), `línea ${i + 1}: ${k} palabras`); n += k; assert.equal(cuentas[i], n, `recuento de la línea ${i + 1}`); });
       assert.equal(n, total);
-      const frasesT = items.join(" ").split(/(?<=\.) /); assert.equal(frasesT.length, 10);
+      const frasesT = items.join(" ").split(/(?<=\.) /); assert.equal(frasesT.length, sesion.curso >= 3 ? 12 : 10);
       frasesT.forEach((f) => { if (mayus) assert.equal(f, f.toUpperCase()); const sc = f[0] + f.slice(1).toLowerCase(); assert.match(sc, /^[A-ZÁÉÍÓÚÑ][^.]*\.$/); analizaTexto(sc, f); });
     } else if (frases) {
       assert.equal(items.length, FRASES_FLUIDEZ);
@@ -356,33 +362,41 @@ const lecturaTextos = (act, tam) => {
   const es = act.ejercicios, p = act.params, mayus = p.caso === "mayus";
   cuantos(es, 4);
   const { texto, titulo, clase } = es[0].datos;
-  assert.ok(TIPOS_TEXTO.includes(clase)); if (TIPOS_TEXTO.includes(p.texto)) assert.equal(clase, p.texto);
+  assert.ok([...TIPOS_TEXTO, ...TEXTOS_3].includes(clase)); if ([...TIPOS_TEXTO, ...TEXTOS_3].includes(p.texto)) assert.equal(clase, p.texto);
+  if (TEXTOS_3.includes(clase)) assert.ok(sesion.curso >= 3, `«${clase}» es de 3.º`);   // el «variado» de 2.º no saca los de 3.º
+  // 3.º: palabras que no están en el léxico y se admiten solo donde corresponde: el género «noticia» en su título; «querido/querida» en el saludo de la carta; y los nombres de pila de la firma (y de sus preguntas)
+  const extra = new Set(clase === "carta" ? ["querido", "querida", ...[...NINOS, ...NINAS].map((x) => x.n.toLowerCase())] : clase === "noticia" ? ["noticia"] : []);
+  const rec = (w) => reconoce(w) || extra.has(w);
   es.forEach((e) => { assert.deepEqual(e.datos.texto, texto); assert.equal(e.datos.titulo, titulo); assert.equal(e.datos.clase, clase); });
-  [titulo, ...texto].forEach((l) => { if (mayus) assert.equal(l, l.toUpperCase()); palabrasDe(l).forEach((w) => assert.ok(reconoce(w), `«${l}»: «${w}» no está en el léxico`)); });
+  [titulo, ...texto].forEach((l) => { if (mayus) assert.equal(l, l.toUpperCase()); palabrasDe(l).forEach((w) => assert.ok(rec(w), `«${l}»: «${w}» no está en el léxico`)); });
   const bajo = texto.map((l) => l.toLowerCase());
-  bajo.forEach((l) => { const sc = l[0].toUpperCase() + l.slice(1); if (!/^[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+$/.test(sc)) analizaTexto(sc.replace(/ a las \d+/, ""), sc); });   // la firma («Mamá») no es una frase
+  // Saludo y despedida de la carta («Querida abuela:», «Hasta pronto,») no son frases con verbo: no pasan por analizaTexto, pero el saludo debe concordar en género («Querido abuelo», «Querida tía»)
+  bajo.forEach((l) => { if (/[:,]$/.test(l) && clase === "carta") { if (l.endsWith(":")) assert.match(l, /^(querido (abuelo|tío)|querida (abuela|tía)):$/, `saludo «${l}» sin concordancia`); return; } });
+  bajo.forEach((l) => { const sc = l[0].toUpperCase() + l.slice(1); if (clase === "carta" && /[:,]$/.test(l)) return; if (!/^[A-ZÁÉÍÓÚÑ][a-záéíóúüñ]+$/.test(sc)) analizaTexto(sc.replace(/ a las \d+/, ""), sc); });   // la firma («Mamá») no es una frase
   const todo = bajo.join(" "), claves = new Set();
+  const ocurrencias = (o, t) => { const tk = (x) => x.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [], ws = " " + tk(t).join(" ") + " ", k = " " + tk(o).join(" ") + " "; let n = 0; for (let i = ws.indexOf(k); i >= 0; i = ws.indexOf(k, i + 1)) n++; return n; };
   assert.equal(es.filter((e) => e.datos.tipo === "elegir").length, 2); assert.equal(es.filter((e) => e.datos.tipo === "sino").length, 2);
   const vf = es.filter((e) => e.datos.tipo === "sino"); assert.deepEqual(vf.map((e) => e.solucion.rodea).sort(), [0, 1], "una verdadera y una falsa");
   es.forEach((e) => {
     const { tipo, fuente } = e.datos, s = e.solucion; assert.ok(Number.isInteger(fuente) && fuente >= 0 && fuente < texto.length); assert.deepEqual(s.huecos, []);
     if (tipo === "elegir") {
       const { pregunta, opciones, sub } = e.datos;
-      assert.match(pregunta, mayus ? /^¿[A-ZÁÉÍÓÚÑ ]+\?$/ : /^¿[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\?$/); palabrasDe(pregunta).forEach((w) => assert.ok(reconoce(w), `«${pregunta}»: «${w}»`));
+      assert.match(pregunta, mayus ? /^¿[A-ZÁÉÍÓÚÑ ]+\?$/ : /^¿[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\?$/); palabrasDe(pregunta).forEach((w) => assert.ok(rec(w), `«${pregunta}»: «${w}»`));
       assert.equal(opciones.length, 3); assert.equal(new Set(opciones.map((o) => o.toLowerCase())).size, 3, "opciones repetidas"); assert.ok(s.rodea >= 0 && s.rodea < 3);
       const ok = opciones[s.rodea].toLowerCase(), otras = opciones.filter((_, k) => k !== s.rodea).map((o) => o.toLowerCase());
-      opciones.forEach((o) => { if (mayus) assert.equal(o, o.toUpperCase()); palabrasDe(o).forEach((w) => assert.ok(reconoce(w), `«${o}»: «${w}»`)); });
+      opciones.forEach((o) => { if (mayus) assert.equal(o, o.toUpperCase()); palabrasDe(o).forEach((w) => assert.ok(rec(w), `«${o}»: «${w}»`)); });
       const toks = (t) => t.toLowerCase().match(/[a-záéíóúüñ0-9]+/g) || [], en = (o, t) => (" " + toks(t).join(" ") + " ").includes(" " + toks(o).join(" ") + " ");   // con las cifras: «a las 5» ≠ «a las 4»
       if (sub === "titulo") { assert.equal(ok, titulo.toLowerCase()); otras.forEach((o) => assert.notEqual(o, ok)); }
       else if (sub === "no") { assert.ok(!en(ok, todo), `«${pregunta}»: «${ok}» sí sale en el texto`); otras.forEach((o) => assert.ok(en(o, todo), `«${pregunta}»: «${o}» no sale en el texto`)); }
       else {
         assert.ok(en(ok, bajo[fuente]), `«${pregunta}»: «${ok}» no está en la línea ${fuente}`);
+        if (clase !== "receta") assert.equal(ocurrencias(ok, todo), 1, `«${pregunta}»: «${ok}» sale más de una vez en el texto`);   // cada dato sale una sola vez
         otras.forEach((o) => { assert.ok(!en(o, bajo[fuente]), `«${pregunta}»: «${o}» sale en la línea de la respuesta`); if (clase !== "receta") assert.ok(!en(o, todo), `«${pregunta}»: «${o}» sale en el texto`); });
       }
       claves.add(pregunta.toLowerCase());
     } else {
       const { frase } = e.datos; assert.equal(e.datos.vf, true); assert.ok(s.rodea === 0 || s.rodea === 1);
-      assert.match(frase, mayus ? /^[A-ZÁÉÍÓÚÑ0-9 ,.]+$/ : /^[A-ZÁÉÍÓÚÑ][A-Za-záéíóúüñ0-9 ,.]+\.$/); palabrasDe(frase).forEach((w) => assert.ok(reconoce(w), `«${frase}»: «${w}»`));
+      assert.match(frase, mayus ? /^[A-ZÁÉÍÓÚÑ0-9 ,.]+$/ : /^[A-ZÁÉÍÓÚÑ][A-Za-záéíóúüñ0-9 ,.]+\.$/); palabrasDe(frase).forEach((w) => assert.ok(rec(w), `«${frase}»: «${w}»`));
       claves.add(frase.toLowerCase());
     }
   });
@@ -502,3 +516,24 @@ const lecturaTeatro = (act, tam) => {
   }
 };
 INV_TEXTOS["lectura.teatro"] = lecturaTeatro;
+
+// ---------------------------------------------------------------- 3.º · lectura.texto, niveles 6 y 7: idea principal y vocabulario en contexto
+import { SIGNIFICADOS } from "../../src/tipos/_lectura.js";
+function especial3(e, bajo, palabrasTexto, mayus) {
+  const { pregunta, opciones, sub, fuente } = e.datos, s = e.solucion, b = (t) => t.toLowerCase();
+  assert.equal(opciones.length, 3); assert.equal(new Set(opciones.map(b)).size, 3); assert.ok(s.rodea >= 0 && s.rodea < 3);
+  if (mayus) [pregunta, ...opciones].forEach((t) => assert.equal(t, t.toUpperCase()));
+  const ok = b(opciones[s.rodea]), malas = opciones.filter((_, k) => k !== s.rodea).map(b);
+  if (sub === "idea") {
+    assert.equal(b(pregunta), "¿de quién habla sobre todo el texto?"); assert.equal(fuente, 0);
+    const [art, persona, , , animal] = palabrasDe(ok), ps = palabrasDe(bajo[0]);
+    assert.equal(ok, `${art} ${persona} y su ${animal}`); assert.ok(["el", "la"].includes(art)); assert.ok(ps.includes(persona) && ps.includes(animal) && MASCOTAS[animal], "la idea no es el personaje y la mascota del principio");
+    malas.forEach((m) => { const a = palabrasDe(m).pop(); assert.ok(MASCOTAS[a] && !palabrasTexto.has(a), `idea: «${m}» sale en el texto`); assert.equal(m.replace(/ \S+$/, ""), ok.replace(/ \S+$/, "")); });
+  } else {
+    const w = b(pregunta).match(/^¿qué quiere decir «(.+)» en el texto\?$/)[1], lema = w.replace(/a$/, "o");
+    assert.ok(SIGNIFICADOS[lema] || SIGNIFICADOS[w], `vocabulario: «${w}»`); const L = SIGNIFICADOS[lema] ? lema : w;
+    assert.ok(palabrasDe(bajo[fuente]).includes(w), `«${w}» no está en la frase ${fuente}`); assert.equal(ok, SIGNIFICADOS[L]);
+    const enTexto = Object.keys(SIGNIFICADOS).filter((x) => palabrasTexto.has(x) || palabrasTexto.has(x.replace(/o$/, "a")));
+    malas.forEach((m) => { const k = Object.keys(SIGNIFICADOS).find((x) => SIGNIFICADOS[x] === m); assert.ok(k && !enTexto.includes(k), `vocabulario: «${m}» es de un estado del texto`); assert.ok(!(["contento", "alegre"].includes(k) && ["contento", "alegre"].includes(L)), "contento y alegre juntos"); });
+  }
+}

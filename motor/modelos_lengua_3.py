@@ -84,6 +84,11 @@ OPCIONES_L3["gram.verbo"] = {"valores": {"tarea": [_v("infinitivo", "Rodear los 
 # Lote 6 · oraciones y puntuación (bloques 5 y 6): `falta` nuevo de frase.puntua (arriba) y tres modelos nuevos; frase.negativa lleva pauta (3,5 mm por defecto en 3.º, como los de EN_L3 con pauta)
 NUEVOS_CON_PAUTA_3 = {"frase.negativa"}
 
+# Lote 7b · textos de la vida diaria de 3.º: noticia, carta, horario y folleto (el «variado» de 3.º los incluye)
+# Lote 7 · lectura.texto: niveles 6 y 7 (textos en párrafos; con «Variadas», también vocabulario en contexto e idea principal)
+OPCIONES_L3["lectura.texto"] = {"valores": {"nivel": [{**_v(6, "Nivel 6 · diez frases en dos párrafos"), "tamanos": ["completa"]}, {**_v(7, "Nivel 7 · doce frases en tres párrafos"), "tamanos": ["completa"]}]}}
+OPCIONES_L3["lectura.textos"] = {"valores": {"texto": [_v("noticia", "Noticia"), _v("carta", "Carta"), _v("horario", "Horario"), _v("folleto", "Folleto")]}}
+
 
 def opciones_l3(m):
     """Opciones del modelo (dict del catálogo, ya con las de 2.º) con los valores solo de 3.º añadidos (lista nueva; m no cambia)."""

@@ -4,11 +4,11 @@
 // Reglas: palabras del léxico (nombres, adjetivos y verbos del tipo de sílabas elegido, hasta 8 letras, sin repetir; sin «I» mayúscula inicial con «Mayúscula inicial») o frases del banco de
 //         _frase.js (3 a 5 palabras, distintas). 40 palabras (4 columnas × 10) o 12 frases. El total cuenta todas las palabras de la lista.
 // Opciones: qué se lee (palabras / frases) · tipo de sílabas y sílabas de cada palabra (solo palabras) · letra (minúscula / Mayúscula inicial / MAYÚSCULAS; las frases, minúscula o MAYÚSCULAS).
-// 2.º (LENGUA_2.md, lote 6): «Un texto corto» (`contenido: "texto"`): el texto de 10 frases del nivel 5 de lectura.texto cortado en líneas de 7 palabras, con el recuento de palabras (acumulado) al final de cada línea
+// 2.º (LENGUA_2.md, lote 6): «Un texto corto» (`contenido: "texto"`): el texto de 10 frases del nivel 5 de lectura.texto cortado en líneas de 7 palabras (3.º: el de 12 frases del nivel 7, lote 7 de LENGUA_3.md), con el recuento de palabras (acumulado) al final de cada línea
 //         (`datos.cuentas`); `total` = todas las palabras del texto. El alumno escribe el número del final de la línea donde llega al cabo del minuto.
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W, B } from "../render/papel.js";
-import { alCaso, elegirPalabras, largosDe, ajusta } from "./_lengua.js";
+import { alCaso, elegirPalabras, largosDe, ajusta, desde3 } from "./_lengua.js";
 import { elegirFrases, largosFrase, textoFrase } from "./_frase.js";
 import { crearTexto, textoDe } from "./_lectura.js";
 
@@ -18,13 +18,13 @@ export const PALABRAS_LINEA = 7;   // «texto»: palabras de cada línea
 
 export default registrar({
   id: "lectura.fluidez",
-  version: 2,
+  version: 3,
   generar(params, azar, { tamano }) {
     if (tamano === "media") throw new Error("La lectura rápida solo en página completa.");
     const frases = params.contenido === "frases", texto = params.contenido === "texto", mayus = params.caso === "mayus";
     let items, total, cuentas;
     if (texto) {
-      const ws = crearTexto(azar, 5).hechos.map((h) => textoDe(h.t)).join(" ").split(" "), lineas = []; cuentas = [];
+      const ws = crearTexto(azar, desde3() ? 7 : 5).hechos.map((h) => textoDe(h.t)).join(" ").split(" "), lineas = []; cuentas = [];
       for (let i = 0; i < ws.length; i += PALABRAS_LINEA) { lineas.push(ws.slice(i, i + PALABRAS_LINEA).join(" ")); cuentas.push(Math.min(i + PALABRAS_LINEA, ws.length)); }
       items = lineas.map((l) => (mayus ? l.toUpperCase() : l)); total = ws.length;
     } else if (frases) {

@@ -15,10 +15,10 @@ import { TOP, ZONA, M, W, T, B } from "../render/papel.js";
 import { rodear } from "../lengua/dibujo.js";
 import { ajusta } from "./_lengua.js";
 import { vistasActivas, permitida, avisoVistas, nivelActivo } from "../lengua/vistas.js";
-import { crearTexto, elegirHuecos, pregunta, preguntaDeducir, preguntaTitulo, textoDe, palabrasToken, alCaso, ajustaLineas, parrafo } from "./_lectura.js";
+import { envolver, crearTexto, elegirHuecos, pregunta, preguntaDeducir, preguntaTitulo, preguntaIdea, preguntaVocab, textoDe, palabrasToken, alCaso, ajustaLineas, parrafo } from "./_lectura.js";
 
 const TIPOS = ["elegir", "sino", "completar"];
-const CUANTAS = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 6 };
+const CUANTAS = { 1: 3, 2: 4, 3: 5, 4: 6, 5: 6, 6: 6, 7: 7 };
 
 const leibles = (e) => {
   const d = e.datos;
@@ -31,8 +31,10 @@ function montar(params, azar, { tamano }) {
     const n = tamano === "media" ? 2 : CUANTAS[nivel];
     const es2 = nivelActivo() >= 2, pref = params.preguntas ?? null, conTitulo = es2 && params.titulo === "elige";
     if (conTitulo && nivel < 2) throw new Error("«Elige el título» necesita el nivel 2 o más (con dos frases no hay título que elegir).");
-    const conDeducir = es2 && nivel >= 4 && pref == null, nReg = n - (conTitulo ? 1 : 0) - (conDeducir ? 1 : 0);   // las preguntas «¿Por qué…?» y del título cuentan en el total
-    const { hechos } = crearTexto(azar, nivel);
+    if (nivel >= 6 && nivelActivo() < 3) throw new Error("Los niveles 6 y 7 de «Lee y responde» son de 3.º.");
+    const conDeducir = es2 && nivel >= 4 && pref == null, conVocab = nivel >= 6 && pref == null, conIdea = conVocab && !conTitulo;   // 3.º: vocabulario en contexto e idea principal (si no se pide el título)
+    const nReg = n - (conTitulo ? 1 : 0) - (conDeducir ? 1 : 0) - (conVocab ? 1 : 0) - (conIdea ? 1 : 0);   // las preguntas especiales cuentan en el total
+    const { hechos, parrafos } = crearTexto(azar, nivel);
     const frases = hechos.map((h) => textoDe(h.t)), pal = new Set();
     for (const w of hechos.flatMap((h) => palabrasToken(h.t))) { pal.add(w); if (/[ao]$/.test(w)) pal.add(w.slice(0, -1) + (w.endsWith("a") ? "o" : "a")); }   // negro ≈ negra: ninguna de las dos formas como distractora
     const huecos = elegirHuecos(azar, hechos, nReg);
@@ -52,8 +54,10 @@ function montar(params, azar, { tamano }) {
       return r;
     });
     if (conDeducir) rows.push(preguntaDeducir(azar, hechos, pal));
+    if (conVocab) rows.push(preguntaVocab(azar, hechos, pal));
+    if (conIdea) rows.push(preguntaIdea(azar, hechos, pal));
     if (conTitulo) rows.push(preguntaTitulo(azar, hechos, pal));
-    const todos = [...tipos, ...(conDeducir ? ["elegir"] : []), ...(conTitulo ? ["elegir"] : [])];
+    const todos = [...tipos, ...(conDeducir ? ["elegir"] : []), ...(conVocab ? ["elegir"] : []), ...(conIdea ? ["elegir"] : []), ...(conTitulo ? ["elegir"] : [])];
     const aCaso = (v) => (typeof v === "string" ? alCaso(v, params.caso) : Array.isArray(v) ? v.map(aCaso) : v);
     const texto = frases.map((f) => alCaso(f, params.caso));
     const rodea = todos.includes("elegir") || todos.includes("sino"), escribe = todos.includes("completar");
@@ -61,7 +65,7 @@ function montar(params, azar, { tamano }) {
     return {
       enunciado: mayus ? "LEE EL TEXTO Y CONTESTA.\n" + seg.toUpperCase() : "Lee el texto y contesta.\n" + seg,
       ejercicios: rows.map(({ datos, solucion }) => ({
-        datos: { texto, ...Object.fromEntries(Object.entries(datos).map(([k, v]) => [k, k === "tipo" || k === "fuente" || k === "sub" || k === "vf" ? v : aCaso(v)])) },
+        datos: { texto, ...(parrafos && { parrafos }), ...Object.fromEntries(Object.entries(datos).map(([k, v]) => [k, k === "tipo" || k === "fuente" || k === "sub" || k === "vf" ? v : aCaso(v)])) },
         solucion: { ...solucion, huecos: solucion.huecos.map(aCaso) },
       })),
     };
@@ -91,16 +95,17 @@ export function dibujarTextoPreguntas(p, act) {
     const sumaMin = es.reduce((t, e) => t + minimo(e), 0);
     // tamaño del texto: el mayor que deja sitio a las preguntas
     const estrofas = es[0].datos.estrofas;
-    const textoCard = estrofas ? (fs) => cardPoema(p, es[0].datos, w, fs) : (fs) => { const l = texto.map((f) => ajustaLineas(p, f, w - 84, fs, 2, fs)); const lineas = l.reduce((t, x) => t + x.lineas.length, 0); return { lineas: l.flatMap((x) => x.lineas), h: lineas * fs * 1.45 + 26 + (titulo ? fs * 1.9 : 0) }; };
+    const parrafos = es[0].datos.parrafos;
+    const textoCard = estrofas ? (fs) => cardPoema(p, es[0].datos, w, fs) : parrafos ? (fs) => cardParrafos(p, texto, parrafos, w, fs, titulo) : (fs) => { const l = texto.map((f) => ajustaLineas(p, f, w - 84, fs, 2, fs)); const lineas = l.reduce((t, x) => t + x.lineas.length, 0); return { lineas: l.flatMap((x) => x.lineas), h: lineas * fs * 1.45 + 26 + (titulo ? fs * 1.9 : 0) }; };
     let fs = 28, mf = 1, tc = textoCard(fs);
     const cabe = () => tc.h + sumaMin * mf + gap * nQ <= alto;
-    while (fs > (estrofas || es[0].datos.escena ? 13 : 16) && !cabe()) { fs -= 1; tc = textoCard(fs); }   // el poema y el teatro (3.º) se encogen antes que las preguntas
+    while (fs > (estrofas || parrafos || es[0].datos.escena ? 13 : 16) && !cabe()) { fs -= 1; tc = textoCard(fs); }   // el poema y el teatro (3.º) se encogen antes que las preguntas
     while (mf > 0.8 && !cabe()) mf = Math.round((mf - 0.02) * 100) / 100;   // textos largos (2.º, nivel 4 y 5): las tarjetas de las preguntas se aprietan un poco
     while (fs > 14 && !cabe()) { fs -= 1; tc = textoCard(fs); }
     const libre = alto - tc.h - gap * nQ, k = Math.min(2.6, Math.max(mf, libre / sumaMin));
     let y = TOP - tc.h;
     p.tarjeta(M, y, w, tc.h);
-    if (estrofas) tc.pintar(M, y);
+    if (estrofas || parrafos) tc.pintar(M, y);
     else if (titulo) { p.text(M + w / 2, TOP - 13 - fs * 1.1, titulo, fs * 1.25, { f: "PB", anchor: "middle" }); parrafo(p, M + 26, y, tc.h - fs * 1.9, tc.lineas, fs, { k: 1.45 }); }
     else parrafo(p, M + 26, y, tc.h, tc.lineas, fs, { k: 1.45 });
     es.forEach((e, i) => p.ejercicio(e.id, () => {
@@ -110,7 +115,7 @@ export function dibujarTextoPreguntas(p, act) {
       if (tipo === "elegir") {
         const fsq = ajusta(p, (q) => p.ancho(e.datos.pregunta, "PB", q), w - 60, 21);
         p.text(x + 36, y + h - 27, e.datos.pregunta, fsq, { f: "PB" });
-        const fo = ajusta(p, (q) => e.datos.opciones.reduce((t, o) => t + p.ancho(o, "PB", q) + q * 0.9, 0) + 18 * 2, w - 30, 21);
+        const fo = ajusta(p, (q) => e.datos.opciones.reduce((t, o) => t + p.ancho(o, "PB", q) + q * 0.9, 0) + 18 * 2, w - 30, 21, e.datos.sub === "idea" || e.datos.sub === "vocab" ? 12 : 14);   // 3.º: opciones largas
         rodear(p, x + 10, y + 6, w - 20, (h - 30), e.datos.opciones, sol.rodea, { fs: fo, gap: 18, tarjeta: true });
       } else if (tipo === "sino") {
         const vf = e.datos.vf, aw = vf ? 235 : 180, ops = vf ? (mayus ? ["VERDADERO", "FALSO"] : ["Verdadero", "Falso"]) : mayus ? ["SÍ", "NO"] : ["Sí", "No"];
@@ -157,6 +162,30 @@ function cardPoema(p, d, w, fs) {
         });
       });
       if (d.autor) p.text(x + w - 26, y + 12 + fa * 0.4, d.autor, fa, { f: "PM", anchor: "end", gris: 0.35 });
+    },
+  };
+}
+
+/** Tarjeta de un texto en párrafos (lectura.texto, niveles 6 y 7 de 3.º): las frases de cada párrafo seguidas, con sangría en la primera línea y un hueco entre párrafos. */
+function cardParrafos(p, texto, parrafos, w, fs, titulo) {
+  const ancho = w - 84, sangria = fs * 1.6, lh = fs * 1.45, gap = fs * 0.55, bloques = [];
+  let k = 0;
+  for (const n of parrafos) {
+    const t = texto.slice(k, k + n).join(" "); k += n;
+    // la primera línea, más corta por la sangría
+    const prim = envolver(p, t, ancho - sangria, fs), l0 = prim[0], resto = t.slice(l0.length).trim();
+    bloques.push([l0, ...(resto ? envolver(p, resto, ancho, fs) : [])]);
+  }
+  const ft = titulo ? fs * 1.25 : 0, h = 26 + (titulo ? fs * 1.9 : 0) + bloques.reduce((t, b) => t + b.length * lh, 0) + gap * (bloques.length - 1);
+  return {
+    h, lineas: [],
+    pintar(x, y) {
+      let yy = y + h - 13 - (titulo ? fs * 1.9 : 0);
+      if (titulo) p.text(x + w / 2, y + h - 13 - fs * 1.1, titulo, ft, { f: "PB", anchor: "middle" });
+      bloques.forEach((b, i) => {
+        if (i) yy -= gap;
+        b.forEach((l, j) => { yy -= lh; p.text(x + 26 + (j === 0 ? sangria : 0), yy + (lh - fs) / 2 + fs * 0.12, l, fs, { f: "PB" }); });
+      });
     },
   };
 }

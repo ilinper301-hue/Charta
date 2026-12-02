@@ -114,6 +114,9 @@ src/tipos/_lectura.js  ayudantes de lectura.* (lote 5): crearTexto(azar, nivel)/
 src/tipos/_textos.js  plantillas de textos de la vida diaria (nota, invitación, cartel, menú, receta): construir(azar, clave) → título, líneas y 4 preguntas (2 elegir + 2 V/F)
 src/tipos/lectura.textos.js  Textos de la vida diaria (lote 6 de 2.º, solo completa): texto + 4 preguntas; usa dibujarTextoPreguntas de lectura.texto.js
 src/tipos/familia.lectura.js  importa los 6 tipos del bloque 7 (Comprensión lectora), sin pictogramas; importada desde src/tipos/index.js
+src/tipos/_poemas.js, lectura.poema.js  3.º, lote 7: POEMAS (de autores en dominio público antes de 1929 + inventados), finalDe, rimaDe (consonante/asonante), rimanEn, rimanAlgo, AUTORES; rimasDe, poemasDe · dibujo: cardPoema en lectura.texto.js
+src/tipos/_teatro.js, lectura.teatro.js  3.º, lote 7: ESCENAS (10, 3 personajes, acotaciones), dice, lineaTexto; citasDe, ACOTACION · lo dibuja dibujarTextoPreguntas
+lectura.texto (3.º): niveles 6–7 con `parrafos` (cardParrafos), preguntaVocab (SIGNIFICADOS) y preguntaIdea en _lectura.js; lectura.textos: TEXTOS_3 (noticia, carta, horario, folleto) en _textos.js
 src/tipos/lectura.texto.js  Lee y responde: texto de 2/4/6 frases (nivel 1/2/3; media solo nivel 1) + preguntas de elegir entre 3, sí/no y completar; el texto se repite en `datos.texto` de cada ejercicio y se dibuja fuera de los grupos `ej`
 src/tipos/lectura.ordena.js  Ordena la historia: secuencias de 3–4 frases del banco (rutina/receta/cuento), casilla con el número de cada frase (solución en rojo)
 src/tipos/lectura.instrucciones.js  Lee y colorea: «Colorea de rojo la estrella grande.» con círculo/estrella/cuadrado/triángulo grandes o pequeños; una sola figura cumple cada orden; en la solución se rellena de su color (borde rojo)

@@ -5,10 +5,12 @@
 // Reglas: plantillas de _textos.js (nota, invitación, cartel, menú y receta) con palabras del léxico y cifras (horas, precios); cada dato sale una sola vez en el texto, así que cada pregunta tiene una
 //         sola respuesta: las otras opciones no están en el texto (salvo en «¿Qué … no …?», donde la correcta es la que falta y las otras dos sí salen). 4 preguntas: dos de elegir y dos de verdadero o falso (una
 //         verdadera y una falsa).
-// Opciones: texto (variado / nota / invitación / cartel / menú / receta) · letra (minúscula / MAYÚSCULAS).
+// 3.º (lote 7b): noticia, carta, horario y folleto (TEXTOS_3); el «variado» de 2.º no los saca, el de 3.º sí.
+// Opciones: texto (variado / nota / invitación / cartel / menú / receta; en 3.º, noticia / carta / horario / folleto) · letra (minúscula / MAYÚSCULAS).
 import { registrar } from "../nucleo/tipos.js";
 import { alCaso } from "./_lectura.js";
-import { construir, TIPOS_TEXTO } from "./_textos.js";
+import { construir, TIPOS_TEXTO, TEXTOS_3 } from "./_textos.js";
+import { desde3 } from "./_lengua.js";
 import { dibujarTextoPreguntas } from "./lectura.texto.js";
 
 export default registrar({
@@ -16,7 +18,8 @@ export default registrar({
   version: 1,
   generar(params, azar, { tamano }) {
     if (tamano === "media") throw new Error("Los textos de la vida diaria solo en página completa.");
-    const clave = TIPOS_TEXTO.includes(params.texto) ? params.texto : azar.elegir(TIPOS_TEXTO), mayus = params.caso === "mayus";
+    if (TEXTOS_3.includes(params.texto) && !desde3()) throw new Error("La noticia, la carta, el horario y el folleto son de 3.º.");
+    const clave = [...TIPOS_TEXTO, ...TEXTOS_3].includes(params.texto) ? params.texto : azar.elegir(desde3() ? [...TIPOS_TEXTO, ...TEXTOS_3] : TIPOS_TEXTO), mayus = params.caso === "mayus";
     const { titulo, lineas, preguntas } = construir(azar, clave);
     const aCaso = (v) => (typeof v === "string" ? alCaso(v, params.caso) : Array.isArray(v) ? v.map(aCaso) : v);
     const crudas = new Set(["tipo", "fuente", "sub", "vf"]);

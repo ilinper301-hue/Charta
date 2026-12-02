@@ -16073,7 +16073,7 @@
       {
        "n": 1,
        "tipo": "lectura.fluidez",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "contenido": null,
         "tipo": null,
@@ -138832,7 +138832,7 @@
       {
        "n": 1,
        "tipo": "lectura.fluidez",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "contenido": "texto",
         "tipo": null,
@@ -140605,7 +140605,7 @@
       {
        "n": 1,
        "tipo": "lectura.fluidez",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "contenido": null,
         "tipo": null,
@@ -160824,6 +160824,1571 @@
   "svgSolucion": [
    "25168c4b89e893c3",
    "69624ee3eca8189d"
+  ]
+ },
+ "3.º lee y responde: nivel 6 (párrafos, vocabulario e idea principal)": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lee y responde",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 48,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.texto",
+       "tipoVersion": 3,
+       "params": {
+        "nivel": 6,
+        "preguntas": null,
+        "caso": null,
+        "titulo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta o escribe la palabra que falta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un jersey azul.",
+           "Por la tarde, el perro corre en la playa.",
+           "El hermano pinta.",
+           "El perro come carne.",
+           "El perro está despierto.",
+           "El hermano se pone el bañador porque va a la playa.",
+           "La amiga salta en el patio.",
+           "La amiga lleva una bufanda marrón.",
+           "La amiga tiene una pelota roja."
+          ],
+          "parrafos": [
+           6,
+           4
+          ],
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿De qué color es el jersey?",
+          "opciones": [
+           "azul",
+           "verde",
+           "blanco"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un jersey azul.",
+           "Por la tarde, el perro corre en la playa.",
+           "El hermano pinta.",
+           "El perro come carne.",
+           "El perro está despierto.",
+           "El hermano se pone el bañador porque va a la playa.",
+           "La amiga salta en el patio.",
+           "La amiga lleva una bufanda marrón.",
+           "La amiga tiene una pelota roja."
+          ],
+          "parrafos": [
+           6,
+           4
+          ],
+          "tipo": "completar",
+          "fuente": 2,
+          "antes": "Por la tarde, el perro corre en la",
+          "despues": "."
+         },
+         "solucion": {
+          "huecos": [
+           "playa"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un jersey azul.",
+           "Por la tarde, el perro corre en la playa.",
+           "El hermano pinta.",
+           "El perro come carne.",
+           "El perro está despierto.",
+           "El hermano se pone el bañador porque va a la playa.",
+           "La amiga salta en el patio.",
+           "La amiga lleva una bufanda marrón.",
+           "La amiga tiene una pelota roja."
+          ],
+          "parrafos": [
+           6,
+           4
+          ],
+          "tipo": "sino",
+          "fuente": 5,
+          "frase": "El perro está despierto.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un jersey azul.",
+           "Por la tarde, el perro corre en la playa.",
+           "El hermano pinta.",
+           "El perro come carne.",
+           "El perro está despierto.",
+           "El hermano se pone el bañador porque va a la playa.",
+           "La amiga salta en el patio.",
+           "La amiga lleva una bufanda marrón.",
+           "La amiga tiene una pelota roja."
+          ],
+          "parrafos": [
+           6,
+           4
+          ],
+          "tipo": "elegir",
+          "sub": "deducir",
+          "fuente": 6,
+          "pregunta": "¿Por qué se pone el hermano el bañador?",
+          "opciones": [
+           "porque va a la playa",
+           "porque tiene sueño",
+           "porque es de noche"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un jersey azul.",
+           "Por la tarde, el perro corre en la playa.",
+           "El hermano pinta.",
+           "El perro come carne.",
+           "El perro está despierto.",
+           "El hermano se pone el bañador porque va a la playa.",
+           "La amiga salta en el patio.",
+           "La amiga lleva una bufanda marrón.",
+           "La amiga tiene una pelota roja."
+          ],
+          "parrafos": [
+           6,
+           4
+          ],
+          "tipo": "elegir",
+          "sub": "vocab",
+          "fuente": 5,
+          "pregunta": "¿Qué quiere decir «despierto» en el texto?",
+          "opciones": [
+           "que está durmiendo",
+           "que necesita descansar",
+           "que ya no duerme"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un jersey azul.",
+           "Por la tarde, el perro corre en la playa.",
+           "El hermano pinta.",
+           "El perro come carne.",
+           "El perro está despierto.",
+           "El hermano se pone el bañador porque va a la playa.",
+           "La amiga salta en el patio.",
+           "La amiga lleva una bufanda marrón.",
+           "La amiga tiene una pelota roja."
+          ],
+          "parrafos": [
+           6,
+           4
+          ],
+          "tipo": "elegir",
+          "sub": "idea",
+          "fuente": 0,
+          "pregunta": "¿De quién habla sobre todo el texto?",
+          "opciones": [
+           "el hermano y su perro",
+           "el hermano y su conejo",
+           "el hermano y su gato"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "c84eb1200d6718b4"
+  ],
+  "svgSolucion": [
+   "e9435febde96bac4"
+  ]
+ },
+ "3.º lee y responde: nivel 7 con título y nivel 7 verdadero o falso": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lee y responde",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 49,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.texto",
+       "tipoVersion": 3,
+       "params": {
+        "nivel": 7,
+        "preguntas": null,
+        "caso": null,
+        "titulo": "elige",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta o escribe la palabra que falta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿De qué color es la camiseta?",
+          "opciones": [
+           "amarilla",
+           "blanca",
+           "negra"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 5,
+          "frase": "El gato está alegre.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "completar",
+          "fuente": 8,
+          "antes": "El amigo lleva un",
+          "despues": "morado."
+         },
+         "solucion": {
+          "huecos": [
+           "vestido"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "elegir",
+          "fuente": 9,
+          "pregunta": "¿Qué tiene el amigo?",
+          "opciones": [
+           "una pelota",
+           "un globo",
+           "un muñeco"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "elegir",
+          "sub": "deducir",
+          "fuente": 6,
+          "pregunta": "¿Por qué se acuesta la hermana?",
+          "opciones": [
+           "porque tiene sueño",
+           "porque va a la playa",
+           "porque hace frío"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "elegir",
+          "sub": "vocab",
+          "fuente": 11,
+          "pregunta": "¿Qué quiere decir «cansado» en el texto?",
+          "opciones": [
+           "que ya no duerme",
+           "que necesita descansar",
+           "que tiene miedo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "texto": [
+           "La hermana tiene un gato marrón.",
+           "La hermana lleva una camiseta amarilla.",
+           "Por la noche, el gato camina en la granja.",
+           "La hermana corre.",
+           "El gato come pescado.",
+           "El gato está alegre.",
+           "La hermana se acuesta porque tiene sueño.",
+           "El amigo juega en casa.",
+           "El amigo lleva un vestido morado.",
+           "El amigo tiene una pelota azul.",
+           "El amigo dibuja.",
+           "El amigo está cansado."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "elegir",
+          "sub": "titulo",
+          "fuente": 0,
+          "pregunta": "¿Qué título le va mejor al texto?",
+          "opciones": [
+           "El hámster blanco",
+           "El gato marrón",
+           "El pájaro rojo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "lectura.texto",
+       "tipoVersion": 3,
+       "params": {
+        "nivel": 7,
+        "preguntas": "vf",
+        "caso": null,
+        "titulo": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee el texto y contesta.\nRodea Verdadero o Falso.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "El hermano tiene un perro gris.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 4,
+          "frase": "El perro come pescado.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 5,
+          "frase": "El perro está dormido.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 7,
+          "frase": "La amiga juega en el patio.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 8,
+          "frase": "La amiga lleva un jersey amarillo.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 10,
+          "frase": "La amiga camina.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "texto": [
+           "El hermano tiene un perro gris.",
+           "El hermano lleva un vestido marrón.",
+           "Por la noche, el perro corre en el campo.",
+           "El hermano canta.",
+           "El perro come galletas.",
+           "El perro está dormido.",
+           "El hermano se pone el gorro porque hace sol.",
+           "La amiga salta en el patio.",
+           "La amiga lleva un gorro amarillo.",
+           "La amiga tiene un patinete verde.",
+           "La amiga camina.",
+           "La amiga está alegre."
+          ],
+          "parrafos": [
+           4,
+           3,
+           5
+          ],
+          "tipo": "sino",
+          "fuente": 11,
+          "frase": "La amiga está alegre.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "1471843f0041c21e",
+   "ddf2f4db7b8b8487"
+  ],
+  "svgSolucion": [
+   "31c7a194869e5e84",
+   "f975009dc92a9a97"
+  ]
+ },
+ "3.º lectura rápida: texto de 12 frases": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Lectura rápida",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 50,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.fluidez",
+       "tipoVersion": 3,
+       "params": {
+        "contenido": "texto",
+        "tipo": null,
+        "largo": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Lee en voz alta durante un minuto.\nEscribe el número del final de la línea donde llegas.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "items": [
+           "La niña tiene un hámster blanco. La",
+           "niña lleva una camiseta verde. Por la",
+           "mañana, el hámster corre en el parque.",
+           "La niña dibuja. El hámster come semillas.",
+           "El hámster está alegre. La niña abre",
+           "el paraguas porque llueve. La amiga camina",
+           "en la granja. La amiga lleva un",
+           "jersey rojo. La amiga tiene un muñeco",
+           "marrón. La amiga lee. La amiga está",
+           "asustada."
+          ],
+          "contenido": "texto",
+          "total": 64,
+          "cuentas": [
+           7,
+           14,
+           21,
+           28,
+           35,
+           42,
+           49,
+           56,
+           63,
+           64
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           64
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "2b6e9725304a6310"
+  ],
+  "svgSolucion": [
+   "0b02cb753a173d64"
+  ]
+ },
+ "3.º textos de la vida diaria: noticia": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 43,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "noticia",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Los vecinos cantan una canción.",
+           "Están en el patio.",
+           "Es el lunes por la tarde.",
+           "Todos están muy contentos."
+          ],
+          "titulo": "Noticia",
+          "clase": "noticia",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "Los alumnos cantan una canción.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Los vecinos cantan una canción.",
+           "Están en el patio.",
+           "Es el lunes por la tarde.",
+           "Todos están muy contentos."
+          ],
+          "titulo": "Noticia",
+          "clase": "noticia",
+          "tipo": "elegir",
+          "fuente": 0,
+          "pregunta": "¿Qué hacen?",
+          "opciones": [
+           "cantan una canción",
+           "hacen un mural",
+           "plantan árboles"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Los vecinos cantan una canción.",
+           "Están en el patio.",
+           "Es el lunes por la tarde.",
+           "Todos están muy contentos."
+          ],
+          "titulo": "Noticia",
+          "clase": "noticia",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿Dónde están?",
+          "opciones": [
+           "en la playa",
+           "en el parque",
+           "en el patio"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Los vecinos cantan una canción.",
+           "Están en el patio.",
+           "Es el lunes por la tarde.",
+           "Todos están muy contentos."
+          ],
+          "titulo": "Noticia",
+          "clase": "noticia",
+          "tipo": "sino",
+          "fuente": 2,
+          "frase": "Es el lunes por la tarde.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "529e4c458e8dee69"
+  ],
+  "svgSolucion": [
+   "a2f0668e5eb7de37"
+  ]
+ },
+ "3.º textos de la vida diaria: carta": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 44,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "carta",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Querida tía:",
+           "Hoy estoy en el parque.",
+           "Me gusta cantar.",
+           "Estoy muy feliz.",
+           "Hasta pronto,",
+           "Ana"
+          ],
+          "titulo": "Carta",
+          "clase": "carta",
+          "tipo": "elegir",
+          "fuente": 0,
+          "pregunta": "¿A quién escribe?",
+          "opciones": [
+           "abuelo",
+           "abuela",
+           "tía"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Querida tía:",
+           "Hoy estoy en el parque.",
+           "Me gusta cantar.",
+           "Estoy muy feliz.",
+           "Hasta pronto,",
+           "Ana"
+          ],
+          "titulo": "Carta",
+          "clase": "carta",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿Dónde está?",
+          "opciones": [
+           "en la playa",
+           "en el parque",
+           "en la piscina"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Querida tía:",
+           "Hoy estoy en el parque.",
+           "Me gusta cantar.",
+           "Estoy muy feliz.",
+           "Hasta pronto,",
+           "Ana"
+          ],
+          "titulo": "Carta",
+          "clase": "carta",
+          "tipo": "sino",
+          "fuente": 2,
+          "frase": "Le gusta bailar.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Querida tía:",
+           "Hoy estoy en el parque.",
+           "Me gusta cantar.",
+           "Estoy muy feliz.",
+           "Hasta pronto,",
+           "Ana"
+          ],
+          "titulo": "Carta",
+          "clase": "carta",
+          "tipo": "sino",
+          "fuente": 5,
+          "frase": "Ana escribe la carta.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "8357904501a1544c"
+  ],
+  "svgSolucion": [
+   "524ed09878c3aeec"
+  ]
+ },
+ "3.º textos de la vida diaria: horario": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 45,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "horario",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Lunes: música a las 4.",
+           "Miércoles: piscina a las 3.",
+           "Jueves: baile a las 5.",
+           "Viernes: inglés a las 2."
+          ],
+          "titulo": "Horario",
+          "clase": "horario",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿Qué día hay piscina?",
+          "opciones": [
+           "domingo",
+           "miércoles",
+           "sábado"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Lunes: música a las 4.",
+           "Miércoles: piscina a las 3.",
+           "Jueves: baile a las 5.",
+           "Viernes: inglés a las 2."
+          ],
+          "titulo": "Horario",
+          "clase": "horario",
+          "tipo": "sino",
+          "fuente": 3,
+          "frase": "Inglés es a las 6.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Lunes: música a las 4.",
+           "Miércoles: piscina a las 3.",
+           "Jueves: baile a las 5.",
+           "Viernes: inglés a las 2."
+          ],
+          "titulo": "Horario",
+          "clase": "horario",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "El lunes hay música.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Lunes: música a las 4.",
+           "Miércoles: piscina a las 3.",
+           "Jueves: baile a las 5.",
+           "Viernes: inglés a las 2."
+          ],
+          "titulo": "Horario",
+          "clase": "horario",
+          "tipo": "elegir",
+          "fuente": 0,
+          "pregunta": "¿Qué día no hay nada?",
+          "opciones": [
+           "miércoles",
+           "martes",
+           "lunes"
+          ],
+          "sub": "no"
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f7f84dbb6bca40df"
+  ],
+  "svgSolucion": [
+   "3fafc878f2ffb935"
+  ]
+ },
+ "3.º textos de la vida diaria: folleto": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 46,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": "folleto",
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Es una visita para niños.",
+           "Es el domingo.",
+           "Empieza a las 11.",
+           "Cuesta 3 euros.",
+           "Hay que llevar una mochila."
+          ],
+          "titulo": "Circo",
+          "clase": "folleto",
+          "tipo": "sino",
+          "fuente": 1,
+          "frase": "Es el jueves.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Es una visita para niños.",
+           "Es el domingo.",
+           "Empieza a las 11.",
+           "Cuesta 3 euros.",
+           "Hay que llevar una mochila."
+          ],
+          "titulo": "Circo",
+          "clase": "folleto",
+          "tipo": "sino",
+          "fuente": 2,
+          "frase": "Empieza a las 11.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Es una visita para niños.",
+           "Es el domingo.",
+           "Empieza a las 11.",
+           "Cuesta 3 euros.",
+           "Hay que llevar una mochila."
+          ],
+          "titulo": "Circo",
+          "clase": "folleto",
+          "tipo": "elegir",
+          "fuente": 3,
+          "pregunta": "¿Qué precio tiene?",
+          "opciones": [
+           "2 euros",
+           "6 euros",
+           "3 euros"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Es una visita para niños.",
+           "Es el domingo.",
+           "Empieza a las 11.",
+           "Cuesta 3 euros.",
+           "Hay que llevar una mochila."
+          ],
+          "titulo": "Circo",
+          "clase": "folleto",
+          "tipo": "elegir",
+          "fuente": 4,
+          "pregunta": "¿Qué hay que llevar?",
+          "opciones": [
+           "una mochila",
+           "botas",
+           "una gorra"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "c297937d567ca968"
+  ],
+  "svgSolucion": [
+   "ff096c9ddeb5d215"
+  ]
+ },
+ "3.º textos de la vida diaria: variado": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Textos de la vida diaria",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 47,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.textos",
+       "tipoVersion": 1,
+       "params": {
+        "texto": null,
+        "caso": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee el texto y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay queso en la mesa.",
+           "Ven al patio por la tarde.",
+           "La abuela"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "sino",
+          "fuente": 3,
+          "frase": "El abuelo escribe la nota.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay queso en la mesa.",
+           "Ven al patio por la tarde.",
+           "La abuela"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "sino",
+          "fuente": 0,
+          "frase": "La abuela está en la tienda.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay queso en la mesa.",
+           "Ven al patio por la tarde.",
+           "La abuela"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "elegir",
+          "fuente": 1,
+          "pregunta": "¿Qué hay en la mesa?",
+          "opciones": [
+           "pan",
+           "queso",
+           "tortilla"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Estoy en la tienda.",
+           "Hay queso en la mesa.",
+           "Ven al patio por la tarde.",
+           "La abuela"
+          ],
+          "titulo": "Nota",
+          "clase": "nota",
+          "tipo": "elegir",
+          "fuente": 2,
+          "pregunta": "¿Cuándo hay que ir?",
+          "opciones": [
+           "por la noche",
+           "por la tarde",
+           "por la mañana"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "dbc72be3a771dbc6"
+  ],
+  "svgSolucion": [
+   "136fff10cb3b5f85"
   ]
  },
  "más ejercicios: oraciones y puntuación de 3.º": {
