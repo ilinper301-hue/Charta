@@ -40,7 +40,9 @@ PARAMS_3 = {
 def _v(valor, etiqueta): return {"valor": valor, "etiqueta": etiqueta, "curso": CURSO}
 OPCIONES_L3 = {
     "frase.ordena": {"valores": {"palabras": [_v("v3", "Variadas (5 a 9)"), _v(8, "8 palabras"), _v(9, "9 palabras")]}},
-    **{i: {"valores": {"palabras": [_v("v3", "Variadas (5 a 10)"), _v(9, "9 palabras"), _v(10, "10 palabras")]}} for i in ("frase.completa", "frase.puntua", "escritura.frase")},
+    **{i: {"valores": {"palabras": [_v("v3", "Variadas (5 a 10)"), _v(9, "9 palabras"), _v(10, "10 palabras")]}} for i in ("frase.completa", "escritura.frase")},
+    "frase.puntua": {"valores": {"palabras": [_v("v3", "Variadas (5 a 10)"), _v(9, "9 palabras"), _v(10, "10 palabras")], "falta": [
+        _v("coma", "Las comas de una enumeración (pan, leche y huevos)"), _v("dospuntos", "Dos puntos antes de una enumeración (Tengo tres mascotas: un perro, un gato y un pez)")]}},
     "palabra.sopa": {"valores": {"palabras": [_v(12, "12 palabras")]}},
 }
 # Lote 4 · vocabulario (bloques 2 y 3): nivel 3 del abecedario, diccionario con guías parecidas y «¿Antes, entre o después?», campo semántico en palabra.clasifica
@@ -79,6 +81,10 @@ OPCIONES_L3["gram.verbo"] = {"valores": {"tarea": [_v("infinitivo", "Rodear los 
     _nueva("personas", "En «Ayer, hoy, mañana»", [(None, "Solo yo"), ("todas", "Todas las personas (yo, tú, él, nosotros, vosotros, ellos)")])]}
 
 
+# Lote 6 · oraciones y puntuación (bloques 5 y 6): `falta` nuevo de frase.puntua (arriba) y tres modelos nuevos; frase.negativa lleva pauta (3,5 mm por defecto en 3.º, como los de EN_L3 con pauta)
+NUEVOS_CON_PAUTA_3 = {"frase.negativa"}
+
+
 def opciones_l3(m):
     """Opciones del modelo (dict del catálogo, ya con las de 2.º) con los valores solo de 3.º añadidos (lista nueva; m no cambia)."""
     extra = OPCIONES_L3.get(m["id"])
@@ -97,6 +103,7 @@ def _params_2(id_):
 
 def cursos_extra(m):
     """{"3": {...}} si el modelo de Lengua (dict del catálogo) también está en 3.º; {} si no."""
+    if m["id"] in NUEVOS_CON_PAUTA_3: return {str(CURSO): {"rangos": [], "rango": None, "params": dict(PAUTA_3)}}
     if m.get("materia") != L2.MATERIA or m["id"] not in EN_L3: return {}
     p = _params_2(m["id"])
     p.update(PARAMS_3.get(m["id"], {}))
@@ -114,7 +121,7 @@ def _l3(bloque, familia, clave, nombre, desc, opciones, titulo, color, tam=None)
     return m
 
 
-from modelos_lengua import op
+from modelos_lengua import op, PAUTA, COMPLETA
 
 _PALABRAS_TILDE = op("palabras", "Palabras", [(None, "Con y sin tilde"), ("sin", "Solo sin tilde (más difícil)")])
 
@@ -159,4 +166,15 @@ MODELOS_LENGUA_3 = [   # ✨ nuevos de 3.º (lotes 2–8 de LENGUA_3.md)
          op("orden", "Dónde va el sujeto", [(None, "Delante (El perro ladra)"), ("detras", "Detrás (Ayer llegó mi tía)"), ("mezcla", "Mezcladas")]),
          op("pista", "Pista", [(None, "Sin pista"), ("quien", "Con la pregunta ¿Quién…? en gris")])],
         "SUJETO Y PREDICADO", "verde"),
+    # Lote 6 · oraciones y puntuación (bloque 5 «Frases» y bloque 6 «Ortografía»)
+    _l3(5, "frase", "tipos", "¿Qué dice la oración?", "Rodear qué clase de oración es (enunciativa, interrogativa o exclamativa; o afirmativa y negativa por separado) o escribir los signos que faltan (¿ ?, ¡ ! o el punto).",
+        [op("tarea", "Tarea", [(None, "Rodear qué clase de oración es"), ("signos", "Escribir los signos (¿? ¡! o punto)")]),
+         op("clases", "Clases", [(None, "Enunciativa, interrogativa o exclamativa"), ("cuatro", "Afirmativa, negativa, interrogativa o exclamativa")])],
+        "¿QUÉ DICE LA ORACIÓN?", "amarillo"),
+    _l3(5, "frase", "negativa", "Dilo al revés", "Una frase (Hoy llueve) y un renglón de pauta para escribirla al revés (Hoy no llueve): de afirmativa a negativa, de negativa a afirmativa o mezcladas con pista.",
+        [op("sentido", "Sentido", [(None, "De afirmativa a negativa (Hoy llueve → Hoy no llueve)"), ("afirma", "De negativa a afirmativa"), ("mezcla", "Mezcladas (con pista: Niégala / Afírmala)")]), PAUTA],
+        "DILO AL REVÉS", "verde"),
+    _l3(6, "orto", "dialogo", "La raya del diálogo", "Un diálogo corto entre dos personajes con líneas del narrador: poner la raya (—) en las intervenciones o rodear quién habla en cada línea. Solo página completa.",
+        [op("tarea", "Tarea", [(None, "Poner la raya (—) en cada intervención"), ("quien", "Rodear quién habla")])],
+        "LA RAYA DEL DIÁLOGO", "azul", COMPLETA),
 ]

@@ -9,6 +9,10 @@ import { LEXICO } from "../../src/lengua/lexico.js";
 import { articulo, plural, tonica } from "../../src/lengua/reglas.js";
 import { VERBOS, BANCO, INERTES, NO_COMIBLE, todasFrases as todasFrasesCurso, frasePorId as frasePorIdCurso, extraDe } from "../../src/tipos/_frase.js";
 import { conCurso } from "../../src/lengua/vistas.js";
+import { COMAS, DOSPUNTOS, NUM_ENUM, CAMBIAN, TIPOS_NEGABLES, conjuncion } from "../../src/tipos/_frase3.js";
+import { cuantosNegativa, ETIQUETA_MM } from "../../src/tipos/frase.negativa.js";
+import { PREGUNTAS, EXCLAMACIONES } from "../../src/tipos/_orto.js";
+import { CAP_MM, mmDe } from "../../src/tipos/_escritura.js";
 // El banco de frases depende del curso de la actividad (desde 2.º, también las de 6 a 8 palabras): se consulta con el curso de la prueba.
 const todasFrases = () => conCurso(sesion.curso, () => todasFrasesCurso());
 const frasePorId = (id) => conCurso(sesion.curso, () => frasePorIdCurso(id));
@@ -107,6 +111,68 @@ function comprobarBanco() {
   assert.deepEqual([...ns].sort((a, b) => a - b), sesion.curso >= 3 ? [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : sesion.curso >= 2 ? [3, 4, 5, 6, 7, 8] : [3, 4, 5], "largos del banco");
   for (const f of todasFrases().filter((x) => x.tipo !== "lib")) { analiza(f.palabras); assert.ok(!f.palabras.some((w) => INERTES.some((i) => w === i || w === plural(i))), `«${f.id}»: lleva un objeto inerte`); }
   for (const s of BANCO) assert.ok(NOMBRE.has(s.s), `«${s.s}» no está en el léxico`);
+}
+
+
+// ---- Lengua 3.º, lote 6 · enumeraciones (frase.puntua con coma / dospuntos), frase.negativa y frase.tipos
+const unaVez3 = (lista, q) => assert.equal(new Set(lista).size, lista.length, `${q}: repetidos`);
+const HAY_I = /^h?[iíÍ]/i;
+let bancoEnumOk = false;
+const GEN_EXTRA = { bar: "m", cine: "m", loro: "m", banco: "m", flotador: "m", calcetines: "m", pista: "f", huerto: "m", guantes: "m", faro: "m", tijeras: "f", damas: "f", ceras: "f", zapatillas: "f", galletas: "f", lápiz: "m", sacapuntas: "m", compás: "m", pez: "m", dominó: "m", ajedrez: "m", puzle: "m", hámster: "m", jersey: "m", pantalón: "m", microondas: "m", tobogán: "m", búho: "m", jabalí: "m", violín: "m", rojo: "m", azul: "m", verde: "m", amarillo: "m", "el naranja": "m", "una naranja": "f", "el rosa": "m" };
+/** Bancos de enumeraciones: marcos distintos, 6 a 8 elementos (5 en algún marco de dos puntos), sin repetir, sin «i»/«hi» al principio, y el artículo de cada elemento concuerda con el nombre (tabla a mano). */
+function bancoEnum() {
+  if (bancoEnumOk) return; bancoEnumOk = true;
+  assert.ok(COMAS.length >= 25 && DOSPUNTOS.length >= 15, "pocos marcos");
+  unaVez3(COMAS.map((x) => x[0]), "marcos de comas"); unaVez3(DOSPUNTOS.map((x) => x[0]), "marcos de dos puntos");
+  for (const [m, items] of [...COMAS, ...DOSPUNTOS]) {
+    assert.match(m, /^[A-ZÁÉÍÓÚÑ][^.,:;¿?¡!]*$/, `«${m}»: marco mal escrito`);
+    assert.ok(items.length >= (DOSPUNTOS.some((x) => x[0] === m) ? 5 : 6) && items.length <= 8, `«${m}»: ${items.length} elementos`);
+    unaVez3(items, `elementos de «${m}»`);
+    for (const it of items) {
+      assert.ok(!/[.,:;¿?¡!]/.test(it) && (!HAY_I.test(it) || it === "inglés") && it === it.trim(), `«${it}»: elemento mal escrito o empieza por i/hi`);
+      const [w, n] = it.split(" ");   // artículo + nombre («un lápiz», «unas tijeras», «la pala»): género y número concuerdan (género: léxico o tabla a mano GEN_EXTRA)
+      if (/^(un|una|unos|unas|el|la|los|las)$/.test(w)) {
+        const plural = /^(unos|unas|los|las)$/.test(w), fem = /^(una|unas|la|las)$/.test(w), sing = plural ? n.replace(/(es|s)$/, (m) => (m === "es" && !/[^aeiou]es$/.test(n) ? "e" : "")) : n;
+        const g = GEN_EXTRA[it] ?? GEN_EXTRA[n] ?? GEN_EXTRA[sing] ?? ENT.get(sing)?.g ?? ENT.get(n)?.g; assert.ok(g, `«${it}»: género de «${n}» desconocido (añádelo a GEN_EXTRA)`);
+        assert.equal(g === "f", fem, `«${it}»: el artículo no concuerda en género`); assert.equal(/s$/.test(n) && !/^(sacapuntas|microondas|compás)$/.test(n), plural, `«${it}»: número`);
+      }
+    }
+  }
+}
+/** Cada ejercicio: «Marco elementos y último» (sin comas ni punto) → solución con comas = elementos − 2 y punto (con dos puntos, tras el número escrito: un solo «:»). */
+function enumeraciones(es, falta) {
+  bancoEnum(); const dos = falta === "dospuntos", banco = dos ? DOSPUNTOS : COMAS, marcos = [];
+  for (const e of es) {
+    const { frase, falta: fe, modo } = e.datos, s = e.solucion; assert.equal(fe, falta); assert.equal(modo, "escribe"); assert.equal(s.huecos.length, 1); assert.deepEqual(s.rodea, undefined);
+    assert.match(frase, /^[A-ZÁÉÍÓÚÑ][^.,:;¿?¡!]*$/, "la frase lleva signos"); const sol = s.huecos[0]; assert.ok(sol.length <= 86, `«${sol}»: demasiado larga`);
+    let marco = null, ini = null;
+    for (const m of banco) for (const num of dos ? Object.values(NUM_ENUM) : [""]) { const t = m[0].replace("{n}", num); if (frase.startsWith(t + " ")) { marco = m; ini = t; } }
+    assert.ok(marco, `«${frase}»: marco fuera del banco`); marcos.push(marco[0]);
+    assert.ok(sol.startsWith(dos ? ini + ": " : ini + " "), `«${sol}»: ${dos ? "faltan los dos puntos tras el número" : "marco distinto"}`);
+    const cuerpo = sol.slice(ini.length + (dos ? 2 : 1)); assert.ok(cuerpo.endsWith(".") && cuerpo.indexOf(".") === cuerpo.length - 1, "un solo punto, al final");
+    const sinPunto = cuerpo.slice(0, -1), partes = sinPunto.split(/, | y | e /), k = partes.length;   // los elementos de los bancos no llevan «y» ni «e»
+    assert.ok(k === 3 || k === 4, `«${sol}»: ${k} elementos`); assert.equal((sinPunto.match(/,/g) || []).length, k - 2, "comas = elementos − 2"); assert.equal((sol.match(/:/g) || []).length, dos ? 1 : 0, "dos puntos");
+    if (dos) assert.ok(ini.split(" ").includes(NUM_ENUM[k]), `«${ini}»: el número escrito no es ${NUM_ENUM[k]} (${k} elementos)`);
+    partes.forEach((x) => assert.ok(marco[1].includes(x), `«${x}» no es del marco`)); unaVez3(partes, "elementos repetidos");
+    const ultimo = partes.at(-1);
+    assert.ok(sinPunto.endsWith(` ${/^[iíÍ]/.test(ultimo) ? "e" : "y"} ${ultimo}`) && conjuncion(ultimo) === (/^[iíÍ]/.test(ultimo) ? "e" : "y"), "«y» o «e»");
+    assert.equal(frase, `${ini} ${partes.slice(0, -1).join(" ")} ${conjuncion(ultimo)} ${ultimo}`, "la frase no es la solución sin signos");
+  }
+  unaVez3(marcos, "marcos repetidos en la ficha");
+}
+
+/** frase.negativa y frase.tipos: la frase del banco (3 a 5 palabras) con «no» delante del verbo. */
+function frasesNegables(ws, q) {
+  const f = frasePorId(ws.join(" ")); assert.ok(f, `«${q}»: no es una frase del banco`); analiza(ws);
+  assert.ok(TIPOS_NEGABLES.has(f.tipo) && ws.length >= 3 && ws.length <= 5, `«${q}»: tipo ${f.tipo} / ${ws.length} palabras`);
+  ws.forEach((w) => assert.ok(!CAMBIAN.has(w), `«${q}»: «${w}» cambia al negar`));
+  assert.ok(!extraDe(ws), `«${q}»: lleva un complemento de EXTRAS`); return f;
+}
+const conMayus = (ws) => ws.join(" ").replace(/^./, (c) => c.toUpperCase()) + ".";
+/** Una frase escrita («El gato no duerme.») → palabras en minúscula; devuelve { palabras, negada }. */
+function desescribe(t) {
+  assert.match(t, /^[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+\.$/, `«${t}»: no es «Mayúscula… punto.»`);
+  const ws = t.slice(0, -1).toLowerCase().split(" "), negada = ws[2] === "no"; return { ws, negada, afirmada: negada ? [...ws.slice(0, 2), ...ws.slice(3)] : ws };
 }
 
 export default {
@@ -234,7 +300,7 @@ export default {
     const es = act.ejercicios, p = act.params, falta = p.falta || "ambos", escribe = p.tarea === "escribe", V = BANCO_IDS();
     cuantos(es, tam === "media" ? 4 : 8);
     unicos(es, (e) => e.datos.frase.toLowerCase().replace(/\.$/, ""), "frases repetidas");
-    if (falta !== "dos") largosOk(es, p, tam, (e) => e.datos.frase.split(" ").length);
+    if (falta !== "dos" && falta !== "coma" && falta !== "dospuntos") largosOk(es, p, tam, (e) => e.datos.frase.split(" ").length);
     const fs = [];
     if (falta === "dos") {   // 2.º: dos frases seguidas, sin mayúsculas ni puntos; se escriben bien (siempre «escribirla bien»)
       assert.ok(sesion.curso >= 2);
@@ -254,6 +320,7 @@ export default {
       sinRepetirSujeto(sujs);
       return;
     }
+    if (falta === "coma" || falta === "dospuntos") { enumeraciones(es, falta); return; }   // 3.º (lote 6): comas de una enumeración y dos puntos antes de la lista
     for (const e of es) {
       const { frase, falta: fe, modo } = e.datos, s = e.solucion; assert.equal(fe, falta); assert.equal(modo, escribe ? "escribe" : "rodea");
       const buena = escribe ? s.huecos[0] : (falta === "punto" ? frase + "." : frase[0].toUpperCase() + frase.slice(1).replace(/\.?$/, "."));
@@ -268,5 +335,53 @@ export default {
       else { assert.deepEqual(s.huecos, falta === "mayus" ? [] : ["."]); assert.deepEqual(s.rodea, falta === "punto" ? [] : [0]); }
     }
     sinRepetirSujeto(fs);
+  },
+
+  "frase.negativa"(act, tam) {
+    assert.ok(sesion.curso >= 3, "frase.negativa es de 3.º"); comprobarBanco();
+    const es = act.ejercicios, p = act.params, sentido = p.sentido || null, mm = mmDe(p);
+    cuantos(es, cuantosNegativa(tam, mm)); assert.ok(es.length * (ETIQUETA_MM + 3 * mm) <= CAP_MM[tam], "no caben con la pauta");
+    assert.ok(es.length >= (tam === "media" ? 3 : 6), "pocos ejercicios");
+    unicos(es, (e) => desescribe(e.datos.modelo).afirmada.join(" "), "frases repetidas"); sinRepetirSujeto(es.map((e) => analiza(desescribe(e.datos.modelo).afirmada)));
+    let aNeg = 0;
+    for (const e of es) {
+      const { modelo, pista, filas } = e.datos, { ws, negada, afirmada } = desescribe(modelo); assert.equal(filas, 1); assert.equal(e.solucion.huecos.length, 1); assert.deepEqual(e.solucion.rodea, undefined);
+      frasesNegables(afirmada, modelo);
+      const alReves = negada ? afirmada : [...afirmada.slice(0, 2), "no", ...afirmada.slice(2)];   // negar = «no» justo delante del verbo (la 3.ª palabra)
+      assert.equal(e.solucion.huecos[0], conMayus(alReves), "la solución no es la frase al revés");
+      assert.equal(modelo, conMayus(negada ? [...afirmada.slice(0, 2), "no", ...afirmada.slice(2)] : afirmada), "el modelo no es la frase del banco");
+      if (!negada) aNeg++;
+      assert.equal(pista, sentido === "mezcla" ? (negada ? "Afírmala" : "Niégala") : null, "pista");
+    }
+    if (sentido === "afirma") assert.equal(aNeg, 0, "afirma: hay frases afirmativas"); else if (sentido === "mezcla") assert.equal(aNeg, Math.ceil(es.length / 2), "mezcla: mitad y mitad"); else assert.equal(aNeg, es.length, "por defecto todas van a negativa");
+  },
+
+  "frase.tipos"(act, tam) {
+    assert.ok(sesion.curso >= 3, "frase.tipos es de 3.º"); comprobarBanco();
+    const es = act.ejercicios, p = act.params, rodea = p.tarea !== "signos", cuatro = p.clases === "cuatro", n = es.length;
+    cuantos(es, tam === "media" ? 4 : 8);
+    unicos(es, (e) => e.datos.texto, "frases repetidas");
+    const OPC = cuatro ? ["Afirmativa", "Negativa", "Interrogativa", "Exclamativa"] : ["Enunciativa", "Interrogativa", "Exclamativa"], cuenta = {}, afir = [];
+    for (const e of es) {
+      const { texto, modo, clase, opciones, etiqueta } = e.datos, s = e.solucion; assert.equal(modo, rodea ? "rodea" : "signos"); cuenta[clase] = (cuenta[clase] || 0) + 1;
+      const sin = rodea ? texto.replace(/^[¿¡]/, "").replace(/[?!.]$/, "") : texto;
+      assert.ok(!/[¿?¡!.]/.test(sin), `«${texto}»: signos de más`);
+      if (clase === "interrogativa") { assert.ok(PREGUNTAS.includes(sin)); if (rodea) assert.match(texto, /^¿.+\?$/); }
+      else if (clase === "exclamativa") { assert.ok(EXCLAMACIONES.includes(sin)); if (rodea) assert.match(texto, /^¡.+!$/); }
+      else {
+        assert.ok(clase === "afirmativa" || clase === "negativa", clase); if (rodea) assert.match(texto, /\.$/);
+        const ws = sin.toLowerCase().split(" "), neg = ws[2] === "no", base = neg ? [...ws.slice(0, 2), ...ws.slice(3)] : ws; assert.equal(neg, clase === "negativa", "la clase no es la de la frase");
+        frasesNegables(base, texto); afir.push(base.join(" "));
+      }
+      if (rodea) { assert.deepEqual(opciones, OPC); const c = clase === "afirmativa" || clase === "negativa" ? (cuatro ? clase : "enunciativa") : clase; assert.deepEqual(s.huecos, []); assert.deepEqual(s.rodea, [OPC.findIndex((o) => o.toLowerCase() === c)]); assert.equal(etiqueta, null); }
+      else {
+        assert.equal(opciones, null); const gr = clase === "interrogativa" ? ["¿", "?"] : clase === "exclamativa" ? ["¡", "!"] : ["", "."];
+        assert.deepEqual(s.huecos, gr, "huecos"); assert.equal(etiqueta, clase === "interrogativa" ? "Pregunta" : clase === "exclamativa" ? "Exclamación" : "Enunciativa");
+        if (clase !== "interrogativa" && clase !== "exclamativa") assert.match(texto, /^[A-ZÁÉÍÓÚÑ][a-záéíóúüñ ]+$/);
+      }
+    }
+    unicos(afir.map((t) => ({ id: t })), (x) => x.id, "la misma frase afirmada y negada");
+    const reparto = OPC.map((o) => cuenta[o.toLowerCase()] || 0); if (cuatro) { assert.ok(Math.max(...reparto) - Math.min(...reparto) <= 1, "clases equilibradas: " + reparto); }
+    else { const c3 = [(cuenta.afirmativa || 0) + (cuenta.negativa || 0), cuenta.interrogativa || 0, cuenta.exclamativa || 0]; assert.ok(Math.max(...c3) - Math.min(...c3) <= 1, "clases equilibradas: " + c3); assert.ok(Math.abs((cuenta.afirmativa || 0) - (cuenta.negativa || 0)) <= 1, "enunciativas: mitad afirmativas y mitad negativas"); }
   },
 };

@@ -7,20 +7,25 @@
 // Opciones: tarea (rodear la letra y poner el punto / escribirla bien) · qué falta (las dos / la mayúscula / el punto) · palabras de cada frase (variadas / 3 / 4 / 5).
 // 2.º: palabras de cada frase de 4 a 8 («v2», por defecto) y qué falta = «dos frases seguidas» (solo 2.º; siempre «escribirla bien»): dos frases de 3 a 5 palabras sin mayúsculas ni puntos
 //      ("el niño lee un cuento la niña come pan"), que se escriben con mayúscula al empezar y punto al final de cada una; solo se pueden partir de una manera (comprobado contra el banco) y con sujetos distintos.
+// 3.º (lote 6): qué falta = «coma» (las comas de una enumeración: «En mi estuche hay un lápiz una goma y una regla» → «…, una goma y una regla.») y «dospuntos» (los dos puntos antes de la lista, con el número escrito:
+//      «Tengo tres mascotas un perro un gato y un pez» → «Tengo tres mascotas: un perro, un gato y un pez.»); siempre «escribirla bien»; 3 o 4 elementos, marcos de _frase3.js (COMAS, DOSPUNTOS), «e» si el último empieza por «i».
 // Cantidad: «Más grandes» 8 frases (media: 4), «Más ejercicios» las que caben con tarjetas ≥ 60 pt (escribir) o 46 pt (rodear).
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, COLOR_SOLUCION, cuantosRejilla } from "../render/papel.js";
 import { cuantas, ajusta, conTope, crece } from "./_lengua.js";
 import { elegirFrases, largosFrase, textoFrase, sinMayusculas, validas } from "./_frase.js";
+import { elegirEnum } from "./_frase3.js";
 
-const MIN_ALTO = { escribe: 60, rodea: 46 };   // alto mínimo de tarjeta con «Más ejercicios»
+const MIN_ALTO = { escribe: 60, rodea: 46 };
+const ENUM = new Set(["coma", "dospuntos"]);
+const ESCRIBE = new Set(["dos", "coma", "dospuntos"]);   // siempre «escribirla bien»   // alto mínimo de tarjeta con «Más ejercicios»
 
 export default registrar({
   id: "frase.puntua",
-  version: 3,
+  version: 4,
   cantidad: true,
   generar(params, azar, ctx) {
-    const min = params.tarea === "escribe" || params.falta === "dos" ? MIN_ALTO.escribe : MIN_ALTO.rodea;
+    const min = params.tarea === "escribe" || ESCRIBE.has(params.falta) ? MIN_ALTO.escribe : MIN_ALTO.rodea;
     return conTope(cuantosRejilla(ctx, 1, min, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
   },
   dibujar(p, act) {
@@ -29,7 +34,7 @@ export default registrar({
       const [x, y] = cel[i], { frase, modo } = e.datos;
       p.marco(x, y, cw, ch, i);
       if (modo === "escribe") {
-        const fs = ajusta(p, (q) => p.ancho(frase, "PB", q), cw - 70, Math.min(24 * k, ch * 0.32));
+        const fs = ajusta(p, (q) => p.ancho(frase, "PB", q), cw - (ENUM.has(e.datos.falta) ? 110 : 70), Math.min(24 * k, ch * 0.32), 11);   // las enumeraciones son largas: más margen para el número de la tarjeta
         p.text(x + cw / 2, y + ch * 0.74 - fs * 0.35, frase, fs, { f: "PB", anchor: "middle" });
         p.caja(x + 34, y + 9, cw - 52, Math.min(34 * k, ch * 0.4), null, Math.min(20 * k, ch * 0.26), e.solucion.huecos[0]);
         return;
@@ -67,7 +72,17 @@ function elegirDos(azar, n) {
   };
 }
 
+/** 3.º: n enumeraciones sin comas (y, con dos puntos, sin ellos) que se escriben bien. */
+function elegirEnumeracion(params, azar, n) {
+  const dos = params.falta === "dospuntos";
+  return {
+    enunciado: dos ? "Escribe bien cada frase: pon los dos puntos,\nlas comas y el punto final." : "Escribe bien cada frase: pon las comas\nde la enumeración y el punto final.",
+    ejercicios: elegirEnum(azar, n, dos, "frase.puntua").map((e) => ({ datos: { frase: e.frase, falta: params.falta, modo: "escribe" }, solucion: { huecos: [e.solucion] } })),
+  };
+}
+
 function elegir(params, azar, n) {
+  if (params.falta === "coma" || params.falta === "dospuntos") return elegirEnumeracion(params, azar, n);
   if (params.falta === "dos") return elegirDos(azar, n);
   const falta = params.falta || "ambos", modo = params.tarea === "escribe" ? "escribe" : "rodea";
   const frases = elegirFrases(azar, largosFrase(azar, n, params.palabras), { id: "frase.puntua", filtro: sinMayusculas });

@@ -9,12 +9,39 @@ const ENTRADA = new Map(LEXICO.map((e) => [e.p, e]));
 const SIN_TILDE = new Set(LEXICO.filter((e) => !/[áéíóú]/.test(e.p)).map((e) => e.p));
 import { NOMBRES, nombresDe, LUGARES_3, TITULOS, PREGUNTAS, EXCLAMACIONES, PAREJAS, cajaDe } from "../../src/tipos/_orto.js";
 import { todasFrases } from "../../src/tipos/_frase.js";
+import { DIALOGOS } from "../../src/tipos/_dialogos.js";
+import { RAYA } from "../../src/tipos/orto.dialogo.js";
 
 const OPC = { mpb: ["m", "n"], r: ["r", "rr"], cqu: ["c", "qu"], ggu: ["g", "gu"], cz: ["c", "z"], gue: ["u", "ü"], brbl: ["br", "bl"], y: ["y", "i"], h: ["h", "j"], gj: ["g", "j"], rn: ["r", "rr"],
   aba: ["b", "v"], bir: ["b", "v"], nv: ["n", "m"], gerg: ["g", "j"], aje: ["g", "j"], hum: ["h", "j"], illo: ["ll", "y"], dz: ["d", "z"] };
 const NOMBRE = new Map(NOMBRES.map((x) => [x.n, x]));
 const NOMBRE_3 = new Map(LUGARES_3.map((x) => [x.n, x]));   // 3.º: «lugares3» (Granada, Cádiz… también están en NOMBRES, con otra pista)
 const DEL_BANCO = (cat) => (cat === "lugares3" ? NOMBRE_3 : NOMBRE);
+
+
+// ---- Lengua 3.º, lote 6 · orto.dialogo
+let dialogosOk = false;
+/** Banco de diálogos (una vez): de 8 a 10 líneas con 2 o 3 del narrador; los personajes se alternan (ignorando al narrador) y alguna línea llama al otro por su nombre (una sola solución en «quién habla»);
+ *  cada intervención con mayúscula, ¿? ¡! y punto bien puestos; sin raya ni comillas en el banco; largos que caben en una línea. */
+function bancoDialogos() {
+  if (dialogosOk) return; dialogosOk = true;
+  assert.ok(DIALOGOS.length >= 14, "pocos diálogos"); unicos(DIALOGOS, (d) => d.map((l) => l.texto).join("|"), "diálogos repetidos");
+  for (const d of DIALOGOS) {
+    const q = d[0].texto; assert.ok(d.length >= 8 && d.length <= 10, `«${q}»: ${d.length} líneas`);
+    const narr = d.filter((l) => l.quien === "N").length; assert.ok(narr >= 2 && narr <= 3, `«${q}»: ${narr} líneas del narrador`); assert.equal(d[0].quien, "N", "empieza el narrador");
+    const habla = d.filter((l) => l.quien !== "N").map((l) => l.quien);
+    habla.forEach((h, i) => { assert.ok(h === "A" || h === "B"); if (i) assert.notEqual(h, habla[i - 1], `«${q}»: no se alternan`); });
+    assert.ok(d.some((l) => l.quien !== "N" && l.texto.includes(l.quien === "A" ? "{B}" : "{A}")), `«${q}»: nadie llama al otro por su nombre`);
+    assert.ok(d.some((l) => l.quien === "N" && (l.texto.includes("{A}") || l.texto.includes("{B}"))), `«${q}»: el narrador no nombra a nadie`);
+    for (const l of d) {
+      const t = l.texto; assert.ok(!/[—«»"-]/.test(t), `«${t}»: raya o comillas dentro del banco`);
+      assert.ok(t.length <= (l.quien === "N" ? 46 : 44), `«${t}»: ${t.length} letras`); assert.match(t, /^[¿¡]?[A-ZÁÉÍÓÚÑ{]/, `«${t}»: sin mayúscula`);
+      assert.equal((t.match(/¿/g) || []).length, (t.match(/\?/g) || []).length, `«${t}»: ¿ ?`); assert.equal((t.match(/¡/g) || []).length, (t.match(/!/g) || []).length, `«${t}»: ¡ !`);
+      assert.match(t, /[.?!]$/, `«${t}»: sin signo final`); assert.ok(!/[.?!] [a-záéíóúñ]/.test(t), `«${t}»: minúscula tras el punto`);
+      if (l.quien === "N") assert.ok(!/[¿?¡!]/.test(t), `«${t}»: el narrador no pregunta ni exclama`);
+    }
+  }
+}
 
 export default {
   "orto.elige"(act, tam) {
@@ -191,5 +218,21 @@ export default {
     }
     if (!p.clase) assert.ok(Math.abs(conTilde - (es.length - conTilde)) <= 2, `mezcla: ${conTilde} con tilde de ${es.length}`);
     if (p.clase === "esdrujula") assert.equal(conTilde, es.length);
+  },
+
+  "orto.dialogo"(act, tam) {
+    assert.ok(sesion.curso >= 3, "orto.dialogo es de 3.º"); assert.equal(tam, "completa", "orto.dialogo solo en página completa"); bancoDialogos();
+    const es = act.ejercicios, p = act.params, quien = p.tarea === "quien"; cuantos(es, 1);
+    const { datos: d, solucion: s } = es[0]; assert.equal(d.tarea, quien ? "quien" : "raya");
+    assert.equal(d.nombres.length, 2); assert.notEqual(d.nombres[0], d.nombres[1]); d.nombres.forEach((n) => assert.ok(NOMBRES.some((x) => x.n === n && x.cat === "personas"), `«${n}» no es un nombre de persona del banco`));
+    // el diálogo del banco con esos nombres
+    const pon = (t) => t.replaceAll(d.nombres[0], "{A}").replaceAll(d.nombres[1], "{B}");
+    const banco = DIALOGOS.find((b) => b.length === d.lineas.length && b.every((l, i) => l.texto === pon(d.lineas[i].texto)));
+    assert.ok(banco, "el diálogo no es del banco");
+    d.lineas.forEach((l, i) => { assert.equal(l.habla, banco[i].quien === "N" ? null : banco[i].quien === "A" ? 0 : 1, "quién habla"); assert.ok(!l.texto.startsWith(RAYA), "la raya va en la solución, no en los datos"); });
+    const hablan = d.lineas.filter((l) => l.habla !== null);
+    assert.ok(d.lineas.length >= 8 && d.lineas.length <= 10); assert.ok(d.lineas.length - hablan.length >= 2 && d.lineas.length - hablan.length <= 3);
+    if (quien) { assert.deepEqual(s.huecos, []); assert.deepEqual(s.rodea, hablan.map((l) => l.habla), "nombre rodeado de cada intervención"); }
+    else { assert.equal(s.huecos.length, d.lineas.length, "una respuesta por línea"); assert.deepEqual(s.huecos, d.lineas.map((l) => (l.habla === null ? "" : RAYA)), "raya solo en las intervenciones"); assert.ok(!("rodea" in s)); }
   },
 };

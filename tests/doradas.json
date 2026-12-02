@@ -8837,6 +8837,155 @@
    "6921d430dcf00005"
   ]
  },
+ "frase.negativa": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Dilo al revés",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": null,
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe cada frase al revés:\npon «no» delante del verbo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "modelo": "La hermana lee.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La hermana no lee."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "modelo": "El delfín salta.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El delfín no salta."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "modelo": "El amigo escribe en clase.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El amigo no escribe en clase."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "modelo": "El cocinero cocina pasta.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El cocinero no cocina pasta."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "modelo": "La maestra lee en clase.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La maestra no lee en clase."
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "modelo": "El hermano está alegre.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El hermano no está alegre."
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "modelo": "Las arañas caminan.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Las arañas no caminan."
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "modelo": "Los abuelos son amables.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los abuelos no son amables."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "c34e3fd7e23a4be4"
+  ],
+  "svgSolucion": [
+   "e61db18071d09e6b"
+  ]
+ },
  "frase.ordena": {
   "ficha": {
    "schemaVersion": 1,
@@ -9161,7 +9310,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "falta": null,
@@ -9518,6 +9667,211 @@
   ],
   "svgSolucion": [
    "092c73c0d4ed5899"
+  ]
+ },
+ "frase.tipos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Qué dice la oración?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clases": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea qué clase de oración es:\nenunciativa, interrogativa o exclamativa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "¿Cuántos libros tienes?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "¡Qué bonito dibujo!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "El delfín no salta.",
+          "modo": "rodea",
+          "clase": "negativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "El hermano llega a clase.",
+          "modo": "rodea",
+          "clase": "afirmativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": "¡Qué susto me diste!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": "El niño es simpático.",
+          "modo": "rodea",
+          "clase": "afirmativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "texto": "¡Muy bien hecho!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "texto": "¿Qué te gusta más?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "fbe9bd80d5b92ac2"
+  ],
+  "svgSolucion": [
+   "7d370269d91cb182"
   ]
  },
  "frase.verdad": {
@@ -26179,6 +26533,106 @@
   ],
   "svgSolucion": [
    "15351055acdee9b1"
+  ]
+ },
+ "orto.dialogo": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "La raya del diálogo",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.dialogo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Escribe la raya (—) donde habla un personaje.\nDeja la caja vacía si es el narrador.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "tarea": "raya",
+          "nombres": [
+           "Luis",
+           "Carla"
+          ],
+          "lineas": [
+           {
+            "texto": "Luis y Carla salieron al patio en el recreo.",
+            "habla": null
+           },
+           {
+            "texto": "¿Quieres jugar conmigo al pilla pilla?",
+            "habla": 0
+           },
+           {
+            "texto": "¡Claro que sí!",
+            "habla": 1
+           },
+           {
+            "texto": "Carla dejó la mochila en el banco.",
+            "habla": null
+           },
+           {
+            "texto": "Carla, ¿te la quedas tú primero?",
+            "habla": 0
+           },
+           {
+            "texto": "Vale, pero cuenta hasta diez.",
+            "habla": 1
+           },
+           {
+            "texto": "¡Uno, dos, tres!",
+            "habla": 0
+           },
+           {
+            "texto": "Los dos echaron a correr.",
+            "habla": null
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "—",
+           "—",
+           "",
+           "—",
+           "—",
+           "—",
+           ""
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "50201bd4e6838c1f"
+  ],
+  "svgSolucion": [
+   "bfce167c9cc92a4a"
   ]
  },
  "orto.elige": {
@@ -115003,7 +115457,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "falta": null,
@@ -120919,7 +121373,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": "escribe",
         "falta": null,
@@ -127598,7 +128052,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "falta": null,
@@ -129784,7 +130238,7 @@
       {
        "n": 2,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": "escribe",
         "falta": null,
@@ -129882,7 +130336,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "falta": "dos",
@@ -139317,7 +139771,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "falta": null,
@@ -140143,7 +140597,7 @@
       {
        "n": 1,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": "escribe",
         "falta": null,
@@ -141451,7 +141905,7 @@
       {
        "n": 2,
        "tipo": "frase.puntua",
-       "tipoVersion": 3,
+       "tipoVersion": 4,
        "params": {
         "tarea": null,
         "falta": "dos",
@@ -156985,6 +157439,2340 @@
    "8c759b0bbe538e85",
    "0a19ca48362bcf1d",
    "45a7af551b1b03fa"
+  ]
+ },
+ "3.º mayúscula y punto: comas de una enumeración y dos puntos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Mayúscula y punto",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 34,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.puntua",
+       "tipoVersion": 4,
+       "params": {
+        "tarea": null,
+        "falta": "coma",
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Escribe bien cada frase: pon las comas\nde la enumeración y el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "En la granja hay vacas ovejas cerdos y patos",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la granja hay vacas, ovejas, cerdos y patos."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "En la biblioteca hay atlas libros y mapas",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la biblioteca hay atlas, libros y mapas."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "En el cielo vimos una cometa una paloma un globo y un avión",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En el cielo vimos una cometa, una paloma, un globo y un avión."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "En la mesa había una jarra una cuchara y un cuchillo",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la mesa había una jarra, una cuchara y un cuchillo."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "frase": "En la tienda de ropa vimos un abrigo una falda unos guantes y unos zapatos",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la tienda de ropa vimos un abrigo, una falda, unos guantes y unos zapatos."
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "frase": "En la playa jugamos con la cometa el flotador el cubo y la pala",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la playa jugamos con la cometa, el flotador, el cubo y la pala."
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "frase": "En el mar viven peces cangrejos y medusas",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En el mar viven peces, cangrejos y medusas."
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "frase": "Mi madre compró queso pasta y azúcar",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Mi madre compró queso, pasta y azúcar."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "frase.puntua",
+       "tipoVersion": 4,
+       "params": {
+        "tarea": null,
+        "falta": "dospuntos",
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe bien cada frase: pon los dos puntos,\nlas comas y el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "frase": "En mi mochila llevo tres cosas un libro una botella y una libreta",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En mi mochila llevo tres cosas: un libro, una botella y una libreta."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "frase": "He comprado cuatro frutas manzanas peras naranjas y plátanos",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "He comprado cuatro frutas: manzanas, peras, naranjas y plátanos."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "frase": "En el bosque hay tres árboles castaños pinos y encinas",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En el bosque hay tres árboles: castaños, pinos y encinas."
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "frase": "En mi barrio hay cuatro sitios un cine una panadería un banco y un bar",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En mi barrio hay cuatro sitios: un cine, una panadería, un banco y un bar."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "frase.puntua",
+       "tipoVersion": 4,
+       "params": {
+        "tarea": null,
+        "falta": "coma",
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe bien cada frase: pon las comas\nde la enumeración y el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "frase": "En mi cumpleaños comimos chocolate palomitas helado y pizza",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En mi cumpleaños comimos chocolate, palomitas, helado y pizza."
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "frase": "Para la merienda trajimos una naranja unas galletas y un zumo",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Para la merienda trajimos una naranja, unas galletas y un zumo."
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "frase": "En la cocina hay una olla una mesa y un horno",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la cocina hay una olla, una mesa y un horno."
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "frase": "En la tienda de ropa vimos unos zapatos un gorro una falda y unos guantes",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la tienda de ropa vimos unos zapatos, un gorro, una falda y unos guantes."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "cb1b1d942d50b854",
+   "98566142b2bebf7e"
+  ],
+  "svgSolucion": [
+   "0671672aef393d30",
+   "eaa9cf29550d8749"
+  ]
+ },
+ "3.º ¿qué dice la oración? rodear: tres y cuatro clases": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Qué dice la oración?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 35,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clases": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Rodea qué clase de oración es:\nenunciativa, interrogativa o exclamativa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "El tigre no corre.",
+          "modo": "rodea",
+          "clase": "negativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "¡Muy bien hecho!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "¡Qué miedo!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "¡Cuánto me alegro!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": "¿Cómo se hace la tarta?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": "Los gatos están dormidos.",
+          "modo": "rodea",
+          "clase": "afirmativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "texto": "¿Cuándo vamos al parque?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "texto": "¿Quién me ayuda?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clases": "cuatro",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Rodea qué clase de oración es:\nafirmativa, negativa, interrogativa o exclamativa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": "¡Qué bonito dibujo!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Afirmativa",
+           "Negativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           3
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": "El niño es valiente.",
+          "modo": "rodea",
+          "clase": "afirmativa",
+          "opciones": [
+           "Afirmativa",
+           "Negativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": "¿Dónde está mi mochila?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Afirmativa",
+           "Negativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": "La hermana no dibuja.",
+          "modo": "rodea",
+          "clase": "negativa",
+          "opciones": [
+           "Afirmativa",
+           "Negativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clases": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Rodea qué clase de oración es:\nenunciativa, interrogativa o exclamativa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "texto": "¿Cuándo vamos al parque?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "texto": "Las niñas escriben.",
+          "modo": "rodea",
+          "clase": "afirmativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "texto": "¡Silencio!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "texto": "La abuela no lee libros.",
+          "modo": "rodea",
+          "clase": "negativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "d2ea3000516ec54b",
+   "16c986974d04bd92"
+  ],
+  "svgSolucion": [
+   "0172f4da4b682bdf",
+   "0c08c2470710a6d6"
+  ]
+ },
+ "3.º ¿qué dice la oración? escribir los signos": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "¿Qué dice la oración?",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 36,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "signos",
+        "clases": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "amarillo",
+       "enunciado": "Escribe los signos que faltan:\n¿ ?, ¡ ! o el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": "Qué buena idea",
+          "modo": "signos",
+          "clase": "exclamativa",
+          "opciones": null,
+          "etiqueta": "Exclamación"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": "Qué frío hace hoy",
+          "modo": "signos",
+          "clase": "exclamativa",
+          "opciones": null,
+          "etiqueta": "Exclamación"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": "Qué miedo",
+          "modo": "signos",
+          "clase": "exclamativa",
+          "opciones": null,
+          "etiqueta": "Exclamación"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": "La gallina come semillas",
+          "modo": "signos",
+          "clase": "afirmativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": "Cómo se hace la tarta",
+          "modo": "signos",
+          "clase": "interrogativa",
+          "opciones": null,
+          "etiqueta": "Pregunta"
+         },
+         "solucion": {
+          "huecos": [
+           "¿",
+           "?"
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "texto": "Quién viene a la fiesta",
+          "modo": "signos",
+          "clase": "interrogativa",
+          "opciones": null,
+          "etiqueta": "Pregunta"
+         },
+         "solucion": {
+          "huecos": [
+           "¿",
+           "?"
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "texto": "El maestro no pinta un cuadro",
+          "modo": "signos",
+          "clase": "negativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "texto": "El león camina",
+          "modo": "signos",
+          "clase": "afirmativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "signos",
+        "clases": "cuatro",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Escribe los signos que faltan:\n¿ ?, ¡ ! o el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": "El cocinero no cocina pasta",
+          "modo": "signos",
+          "clase": "negativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": "Qué alegría verte",
+          "modo": "signos",
+          "clase": "exclamativa",
+          "opciones": null,
+          "etiqueta": "Exclamación"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": "El hermano camina",
+          "modo": "signos",
+          "clase": "afirmativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": "Qué hora es",
+          "modo": "signos",
+          "clase": "interrogativa",
+          "opciones": null,
+          "etiqueta": "Pregunta"
+         },
+         "solucion": {
+          "huecos": [
+           "¿",
+           "?"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "signos",
+        "clases": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe los signos que faltan:\n¿ ?, ¡ ! o el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "texto": "Los perros no comen carne",
+          "modo": "signos",
+          "clase": "negativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "texto": "La amiga corre",
+          "modo": "signos",
+          "clase": "afirmativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "texto": "Cómo se hace la tarta",
+          "modo": "signos",
+          "clase": "interrogativa",
+          "opciones": null,
+          "etiqueta": "Pregunta"
+         },
+         "solucion": {
+          "huecos": [
+           "¿",
+           "?"
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "texto": "Qué rico está el pastel",
+          "modo": "signos",
+          "clase": "exclamativa",
+          "opciones": null,
+          "etiqueta": "Exclamación"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "58f337d9f44f53fa",
+   "74702e96a71a40b4"
+  ],
+  "svgSolucion": [
+   "5aba51b5228a96c8",
+   "5557b1446c77123a"
+  ]
+ },
+ "3.º dilo al revés: a negativa, a afirmativa y mezcladas": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Dilo al revés",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 37,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": null,
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe cada frase al revés:\npon «no» delante del verbo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "modelo": "La amiga es valiente.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La amiga no es valiente."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "modelo": "El niño lee un libro.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El niño no lee un libro."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "modelo": "La hermana juega.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La hermana no juega."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "modelo": "La madre es amable.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La madre no es amable."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "modelo": "El padre cocina arroz.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El padre no cocina arroz."
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "modelo": "Las maestras pintan un cuadro.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Las maestras no pintan un cuadro."
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "modelo": "Los pájaros cantan.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los pájaros no cantan."
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "modelo": "La hormiga camina.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La hormiga no camina."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": "afirma",
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe cada frase al revés:\nquita el «no» y dila en afirmativo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "modelo": "El niño no lee.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El niño lee."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "modelo": "La maestra no lee un libro.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La maestra lee un libro."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "modelo": "Los abuelos no están cansados.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los abuelos están cansados."
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "modelo": "La madre no lee.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La madre lee."
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "modelo": "El padre no limpia la ventana.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El padre limpia la ventana."
+          ]
+         }
+        },
+        {
+         "id": "a2e6",
+         "datos": {
+          "modelo": "El hermano no bebe leche.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El hermano bebe leche."
+          ]
+         }
+        },
+        {
+         "id": "a2e7",
+         "datos": {
+          "modelo": "La abuela no come sopa.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La abuela come sopa."
+          ]
+         }
+        },
+        {
+         "id": "a2e8",
+         "datos": {
+          "modelo": "La hermana no pinta.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La hermana pinta."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 3,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": "mezcla",
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe cada frase al revés,\ncomo dice la pista en gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "modelo": "El niño está contento.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El niño no está contento."
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "modelo": "La hermana no coge la pelota.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La hermana coge la pelota."
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "modelo": "El conejo come zanahorias.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El conejo no come zanahorias."
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "modelo": "Las amigas no saltan.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Las amigas saltan."
+          ]
+         }
+        },
+        {
+         "id": "a3e5",
+         "datos": {
+          "modelo": "El maestro no dibuja.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El maestro dibuja."
+          ]
+         }
+        },
+        {
+         "id": "a3e6",
+         "datos": {
+          "modelo": "Los hermanos no nadan.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los hermanos nadan."
+          ]
+         }
+        },
+        {
+         "id": "a3e7",
+         "datos": {
+          "modelo": "La madre cocina arroz.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La madre no cocina arroz."
+          ]
+         }
+        },
+        {
+         "id": "a3e8",
+         "datos": {
+          "modelo": "Las niñas lanzan la pelota.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Las niñas no lanzan la pelota."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "cff7100f313851cb",
+   "fe13e9b3eff332cb",
+   "7987e41041b41866"
+  ],
+  "svgSolucion": [
+   "36c83f93d6fd6dc6",
+   "eab4cd4fa4533f20",
+   "8860d60e850013ce"
+  ]
+ },
+ "3.º dilo al revés: pauta de 5 mm y en media": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Dilo al revés",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 38,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": "mezcla",
+        "pauta": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Escribe cada frase al revés,\ncomo dice la pista en gris.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "modelo": "El padre no es fuerte.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El padre es fuerte."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "modelo": "Los niños comen pan.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los niños no comen pan."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "modelo": "El mono trepa.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El mono no trepa."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "modelo": "La hermana es amable.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La hermana no es amable."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "modelo": "La maestra no lee un libro.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La maestra lee un libro."
+          ]
+         }
+        },
+        {
+         "id": "a1e6",
+         "datos": {
+          "modelo": "Los abuelos no caminan.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Los abuelos caminan."
+          ]
+         }
+        },
+        {
+         "id": "a1e7",
+         "datos": {
+          "modelo": "El león camina.",
+          "pista": "Niégala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El león no camina."
+          ]
+         }
+        },
+        {
+         "id": "a1e8",
+         "datos": {
+          "modelo": "Las madres no leen un libro.",
+          "pista": "Afírmala",
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Las madres leen un libro."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": null,
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe cada frase al revés:\npon «no» delante del verbo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "modelo": "El hermano lanza la pelota.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El hermano no lanza la pelota."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "modelo": "El oso come pescado.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El oso no come pescado."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "modelo": "La amiga juega.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La amiga no juega."
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "modelo": "La maestra habla.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La maestra no habla."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "tipo": "frase.negativa",
+       "tipoVersion": 1,
+       "params": {
+        "sentido": "afirma",
+        "pauta": 3.5,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Escribe cada frase al revés:\nquita el «no» y dila en afirmativo.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "modelo": "La oveja no duerme.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La oveja duerme."
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "modelo": "Las amigas no estudian en casa.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "Las amigas estudian en casa."
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "modelo": "El gato no duerme.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "El gato duerme."
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "modelo": "La abuela no es amable.",
+          "pista": null,
+          "filas": 1
+         },
+         "solucion": {
+          "huecos": [
+           "La abuela es amable."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "50b218d577a4edf8",
+   "403e3f3e25bf11ed"
+  ],
+  "svgSolucion": [
+   "12a51da274737f26",
+   "8934001e0d255bb4"
+  ]
+ },
+ "3.º la raya del diálogo: poner la raya y rodear quién habla": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "La raya del diálogo",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 39,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "orto.dialogo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Escribe la raya (—) donde habla un personaje.\nDeja la caja vacía si es el narrador.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "tarea": "raya",
+          "nombres": [
+           "Mateo",
+           "Raúl"
+          ],
+          "lineas": [
+           {
+            "texto": "Hoy es el cumpleaños de Raúl.",
+            "habla": null
+           },
+           {
+            "texto": "¡Feliz cumpleaños, Raúl!",
+            "habla": 0
+           },
+           {
+            "texto": "¡Gracias, Mateo! ¿Quieres un trozo de tarta?",
+            "habla": 1
+           },
+           {
+            "texto": "Sí, por favor. ¡Qué buena pinta tiene!",
+            "habla": 0
+           },
+           {
+            "texto": "La hizo mi abuela de chocolate.",
+            "habla": 1
+           },
+           {
+            "texto": "Y yo te he traído un regalo.",
+            "habla": 0
+           },
+           {
+            "texto": "Mateo le dio un paquete de papel azul.",
+            "habla": null
+           },
+           {
+            "texto": "¡Qué sorpresa! ¿Qué es?",
+            "habla": 1
+           },
+           {
+            "texto": "Ábrelo y lo verás.",
+            "habla": 0
+           },
+           {
+            "texto": "Raúl rompió el papel con muchas ganas.",
+            "habla": null
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "—",
+           "—",
+           "—",
+           "—",
+           "—",
+           "",
+           "—",
+           "—",
+           ""
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "orto.dialogo",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "quien",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "azul",
+       "enunciado": "Rodea el nombre de quién habla\nen cada línea.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "tarea": "quien",
+          "nombres": [
+           "Raúl",
+           "Alicia"
+          ],
+          "lineas": [
+           {
+            "texto": "Raúl y Alicia fueron a la tienda de la esquina.",
+            "habla": null
+           },
+           {
+            "texto": "Raúl, ¿qué tenemos que comprar?",
+            "habla": 1
+           },
+           {
+            "texto": "Mi madre quiere pan y un litro de leche.",
+            "habla": 0
+           },
+           {
+            "texto": "Yo también necesito un cuaderno.",
+            "habla": 1
+           },
+           {
+            "texto": "Pues los cuadernos están al fondo.",
+            "habla": 0
+           },
+           {
+            "texto": "Alicia cogió un cuaderno de color verde.",
+            "habla": null
+           },
+           {
+            "texto": "Este me gusta mucho. ¿Cuánto cuesta?",
+            "habla": 1
+           },
+           {
+            "texto": "Mira la etiqueta. Cuesta dos euros.",
+            "habla": 0
+           },
+           {
+            "texto": "Los dos pagaron y volvieron a casa.",
+            "habla": null
+           }
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1,
+           0,
+           1,
+           0,
+           1,
+           0
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "3486b88f12b71fdd",
+   "1f74f9ef93d7e787"
+  ],
+  "svgSolucion": [
+   "d90ad61038c95840",
+   "498710b5a9b748db"
+  ]
+ },
+ "más ejercicios: oraciones y puntuación de 3.º": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Mayúscula y punto",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 4,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "frase.puntua",
+       "tipoVersion": 4,
+       "params": {
+        "tarea": null,
+        "falta": "coma",
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "azul",
+       "enunciado": "Escribe bien cada frase: pon las comas\nde la enumeración y el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "frase": "En el zoo vimos un león un loro un oso y una jirafa",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En el zoo vimos un león, un loro, un oso y una jirafa."
+          ]
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "frase": "Para el bocadillo necesitamos queso mantequilla y lechuga",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Para el bocadillo necesitamos queso, mantequilla y lechuga."
+          ]
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "frase": "En la maleta metí un jersey un bañador y una gorra",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la maleta metí un jersey, un bañador y una gorra."
+          ]
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "frase": "Mi tío toca la flauta el tambor y la guitarra",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Mi tío toca la flauta, el tambor y la guitarra."
+          ]
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "frase": "En el parque vimos un tobogán unos patos un banco y un perro",
+          "falta": "coma",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En el parque vimos un tobogán, unos patos, un banco y un perro."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "tipo": "frase.puntua",
+       "tipoVersion": 4,
+       "params": {
+        "tarea": null,
+        "falta": "dospuntos",
+        "palabras": "v3",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "verde",
+       "enunciado": "Escribe bien cada frase: pon los dos puntos,\nlas comas y el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "frase": "Tengo cuatro mascotas un loro un gato una tortuga y un conejo",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Tengo cuatro mascotas: un loro, un gato, una tortuga y un conejo."
+          ]
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "frase": "Mi abuela cultiva cuatro flores jazmines rosas claveles y geranios",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Mi abuela cultiva cuatro flores: jazmines, rosas, claveles y geranios."
+          ]
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "frase": "En la playa vimos tres cosas un barco un faro y una gaviota",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En la playa vimos tres cosas: un barco, un faro y una gaviota."
+          ]
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "frase": "Mi hermano practica tres deportes atletismo baloncesto y ciclismo",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "Mi hermano practica tres deportes: atletismo, baloncesto y ciclismo."
+          ]
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "frase": "En mi equipo juegan tres amigos Marta Diego y Pablo",
+          "falta": "dospuntos",
+          "modo": "escribe"
+         },
+         "solucion": {
+          "huecos": [
+           "En mi equipo juegan tres amigos: Marta, Diego y Pablo."
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 3,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": null,
+        "clases": null,
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "amarillo",
+       "enunciado": "Rodea qué clase de oración es:\nenunciativa, interrogativa o exclamativa.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a3e1",
+         "datos": {
+          "texto": "El hermano escribe.",
+          "modo": "rodea",
+          "clase": "afirmativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           0
+          ]
+         }
+        },
+        {
+         "id": "a3e2",
+         "datos": {
+          "texto": "¿Por qué llegas tarde?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        },
+        {
+         "id": "a3e3",
+         "datos": {
+          "texto": "¡Qué grande es el mar!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a3e4",
+         "datos": {
+          "texto": "¡Qué susto me diste!",
+          "modo": "rodea",
+          "clase": "exclamativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           2
+          ]
+         }
+        },
+        {
+         "id": "a3e5",
+         "datos": {
+          "texto": "¿Cuánto cuesta el pan?",
+          "modo": "rodea",
+          "clase": "interrogativa",
+          "opciones": [
+           "Enunciativa",
+           "Interrogativa",
+           "Exclamativa"
+          ],
+          "etiqueta": null
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": [
+           1
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "tipo": "frase.tipos",
+       "tipoVersion": 1,
+       "params": {
+        "tarea": "signos",
+        "clases": "cuatro",
+        "rango": null
+       },
+       "tamano": "media",
+       "color": "rosa",
+       "enunciado": "Escribe los signos que faltan:\n¿ ?, ¡ ! o el punto final.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a4e1",
+         "datos": {
+          "texto": "Los hermanos lanzan la pelota",
+          "modo": "signos",
+          "clase": "afirmativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a4e2",
+         "datos": {
+          "texto": "Qué susto me diste",
+          "modo": "signos",
+          "clase": "exclamativa",
+          "opciones": null,
+          "etiqueta": "Exclamación"
+         },
+         "solucion": {
+          "huecos": [
+           "¡",
+           "!"
+          ]
+         }
+        },
+        {
+         "id": "a4e3",
+         "datos": {
+          "texto": "Las niñas comen fruta",
+          "modo": "signos",
+          "clase": "afirmativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a4e4",
+         "datos": {
+          "texto": "Las ranas no nadan",
+          "modo": "signos",
+          "clase": "negativa",
+          "opciones": null,
+          "etiqueta": "Enunciativa"
+         },
+         "solucion": {
+          "huecos": [
+           "",
+           "."
+          ]
+         }
+        },
+        {
+         "id": "a4e5",
+         "datos": {
+          "texto": "Dónde está mi mochila",
+          "modo": "signos",
+          "clase": "interrogativa",
+          "opciones": null,
+          "etiqueta": "Pregunta"
+         },
+         "solucion": {
+          "huecos": [
+           "¿",
+           "?"
+          ]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": [],
+   "cantidad": "mas"
+  },
+  "svgPapel": [
+   "cbd18ff56acff1a7",
+   "692bd6b680f1bdac"
+  ],
+  "svgSolucion": [
+   "d14b88262098d431",
+   "4ac4aa58c63d376f"
   ]
  },
  "más ejercicios en media: 2.º larga (5 sílabas) y quita": {
