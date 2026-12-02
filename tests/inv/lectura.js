@@ -389,3 +389,116 @@ const lecturaTextos = (act, tam) => {
   assert.equal(claves.size, es.length, "preguntas repetidas");
 };
 export const INV_TEXTOS = { "lectura.textos": lecturaTextos };
+
+// ---------------------------------------------------------------- 3.º · Leo un poema (lote 7)
+import { POEMAS, AUTORES, finalDe, rimanEn, rimanAlgo, versosDe } from "../../src/tipos/_poemas.js";
+import { rimasDe, poemasDe } from "../../src/tipos/lectura.poema.js";
+const VACIAS = new Set("el la los las un una unos unas de del al a en con su sus tu mi y o que como por para muy".split(" "));
+const llenas = (t) => (t.toLowerCase().match(/[a-záéíóúüñ]+/g) || []).filter((w) => !VACIAS.has(w));
+let poemasVistos = false;
+/** El banco: 3 de elegir y 2 de verdadero o falso por poema; la respuesta sale en el poema y las otras opciones no; la frase falsa no es la verdadera; rimas para dos preguntas. */
+function bancoPoemas() {
+  if (poemasVistos) return; poemasVistos = true;
+  assert.equal(new Set(POEMAS.map((p) => p.id)).size, POEMAS.length, "ids de poemas repetidos");
+  for (const p of POEMAS) {
+    const q = `poema «${p.id}»`, texto = new Set(versosDe(p).flatMap(llenas));
+    assert.ok(p.titulo && Array.isArray(p.estrofas) && p.estrofas.length >= 1 && p.estrofas.every((e) => e.length >= 1), q);
+    assert.ok(p.autor === null || AUTORES.includes(p.autor), `${q}: autor`); assert.ok(["consonante", "asonante"].includes(p.rima), q);
+    assert.ok(!p.autor || !/Fuertes|Juan Ramón/.test(p.autor), `${q}: autor protegido`);
+    assert.equal(p.elegir.length, 3, q); assert.equal(p.vf.length, 2, q);
+    for (const [preg, ok, ...malas] of p.elegir) {
+      assert.match(preg, /^¿[A-ZÁÉÍÓÚ].*\?$/, `${q}: «${preg}»`); assert.equal(malas.length, 2); assert.equal(new Set([ok, ...malas]).size, 3, `${q}: «${preg}» opciones repetidas`);
+      assert.ok(llenas(ok).some((w) => texto.has(w)), `${q}: «${ok}» no sale en el poema`);
+      malas.forEach((m) => assert.ok(!llenas(m).some((w) => texto.has(w) && !llenas(ok).includes(w)), `${q}: «${m}» sale en el poema`));
+    }
+    for (const [v, f] of p.vf) { assert.notEqual(v, f); [v, f].forEach((t) => assert.match(t, /^[A-ZÁÉÍÓÚ].*\.$/, `${q}: «${t}»`)); }
+    const r = rimasDe(p); assert.ok(r.length >= 1, `${q}: sin pregunta de rima`);
+    if (!p.autor) assert.ok(r.some((a) => r.some((b) => !rimanAlgo(a.x, b.x) && a.x !== b.x)), `${q}: no da para dos preguntas de rima distintas (las de «Solo forma» sin autor)`);
+  }
+}
+const lecturaPoema = (act, tam) => {
+  bancoPoemas();
+  assert.equal(tam, "completa", "«Leo un poema» solo en página completa"); assert.ok(sesion.curso >= 3, "«Leo un poema» es de 3.º");
+  const es = act.ejercicios, pr = act.params, modo = pr.preguntas ?? null; cuantos(es, 5);
+  const d0 = es[0].datos, poema = POEMAS.find((p) => p.id === d0.poema); assert.ok(poema, "poema que no está en el banco");
+  assert.ok(poemasDe(pr.poema).includes(poema), "el poema no es de la clase elegida");
+  assert.deepEqual(d0.texto, versosDe(poema)); assert.deepEqual(d0.estrofas, poema.estrofas.map((e) => e.length)); assert.equal(d0.titulo, poema.titulo); assert.equal(d0.autor, poema.autor);
+  es.forEach((e) => ["texto", "estrofas", "titulo", "autor", "poema"].forEach((k) => assert.deepEqual(e.datos[k], d0[k])));
+  const finales = versosDe(poema).map(finalDe), claves = new Set(), cont = es.filter((e) => e.datos.sub === "contenido");
+  assert.equal(cont.length, modo === "contenido" ? 5 : modo === "forma" ? 0 : 3, "nº de preguntas de contenido");
+  const vf = es.filter((e) => e.datos.tipo === "sino"); assert.equal(vf.length, modo === "contenido" ? 2 : modo === "forma" ? 0 : 1);
+  if (vf.length === 2) assert.deepEqual(vf.map((e) => e.solucion.rodea).sort(), [0, 1], "una verdadera y una falsa");
+  const rimas = [];
+  for (const e of es) {
+    const d = e.datos, s = e.solucion; assert.deepEqual(s.huecos, []);
+    if (d.tipo === "sino") {
+      const par = poema.vf.find(([v, f]) => v === d.frase || f === d.frase); assert.ok(par, `«${d.frase}» no es del banco`); assert.equal(d.vf, true);
+      assert.equal(s.rodea, par[0] === d.frase ? 0 : 1, `«${d.frase}»: verdadero o falso al revés`); claves.add(d.frase); continue;
+    }
+    assert.equal(d.tipo, "elegir"); assert.equal(d.opciones.length, 3); assert.equal(new Set(d.opciones).size, 3, "opciones repetidas"); assert.ok(s.rodea >= 0 && s.rodea < 3);
+    const ok = d.opciones[s.rodea], malas = d.opciones.filter((_, k) => k !== s.rodea); claves.add(d.pregunta);
+    const n = (t) => +t.split(" ")[0];
+    if (d.sub === "contenido") { const b = poema.elegir.find((x) => x[0] === d.pregunta); assert.ok(b, d.pregunta); assert.equal(ok, b[1]); assert.deepEqual([...malas].sort(), b.slice(2).sort()); }
+    else if (d.sub === "versos") assert.equal(n(ok), finales.length);
+    else if (d.sub === "estrofas") assert.equal(n(ok), poema.estrofas.length);
+    else if (d.sub === "estrofa1") assert.equal(n(ok), poema.estrofas[0].length);
+    else if (d.sub === "autor") { assert.ok(poema.autor); assert.equal(ok, poema.autor); malas.forEach((m) => assert.ok(AUTORES.includes(m))); }
+    else if (d.sub === "rima") {
+      const x = d.pregunta.match(/«(.+)»/)[1]; assert.ok(finales.includes(x) && finales.includes(ok), `rima: «${x}» o «${ok}» no acaban verso`);
+      assert.ok(rimanEn(x, ok, poema.rima), `«${x}» y «${ok}» no riman`); malas.forEach((m) => { assert.ok(finales.includes(m)); assert.ok(!rimanAlgo(x, m), `«${m}» rima con «${x}»`); });
+      rimas.forEach((y) => assert.ok(!rimanAlgo(x, y), "dos preguntas de rima con la misma rima")); rimas.push(x);
+    } else assert.fail(`sub desconocido: ${d.sub}`);
+    if (["versos", "estrofas", "estrofa1"].includes(d.sub)) { assert.ok(d.opciones.every((o) => n(o) >= 1)); assert.equal(new Set(d.opciones.map(n)).size, 3); }
+  }
+  assert.equal(claves.size, 5, "preguntas repetidas");
+};
+INV_TEXTOS["lectura.poema"] = lecturaPoema;
+
+// ---------------------------------------------------------------- 3.º · Leo teatro (lote 7)
+import { ESCENAS, dice, lineaTexto } from "../../src/tipos/_teatro.js";
+import { ACOTACION, citasDe } from "../../src/tipos/lectura.teatro.js";
+let escenasVistas = false;
+function bancoEscenas() {
+  if (escenasVistas) return; escenasVistas = true;
+  assert.equal(new Set(ESCENAS.map((e) => e.id)).size, ESCENAS.length, "ids de escenas repetidos");
+  for (const e of ESCENAS) {
+    const q = `escena «${e.id}»`, texto = new Set(e.lineas.map((l) => l.texto).flatMap(llenas)), ints = e.lineas.filter((l) => l.quien);
+    assert.equal(e.personajes.length, 3, q); assert.equal(new Set(e.personajes).size, 3, q);
+    assert.equal(e.lineas[0].quien, null, `${q}: empieza con la acotación inicial`); assert.match(e.lineas[0].texto, /^\([A-ZÁÉÍÓÚ][^()]*\.\)$/, q);
+    assert.equal(ints.length, 7, `${q}: 7 intervenciones`); e.personajes.forEach((p) => assert.ok(ints.some((l) => l.quien === p), `${q}: ${p} no habla`));
+    ints.forEach((l) => { assert.ok(e.personajes.includes(l.quien), `${q}: ${l.quien}`); assert.ok(dice(l.texto).length > 0, `${q}: intervención vacía`);
+      (l.texto.match(/\([^)]*\)/g) || []).forEach((a) => assert.match(a, /^\([A-ZÁÉÍÓÚ][^()]*[.!?]\)$/, `${q}: acotación «${a}»`)); assert.ok(!/[()]/.test(dice(l.texto)), `${q}: paréntesis sin cerrar`); });
+    assert.ok(citasDe(e).length >= 2, `${q}: pocas frases para «¿Quién dice…?»`);
+    assert.equal(e.elegir.length, 3, q); assert.equal(e.elegir[0][0], "¿Dónde ocurre la escena?", q); assert.equal(e.vf.length, 2, q);
+    for (const [preg, ok, ...malas] of e.elegir) {
+      assert.match(preg, /^¿[A-ZÁÉÍÓÚ].*\?$/); assert.equal(malas.length, 2); assert.equal(new Set([ok, ...malas]).size, 3, `${q}: «${preg}»`);
+      assert.ok(llenas(ok).every((w) => texto.has(w)), `${q}: «${ok}» no sale en la escena`);
+      malas.forEach((m) => assert.ok(!llenas(m).some((w) => texto.has(w) && !llenas(ok).includes(w)), `${q}: «${m}» sale en la escena`));
+    }
+    for (const [v, f] of e.vf) { assert.notEqual(v, f); [v, f].forEach((t) => assert.match(t, /^[A-ZÁÉÍÓÚ].*\.$/, `${q}: «${t}»`)); }
+  }
+}
+const lecturaTeatro = (act, tam) => {
+  bancoEscenas();
+  assert.equal(tam, "completa", "«Leo teatro» solo en página completa"); assert.ok(sesion.curso >= 3, "«Leo teatro» es de 3.º");
+  const es = act.ejercicios; cuantos(es, 5);
+  const d0 = es[0].datos, esc = ESCENAS.find((e) => e.id === d0.escena); assert.ok(esc); if (act.params.escena) assert.equal(esc.id, act.params.escena);
+  assert.deepEqual(d0.texto, esc.lineas.map(lineaTexto)); assert.equal(d0.titulo, esc.titulo);
+  es.forEach((e) => ["texto", "titulo", "escena"].forEach((k) => assert.deepEqual(e.datos[k], d0[k])));
+  assert.deepEqual(es.map((e) => e.datos.sub).slice(0, 3), ["contenido", "contenido", "quien"]); assert.ok(["primero", "acotacion"].includes(es[3].datos.sub)); assert.equal(es[4].datos.tipo, "sino");
+  assert.equal(es[0].datos.pregunta, "¿Dónde ocurre la escena?");
+  for (const e of es) {
+    const d = e.datos, s = e.solucion; assert.deepEqual(s.huecos, []);
+    if (d.tipo === "sino") { const par = esc.vf.find(([v, f]) => v === d.frase || f === d.frase); assert.ok(par); assert.equal(s.rodea, par[0] === d.frase ? 0 : 1); assert.equal(d.vf, true); continue; }
+    assert.equal(d.opciones.length, 3); assert.equal(new Set(d.opciones).size, 3); const ok = d.opciones[s.rodea];
+    if (d.sub === "contenido") { const b = esc.elegir.find((x) => x[0] === d.pregunta); assert.ok(b); assert.equal(ok, b[1]); assert.deepEqual([...d.opciones].sort(), b.slice(1).sort()); }
+    else if (d.sub === "quien") {
+      const cita = d.pregunta.match(/^¿Quién dice «(.+)»\?$/)[1], ls = esc.lineas.filter((l) => l.quien && dice(l.texto) === cita);
+      assert.equal(ls.length, 1, `«${cita}» no lo dice una sola persona`); assert.equal(ok, ls[0].quien); assert.ok(cita.length <= 36);
+      assert.notEqual(ls[0], esc.lineas.find((l) => l.quien), "la cita es la primera intervención"); assert.deepEqual([...d.opciones].sort(), [...esc.personajes].sort());
+    } else if (d.sub === "primero") { assert.equal(ok, esc.lineas.find((l) => l.quien).quien); assert.deepEqual([...d.opciones].sort(), [...esc.personajes].sort()); }
+    else if (d.sub === "acotacion") { assert.equal(ok, ACOTACION[0]); assert.deepEqual([...d.opciones].sort(), [...ACOTACION].sort()); }
+    else assert.fail(d.sub);
+  }
+};
+INV_TEXTOS["lectura.teatro"] = lecturaTeatro;

@@ -16612,6 +16612,427 @@
    "d8e2d3716d8b8b5e"
   ]
  },
+ "lectura.poema": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Leo un poema",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.poema",
+       "tipoVersion": 1,
+       "params": {
+        "poema": null,
+        "preguntas": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Lee el poema y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Esta noche la luna",
+           "se ha caído en el pozo,",
+           "la ha visto Juan el pastor",
+           "y ha dado un salto de gozo.",
+           "Ha bajado un cubo viejo",
+           "con una cuerda de lino,",
+           "pero la luna, traviesa,",
+           "ya se ha vuelto a su camino.",
+           "Mañana por la mañana",
+           "la buscará en el cielo,",
+           "y estará allí, muy blanca,",
+           "jugando con su pañuelo."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "La luna en el pozo",
+          "autor": null,
+          "poema": "luna-pozo",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Quién ha visto la luna?",
+          "opciones": [
+           "la abuela",
+           "Juan el pastor",
+           "el gato"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Esta noche la luna",
+           "se ha caído en el pozo,",
+           "la ha visto Juan el pastor",
+           "y ha dado un salto de gozo.",
+           "Ha bajado un cubo viejo",
+           "con una cuerda de lino,",
+           "pero la luna, traviesa,",
+           "ya se ha vuelto a su camino.",
+           "Mañana por la mañana",
+           "la buscará en el cielo,",
+           "y estará allí, muy blanca,",
+           "jugando con su pañuelo."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "La luna en el pozo",
+          "autor": null,
+          "poema": "luna-pozo",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Dónde se ha caído la luna?",
+          "opciones": [
+           "en el río",
+           "en el tejado",
+           "en el pozo"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Esta noche la luna",
+           "se ha caído en el pozo,",
+           "la ha visto Juan el pastor",
+           "y ha dado un salto de gozo.",
+           "Ha bajado un cubo viejo",
+           "con una cuerda de lino,",
+           "pero la luna, traviesa,",
+           "ya se ha vuelto a su camino.",
+           "Mañana por la mañana",
+           "la buscará en el cielo,",
+           "y estará allí, muy blanca,",
+           "jugando con su pañuelo."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "La luna en el pozo",
+          "autor": null,
+          "poema": "luna-pozo",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "Mañana la luna estará en el cielo.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Esta noche la luna",
+           "se ha caído en el pozo,",
+           "la ha visto Juan el pastor",
+           "y ha dado un salto de gozo.",
+           "Ha bajado un cubo viejo",
+           "con una cuerda de lino,",
+           "pero la luna, traviesa,",
+           "ya se ha vuelto a su camino.",
+           "Mañana por la mañana",
+           "la buscará en el cielo,",
+           "y estará allí, muy blanca,",
+           "jugando con su pañuelo."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "La luna en el pozo",
+          "autor": null,
+          "poema": "luna-pozo",
+          "tipo": "elegir",
+          "sub": "rima",
+          "pregunta": "¿Qué palabra rima con «gozo»?",
+          "opciones": [
+           "pozo",
+           "pañuelo",
+           "blanca"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "Esta noche la luna",
+           "se ha caído en el pozo,",
+           "la ha visto Juan el pastor",
+           "y ha dado un salto de gozo.",
+           "Ha bajado un cubo viejo",
+           "con una cuerda de lino,",
+           "pero la luna, traviesa,",
+           "ya se ha vuelto a su camino.",
+           "Mañana por la mañana",
+           "la buscará en el cielo,",
+           "y estará allí, muy blanca,",
+           "jugando con su pañuelo."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "La luna en el pozo",
+          "autor": null,
+          "poema": "luna-pozo",
+          "tipo": "elegir",
+          "sub": "versos",
+          "pregunta": "¿Cuántos versos tiene el poema?",
+          "opciones": [
+           "10 versos",
+           "12 versos",
+           "11 versos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "7cf82272d0b80e97"
+  ],
+  "svgSolucion": [
+   "682fd2da3f16c7d0"
+  ]
+ },
+ "lectura.teatro": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Leo teatro",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 1,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.teatro",
+       "tipoVersion": 1,
+       "params": {
+        "escena": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee la escena de teatro y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "(Una terraza con macetas. Elena riega una maceta sin flores.)",
+           "ELENA: (Triste.) Mi girasol no crece nada.",
+           "MATEO: Quizá le falta sol. Aquí hay mucha sombra.",
+           "ELENA: (Mueve la maceta junto a la barandilla.) ¿Así mejor?",
+           "EL GIRASOL: (Estira sus hojas.) ¡Ah, qué calorcito!",
+           "MATEO: (Se frota los ojos.) ¿Has oído eso?",
+           "ELENA: Sí. ¡Mi girasol habla!",
+           "EL GIRASOL: Y también tengo sed. ¡Más agua, por favor!"
+          ],
+          "titulo": "El girasol que habla",
+          "escena": "girasol",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Dónde ocurre la escena?",
+          "opciones": [
+           "en un huerto",
+           "en una terraza",
+           "en una clase"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "(Una terraza con macetas. Elena riega una maceta sin flores.)",
+           "ELENA: (Triste.) Mi girasol no crece nada.",
+           "MATEO: Quizá le falta sol. Aquí hay mucha sombra.",
+           "ELENA: (Mueve la maceta junto a la barandilla.) ¿Así mejor?",
+           "EL GIRASOL: (Estira sus hojas.) ¡Ah, qué calorcito!",
+           "MATEO: (Se frota los ojos.) ¿Has oído eso?",
+           "ELENA: Sí. ¡Mi girasol habla!",
+           "EL GIRASOL: Y también tengo sed. ¡Más agua, por favor!"
+          ],
+          "titulo": "El girasol que habla",
+          "escena": "girasol",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Qué le falta al girasol, según Mateo?",
+          "opciones": [
+           "abono",
+           "sol",
+           "tierra"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "(Una terraza con macetas. Elena riega una maceta sin flores.)",
+           "ELENA: (Triste.) Mi girasol no crece nada.",
+           "MATEO: Quizá le falta sol. Aquí hay mucha sombra.",
+           "ELENA: (Mueve la maceta junto a la barandilla.) ¿Así mejor?",
+           "EL GIRASOL: (Estira sus hojas.) ¡Ah, qué calorcito!",
+           "MATEO: (Se frota los ojos.) ¿Has oído eso?",
+           "ELENA: Sí. ¡Mi girasol habla!",
+           "EL GIRASOL: Y también tengo sed. ¡Más agua, por favor!"
+          ],
+          "titulo": "El girasol que habla",
+          "escena": "girasol",
+          "tipo": "elegir",
+          "sub": "quien",
+          "pregunta": "¿Quién dice «¡Ah, qué calorcito!»?",
+          "opciones": [
+           "EL GIRASOL",
+           "MATEO",
+           "ELENA"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "(Una terraza con macetas. Elena riega una maceta sin flores.)",
+           "ELENA: (Triste.) Mi girasol no crece nada.",
+           "MATEO: Quizá le falta sol. Aquí hay mucha sombra.",
+           "ELENA: (Mueve la maceta junto a la barandilla.) ¿Así mejor?",
+           "EL GIRASOL: (Estira sus hojas.) ¡Ah, qué calorcito!",
+           "MATEO: (Se frota los ojos.) ¿Has oído eso?",
+           "ELENA: Sí. ¡Mi girasol habla!",
+           "EL GIRASOL: Y también tengo sed. ¡Más agua, por favor!"
+          ],
+          "titulo": "El girasol que habla",
+          "escena": "girasol",
+          "tipo": "elegir",
+          "sub": "primero",
+          "pregunta": "¿Qué personaje habla primero?",
+          "opciones": [
+           "ELENA",
+           "EL GIRASOL",
+           "MATEO"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "(Una terraza con macetas. Elena riega una maceta sin flores.)",
+           "ELENA: (Triste.) Mi girasol no crece nada.",
+           "MATEO: Quizá le falta sol. Aquí hay mucha sombra.",
+           "ELENA: (Mueve la maceta junto a la barandilla.) ¿Así mejor?",
+           "EL GIRASOL: (Estira sus hojas.) ¡Ah, qué calorcito!",
+           "MATEO: (Se frota los ojos.) ¿Has oído eso?",
+           "ELENA: Sí. ¡Mi girasol habla!",
+           "EL GIRASOL: Y también tengo sed. ¡Más agua, por favor!"
+          ],
+          "titulo": "El girasol que habla",
+          "escena": "girasol",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "El girasol tiene sed.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "2d0c760b6592df07"
+  ],
+  "svgSolucion": [
+   "22d955d742f93718"
+  ]
+ },
  "lectura.texto": {
   "ficha": {
    "schemaVersion": 1,
@@ -159361,6 +159782,1048 @@
   "svgSolucion": [
    "d90ad61038c95840",
    "498710b5a9b748db"
+  ]
+ },
+ "3.º leo un poema: variadas, de autores": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Leo un poema",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 40,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.poema",
+       "tipoVersion": 1,
+       "params": {
+        "poema": "autores",
+        "preguntas": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Lee el poema y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "Caminante, son tus huellas",
+           "el camino y nada más;",
+           "caminante, no hay camino,",
+           "se hace camino al andar.",
+           "Al andar se hace el camino,",
+           "y al volver la vista atrás",
+           "se ve la senda que nunca",
+           "se ha de volver a pisar.",
+           "Caminante, no hay camino",
+           "sino estelas en la mar."
+          ],
+          "estrofas": [
+           10
+          ],
+          "titulo": "Proverbios y cantares, XXIX",
+          "autor": "Antonio Machado",
+          "poema": "caminante",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Cómo se hace el camino?",
+          "opciones": [
+           "al andar",
+           "al cantar",
+           "al dormir"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "Caminante, son tus huellas",
+           "el camino y nada más;",
+           "caminante, no hay camino,",
+           "se hace camino al andar.",
+           "Al andar se hace el camino,",
+           "y al volver la vista atrás",
+           "se ve la senda que nunca",
+           "se ha de volver a pisar.",
+           "Caminante, no hay camino",
+           "sino estelas en la mar."
+          ],
+          "estrofas": [
+           10
+          ],
+          "titulo": "Proverbios y cantares, XXIX",
+          "autor": "Antonio Machado",
+          "poema": "caminante",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Qué hay en la mar?",
+          "opciones": [
+           "peces",
+           "barcos",
+           "estelas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "Caminante, son tus huellas",
+           "el camino y nada más;",
+           "caminante, no hay camino,",
+           "se hace camino al andar.",
+           "Al andar se hace el camino,",
+           "y al volver la vista atrás",
+           "se ve la senda que nunca",
+           "se ha de volver a pisar.",
+           "Caminante, no hay camino",
+           "sino estelas en la mar."
+          ],
+          "estrofas": [
+           10
+          ],
+          "titulo": "Proverbios y cantares, XXIX",
+          "autor": "Antonio Machado",
+          "poema": "caminante",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "El poema habla de un caminante.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "Caminante, son tus huellas",
+           "el camino y nada más;",
+           "caminante, no hay camino,",
+           "se hace camino al andar.",
+           "Al andar se hace el camino,",
+           "y al volver la vista atrás",
+           "se ve la senda que nunca",
+           "se ha de volver a pisar.",
+           "Caminante, no hay camino",
+           "sino estelas en la mar."
+          ],
+          "estrofas": [
+           10
+          ],
+          "titulo": "Proverbios y cantares, XXIX",
+          "autor": "Antonio Machado",
+          "poema": "caminante",
+          "tipo": "elegir",
+          "sub": "rima",
+          "pregunta": "¿Qué palabra rima con «andar»?",
+          "opciones": [
+           "mar",
+           "nunca",
+           "huellas"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "Caminante, son tus huellas",
+           "el camino y nada más;",
+           "caminante, no hay camino,",
+           "se hace camino al andar.",
+           "Al andar se hace el camino,",
+           "y al volver la vista atrás",
+           "se ve la senda que nunca",
+           "se ha de volver a pisar.",
+           "Caminante, no hay camino",
+           "sino estelas en la mar."
+          ],
+          "estrofas": [
+           10
+          ],
+          "titulo": "Proverbios y cantares, XXIX",
+          "autor": "Antonio Machado",
+          "poema": "caminante",
+          "tipo": "elegir",
+          "sub": "autor",
+          "pregunta": "¿Quién escribió el poema?",
+          "opciones": [
+           "Antonio Machado",
+           "Federico García Lorca",
+           "Rosalía de Castro"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "e2836ee2a63b3eb6"
+  ],
+  "svgSolucion": [
+   "45ea20ee696ead22"
+  ]
+ },
+ "3.º leo un poema: inventado, solo forma y solo contenido": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Leo un poema",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 41,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.poema",
+       "tipoVersion": 1,
+       "params": {
+        "poema": "inventados",
+        "preguntas": "forma",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Lee el poema y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "El reloj de la cocina",
+           "nunca deja de contar:",
+           "tic, tac, por la mañana,",
+           "tic, tac, hora de cenar.",
+           "Cuando espero la merienda",
+           "va despacio, sin motor,",
+           "y cuando juego en el parque",
+           "corre más que un corredor.",
+           "Mi abuela dice que el tiempo",
+           "es como el agua clara:",
+           "se escapa entre los dedos",
+           "y nunca, nunca se para."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "El reloj de la cocina",
+          "autor": null,
+          "poema": "reloj",
+          "tipo": "elegir",
+          "sub": "versos",
+          "pregunta": "¿Cuántos versos tiene el poema?",
+          "opciones": [
+           "11 versos",
+           "10 versos",
+           "12 versos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "El reloj de la cocina",
+           "nunca deja de contar:",
+           "tic, tac, por la mañana,",
+           "tic, tac, hora de cenar.",
+           "Cuando espero la merienda",
+           "va despacio, sin motor,",
+           "y cuando juego en el parque",
+           "corre más que un corredor.",
+           "Mi abuela dice que el tiempo",
+           "es como el agua clara:",
+           "se escapa entre los dedos",
+           "y nunca, nunca se para."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "El reloj de la cocina",
+          "autor": null,
+          "poema": "reloj",
+          "tipo": "elegir",
+          "sub": "estrofas",
+          "pregunta": "¿Cuántas estrofas tiene el poema?",
+          "opciones": [
+           "3 estrofas",
+           "2 estrofas",
+           "1 estrofa"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "El reloj de la cocina",
+           "nunca deja de contar:",
+           "tic, tac, por la mañana,",
+           "tic, tac, hora de cenar.",
+           "Cuando espero la merienda",
+           "va despacio, sin motor,",
+           "y cuando juego en el parque",
+           "corre más que un corredor.",
+           "Mi abuela dice que el tiempo",
+           "es como el agua clara:",
+           "se escapa entre los dedos",
+           "y nunca, nunca se para."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "El reloj de la cocina",
+          "autor": null,
+          "poema": "reloj",
+          "tipo": "elegir",
+          "sub": "rima",
+          "pregunta": "¿Qué palabra rima con «clara»?",
+          "opciones": [
+           "cocina",
+           "para",
+           "dedos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "El reloj de la cocina",
+           "nunca deja de contar:",
+           "tic, tac, por la mañana,",
+           "tic, tac, hora de cenar.",
+           "Cuando espero la merienda",
+           "va despacio, sin motor,",
+           "y cuando juego en el parque",
+           "corre más que un corredor.",
+           "Mi abuela dice que el tiempo",
+           "es como el agua clara:",
+           "se escapa entre los dedos",
+           "y nunca, nunca se para."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "El reloj de la cocina",
+          "autor": null,
+          "poema": "reloj",
+          "tipo": "elegir",
+          "sub": "rima",
+          "pregunta": "¿Qué palabra rima con «contar»?",
+          "opciones": [
+           "cenar",
+           "para",
+           "dedos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "El reloj de la cocina",
+           "nunca deja de contar:",
+           "tic, tac, por la mañana,",
+           "tic, tac, hora de cenar.",
+           "Cuando espero la merienda",
+           "va despacio, sin motor,",
+           "y cuando juego en el parque",
+           "corre más que un corredor.",
+           "Mi abuela dice que el tiempo",
+           "es como el agua clara:",
+           "se escapa entre los dedos",
+           "y nunca, nunca se para."
+          ],
+          "estrofas": [
+           4,
+           4,
+           4
+          ],
+          "titulo": "El reloj de la cocina",
+          "autor": null,
+          "poema": "reloj",
+          "tipo": "elegir",
+          "sub": "estrofa1",
+          "pregunta": "¿Cuántos versos tiene la primera estrofa?",
+          "opciones": [
+           "6 versos",
+           "3 versos",
+           "4 versos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "lectura.poema",
+       "tipoVersion": 1,
+       "params": {
+        "poema": "margarita",
+        "preguntas": "contenido",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "rosa",
+       "enunciado": "Lee el poema y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": [
+           "Margarita, está linda la mar,",
+           "y el viento",
+           "lleva esencia sutil de azahar;",
+           "yo siento",
+           "en el alma una alondra cantar:",
+           "tu acento.",
+           "Margarita, te voy a contar",
+           "un cuento.",
+           "Este era un rey que tenía",
+           "un palacio de diamantes,",
+           "una tienda hecha del día",
+           "y un rebaño de elefantes,",
+           "un kiosco de malaquita,",
+           "un gran manto de tisú,",
+           "y una gentil princesita,",
+           "tan bonita,",
+           "Margarita,",
+           "tan bonita como tú."
+          ],
+          "estrofas": [
+           8,
+           4,
+           6
+          ],
+          "titulo": "A Margarita Debayle (fragmento)",
+          "autor": "Rubén Darío",
+          "poema": "margarita",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿De qué era el rebaño del rey?",
+          "opciones": [
+           "de ovejas",
+           "de elefantes",
+           "de caballos"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": [
+           "Margarita, está linda la mar,",
+           "y el viento",
+           "lleva esencia sutil de azahar;",
+           "yo siento",
+           "en el alma una alondra cantar:",
+           "tu acento.",
+           "Margarita, te voy a contar",
+           "un cuento.",
+           "Este era un rey que tenía",
+           "un palacio de diamantes,",
+           "una tienda hecha del día",
+           "y un rebaño de elefantes,",
+           "un kiosco de malaquita,",
+           "un gran manto de tisú,",
+           "y una gentil princesita,",
+           "tan bonita,",
+           "Margarita,",
+           "tan bonita como tú."
+          ],
+          "estrofas": [
+           8,
+           4,
+           6
+          ],
+          "titulo": "A Margarita Debayle (fragmento)",
+          "autor": "Rubén Darío",
+          "poema": "margarita",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿De qué era el palacio del rey?",
+          "opciones": [
+           "de cristal",
+           "de oro",
+           "de diamantes"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": [
+           "Margarita, está linda la mar,",
+           "y el viento",
+           "lleva esencia sutil de azahar;",
+           "yo siento",
+           "en el alma una alondra cantar:",
+           "tu acento.",
+           "Margarita, te voy a contar",
+           "un cuento.",
+           "Este era un rey que tenía",
+           "un palacio de diamantes,",
+           "una tienda hecha del día",
+           "y un rebaño de elefantes,",
+           "un kiosco de malaquita,",
+           "un gran manto de tisú,",
+           "y una gentil princesita,",
+           "tan bonita,",
+           "Margarita,",
+           "tan bonita como tú."
+          ],
+          "estrofas": [
+           8,
+           4,
+           6
+          ],
+          "titulo": "A Margarita Debayle (fragmento)",
+          "autor": "Rubén Darío",
+          "poema": "margarita",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Cómo está la mar?",
+          "opciones": [
+           "linda",
+           "oscura",
+           "enfadada"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": [
+           "Margarita, está linda la mar,",
+           "y el viento",
+           "lleva esencia sutil de azahar;",
+           "yo siento",
+           "en el alma una alondra cantar:",
+           "tu acento.",
+           "Margarita, te voy a contar",
+           "un cuento.",
+           "Este era un rey que tenía",
+           "un palacio de diamantes,",
+           "una tienda hecha del día",
+           "y un rebaño de elefantes,",
+           "un kiosco de malaquita,",
+           "un gran manto de tisú,",
+           "y una gentil princesita,",
+           "tan bonita,",
+           "Margarita,",
+           "tan bonita como tú."
+          ],
+          "estrofas": [
+           8,
+           4,
+           6
+          ],
+          "titulo": "A Margarita Debayle (fragmento)",
+          "autor": "Rubén Darío",
+          "poema": "margarita",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "La princesita era más alta que Margarita.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "texto": [
+           "Margarita, está linda la mar,",
+           "y el viento",
+           "lleva esencia sutil de azahar;",
+           "yo siento",
+           "en el alma una alondra cantar:",
+           "tu acento.",
+           "Margarita, te voy a contar",
+           "un cuento.",
+           "Este era un rey que tenía",
+           "un palacio de diamantes,",
+           "una tienda hecha del día",
+           "y un rebaño de elefantes,",
+           "un kiosco de malaquita,",
+           "un gran manto de tisú,",
+           "y una gentil princesita,",
+           "tan bonita,",
+           "Margarita,",
+           "tan bonita como tú."
+          ],
+          "estrofas": [
+           8,
+           4,
+           6
+          ],
+          "titulo": "A Margarita Debayle (fragmento)",
+          "autor": "Rubén Darío",
+          "poema": "margarita",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "El poeta le va a contar un cuento a Margarita.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "6f25ce4f4ee61d05",
+   "27e273b97a83f0ac"
+  ],
+  "svgSolucion": [
+   "aeb8857d09eac919",
+   "a305db84f3e16676"
+  ]
+ },
+ "3.º leo teatro: cualquiera y una escena en concreto": {
+  "ficha": {
+   "schemaVersion": 1,
+   "app": "charta",
+   "titulo": "Leo teatro",
+   "curso": 3,
+   "area": "lengua",
+   "semilla": 42,
+   "variantes": 1,
+   "presentacion": {
+    "color": true,
+    "lecturaFacil": false,
+    "pictogramas": false
+   },
+   "paginas": [
+    {
+     "actividades": [
+      {
+       "n": 1,
+       "tipo": "lectura.teatro",
+       "tipoVersion": 1,
+       "params": {
+        "escena": null,
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee la escena de teatro y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a1e1",
+         "datos": {
+          "texto": [
+           "(Una clase. Hugo mira por la ventana. Nuria le da un codazo.)",
+           "NURIA: (Bajito.) Hugo, la maestra te está mirando.",
+           "HUGO: (Da un salto en la silla.) ¿Eh? ¿Qué pasa?",
+           "LA MAESTRA: Hugo, ¿cuánto son siete por ocho?",
+           "HUGO: (Se rasca la cabeza.) Pues... ¿cincuenta y seis?",
+           "LA MAESTRA: (Sonríe.) ¡Muy bien! ¿Y qué mirabas por la ventana?",
+           "HUGO: Una golondrina que hace su nido en el tejado.",
+           "LA MAESTRA: Entonces mañana estudiaremos las golondrinas."
+          ],
+          "titulo": "La golondrina",
+          "escena": "clase",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Dónde ocurre la escena?",
+          "opciones": [
+           "en un parque",
+           "en una biblioteca",
+           "en una clase"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e2",
+         "datos": {
+          "texto": [
+           "(Una clase. Hugo mira por la ventana. Nuria le da un codazo.)",
+           "NURIA: (Bajito.) Hugo, la maestra te está mirando.",
+           "HUGO: (Da un salto en la silla.) ¿Eh? ¿Qué pasa?",
+           "LA MAESTRA: Hugo, ¿cuánto son siete por ocho?",
+           "HUGO: (Se rasca la cabeza.) Pues... ¿cincuenta y seis?",
+           "LA MAESTRA: (Sonríe.) ¡Muy bien! ¿Y qué mirabas por la ventana?",
+           "HUGO: Una golondrina que hace su nido en el tejado.",
+           "LA MAESTRA: Entonces mañana estudiaremos las golondrinas."
+          ],
+          "titulo": "La golondrina",
+          "escena": "clase",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Cuánto son siete por ocho?",
+          "opciones": [
+           "cincuenta y seis",
+           "cuarenta y dos",
+           "sesenta y tres"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a1e3",
+         "datos": {
+          "texto": [
+           "(Una clase. Hugo mira por la ventana. Nuria le da un codazo.)",
+           "NURIA: (Bajito.) Hugo, la maestra te está mirando.",
+           "HUGO: (Da un salto en la silla.) ¿Eh? ¿Qué pasa?",
+           "LA MAESTRA: Hugo, ¿cuánto son siete por ocho?",
+           "HUGO: (Se rasca la cabeza.) Pues... ¿cincuenta y seis?",
+           "LA MAESTRA: (Sonríe.) ¡Muy bien! ¿Y qué mirabas por la ventana?",
+           "HUGO: Una golondrina que hace su nido en el tejado.",
+           "LA MAESTRA: Entonces mañana estudiaremos las golondrinas."
+          ],
+          "titulo": "La golondrina",
+          "escena": "clase",
+          "tipo": "elegir",
+          "sub": "quien",
+          "pregunta": "¿Quién dice «Hugo, ¿cuánto son siete por ocho?»?",
+          "opciones": [
+           "HUGO",
+           "NURIA",
+           "LA MAESTRA"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a1e4",
+         "datos": {
+          "texto": [
+           "(Una clase. Hugo mira por la ventana. Nuria le da un codazo.)",
+           "NURIA: (Bajito.) Hugo, la maestra te está mirando.",
+           "HUGO: (Da un salto en la silla.) ¿Eh? ¿Qué pasa?",
+           "LA MAESTRA: Hugo, ¿cuánto son siete por ocho?",
+           "HUGO: (Se rasca la cabeza.) Pues... ¿cincuenta y seis?",
+           "LA MAESTRA: (Sonríe.) ¡Muy bien! ¿Y qué mirabas por la ventana?",
+           "HUGO: Una golondrina que hace su nido en el tejado.",
+           "LA MAESTRA: Entonces mañana estudiaremos las golondrinas."
+          ],
+          "titulo": "La golondrina",
+          "escena": "clase",
+          "tipo": "elegir",
+          "sub": "primero",
+          "pregunta": "¿Qué personaje habla primero?",
+          "opciones": [
+           "LA MAESTRA",
+           "NURIA",
+           "HUGO"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a1e5",
+         "datos": {
+          "texto": [
+           "(Una clase. Hugo mira por la ventana. Nuria le da un codazo.)",
+           "NURIA: (Bajito.) Hugo, la maestra te está mirando.",
+           "HUGO: (Da un salto en la silla.) ¿Eh? ¿Qué pasa?",
+           "LA MAESTRA: Hugo, ¿cuánto son siete por ocho?",
+           "HUGO: (Se rasca la cabeza.) Pues... ¿cincuenta y seis?",
+           "LA MAESTRA: (Sonríe.) ¡Muy bien! ¿Y qué mirabas por la ventana?",
+           "HUGO: Una golondrina que hace su nido en el tejado.",
+           "LA MAESTRA: Entonces mañana estudiaremos las golondrinas."
+          ],
+          "titulo": "La golondrina",
+          "escena": "clase",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "Hugo no sabe contestar a la maestra.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "actividades": [
+      {
+       "n": 2,
+       "tipo": "lectura.teatro",
+       "tipoVersion": 1,
+       "params": {
+        "escena": "carrera",
+        "rango": null
+       },
+       "tamano": "completa",
+       "color": "verde",
+       "enunciado": "Lee la escena de teatro y contesta.\nRodea la respuesta correcta.",
+       "ejemplo": null,
+       "ejercicios": [
+        {
+         "id": "a2e1",
+         "datos": {
+          "texto": [
+           "(Un bosque. La liebre y la tortuga esperan en la línea de salida.)",
+           "LA LIEBRE: (Se ríe.) ¿De verdad quieres echar una carrera conmigo?",
+           "LA TORTUGA: Sí. Llegaré despacio, pero llegaré.",
+           "EL BÚHO: (Desde una rama.) Preparadas... ¡Ya!",
+           "LA LIEBRE: (Corre muy deprisa y se para.) Voy a dormir una siesta.",
+           "LA TORTUGA: (Camina sin parar.) Paso a paso...",
+           "EL BÚHO: (Abre mucho los ojos.) ¡La tortuga ha llegado a la meta!",
+           "LA LIEBRE: (Se despierta de un salto.) ¡No puede ser!"
+          ],
+          "titulo": "La liebre y la tortuga",
+          "escena": "carrera",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Dónde ocurre la escena?",
+          "opciones": [
+           "en una granja",
+           "en un bosque",
+           "en un río"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e2",
+         "datos": {
+          "texto": [
+           "(Un bosque. La liebre y la tortuga esperan en la línea de salida.)",
+           "LA LIEBRE: (Se ríe.) ¿De verdad quieres echar una carrera conmigo?",
+           "LA TORTUGA: Sí. Llegaré despacio, pero llegaré.",
+           "EL BÚHO: (Desde una rama.) Preparadas... ¡Ya!",
+           "LA LIEBRE: (Corre muy deprisa y se para.) Voy a dormir una siesta.",
+           "LA TORTUGA: (Camina sin parar.) Paso a paso...",
+           "EL BÚHO: (Abre mucho los ojos.) ¡La tortuga ha llegado a la meta!",
+           "LA LIEBRE: (Se despierta de un salto.) ¡No puede ser!"
+          ],
+          "titulo": "La liebre y la tortuga",
+          "escena": "carrera",
+          "tipo": "elegir",
+          "sub": "contenido",
+          "pregunta": "¿Qué hace la liebre en mitad de la carrera?",
+          "opciones": [
+           "comer zanahorias",
+           "beber agua",
+           "dormir una siesta"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 2
+         }
+        },
+        {
+         "id": "a2e3",
+         "datos": {
+          "texto": [
+           "(Un bosque. La liebre y la tortuga esperan en la línea de salida.)",
+           "LA LIEBRE: (Se ríe.) ¿De verdad quieres echar una carrera conmigo?",
+           "LA TORTUGA: Sí. Llegaré despacio, pero llegaré.",
+           "EL BÚHO: (Desde una rama.) Preparadas... ¡Ya!",
+           "LA LIEBRE: (Corre muy deprisa y se para.) Voy a dormir una siesta.",
+           "LA TORTUGA: (Camina sin parar.) Paso a paso...",
+           "EL BÚHO: (Abre mucho los ojos.) ¡La tortuga ha llegado a la meta!",
+           "LA LIEBRE: (Se despierta de un salto.) ¡No puede ser!"
+          ],
+          "titulo": "La liebre y la tortuga",
+          "escena": "carrera",
+          "tipo": "elegir",
+          "sub": "quien",
+          "pregunta": "¿Quién dice «Voy a dormir una siesta.»?",
+          "opciones": [
+           "LA TORTUGA",
+           "LA LIEBRE",
+           "EL BÚHO"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 1
+         }
+        },
+        {
+         "id": "a2e4",
+         "datos": {
+          "texto": [
+           "(Un bosque. La liebre y la tortuga esperan en la línea de salida.)",
+           "LA LIEBRE: (Se ríe.) ¿De verdad quieres echar una carrera conmigo?",
+           "LA TORTUGA: Sí. Llegaré despacio, pero llegaré.",
+           "EL BÚHO: (Desde una rama.) Preparadas... ¡Ya!",
+           "LA LIEBRE: (Corre muy deprisa y se para.) Voy a dormir una siesta.",
+           "LA TORTUGA: (Camina sin parar.) Paso a paso...",
+           "EL BÚHO: (Abre mucho los ojos.) ¡La tortuga ha llegado a la meta!",
+           "LA LIEBRE: (Se despierta de un salto.) ¡No puede ser!"
+          ],
+          "titulo": "La liebre y la tortuga",
+          "escena": "carrera",
+          "tipo": "elegir",
+          "sub": "acotacion",
+          "pregunta": "¿Qué son las palabras entre paréntesis?",
+          "opciones": [
+           "lo que hacen los personajes",
+           "lo que dice el narrador",
+           "el nombre de la obra"
+          ]
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        },
+        {
+         "id": "a2e5",
+         "datos": {
+          "texto": [
+           "(Un bosque. La liebre y la tortuga esperan en la línea de salida.)",
+           "LA LIEBRE: (Se ríe.) ¿De verdad quieres echar una carrera conmigo?",
+           "LA TORTUGA: Sí. Llegaré despacio, pero llegaré.",
+           "EL BÚHO: (Desde una rama.) Preparadas... ¡Ya!",
+           "LA LIEBRE: (Corre muy deprisa y se para.) Voy a dormir una siesta.",
+           "LA TORTUGA: (Camina sin parar.) Paso a paso...",
+           "EL BÚHO: (Abre mucho los ojos.) ¡La tortuga ha llegado a la meta!",
+           "LA LIEBRE: (Se despierta de un salto.) ¡No puede ser!"
+          ],
+          "titulo": "La liebre y la tortuga",
+          "escena": "carrera",
+          "tipo": "sino",
+          "sub": "contenido",
+          "frase": "La tortuga camina sin parar.",
+          "vf": true
+         },
+         "solucion": {
+          "huecos": [],
+          "rodea": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "variantesDatos": []
+  },
+  "svgPapel": [
+   "f4082e3b6de6307e",
+   "9b160802494ea66e"
+  ],
+  "svgSolucion": [
+   "25168c4b89e893c3",
+   "69624ee3eca8189d"
   ]
  },
  "más ejercicios: oraciones y puntuación de 3.º": {

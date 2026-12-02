@@ -5,3 +5,5 @@ import "./lectura.instrucciones.js";
 import "./lectura.adivinanza.js";
 import "./lectura.fluidez.js";
 import "./lectura.textos.js";
+import "./lectura.poema.js";
+import "./lectura.teatro.js";

@@ -236,6 +236,8 @@ META = {
     "frase.tipos": (2, 8, "lengua frases oración enunciativa interrogativa exclamativa afirmativa negativa signos"),
     "frase.negativa": (3, 12, "lengua frases oración afirmativa negativa no escribir pauta"),
     "orto.dialogo": (3, 12, "lengua ortografía diálogo raya narrador personajes"),
+    "lectura.poema": (3, 12, "lengua comprensión_lectora poesía poema versos estrofas rima autor"),
+    "lectura.teatro": (3, 12, "lengua comprensión_lectora teatro escena personajes acotaciones"),
     "gram.concordancia": (3, 8, "lengua gramática concordancia artículo nombre adjetivo verbo"),
     "orto.signos": (2, 8, "lengua ortografía signos interrogación exclamación pregunta"),
     "orto.clasifica": (2, 8, "lengua ortografía clasificar palabras reglas"),

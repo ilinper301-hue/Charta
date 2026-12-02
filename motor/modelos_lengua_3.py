@@ -177,4 +177,18 @@ MODELOS_LENGUA_3 = [   # ✨ nuevos de 3.º (lotes 2–8 de LENGUA_3.md)
     _l3(6, "orto", "dialogo", "La raya del diálogo", "Un diálogo corto entre dos personajes con líneas del narrador: poner la raya (—) en las intervenciones o rodear quién habla en cada línea. Solo página completa.",
         [op("tarea", "Tarea", [(None, "Poner la raya (—) en cada intervención"), ("quien", "Rodear quién habla")])],
         "LA RAYA DEL DIÁLOGO", "azul", COMPLETA),
+    # Lote 7 · comprensión lectora (bloque 7)
+    _l3(7, "lectura", "poema", "Leo un poema", "Un poema (de autores en dominio público, con su nombre al pie, o inventado) y cinco preguntas: lo que dice, versos, estrofas, rima y autor. Solo página completa.",
+        [op("poema", "Poema", [(None, "Cualquiera"), ("autores", "De autores (Machado, Lorca, Bécquer, Rubén Darío)"), ("inventados", "Inventados"),
+                                 ("recuerdo", "Recuerdo infantil (Machado)"), ("primavera", "La primavera besaba (Machado)"), ("caminante", "Caminante, no hay camino (Machado)"),
+                                 ("cancion-tonta", "Canción tonta (Lorca)"), ("lagarto", "El lagarto está llorando (Lorca)"), ("rima7", "Rima VII (Bécquer)"), ("margarita", "A Margarita Debayle (Rubén Darío)"),
+                                 ("caracol", "El caracol"), ("luna-pozo", "La luna en el pozo"), ("mochila", "Mi mochila"), ("viento", "El viento"), ("gata", "La gata Mora"),
+                                 ("huerto", "El huerto del abuelo"), ("reloj", "El reloj de la cocina"), ("lluvia", "La lluvia")]),
+         op("preguntas", "Preguntas", [(None, "Variadas (contenido y forma)"), ("contenido", "Solo sobre lo que dice"), ("forma", "Solo versos, estrofas, rima y autor")])],
+        "LEO UN POEMA", "rosa", COMPLETA),
+    _l3(7, "lectura", "teatro", "Leo teatro", "Una escena corta inventada con tres personajes y acotaciones entre paréntesis, y cinco preguntas: dónde ocurre, quién dice cada cosa, qué hacen y verdadero o falso. Solo página completa.",
+        [op("escena", "Escena", [(None, "Cualquiera"), ("regalo", "El regalo de la abuela"), ("perro", "El perro perdido"), ("ratones", "La cena de los ratones"), ("clase", "La golondrina"),
+                                 ("tesoro", "El tesoro de la playa"), ("girasol", "El girasol que habla"), ("panaderia", "En la panadería"), ("tormenta", "La noche de la tormenta"),
+                                 ("partido", "El partido del recreo"), ("carrera", "La liebre y la tortuga")])],
+        "LEO TEATRO", "verde", COMPLETA),
 ]

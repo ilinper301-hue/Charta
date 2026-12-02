@@ -90,16 +90,18 @@ export function dibujarTextoPreguntas(p, act) {
     const minimo = (e) => (e.datos.tipo === "elegir" ? 84 : 62);
     const sumaMin = es.reduce((t, e) => t + minimo(e), 0);
     // tamaño del texto: el mayor que deja sitio a las preguntas
-    const textoCard = (fs) => { const l = texto.map((f) => ajustaLineas(p, f, w - 84, fs, 2, fs)); const lineas = l.reduce((t, x) => t + x.lineas.length, 0); return { lineas: l.flatMap((x) => x.lineas), h: lineas * fs * 1.45 + 26 + (titulo ? fs * 1.9 : 0) }; };
+    const estrofas = es[0].datos.estrofas;
+    const textoCard = estrofas ? (fs) => cardPoema(p, es[0].datos, w, fs) : (fs) => { const l = texto.map((f) => ajustaLineas(p, f, w - 84, fs, 2, fs)); const lineas = l.reduce((t, x) => t + x.lineas.length, 0); return { lineas: l.flatMap((x) => x.lineas), h: lineas * fs * 1.45 + 26 + (titulo ? fs * 1.9 : 0) }; };
     let fs = 28, mf = 1, tc = textoCard(fs);
     const cabe = () => tc.h + sumaMin * mf + gap * nQ <= alto;
-    while (fs > 16 && !cabe()) { fs -= 1; tc = textoCard(fs); }
+    while (fs > (estrofas || es[0].datos.escena ? 13 : 16) && !cabe()) { fs -= 1; tc = textoCard(fs); }   // el poema y el teatro (3.º) se encogen antes que las preguntas
     while (mf > 0.8 && !cabe()) mf = Math.round((mf - 0.02) * 100) / 100;   // textos largos (2.º, nivel 4 y 5): las tarjetas de las preguntas se aprietan un poco
     while (fs > 14 && !cabe()) { fs -= 1; tc = textoCard(fs); }
     const libre = alto - tc.h - gap * nQ, k = Math.min(2.6, Math.max(mf, libre / sumaMin));
     let y = TOP - tc.h;
     p.tarjeta(M, y, w, tc.h);
-    if (titulo) { p.text(M + w / 2, TOP - 13 - fs * 1.1, titulo, fs * 1.25, { f: "PB", anchor: "middle" }); parrafo(p, M + 26, y, tc.h - fs * 1.9, tc.lineas, fs, { k: 1.45 }); }
+    if (estrofas) tc.pintar(M, y);
+    else if (titulo) { p.text(M + w / 2, TOP - 13 - fs * 1.1, titulo, fs * 1.25, { f: "PB", anchor: "middle" }); parrafo(p, M + 26, y, tc.h - fs * 1.9, tc.lineas, fs, { k: 1.45 }); }
     else parrafo(p, M + 26, y, tc.h, tc.lineas, fs, { k: 1.45 });
     es.forEach((e, i) => p.ejercicio(e.id, () => {
       const h = minimo(e) * k; y -= gap + h;
@@ -121,4 +123,40 @@ export function dibujarTextoPreguntas(p, act) {
         p.linea(x + 14, y, w - 28, h, [...(antes ? [T(antes, fsc)] : []), B(bw, 36, resp), T(despues, fsc)], despues === "." ? 4 : 7);
       }
     }));
+}
+
+/** Tarjeta del poema (lectura.poema, 3.º): título, versos en una columna (o dos si pasa de 12 versos, cortando entre estrofas) con hueco entre estrofas y el autor al pie, a la derecha. */
+function cardPoema(p, d, w, fs) {
+  const st = [];
+  let k = 0;
+  for (const n of d.estrofas) { st.push(d.texto.slice(k, k + n)); k += n; }
+  const cols = d.texto.length > 12 && st.length > 1 ? 2 : 1, colW = cols === 2 ? (w - 84) / 2 : w - 80;
+  const u = Math.max(...d.texto.map((v) => p.ancho(v, "PB", 100) / 100));
+  const fv = Math.min(fs, colW / u), lh = fv * 1.32, gap = fv * 0.6;
+  const alto = (ss) => ss.reduce((t, e) => t + e.length * lh, 0) + Math.max(0, ss.length - 1) * gap;
+  let partes = [st];
+  if (cols === 2) {
+    let mejor = null;
+    for (let i = 1; i < st.length; i++) { const m = Math.max(alto(st.slice(0, i)), alto(st.slice(i))); if (!mejor || m < mejor.m) mejor = { m, i }; }
+    partes = [st.slice(0, mejor.i), st.slice(mejor.i)];
+  }
+  const ft = Math.min(fs * 1.15, (w - 60) / (p.ancho(d.titulo, "PB", 100) / 100)), fa = fs * 0.8;
+  const h = 16 + ft * 1.7 + Math.max(...partes.map(alto)) + (d.autor ? fa * 2 : 0) + 12;
+  return {
+    h, lineas: [],
+    pintar(x, y) {
+      const top = y + h;
+      p.text(x + w / 2, top - 14 - ft, d.titulo, ft, { f: "PB", anchor: "middle" });
+      partes.forEach((ss, c) => {
+        const bw = Math.max(...ss.flat().map((v) => p.ancho(v, "PB", fv)));
+        const xx = x + (cols === 2 ? 30 + c * (colW + 24) : 40) + (colW - bw) / 2;
+        let yy = top - 16 - ft * 1.7;
+        ss.forEach((e, i) => {
+          if (i) yy -= gap;
+          e.forEach((v) => { yy -= lh; p.text(xx, yy + (lh - fv) / 2 + fv * 0.12, v, fv, { f: "PB" }); });
+        });
+      });
+      if (d.autor) p.text(x + w - 26, y + 12 + fa * 0.4, d.autor, fa, { f: "PM", anchor: "end", gris: 0.35 });
+    },
+  };
 }
