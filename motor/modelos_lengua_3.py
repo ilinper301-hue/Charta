@@ -64,6 +64,21 @@ OPCIONES_L3["orto.mayuscula"] = {"valores": {
     "nombres": [_v("lugares3", "De lugares de España y Andalucía (ríos, sierras, provincias, mares)")]}}
 
 
+# Lote 5 · gramática (bloque 9): tareas nuevas de 3.º en los gram.* de 2.º, plurales en -ces y los que no cambian, y tres modelos nuevos (determinantes, pronombres, sujeto y predicado)
+def _nueva(id_, etiqueta, valores):
+    """Opción entera solo de 3.º: valores = [(valor, etiqueta)…], el primero es el de por defecto (None)."""
+    return {"id": id_, "tipo": "opcion", "etiqueta": etiqueta, "defecto": None, "curso": CURSO, "valores": [{"valor": v, "etiqueta": e} for v, e in valores]}
+OPCIONES_L3["gram.nombre"] = {"valores": {"tarea": [_v("colectivo", "Individual y colectivo (abeja, enjambre)")]}, "nuevas": [
+    _nueva("respuesta", "En «Individual y colectivo»", [(None, "Unir"), ("elige", "Rodear entre tres")])]}
+OPCIONES_L3["gram.genero"] = {"nuevas": [
+    _nueva("tarea", "Tarea", [(None, "Masculino y femenino"), ("numero", "Singular y plural (el lápiz, los lápices)")]),
+    _nueva("plurales", "Plurales (en «Singular y plural»)", [(None, "Variados: -s, -es, -ces y los que no cambian"), ("ses", "Solo -s y -es"), ("z", "Solo -z → -ces (lápiz, lápices)"), ("igual", "Solo los que no cambian (el lunes, los lunes)")])]}
+OPCIONES_L3["palabra.plural"] = {"valores": {"plural": [_v("z", "Solo -z → -ces (lápiz, lápices; pez, peces)"), _v("igual", "Los que no cambian (lunes, paraguas)")]}}
+OPCIONES_L3["gram.adjetivo"] = {"valores": {"tarea": [_v("larga", "Rodear en frases más largas"), _v("une", "Unir el nombre con el adjetivo que concuerda"), _v("escribe", "Escribir la forma del adjetivo (género y número)")]}}
+OPCIONES_L3["gram.verbo"] = {"valores": {"tarea": [_v("infinitivo", "Rodear los infinitivos (-ar, -er, -ir)"), _v("conjugacion", "Conjugación: 1.ª, 2.ª o 3.ª"), _v("persona", "Persona y número de una forma verbal")]}, "nuevas": [
+    _nueva("personas", "En «Ayer, hoy, mañana»", [(None, "Solo yo"), ("todas", "Todas las personas (yo, tú, él, nosotros, vosotros, ellos)")])]}
+
+
 def opciones_l3(m):
     """Opciones del modelo (dict del catálogo, ya con las de 2.º) con los valores solo de 3.º añadidos (lista nueva; m no cambia)."""
     extra = OPCIONES_L3.get(m["id"])
@@ -129,4 +144,19 @@ MODELOS_LENGUA_3 = [   # ✨ nuevos de 3.º (lotes 2–8 de LENGUA_3.md)
     _l3(3, "palabra", "hechas", "Frases hechas y refranes", "Unir cada frase hecha (estar en las nubes) o refrán popular con lo que quiere decir (estar distraído).",
         [op("tipo", "Qué se une", [(None, "Frases hechas y refranes"), ("frases", "Solo frases hechas"), ("refranes", "Solo refranes")])],
         "FRASES HECHAS Y REFRANES", "rosa"),
+    # Lote 5 · gramática (bloque 9)
+    _l3(9, "gram", "determinante", "Determinantes", "Artículos, demostrativos (este, ese, aquel) y posesivos (mi, tu, su, nuestro…): rodearlos en una frase, decir de qué clase son o elegir el que concuerda con el nombre (esta casa).",
+        [op("tarea", "Tarea", [(None, "Rodear los determinantes"), ("clasifica", "Artículo, demostrativo o posesivo"), ("completa", "Elegir el que va bien (___ casa)")]),
+         op("clase", "Al rodear", [(None, "Todos los determinantes"), ("articulo", "Solo los artículos"), ("demostrativo", "Solo los demostrativos"), ("posesivo", "Solo los posesivos")]),
+         op("opciones", "Al elegir", [(None, "Entre tres opciones"), (2, "Entre dos opciones")])],
+        "DETERMINANTES", "amarillo"),
+    _l3(9, "gram", "pronombre", "Los pronombres personales", "Cambiar el nombre por el pronombre (Ana y Luis juegan → Ellos juegan), escribiéndolo o eligiéndolo, o rodear los pronombres personales de una frase.",
+        [op("tarea", "Tarea", [(None, "Cambiar el nombre por el pronombre"), ("rodea", "Rodear los pronombres de la frase")]),
+         op("respuesta", "Al cambiar el nombre", [(None, "Escribir el pronombre"), ("elige", "Elegir entre tres")])],
+        "LOS PRONOMBRES PERSONALES", "azul"),
+    _l3(9, "gram", "oracion", "Sujeto y predicado", "Oraciones simples con sujeto expreso: rodear el sujeto, rodear el predicado, o rodear el sujeto y subrayar el predicado; con el sujeto delante o detrás y la pregunta «¿Quién…?» como pista.",
+        [op("tarea", "Tarea", [(None, "Rodear el sujeto"), ("predicado", "Rodear el predicado"), ("ambos", "Rodear el sujeto y subrayar el predicado")]),
+         op("orden", "Dónde va el sujeto", [(None, "Delante (El perro ladra)"), ("detras", "Detrás (Ayer llegó mi tía)"), ("mezcla", "Mezcladas")]),
+         op("pista", "Pista", [(None, "Sin pista"), ("quien", "Con la pregunta ¿Quién…? en gris")])],
+        "SUJETO Y PREDICADO", "verde"),
 ]

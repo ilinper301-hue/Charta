@@ -8,6 +8,8 @@ import { BANCO, BANCO_2, BANCO_3, GRUPOS_3 } from "../../src/tipos/palabra.contr
 import { SINONIMOS, SINONIMOS_3, FAMILIAS, FAMILIAS_3, COMPUESTAS, COMPUESTAS_3, AUMENTATIVOS } from "../../src/tipos/_vocab.js";
 import { AFIJOS, FORMAS_PRE, FORMAS_SUF, POLISEMIA, HECHAS, CAMPOS_SEM, afines } from "../../src/tipos/_vocab3.js";
 import { confusa } from "../../src/tipos/palabra.prefijos.js";
+import { NUMEROS } from "../../src/tipos/_gram3.js";
+import { bancoNumeros } from "./gram.js";
 
 const ENT = new Map(LEXICO.map((e) => [e.p, e]));
 const CAMPOS = ["animales", "comida", "ropa", "casa", "escuela", "cuerpo", "juguetes", "transportes", "familia", "naturaleza", "colores"];
@@ -15,6 +17,21 @@ const enLexico = (m, q = "palabra") => assert.ok(ENT.has(m), `${q}: «${m}» no 
 const sinI = (m, p) => { if (p.caso === "inicial") assert.ok(!/^[iíì]/.test(m), `«${m}» empieza por i con mayúscula inicial`); };
 const comunes = (es) => es[0].k.filter((c) => es.every((e) => e.k.includes(c)));
 const tildes = (s) => (s.match(/[áéíóú]/g) || []).length;
+
+/** palabra.plural desde 3.º: «-z → -ces» y «los que no cambian» (banco NUMEROS de _gram3.js, hecho a mano; sin léxico). */
+function pluralNumeros(act, tam) {
+  assert.ok(sesion.curso >= 3, "«z» e «igual» son de 3.º"); bancoNumeros();
+  const es = act.ejercicios, p = act.params, z = p.plural === "z", reves = p.sentido === "alreves", mayus = p.caso === "mayus", tipo = z ? "z" : "igual";
+  cuantosEntre(es, tam === "media" ? 12 : 24, tam === "media" ? 6 : 12);
+  const f = (x) => (mayus ? x.toUpperCase() : x), sing = [];
+  for (const e of es) {
+    const vista = e.datos.palabra, resp = e.solucion.huecos[0], s = reves ? resp : vista, pl = reves ? vista : resp, x = NUMEROS.find((y) => f(y.sg) === s);
+    assert.ok(x && x.tipo === tipo, `«${s}»`); assert.equal(pl, f(plural(x.sg))); assert.equal(pl, f(x.pl)); assert.equal(e.datos.sentido, reves ? "singular" : "plural"); assert.deepEqual(Object.keys(e.datos).sort(), ["palabra", "sentido"]);
+    if (z) { assert.notEqual(pl, s); assert.ok(/ces$/i.test(pl) && /z$/i.test(s)); } else assert.equal(pl, s);
+    sing.push(s);
+  }
+  assert.equal(new Set(sing).size, sing.length, "palabras repetidas");
+}
 
 export default {
   // Leo y dibujo (petición de Iván, 12-11-2026): palabras dibujables, sin corrección, sin repetir; el dibujo es libre.
@@ -155,6 +172,7 @@ export default {
   },
 
   "palabra.plural"(act, tam) {
+    if (act.params.plural === "z" || act.params.plural === "igual") return pluralNumeros(act, tam);
     const es = act.ejercicios, p = act.params, reves = p.sentido === "alreves", conEs = p.plural === "es", n = tam === "media" ? 12 : 24;
     cuantos(es, n);
     const sing = [];
