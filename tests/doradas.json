@@ -30115,7 +30115,7 @@
       {
        "n": 1,
        "tipo": "palabra.intrusa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "campo": null,
         "caso": null,
@@ -119864,7 +119864,7 @@
       {
        "n": 1,
        "tipo": "palabra.intrusa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "campo": null,
         "caso": null,
@@ -123559,7 +123559,7 @@
       {
        "n": 2,
        "tipo": "palabra.intrusa",
-       "tipoVersion": 2,
+       "tipoVersion": 3,
        "params": {
         "campo": null,
         "caso": null,

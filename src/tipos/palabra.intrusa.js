@@ -10,7 +10,7 @@
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
 import { rodear } from "../lengua/dibujo.js";
-import { vistasActivas, avisoVistas } from "../lengua/vistas.js";
+import { vistasActivas, obligatoriasActivas, avisoVistas } from "../lengua/vistas.js";
 import { alCaso, cuantas, ajusta, conTope, crece } from "./_lengua.js";
 import { CAMPOS_P, deCampo, deTodosCampos, camposComunes } from "./_palabra.js";
 
@@ -19,7 +19,7 @@ const anchoFila = (p, ws, fs) => ws.reduce((t, w) => t + p.ancho(w, "PB", fs) + 
 
 export default registrar({
   id: "palabra.intrusa",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
@@ -37,11 +37,12 @@ export default registrar({
 
 function elegir(params, azar, n) {
   const caso = params.caso;
-  const viables = vistasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= 4) : CAMPOS_P;   // 3 del campo + 1 ajena
-  const campos = params.campo ? Array(n).fill(params.campo) : azar.barajar(viables).slice(0, n);
+  const viables = vistasActivas() || obligatoriasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= 4) : CAMPOS_P;   // 3 del campo + 1 ajena
+  const varios = !params.campo, campos = varios ? azar.barajar(viables) : Array(n).fill(params.campo);   // «Varios»: se prueban los campos hasta llenar n filas
   if (campos.length < 3) throw new Error(`«palabra.intrusa» necesita palabras de al menos 3 campos distintos: con esas opciones solo hay ${campos.length}.` + avisoVistas());
   const todas = deTodosCampos({ caso }), usadas = new Set(), filas = [];
   for (const campo of campos) {
+    if (filas.length >= n) break;
     const propias = azar.barajar(deCampo(campo, { caso }).filter((e) => !usadas.has(e.p)));
     let hecho = null;
     for (let intento = 0; intento < 60 && !hecho && propias.length >= 3; intento++) {
@@ -50,12 +51,14 @@ function elegir(params, azar, n) {
       const intrusa = ajenas.find((e) => tres.every((_, j) => camposComunes([e, ...tres.filter((__, m) => m !== j)]).length === 0));
       if (intrusa) hecho = { tres, intrusa };
     }
+    if (!hecho && varios) continue;   // con letras elegidas u obligatoria, un campo puede quedarse corto: se salta
     if (!hecho) throw new Error(`«palabra.intrusa» necesita más palabras del campo «${campo}»: no hay para ${n} filas distintas. Prueba con «Varios» o con otro campo.` + avisoVistas());
     for (const e of [...hecho.tres, hecho.intrusa]) usadas.add(e.p);
     const pos = azar.entero(0, 3), ws = hecho.tres.map((e) => e.p);
     ws.splice(pos, 0, hecho.intrusa.p);
     filas.push({ palabras: ws.map((w) => alCaso(w, caso)), campo, pos });
   }
+  if (filas.length < Math.min(3, n)) throw new Error(`«palabra.intrusa» necesita palabras de al menos 3 campos distintos: con esas opciones solo salen ${filas.length} filas.` + avisoVistas());
   return {
     enunciado: "Rodea la palabra que no es del grupo.",
     ejercicios: filas.map((f) => ({ datos: { palabras: f.palabras, campo: f.campo }, solucion: { huecos: [], rodea: f.pos } })),

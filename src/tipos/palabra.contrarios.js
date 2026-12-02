@@ -10,7 +10,7 @@
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W, cuantosRejilla } from "../render/papel.js";
 import { unir } from "../lengua/dibujo.js";
-import { filtrarVistas, avisoVistas } from "../lengua/vistas.js";
+import { filtrarVistas, obligada, avisoVistas } from "../lengua/vistas.js";
 import { alCaso, cuantas, ajusta, conTope, desde2, desde3 } from "./_lengua.js";
 
 const MIN_ALTO = 40;   // alto mínimo de tarjeta con «Más ejercicios»
@@ -82,7 +82,7 @@ export default registrar({
 function pares(params, azar, n, une) {
   const caso = params.caso;
   const usadas = new Set(), grupos = new Set(), elegidos = [];
-  for (const [a, b, g] of azar.barajar(filtrarVistas(bancoDe(), ([x, y]) => x + " " + y))) {
+  for (const [a, b, g] of azar.barajar(filtrarVistas(bancoDe(), ([x, y]) => x + " " + y).filter(([x, y]) => obligada(x + " " + y)))) {
     if (caso === "inicial" && (/^[iíì]/.test(a) || /^[iíì]/.test(b))) continue;   // ninguna de las dos palabras (se ve una u otra) empieza por «i»
     if (usadas.has(a) || usadas.has(b) || (g && grupos.has(g))) continue;
     usadas.add(a); usadas.add(b); if (g) grupos.add(g);

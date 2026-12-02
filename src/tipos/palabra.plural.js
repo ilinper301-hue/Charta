@@ -10,7 +10,7 @@
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, cuantosRejilla } from "../render/papel.js";
 import { plural } from "../lengua/reglas.js";
-import { filtrarVistas, avisoVistas } from "../lengua/vistas.js";
+import { filtrarVistas, obligada, avisoVistas } from "../lengua/vistas.js";
 import { cuantas, ajusta, conTope } from "./_lengua.js";
 import { nombres } from "./_palabra.js";
 import { porNivelDe } from "../lengua/palabras.js";
@@ -46,7 +46,7 @@ function elegir(params, azar, n) {
   if (params.plural === "z" || params.plural === "igual") return elegirNumeros(params, azar, n);
   const conEs = params.plural === "es", reves = params.sentido === "alreves";
   const nEs = conEs ? Math.round(n / 3) : 0;
-  const ambos = filtrarVistas(simples(), (e) => e.p + " " + plural(e.p));
+  const ambos = filtrarVistas(simples(), (e) => e.p + " " + plural(e.p)).filter((e) => obligada(e.p));
   const conso = azar.barajar(ambos.filter(enConsonante)), vocal = azar.barajar(ambos.filter(enVocal));
   if (conso.length < nEs || vocal.length < n - nEs) throw new Error("«palabra.plural» necesita más nombres en el léxico para esas opciones." + avisoVistas());
   const elegidos = [...conso.slice(0, nEs), ...vocal.slice(0, n - nEs)];

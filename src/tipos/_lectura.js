@@ -8,7 +8,7 @@
 import { LEXICO } from "../lengua/lexico.js";
 import { articulo } from "../lengua/reglas.js";
 import { formaAdj } from "./_frase.js";
-import { permitida, filtrarVistas, avisoVistas, nivelActivo } from "../lengua/vistas.js";
+import { permitida, obligada, filtrarVistas, avisoVistas, nivelActivo } from "../lengua/vistas.js";
 
 const fv = (l) => filtrarVistas(l);   // sin letras elegidas devuelve la misma lista
 
@@ -398,7 +398,7 @@ export const TEMAS_SEC = ["rutina", "receta", "cuento"];
  */
 export function elegirSecuencias(azar, n, { tema = null, frases = null } = {}) {
   const cuantas = frases === "45" ? [4, 5] : frases ? [frases] : [3, 4];   // 2.º: «4 o 5» frases
-  const ok = filtrarVistas(SECUENCIAS, (s) => s.frases.join(" ")).filter((s) => (!tema || s.tema === tema) && cuantas.includes(s.frases.length) && (!s.desde || nivelActivo() >= s.desde));
+  const ok = filtrarVistas(SECUENCIAS, (s) => s.frases.join(" ")).filter((s) => obligada(s.frases.join(" ")) && (!tema || s.tema === tema) && cuantas.includes(s.frases.length) && (!s.desde || nivelActivo() >= s.desde));
   const temas = tema ? [tema] : azar.barajar(TEMAS_SEC), out = [], usadas = new Set();
   for (let k = 0; out.length < n; k++) {
     const t = temas[k % temas.length], libres = ok.filter((s) => s.tema === t && !usadas.has(s.id));
@@ -536,7 +536,7 @@ const PALABRAS_DE = (t) => t.toLowerCase().match(/[a-záéíóúüñ]+/g) || [];
 
 /** n adivinanzas con respuestas distintas; ninguna menciona la respuesta de otra de la misma ficha (se evita si se puede). */
 export function elegirAdivinanzas(azar, n, { maxLetras = 9 } = {}) {
-  const sinI = filtrarVistas(ADIVINANZAS, (a) => a.texto + " " + a.respuesta).filter((a) => a.respuesta.length <= maxLetras && (!a.desde || nivelActivo() >= a.desde));   // las de 2.º y 3.º solo desde su curso
+  const sinI = filtrarVistas(ADIVINANZAS, (a) => a.texto + " " + a.respuesta).filter((a) => obligada(a.respuesta) && a.respuesta.length <= maxLetras && (!a.desde || nivelActivo() >= a.desde));   // las de 2.º y 3.º solo desde su curso
   for (let intento = 0; intento < 40; intento++) {
     const out = [];
     for (const a of azar.barajar(sinI)) {

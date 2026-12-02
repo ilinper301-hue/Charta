@@ -12,7 +12,7 @@ import { registrar } from "../nucleo/tipos.js";
 import { TOP, M, W } from "../render/papel.js";
 import { rodear } from "../lengua/dibujo.js";
 import { CAMPOS_SEM, afines } from "./_vocab3.js";
-import { vistasActivas, avisoVistas } from "../lengua/vistas.js";
+import { vistasActivas, obligatoriasActivas, avisoVistas } from "../lengua/vistas.js";
 import { alCaso } from "./_lengua.js";
 import { CAMPOS_P, deCampo, rotuloCampo } from "./_palabra.js";
 
@@ -24,7 +24,7 @@ export default registrar({
   generar(params, azar) {
     if (params.tarea === "campo") return elegirCampos(params, azar);
     const nc = params.cajas === 3 ? 3 : 2, por = nc === 2 ? 4 : 3, caso = params.caso;
-    const viables = vistasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= por) : CAMPOS_P;
+    const viables = vistasActivas() || obligatoriasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= por) : CAMPOS_P;
     const orden = azar.barajar(viables), usadas = new Set(), ejercicios = [];
     const nt = Math.min(3, Math.floor(orden.length / nc));
     if (nt < 1) throw new Error(`«palabra.clasifica» necesita palabras de al menos ${nc} campos con ${por} palabras cada uno.` + avisoVistas());

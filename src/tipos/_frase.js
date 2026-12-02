@@ -9,7 +9,7 @@
 // (el agua) no entran. Las frases empiezan siempre por el artículo (El, La, Los, Las), nunca por «I».
 import { LEXICO } from "../lengua/lexico.js";
 import { articulo, plural, tonica } from "../lengua/reglas.js";
-import { permitida, obligada, filtrarVistas, avisoVistas, vistasActivas, nivelActivo } from "../lengua/vistas.js";
+import { permitida, obligada, obligatoriasActivas, filtrarVistas, avisoVistas, vistasActivas, nivelActivo } from "../lengua/vistas.js";
 import { FRASES_1 } from "../lengua/frases_1.js";
 import { propiasActivas, palabrasLibres, nombresDe } from "../lengua/frases.js";
 
@@ -394,7 +394,9 @@ export function elegirVerdades(azar, n, { id = "frase.verdad" } = {}) {
   const largos = (k) => { const l = []; for (let i = 0; i < k; i++) l.push(nivelActivo() >= 2 ? 4 + (i % 5) : 3 + (i % 3)); return azar.barajar(l); };   // 2.º: de 4 a 8 palabras
   for (const verdad of [true, false]) {
     for (const l of largos(n / 2)) {
-      const libres = todos.filter((h) => h.verdad === verdad && h.n === l && !usados.has(h.id) && permitida(h.id));
+      const vale = (h) => h.verdad === verdad && !usados.has(h.id) && permitida(h.id) && obligada(h.id);
+      let libres = todos.filter((h) => vale(h) && h.n === l);
+      if (!libres.length && obligatoriasActivas()) libres = todos.filter((h) => vale(h) && h.n <= l + 2);   // letra obligatoria: otro largo antes que fallar
       if (!libres.length) throw new Error(`«${id}» necesita más frases de ${l} palabras (${verdad ? "verdaderas" : "falsas"}).${avisoVistas()}`);
       const num = azar.entero(1, 3) === 1 ? "p" : "s";
       let pool = libres.filter((h) => h.numero === num); if (!pool.length) pool = libres;

@@ -7556,7 +7556,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get GRIS_PARTE
 // (el agua) no entran. Las frases empiezan siempre por el artículo (El, La, Los, Las), nunca por «I».
 const { LEXICO } = __req("lengua/lexico.js");
 const { articulo, plural, tonica } = __req("lengua/reglas.js");
-const { permitida, obligada, filtrarVistas, avisoVistas, vistasActivas, nivelActivo } = __req("lengua/vistas.js");
+const { permitida, obligada, obligatoriasActivas, filtrarVistas, avisoVistas, vistasActivas, nivelActivo } = __req("lengua/vistas.js");
 const { FRASES_1 } = __req("lengua/frases_1.js");
 const { propiasActivas, palabrasLibres, nombresDe } = __req("lengua/frases.js");
 const ENT = new Map(LEXICO.map((e) => [e.p, e]));
@@ -7940,7 +7940,9 @@ function elegirVerdades(azar, n, { id = "frase.verdad" } = {}) {
   const largos = (k) => { const l = []; for (let i = 0; i < k; i++) l.push(nivelActivo() >= 2 ? 4 + (i % 5) : 3 + (i % 3)); return azar.barajar(l); };   // 2.º: de 4 a 8 palabras
   for (const verdad of [true, false]) {
     for (const l of largos(n / 2)) {
-      const libres = todos.filter((h) => h.verdad === verdad && h.n === l && !usados.has(h.id) && permitida(h.id));
+      const vale = (h) => h.verdad === verdad && !usados.has(h.id) && permitida(h.id) && obligada(h.id);
+      let libres = todos.filter((h) => vale(h) && h.n === l);
+      if (!libres.length && obligatoriasActivas()) libres = todos.filter((h) => vale(h) && h.n <= l + 2);   // letra obligatoria: otro largo antes que fallar
       if (!libres.length) throw new Error(`«${id}» necesita más frases de ${l} palabras (${verdad ? "verdaderas" : "falsas"}).${avisoVistas()}`);
       const num = azar.entero(1, 3) === 1 ? "p" : "s";
       let pool = libres.filter((h) => h.numero === num); if (!pool.length) pool = libres;
@@ -8549,7 +8551,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get textoYOpci
 const { LEXICO } = __req("lengua/lexico.js");
 const { articulo } = __req("lengua/reglas.js");
 const { formaAdj } = __req("tipos/_frase.js");
-const { permitida, filtrarVistas, avisoVistas, nivelActivo } = __req("lengua/vistas.js");
+const { permitida, obligada, filtrarVistas, avisoVistas, nivelActivo } = __req("lengua/vistas.js");
 const fv = (l) => filtrarVistas(l);   // sin letras elegidas devuelve la misma lista
 
 const ENT = new Map(LEXICO.map((e) => [e.p, e]));
@@ -8938,7 +8940,7 @@ const TEMAS_SEC = ["rutina", "receta", "cuento"];
  */
 function elegirSecuencias(azar, n, { tema = null, frases = null } = {}) {
   const cuantas = frases === "45" ? [4, 5] : frases ? [frases] : [3, 4];   // 2.º: «4 o 5» frases
-  const ok = filtrarVistas(SECUENCIAS, (s) => s.frases.join(" ")).filter((s) => (!tema || s.tema === tema) && cuantas.includes(s.frases.length) && (!s.desde || nivelActivo() >= s.desde));
+  const ok = filtrarVistas(SECUENCIAS, (s) => s.frases.join(" ")).filter((s) => obligada(s.frases.join(" ")) && (!tema || s.tema === tema) && cuantas.includes(s.frases.length) && (!s.desde || nivelActivo() >= s.desde));
   const temas = tema ? [tema] : azar.barajar(TEMAS_SEC), out = [], usadas = new Set();
   for (let k = 0; out.length < n; k++) {
     const t = temas[k % temas.length], libres = ok.filter((s) => s.tema === t && !usadas.has(s.id));
@@ -9076,7 +9078,7 @@ const PALABRAS_DE = (t) => t.toLowerCase().match(/[a-záéíóúüñ]+/g) || [];
 
 /** n adivinanzas con respuestas distintas; ninguna menciona la respuesta de otra de la misma ficha (se evita si se puede). */
 function elegirAdivinanzas(azar, n, { maxLetras = 9 } = {}) {
-  const sinI = filtrarVistas(ADIVINANZAS, (a) => a.texto + " " + a.respuesta).filter((a) => a.respuesta.length <= maxLetras && (!a.desde || nivelActivo() >= a.desde));   // las de 2.º y 3.º solo desde su curso
+  const sinI = filtrarVistas(ADIVINANZAS, (a) => a.texto + " " + a.respuesta).filter((a) => obligada(a.respuesta) && a.respuesta.length <= maxLetras && (!a.desde || nivelActivo() >= a.desde));   // las de 2.º y 3.º solo desde su curso
   for (let intento = 0; intento < 40; intento++) {
     const out = [];
     for (const a of azar.barajar(sinI)) {
@@ -9395,7 +9397,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get NINOS() { 
 const { LEXICO } = __req("lengua/lexico.js");
 const { plural } = __req("lengua/reglas.js");
 const { cap } = __req("tipos/_lengua.js");
-const { filtrarVistas, avisoVistas, nivelActivo } = __req("lengua/vistas.js");
+const { filtrarVistas, avisoVistas, nivelActivo, obligada, obligatoriasActivas } = __req("lengua/vistas.js");
 const { lexicoActivo, porNivelDe } = __req("lengua/palabras.js");
 const { INK } = __req("render/papel.js");
 /** Campos léxicos que usan intrusa, clasifica y sopa (en este orden; «colores» solo lleva adjetivos). */
@@ -9408,7 +9410,7 @@ const rotuloCampo = (campo, caso) => (caso === "mayus" ? campo.toUpperCase() : c
 
 const memo = new Map();
 /** Palabras de un campo: nombres (en «colores», adjetivos) frecuentes, de 3 a maxLetras letras; con «Mayúscula inicial» sin la «i» inicial.
- *  Con letras elegidas (vistas.js) solo las que se escriben con ellas (la caché guarda la lista entera; se filtra al devolverla). */
+ *  Con letras elegidas (vistas.js) solo las que se escriben con ellas y, con letra obligatoria, solo las que la llevan (la caché guarda la lista entera; se filtra al devolverla). */
 function deCampo(campo, { caso = null, maxLetras = 9, sinTilde = false } = {}) {
   const clave = `${campo}|${caso === "inicial"}|${maxLetras}|${sinTilde}|${nivelActivo()}`;
   if (!memo.has(clave)) {
@@ -9416,7 +9418,8 @@ function deCampo(campo, { caso = null, maxLetras = 9, sinTilde = false } = {}) {
     memo.set(clave, lexicoActivo().filter((e) => e.k.includes(campo) && cats.includes(e.c) && e.f <= 2 && e.p.length >= 3 && e.p.length <= maxLetras
       && !/[\s-]/.test(e.p) && (caso !== "inicial" || !/^[iíì]/.test(e.p)) && (!sinTilde || !/[áéíóúü]/.test(e.p))));
   }
-  return filtrarVistas(memo.get(clave), (e) => e.p);   // no modificar: se comparte
+  const l = filtrarVistas(memo.get(clave), (e) => e.p);   // no modificar: se comparte
+  return obligatoriasActivas() ? l.filter((e) => obligada(e.p)) : l;   // letra obligatoria: todas la llevan
 }
 
 /** Todas las palabras de todos los campos (sin repetir). */
@@ -20972,7 +20975,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() 
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, B, T, cuantosRejilla } = __req("render/papel.js");
 const { articulo, plural } = __req("lengua/reglas.js");
-const { filtrarVistas, permitida, avisoVistas } = __req("lengua/vistas.js");
+const { filtrarVistas, permitida, obligada, avisoVistas } = __req("lengua/vistas.js");
 const { cuantas, ajusta, conTope, crece } = __req("tipos/_lengua.js");
 const { nombres } = __req("tipos/_palabra.js");
 const MIN_ALTO = 46;   // alto mínimo de tarjeta con «Más ejercicios»
@@ -21003,7 +21006,7 @@ const __default = registrar({
 
 function elegir(params, azar, n) {
   const mod = params.articulos || "el", todos = mod === "todos", indef = mod === "un" || mod === "unplural", conPl = mod === "plural" || mod === "unplural" || todos;
-  const lista = filtrarVistas(nombres(), (e) => (conPl ? e.p + " " + plural(e.p) : e.p));
+  const lista = filtrarVistas(nombres(), (e) => (conPl ? e.p + " " + plural(e.p) : e.p)).filter((e) => obligada(e.p));
   const bolsa = { m: azar.barajar(lista.filter((e) => e.g === "m")), f: azar.barajar(lista.filter((e) => e.g === "f")) };
   const fichas = [];
   if (todos) {   // los ocho casos (género × número × grupo) por tandas, cada tanda en otro orden
@@ -21046,7 +21049,7 @@ const { registrar } = __req("nucleo/tipos.js");
 const { TOP, M, W } = __req("render/papel.js");
 const { rodear } = __req("lengua/dibujo.js");
 const { CAMPOS_SEM, afines } = __req("tipos/_vocab3.js");
-const { vistasActivas, avisoVistas } = __req("lengua/vistas.js");
+const { vistasActivas, obligatoriasActivas, avisoVistas } = __req("lengua/vistas.js");
 const { alCaso } = __req("tipos/_lengua.js");
 const { CAMPOS_P, deCampo, rotuloCampo } = __req("tipos/_palabra.js");
 const SLOT = 24, SGAP = 3, TIT = 20, INK_CAJA = 0.35;
@@ -21057,7 +21060,7 @@ const __default = registrar({
   generar(params, azar) {
     if (params.tarea === "campo") return elegirCampos(params, azar);
     const nc = params.cajas === 3 ? 3 : 2, por = nc === 2 ? 4 : 3, caso = params.caso;
-    const viables = vistasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= por) : CAMPOS_P;
+    const viables = vistasActivas() || obligatoriasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= por) : CAMPOS_P;
     const orden = azar.barajar(viables), usadas = new Set(), ejercicios = [];
     const nt = Math.min(3, Math.floor(orden.length / nc));
     if (nt < 1) throw new Error(`«palabra.clasifica» necesita palabras de al menos ${nc} campos con ${por} palabras cada uno.` + avisoVistas());
@@ -21220,7 +21223,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get compuestas
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, M, W, cuantosRejilla } = __req("render/papel.js");
 const { unir } = __req("lengua/dibujo.js");
-const { filtrarVistas, avisoVistas } = __req("lengua/vistas.js");
+const { filtrarVistas, obligada, avisoVistas } = __req("lengua/vistas.js");
 const { alCaso, cuantas, ajusta, conTope, desde2, desde3 } = __req("tipos/_lengua.js");
 const MIN_ALTO = 40;   // alto mínimo de tarjeta con «Más ejercicios»
 const BANCO = [
@@ -21291,7 +21294,7 @@ const __default = registrar({
 function pares(params, azar, n, une) {
   const caso = params.caso;
   const usadas = new Set(), grupos = new Set(), elegidos = [];
-  for (const [a, b, g] of azar.barajar(filtrarVistas(bancoDe(), ([x, y]) => x + " " + y))) {
+  for (const [a, b, g] of azar.barajar(filtrarVistas(bancoDe(), ([x, y]) => x + " " + y).filter(([x, y]) => obligada(x + " " + y)))) {
     if (caso === "inicial" && (/^[iíì]/.test(a) || /^[iíì]/.test(b))) continue;   // ninguna de las dos palabras (se ve una u otra) empieza por «i»
     if (usadas.has(a) || usadas.has(b) || (g && grupos.has(g))) continue;
     usadas.add(a); usadas.add(b); if (g) grupos.add(g);
@@ -21718,7 +21721,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get default() 
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
 const { rodear } = __req("lengua/dibujo.js");
-const { vistasActivas, avisoVistas } = __req("lengua/vistas.js");
+const { vistasActivas, obligatoriasActivas, avisoVistas } = __req("lengua/vistas.js");
 const { alCaso, cuantas, ajusta, conTope, crece } = __req("tipos/_lengua.js");
 const { CAMPOS_P, deCampo, deTodosCampos, camposComunes } = __req("tipos/_palabra.js");
 const GAP = 20, PAD = 0.9, MIN_ALTO = 46;   // alto mínimo de tarjeta con «Más ejercicios»
@@ -21726,7 +21729,7 @@ const anchoFila = (p, ws, fs) => ws.reduce((t, w) => t + p.ancho(w, "PB", fs) + 
 
 const __default = registrar({
   id: "palabra.intrusa",
-  version: 2,
+  version: 3,
   cantidad: true,
   generar(params, azar, ctx) {
     return conTope(cuantosRejilla(ctx, 1, MIN_ALTO, [8, 4]), cuantas(ctx.tamano, 8), (n) => elegir(params, azar, n));
@@ -21744,11 +21747,12 @@ const __default = registrar({
 
 function elegir(params, azar, n) {
   const caso = params.caso;
-  const viables = vistasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= 4) : CAMPOS_P;   // 3 del campo + 1 ajena
-  const campos = params.campo ? Array(n).fill(params.campo) : azar.barajar(viables).slice(0, n);
+  const viables = vistasActivas() || obligatoriasActivas() ? CAMPOS_P.filter((c) => deCampo(c, { caso }).length >= 4) : CAMPOS_P;   // 3 del campo + 1 ajena
+  const varios = !params.campo, campos = varios ? azar.barajar(viables) : Array(n).fill(params.campo);   // «Varios»: se prueban los campos hasta llenar n filas
   if (campos.length < 3) throw new Error(`«palabra.intrusa» necesita palabras de al menos 3 campos distintos: con esas opciones solo hay ${campos.length}.` + avisoVistas());
   const todas = deTodosCampos({ caso }), usadas = new Set(), filas = [];
   for (const campo of campos) {
+    if (filas.length >= n) break;
     const propias = azar.barajar(deCampo(campo, { caso }).filter((e) => !usadas.has(e.p)));
     let hecho = null;
     for (let intento = 0; intento < 60 && !hecho && propias.length >= 3; intento++) {
@@ -21757,12 +21761,14 @@ function elegir(params, azar, n) {
       const intrusa = ajenas.find((e) => tres.every((_, j) => camposComunes([e, ...tres.filter((__, m) => m !== j)]).length === 0));
       if (intrusa) hecho = { tres, intrusa };
     }
+    if (!hecho && varios) continue;   // con letras elegidas u obligatoria, un campo puede quedarse corto: se salta
     if (!hecho) throw new Error(`«palabra.intrusa» necesita más palabras del campo «${campo}»: no hay para ${n} filas distintas. Prueba con «Varios» o con otro campo.` + avisoVistas());
     for (const e of [...hecho.tres, hecho.intrusa]) usadas.add(e.p);
     const pos = azar.entero(0, 3), ws = hecho.tres.map((e) => e.p);
     ws.splice(pos, 0, hecho.intrusa.p);
     filas.push({ palabras: ws.map((w) => alCaso(w, caso)), campo, pos });
   }
+  if (filas.length < Math.min(3, n)) throw new Error(`«palabra.intrusa» necesita palabras de al menos 3 campos distintos: con esas opciones solo salen ${filas.length} filas.` + avisoVistas());
   return {
     enunciado: "Rodea la palabra que no es del grupo.",
     ejercicios: filas.map((f) => ({ datos: { palabras: f.palabras, campo: f.campo }, solucion: { huecos: [], rodea: f.pos } })),
@@ -21840,7 +21846,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get sinAnagram
 const { registrar } = __req("nucleo/tipos.js");
 const { TOP, cuantosRejilla } = __req("render/papel.js");
 const { plural } = __req("lengua/reglas.js");
-const { filtrarVistas, avisoVistas } = __req("lengua/vistas.js");
+const { filtrarVistas, obligada, avisoVistas } = __req("lengua/vistas.js");
 const { cuantas, ajusta, conTope } = __req("tipos/_lengua.js");
 const { nombres } = __req("tipos/_palabra.js");
 const { porNivelDe } = __req("lengua/palabras.js");
@@ -21875,7 +21881,7 @@ function elegir(params, azar, n) {
   if (params.plural === "z" || params.plural === "igual") return elegirNumeros(params, azar, n);
   const conEs = params.plural === "es", reves = params.sentido === "alreves";
   const nEs = conEs ? Math.round(n / 3) : 0;
-  const ambos = filtrarVistas(simples(), (e) => e.p + " " + plural(e.p));
+  const ambos = filtrarVistas(simples(), (e) => e.p + " " + plural(e.p)).filter((e) => obligada(e.p));
   const conso = azar.barajar(ambos.filter(enConsonante)), vocal = azar.barajar(ambos.filter(enVocal));
   if (conso.length < nEs || vocal.length < n - nEs) throw new Error("«palabra.plural» necesita más nombres en el léxico para esas opciones." + avisoVistas());
   const elegidos = [...conso.slice(0, nEs), ...vocal.slice(0, n - nEs)];

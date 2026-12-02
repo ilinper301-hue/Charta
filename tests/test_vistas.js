@@ -124,6 +124,15 @@ t.prueba("letras obligatorias", () => {
       for (const a of f.paginas[0].actividades) { INVARIANTES[id]?.(a, tam); for (const e of a.ejercicios) if (!campo(e).toLowerCase().includes(ob)) throw new Error(`${id}: «${campo(e)}» sin la «${ob}»`); }
     }
   }
+  // 2-12-2026 (Iván: «La que no es del grupo» con la «h» obligatoria sacaba palabras sin «h»): cada palabra la lleva
+  for (const [id, ob, palabras] of [["palabra.intrusa", "h", (e) => e.datos.palabras], ["palabra.intrusa", "m", (e) => e.datos.palabras],
+    ["palabra.articulo", "h", (e) => [e.datos.palabra ?? e.solucion.huecos.join(" ")]], ["palabra.plural", "m", (e) => [e.solucion.huecos.join(" ") + (e.datos.palabra ?? "")]],
+    ["frase.verdad", "h", (e) => [e.datos.frase]], ["lectura.adivinanza", "m", (e) => [e.solucion.huecos.join("")]]]) {
+    for (const s of [1, 2, 3]) {
+      const f = generar({ actividades: [{ tipo: id, params: { obligatorias: ob } }] }, s);
+      for (const e of f.paginas[0].actividades[0].ejercicios) for (const w of palabras(e)) if (!sinTildes(String(w).toLowerCase()).includes(ob)) throw new Error(`${id}: «${w}» sin la «${ob}»`);
+    }
+  }
   // dictado de frases con la «m» obligatoria
   const f = generar({ actividades: [{ tipo: "escritura.dictado", params: { modo: "frases", obligatorias: "m" } }] }, 1);
   for (const e of f.paginas[0].actividades[0].ejercicios) if (!/m/i.test(e.solucion.huecos[0])) throw new Error("frase sin m");

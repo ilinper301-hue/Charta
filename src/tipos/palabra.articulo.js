@@ -13,7 +13,7 @@
 import { registrar } from "../nucleo/tipos.js";
 import { TOP, B, T, cuantosRejilla } from "../render/papel.js";
 import { articulo, plural } from "../lengua/reglas.js";
-import { filtrarVistas, permitida, avisoVistas } from "../lengua/vistas.js";
+import { filtrarVistas, permitida, obligada, avisoVistas } from "../lengua/vistas.js";
 import { cuantas, ajusta, conTope, crece } from "./_lengua.js";
 import { nombres } from "./_palabra.js";
 
@@ -45,7 +45,7 @@ export default registrar({
 
 function elegir(params, azar, n) {
   const mod = params.articulos || "el", todos = mod === "todos", indef = mod === "un" || mod === "unplural", conPl = mod === "plural" || mod === "unplural" || todos;
-  const lista = filtrarVistas(nombres(), (e) => (conPl ? e.p + " " + plural(e.p) : e.p));
+  const lista = filtrarVistas(nombres(), (e) => (conPl ? e.p + " " + plural(e.p) : e.p)).filter((e) => obligada(e.p));
   const bolsa = { m: azar.barajar(lista.filter((e) => e.g === "m")), f: azar.barajar(lista.filter((e) => e.g === "f")) };
   const fichas = [];
   if (todos) {   // los ocho casos (género × número × grupo) por tandas, cada tanda en otro orden
