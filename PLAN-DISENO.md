@@ -174,7 +174,7 @@ Primero lo que puede hacer perder trabajo; después, la prueba que protege las f
   al abrir («Seguir con la última» la usa). **Decidido (12-11-2026): el borrador conserva los nombres** de los
   alumnos. Límites: solo en `localStorage` de este dispositivo; los nombres **nunca** van al JSON de la ficha, a
   la nube, a favoritas/recientes, a la URL ni a Tabula/Fori (el borrador guarda aparte `{ composicion, alumnos }`
-  y la composición sigue pasando por `limpiar()`). Se borra al imprimir o con «Descartar borrador», y se avisa
+  y la composición sigue pasando por `limpiar()`). Se mantiene al imprimir y se borra con «Descartar borrador». Se avisa
   en Ajustes de que guarda los nombres en el dispositivo. Prueba: ninguna otra clave ni salida contiene nombres.
 - **Atrás de Android por capas** (R2): el selector (y después hojas y menús) apunta una entrada de historial y se
   cierra con Atrás.

@@ -3,7 +3,7 @@
 // el borrador CONSERVA los nombres de los alumnos, pero solo aquí, en `charta:borrador` de este dispositivo,
 // y APARTE de la composición: { v, composicion, alumnos, copias, grupo, fecha }. La composición pasa por
 // limpiar() como las favoritas, así que los nombres nunca llegan al JSON de la ficha, a la nube, a favoritas,
-// recientes, URL, Tabula ni Fori. Se borra al imprimir o con «Descartar borrador».
+// recientes, URL, Tabula ni Fori. Se conserva al imprimir. Se elimina con «Descartar borrador».
 import { limpiar } from "./guardadas.js";
 import { composicionValida } from "./tabula.js";
 

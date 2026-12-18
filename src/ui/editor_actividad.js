@@ -7,7 +7,7 @@ import { abrirMenu, ICONOS } from "./piezas.js";
 import { el } from "./dom.js";
 
 /** Editor de una actividad: modelo elegido (con el selector) + sus opciones (desde MODELOS). */
-export function editorActividad(id, { tamano, alCambiar, curso = null }) {
+export function editorActividad(id, { tamano, alCambiar, curso = null, params }) {
   const caja = el("div", { className: "act" });
   const ops = el("div", { className: "ops" });
   const mini = el("div", { className: "mini" }), nombre = el("strong"), desc = el("small");
@@ -41,7 +41,7 @@ export function editorActividad(id, { tamano, alCambiar, curso = null }) {
     try { mini.innerHTML = miniatura(nuevo); } catch { mini.textContent = ""; }
     pintarOpciones(params);
   }
-  cambiar.onclick = () => abrirSelector({ actual: ed.id, curso: ed.curso, tamano: tamano(), alElegir: (n, c) => { poner(n, undefined, c); alCambiar(ed); } });
+  cambiar.onclick = () => abrirSelector({ actual: ed.id, curso: ed.curso, tamano: tamano(), alElegir: (n, c, ajustes) => { poner(n, ajustes, c); alCambiar(ed); } });
 
   // prev: valores que ya había (se conservan al pasar de página completa a media y al revés).
   function pintarOpciones(prev = {}) {
@@ -84,6 +84,6 @@ export function editorActividad(id, { tamano, alCambiar, curso = null }) {
     }
     return { tipo: ed.id, params: p, ...(ed.curso !== m.curso && { curso: ed.curso }) };
   }
-  poner(id, undefined, curso);
+  poner(id, params, curso);
   return ed;
 }

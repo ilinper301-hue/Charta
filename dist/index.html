@@ -190,7 +190,7 @@ details.ayuda > p { margin: 0 0 4px; }
 #cuenta { margin-top: -6px; }
 
 /* ---------- Vista previa ---------- */
-.hojas { display: grid; gap: 14px; touch-action: pan-y; }
+.hojas { display: grid; gap: 14px; touch-action: pan-y pinch-zoom; }
 /* El papel es siempre blanco (también en modo oscuro): es como saldrá impreso. */
 .hoja { background: #fff; border-radius: 4px; overflow: hidden; box-shadow: var(--sombra-papel); }
 .hoja svg { display: block; width: 100%; height: auto; }
@@ -209,8 +209,13 @@ details.ayuda > p { margin: 0 0 4px; }
 .pantalla .previa { flex: 1; min-height: 0; border: 0; padding: 0; background: transparent; display: flex; flex-direction: column; gap: 10px; }
 .pantalla .hojas { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .pantalla .hoja { width: min(100cqw, 100cqh * 210 / 297); }
-.visor-pie { display: grid; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); }
+.pantalla .hojas.ampliada { display: block; place-items: start; overflow: auto; touch-action: auto; overscroll-behavior: contain; }
+.pantalla .hojas.ampliada .hoja { width: 200cqw; }
+.visor-pie { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); }
 .visor-pie button { height: 46px; font-size: .95rem; }
+.opciones-impresion, .opciones-impresion label { display: grid; gap: 12px; min-width: 0; }
+.opciones-impresion select { width: 100%; min-width: 0; min-height: 44px; }
+.opciones-impresion p { margin: 0; font-weight: 600; }
 .impresion { display: none; }
 
 @page { size: A4 portrait; margin: 0; }
@@ -233,6 +238,8 @@ body.con-selector, body.con-capa { overflow: hidden; }
 .migas:empty { display: none; }
 .migas { padding-top: 8px; gap: 2px 4px; }
 .sel-buscador { padding: 8px 14px 0; }
+.sel-filtros { display: flex; gap: 6px; margin-top: 6px; max-width: 420px; }
+.sel-filtros select { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; font-size: .875rem; }
 .sel-buscador[hidden] { display: none; }
 .sel-buscar { width: 100%; height: var(--alto); padding: 0 14px; border: 1px solid var(--borde); border-radius: var(--r-md); background: var(--superficie); color: var(--texto); font-size: 1rem; }
 .sel-vacio { grid-column: 1 / -1; margin: 12px 4px; color: var(--apagado); }
@@ -412,7 +419,9 @@ body.con-selector, body.con-capa { overflow: hidden; }
   <button id="iniDescartar" class="ini-descartar" hidden>Descartar borrador</button>
   <section class="tarjeta" id="iniFichas"><div class="sec-cab"><h2>Mis fichas</h2></div>
     <div class="pestanas" aria-label="Mis fichas"><button id="iFav" class="activa">★ Favoritas</button><button id="iRec">Recientes</button><button id="iNube" hidden>☁ En la nube</button></div>
-    <ul id="iniLista" class="lista-g ini-lista"></ul></section>
+    <input id="iniBuscar" type="search" placeholder="Buscar por título o actividad" aria-label="Buscar en la lista de fichas" autocomplete="off" hidden>
+    <ul id="iniLista" class="lista-g ini-lista"></ul>
+    <button id="iniMas" class="fantasma" hidden>Ver más fichas</button></section>
   <section class="tarjeta" id="iniRapidos" hidden><div class="sec-cab"><h2>Accesos rápidos</h2></div><div id="iniRapidosLista" class="ini-rapidos"></div></section>
 </section>
 <main hidden>
@@ -517,7 +526,7 @@ body.con-selector, body.con-capa { overflow: hidden; }
     <p id="iaCopiaTxt" class="info" role="status"></p>
     <button id="iaSubir" hidden>Subir mis favoritas a la nube</button></div>
   <div class="ajustes-grupo"><h3>Borrador</h3>
-    <p class="info">La ficha que estás preparando se guarda sola en este dispositivo, <strong>con los nombres de los alumnos</strong>, para no perderla si se cierra la app. Se borra al imprimir o al descartarla; nunca va a la nube, a Tabula ni a Fori.</p>
+    <p class="info">La ficha que estás preparando se guarda sola en este dispositivo, <strong>con los nombres de los alumnos</strong>, para no perderla si se cierra la app. Se conserva después de imprimir. Descarta el borrador en Inicio si compartes el dispositivo. Los nombres no se envían a la nube, a Tabula ni a Fori.</p>
     <button id="iaBorrador">Descartar borrador</button></div>
 </section>
 <div id="aviso" class="aviso" hidden>Hay una versión nueva de Charta. <button id="recargar">Actualizar</button></div>
@@ -604,7 +613,7 @@ function iniciar(tema) {
     if (u?.borrador) {
       const c = u.borrador.composicion, t = c.actividades[0].tipo, n = leerAlumnos(u.borrador.alumnos).length;
       seguir = { nombre: c.titulo || "Ficha sin terminar", tipo: t, color: colorDe(t), borrador: true,
-        detalle: c.actividades.map((a) => nombreModelo(a.tipo)).join(" + ") + (n ? ` · ${Math.min(n, MAX_ALUMNOS)} alumnos` : "") + " · sin imprimir" };
+        detalle: c.actividades.map((a) => nombreModelo(a.tipo)).join(" + ") + (n ? ` · ${Math.min(n, MAX_ALUMNOS)} alumnos` : "") + " · borrador local" };
     } else if (u?.composicion) {
       const c = u.composicion, t = c.actividades[0].tipo;
       seguir = { nombre: c.nombre || "Ficha", tipo: t, color: colorDe(t),
@@ -647,10 +656,10 @@ function iniciar(tema) {
     { texto: "Proyectar en Fori", icono: ICONOS.fori, accion: enlaces.proyectar },
   ]); };
   /** «Crear ficha»: una ficha nueva con el modelo elegido (la composición anterior no se toca: sigue en Recientes). */
-  function nuevaFicha(id, curso) {
+  function nuevaFicha(id, curso, params) {
     if (!id || !hayTipo(id)) return;
     comp.editores.splice(1); comp.cuentas = [1]; comp.recolocar();
-    comp.editores[0].poner(id, undefined, curso);
+    comp.editores[0].poner(id, params, curso);
     ctx.semilla = 1; $("titulo").value = ""; $("bn").checked = bnDefecto();
     ctx.usos.anotar(id); guardarUltimo(id); comp.letraMateria();
     aDiseno(); pintar();
@@ -25566,7 +25575,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get MAX_ALUMNO
 // el borrador CONSERVA los nombres de los alumnos, pero solo aquí, en `charta:borrador` de este dispositivo,
 // y APARTE de la composición: { v, composicion, alumnos, copias, grupo, fecha }. La composición pasa por
 // limpiar() como las favoritas, así que los nombres nunca llegan al JSON de la ficha, a la nube, a favoritas,
-// recientes, URL, Tabula ni Fori. Se borra al imprimir o con «Descartar borrador».
+// recientes, URL, Tabula ni Fori. Se conserva al imprimir. Se elimina con «Descartar borrador».
 const { limpiar } = __req("ui/guardadas.js");
 const { composicionValida } = __req("ui/tabula.js");
 const CLAVE_BORRADOR = "charta:borrador";
@@ -25705,8 +25714,8 @@ function crearCompositor(ctx) {
   }
   function anadirSegunda(p) {
     const e0 = editores[inicioDe(cuentas, p)];
-    abrirSelector({ tamano: "media", actual: e0.id, curso: e0.curso, alElegir: (id, c) => {
-      editores.splice(inicioDe(cuentas, p) + 1, 0, crearEditor(id, c)); cuentas[p] = 2; recolocar(); pintar();
+    abrirSelector({ tamano: "media", actual: e0.id, curso: e0.curso, alElegir: (id, c, params) => {
+      editores.splice(inicioDe(cuentas, p) + 1, 0, crearEditor(id, c, params)); cuentas[p] = 2; recolocar(); pintar();
     } });
   }
   // Letra por materia: si la actividad 1 pasa a otra materia, se pone la letra de esa materia (Lengua → Fredoka).
@@ -25717,10 +25726,10 @@ function crearCompositor(ctx) {
     materia1 = m;
   }
   function cambiado(e) { if (editores[0] === e) { guardarUltimo(e.id); ctx.usos.anotar(e.id); letraMateria(); } pintar(); }
-  function crearEditor(id, curso) { let ed = null; ed = editorActividad(id, { tamano: () => (ed ? tamanoDe(ed) : "completa"), alCambiar: cambiado, curso }); return ed; }
+  function crearEditor(id, curso, params) { let ed = null; ed = editorActividad(id, { tamano: () => (ed ? tamanoDe(ed) : "completa"), alCambiar: cambiado, curso, params }); return ed; }
   function nuevoEditor(id, curso) { editores.push(crearEditor(id, curso)); cuentas = [editores.length]; recolocar(); }
   $("anadirPagina").onclick = () => { const u = editores[editores.length - 1]; abrirSelector({ tamano: "completa", actual: u.id, curso: u.curso,
-    alElegir: (id, c) => { editores.push(crearEditor(id, c)); cuentas.push(1); recolocar(); pintar(); $("acts").lastElementChild?.scrollIntoView({ behavior: "smooth" }); } }); };
+    alElegir: (id, c, params) => { editores.push(crearEditor(id, c, params)); cuentas.push(1); recolocar(); pintar(); $("acts").lastElementChild?.scrollIntoView({ behavior: "smooth" }); } }); };
   $("acts").addEventListener("change", pintar);
 
   // Composición actual (favoritas, recientes, nube, Tabula): sin nombres de alumnos.
@@ -25934,7 +25943,7 @@ const { abrirSelector } = __req("ui/selector.js");
 const { abrirMenu, ICONOS } = __req("ui/piezas.js");
 const { el } = __req("ui/dom.js");
 /** Editor de una actividad: modelo elegido (con el selector) + sus opciones (desde MODELOS). */
-function editorActividad(id, { tamano, alCambiar, curso = null }) {
+function editorActividad(id, { tamano, alCambiar, curso = null, params }) {
   const caja = el("div", { className: "act" });
   const ops = el("div", { className: "ops" });
   const mini = el("div", { className: "mini" }), nombre = el("strong"), desc = el("small");
@@ -25968,7 +25977,7 @@ function editorActividad(id, { tamano, alCambiar, curso = null }) {
     try { mini.innerHTML = miniatura(nuevo); } catch { mini.textContent = ""; }
     pintarOpciones(params);
   }
-  cambiar.onclick = () => abrirSelector({ actual: ed.id, curso: ed.curso, tamano: tamano(), alElegir: (n, c) => { poner(n, undefined, c); alCambiar(ed); } });
+  cambiar.onclick = () => abrirSelector({ actual: ed.id, curso: ed.curso, tamano: tamano(), alElegir: (n, c, ajustes) => { poner(n, ajustes, c); alCambiar(ed); } });
 
   // prev: valores que ya había (se conservan al pasar de página completa a media y al revés).
   function pintarOpciones(prev = {}) {
@@ -26011,7 +26020,7 @@ function editorActividad(id, { tamano, alCambiar, curso = null }) {
     }
     return { tipo: ed.id, params: p, ...(ed.curso !== m.curso && { curso: ed.curso }) };
   }
-  poner(id, undefined, curso);
+  poner(id, params, curso);
   return ed;
 }
 
@@ -26350,7 +26359,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get DEFECTO() 
 // Charta · vista de la pantalla de inicio (paso 4.8). Solo DOM: la lógica está en inicio.js.
 // crearInicio(cb) → { pintar(estado), cerrarMaterias() }. Ajustes: ajustes_vista.js (fase 3). Todo lo que cambia la ficha lo hace app.js a través de cb.
 const { PALETA } = __req("render/hoja.js");
-const { miniatura } = __req("ui/navegacion.js");
+const { miniatura, plano } = __req("ui/navegacion.js");
 const { fechaCorta } = __req("ui/inicio.js");
 const { disponible, nombresModelos, etiquetasPestanas } = __req("ui/lista_fichas.js");
 const { prepararPestanas, marcarPestana, abrirMenu, ICONOS } = __req("ui/piezas.js");
@@ -26390,6 +26399,11 @@ function crearInicio(cb) {
   $("iRec").onclick = () => { pestana = "recientes"; pintarFichas(); };
   $("iNube").onclick = () => { pestana = "nube"; cb.leerNube(); pintarFichas(); };
 
+  let limite = 12, ultimaPestana;
+  const buscar = $("iniBuscar");
+  buscar.oninput = () => { limite = 12; pintarFichas(); };
+  $("iniMas").onclick = () => { limite += 12; pintarFichas(); };
+
   function pintarFichas() {
     const { fav, rec, nube, dentro } = estado;
     if (pestana === "nube" && !dentro) pestana = "favoritos";
@@ -26399,16 +26413,27 @@ function crearInicio(cb) {
     const t = etiquetasPestanas({ fav, rec, nube });
     $("iFav").textContent = t.fav; $("iRec").textContent = t.rec; $("iNube").textContent = t.nube;
     const vacio = (t) => [el("li", { className: "info", textContent: t })];
-    let filas;
-    if (pestana === "nube") {
-      filas = !nube ? vacio("Cargando…") : !nube.length ? vacio("Aún no hay fichas en la nube: usa «☁ Guardar en la nube» al preparar una.")
-        : nube.slice(0, 12).map((x) => fila({ comp: x.composicion, nombre: x.titulo, fecha: x.creada, id: x.id }));
-    } else {
-      const lista = pestana === "favoritos" ? fav : rec;
-      filas = !lista.length ? vacio(pestana === "favoritos" ? "Marca una ficha con ☆ Favorita y la tendrás aquí." : "Las fichas que imprimas aparecerán aquí.")
-        : lista.slice(0, 12).map((c, i) => fila({ comp: c, nombre: c.nombre || "Ficha", fecha: c.fecha, i }));
+    if (ultimaPestana !== pestana) {
+      ultimaPestana = pestana;
+      buscar.value = "";
+      limite = 12;
     }
-    $("iniLista").replaceChildren(...filas);
+    // Guardar el índice antes de filtrar para quitar siempre la ficha elegida.
+    const fichas = pestana === "nube"
+      ? (nube || []).map(x => ({ comp: x.composicion, nombre: x.titulo, fecha: x.creada, id: x.id }))
+      : (pestana === "favoritos" ? fav : rec).map((c, i) => ({ comp: c, nombre: c.nombre || "Ficha", fecha: c.fecha, i }));
+    buscar.hidden = fichas.length < 2;
+    if (buscar.hidden) buscar.value = "";
+    const palabras = plano(buscar.value).trim().split(/\s+/).filter(Boolean);
+    const resultados = palabras.length ? fichas.filter(f => {
+      const texto = plano(f.nombre + " " + nombresModelos(f.comp, cb.nombreModelo));
+      return palabras.every(p => texto.includes(p));
+    }) : fichas;
+    $("iniMas").hidden = resultados.length <= limite;
+    const mensaje = palabras.length ? "No hay coincidencias en esta lista."
+      : pestana === "nube" ? (nube ? "Aún no hay fichas en la nube." : "Cargando…")
+      : pestana === "favoritos" ? "Marca una ficha con ☆ Favorita y la tendrás aquí." : "Las fichas que imprimas aparecerán aquí.";
+    $("iniLista").replaceChildren(...(resultados.length ? resultados.slice(0, limite).map(fila) : vacio(mensaje)));
     cargarMiniaturas($("inicio"));
   }
 
@@ -26699,7 +26724,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get CLAVE_A_TA
 // Charta · navegación del catálogo (paso 4.1): curso → materia → bloque → modelo.
 // Sin DOM (se prueba en Node). Solo ofrece modelos con tipo registrado en la app.
 const { CATALOGO, POR_ID } = __req("nucleo/catalogo.js");
-const { generar, cursosDe, nombreEnCurso } = __req("nucleo/ficha.js");
+const { generar, cursosDe, nombreEnCurso, rangosDe, porDefecto, visible } = __req("nucleo/ficha.js");
 const { hayTipo } = __req("nucleo/tipos.js");
 const { render, svgZona } = __req("render/actividad.js");
 const disponibles = () => CATALOGO.modelos.filter((m) => hayTipo(m.id));
@@ -26736,16 +26761,38 @@ const plano = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g
  * Fase 6 · buscador: modelos del curso (y de la materia, si ya está elegida) cuyo nombre, descripción o etiquetas contienen
  * todas las palabras de `texto` (sin tildes ni mayúsculas). Cada uno lleva `donde` («Matemáticas · Bloque») para saber de dónde es.
  */
-function buscar(curso, materia, texto, tamano = "completa") {
-  const palabras = plano(texto).split(/\s+/).filter(Boolean);
-  if (!palabras.length) return [];
+function buscar(curso, materia, texto, tamano = "completa", { dificultad, minutos } = {}) {
+  const consulta = plano(texto).trim();
+  if (!consulta && !dificultad && !minutos) return [];
+  const llevadas = /\b(con|sin) (?:llevar|llevadas?)\b/.exec(consulta);
+  const hasta = /\bhasta (?:el )?(\d+)\b/.exec(consulta);
+  const palabras = consulta.replace(llevadas?.[0] ?? "", " ").replace(hasta?.[0] ?? "", " ")
+    .replace(/\b(suma|resta)(?:s|r)?\b/g, "$1").split(/\s+/).filter(Boolean);
   return disponibles().filter((m) => enCurso(m, curso) && (materia === undefined || m.materia === materia)).flatMap((m) => {
+    if (dificultad && m.metadatos.dificultad !== +dificultad) return [];
+    if (minutos && m.metadatos.minutos > +minutos) return [];
+    const params = {}, ajustes = [];
+    if (hasta) {
+      params.rango = Number(hasta[1]);
+      if (!rangosDe(m.id, curso)?.includes(params.rango)) return [];
+      ajustes.push("Hasta " + params.rango);
+    }
+    if (llevadas) {
+      const rango = params.rango ?? porDefecto(m.id, curso).rango;
+      const etiqueta = llevadas[1] + " llevadas";
+      const opcion = m.opciones.find(o => o.etiqueta === "Llevadas" && visible(o, rango, curso));
+      const valor = opcion?.valores?.find(v => plano(v.etiqueta) === etiqueta && visible(v, rango, curso));
+      if (!valor || (valor.tamanos && !valor.tamanos.includes(tamano))) return [];
+      params[opcion.id] = valor.valor;
+      ajustes.push(valor.etiqueta);
+    }
     const nombre = nombreEnCurso(m, curso), paja = plano([nombre, m.descripcion, ...(m.metadatos?.etiquetas || [])].join(" "));
     if (!palabras.every((p) => paja.includes(p))) return [];
     const bloque = CATALOGO.bloques[m.materia]?.[m.bloque] ?? `Bloque ${m.bloque}`;
     // Primero los que llevan la palabra en el nombre.
     const enNombre = palabras.every((p) => plano(nombre).includes(p));
-    return [{ id: m.id, nombre, descripcion: m.descripcion, color: m.color, ...m.metadatos, cabe: m.tamanos.includes(tamano), donde: (materia === undefined ? `${CATALOGO.materias[m.materia] ?? m.materia} · ` : "") + bloque, _o: enNombre ? 0 : 1 }];
+    const exacto = hasta && plano(nombre).endsWith("hasta " + params.rango);
+    return [{ params, ajustes, id: m.id, nombre, descripcion: m.descripcion, color: m.color, ...m.metadatos, cabe: m.tamanos.includes(tamano), donde: (materia === undefined ? `${CATALOGO.materias[m.materia] ?? m.materia} · ` : "") + bloque, _o: enNombre ? (exacto ? 0 : 1) : 2 }];
   }).sort((a, b) => a._o - b._o).map(({ _o, ...o }) => o);
 }
 
@@ -27104,7 +27151,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get guardarUlt
 const { generar, metadatosDe } = __req("nucleo/ficha.js");
 const { tipo } = __req("nucleo/tipos.js");
 const { paginasVariante } = __req("nucleo/lector.js");
-const { hoja, hojas, listaHojas, dibujarHoja, estiloLectura } = __req("render/hoja.js");
+const { hoja, listaHojas, dibujarHoja, estiloLectura } = __req("render/hoja.js");
 const { fuentePorId } = __req("render/fuentes.js");
 const { leerAlumnos, numVariantes, MAX_ALUMNOS } = __req("ui/alumnos.js");
 const { hayLengua1, hayFrases } = __req("ui/letras.js");
@@ -27218,14 +27265,14 @@ function crearPrevia(ctx) {
   $("pagSig").onclick = () => ir(actual() + 1);
   $("pagSel").onchange = () => ir(+$("pagSel").value);
   $("previa").addEventListener("keydown", (e) => {
-    if (e.target.closest("select, .pestanas")) return;
+    if (e.target.closest("select, .pestanas") || $("hojas").classList.contains("ampliada")) return;
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (d) { e.preventDefault(); ir(actual() + d); }
   });
   let x0 = null, y0 = 0;
   $("hojas").addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; });
   $("hojas").addEventListener("pointerup", (e) => {
-    if (x0 === null) return;
+    if (x0 === null || $("hojas").classList.contains("ampliada")) return;
     const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) ir(actual() + (dx < 0 ? 1 : -1));
   });
@@ -27241,22 +27288,59 @@ function crearPrevia(ctx) {
     ahora();
     const imp = el("button", { className: "primario", onclick: imprimir }, Object.assign(el("span", { className: "ico" }), { innerHTML: ICONOS.imprimir }), "Imprimir");
     imp.title = "Imprimir o guardar en PDF";
-    visor = abrirHoja({ titulo: ficha?.titulo || "Vista previa", contenido: $("previa"), clase: "pantalla", alCerrar: () => { visor = null; } });
-    visor.caja.append(el("div", { className: "visor-pie" }, imp));
+    const papel = $("hojas");
+    const ampliar = el("button", { textContent: "Ampliar" });
+    function ajustar(grande) {
+      papel.classList.toggle("ampliada", grande);
+      papel.scrollTo(0, 0);
+      ampliar.textContent = grande ? "Ver entera" : "Ampliar";
+    }
+    ampliar.onclick = () => ajustar(!papel.classList.contains("ampliada"));
+    visor = abrirHoja({ titulo: ficha?.titulo || "Vista previa", contenido: $("previa"), clase: "pantalla", alCerrar: () => { ajustar(false); visor = null; } });
+    visor.caja.append(el("div", { className: "visor-pie" }, ampliar, imp));
   }
   $("verFicha").innerHTML = ICONOS.ver + "<span>Ver ficha</span>";
   $("verFicha").onclick = ver;
 
   function imprimir() {
     ahora();
+    if (ultimoError) return avisar(ultimoError, { error: true });
     if (!ficha || !lista.length) return;
-    // Solo las fichas del alumnado (todas): el solucionario nunca va al papel.
-    const ps = hojas(ficha, { nombres: nombres(), copias: nombres().length || copias(), bn: $("bn").checked });
-    $("impresion").replaceChildren(...ps.map((p) => Object.assign(el("div", { className: "pag" }), { innerHTML: p.svg })));
-    ctx.guardadas.anotarReciente(ctx.comp.composicion(), ficha.titulo); ctx.lista.pintar();
-    ctx.borrador.descartar();   // ya está en Recientes (sin nombres)
-    const t = document.title; document.title = ficha.titulo;
-    document.fonts.ready.then(() => { window.print(); document.title = t; });
+    if (lista.length === 1) return imprimirHojas(lista);
+
+    const destinatario = el("select");
+    destinatario.add(new Option("Todas las copias", ""));
+    for (const h of lista.filter(h => h.pagina === 0)) {
+      destinatario.add(new Option(h.nombre || "Copia " + (h.i + 1), h.i));
+    }
+    const resumen = el("p", { role: "status" });
+    const imprimirBtn = el("button", { className: "primario", textContent: "Imprimir o guardar PDF" });
+    const contenido = el("div", { className: "opciones-impresion" },
+      el("label", {}, "Destinatario", destinatario), resumen,
+      el("small", { textContent: "Solo se imprimen las actividades. El borrador queda en este dispositivo hasta que lo descartes en Inicio o lo sustituyas." }),
+      imprimirBtn);
+    // Filtrar la lista original conserva la variante y todas las páginas de cada alumno.
+    const seleccion = () => destinatario.value === "" ? lista : lista.filter(h => h.i === +destinatario.value);
+    function actualizar() {
+      const ps = seleccion(), n = new Set(ps.map(h => h.variante)).size;
+      resumen.textContent = ps.length + (ps.length === 1 ? " hoja · " : " hojas · ") +
+        n + (n === 1 ? " variante · " : " variantes · ") + ($("bn").checked ? "Blanco y negro" : "Color");
+    }
+    actualizar();
+    destinatario.onchange = actualizar;
+    const dialogo = abrirHoja({ titulo: "Preparar impresión", contenido });
+    imprimirBtn.onclick = () => dialogo.cerrar(() => imprimirHojas(seleccion()));
+  }
+
+  async function imprimirHojas(ps) {
+    const bn = $("bn").checked;
+    $("impresion").replaceChildren(...ps.map(h => el("div", { className: "pag", innerHTML: dibujarHoja(ficha, h, { bn }) })));
+    ctx.guardadas.anotarReciente(ctx.comp.composicion(), ficha.titulo);
+    ctx.lista.pintar();
+    await document.fonts.ready;
+    const t = document.title;
+    try { document.title = ficha.titulo; window.print(); }
+    finally { document.title = t; }
   }
   $("imprimir").innerHTML = ICONOS.imprimir + "<span>Imprimir</span>";
   $("imprimir").onclick = imprimir;
@@ -27328,7 +27412,7 @@ Object.defineProperties(__exp, Object.getOwnPropertyDescriptors({ get resumenAlu
 },
 "ui/selector.js": (__exp) => {
 // Charta · selector de actividad a pantalla completa (paso 4.1).
-// abrirSelector({ actual, curso, tamano, alElegir(id, curso) }) — los niveles con una sola opción se saltan solos,
+// abrirSelector({ actual, curso, tamano, alElegir(id, curso, params) }) — los niveles con una sola opción se saltan solos,
 // pero quedan en la ruta (migas) para poder volver. Fase 6: buscador de modelos y último curso/materia recordados.
 const { modelo } = __req("nucleo/ficha.js");
 const { PALETA } = __req("render/hoja.js");
@@ -27369,7 +27453,16 @@ function abrirSelector({ actual = null, curso = null, tamano = "completa", ruta:
   // Buscador de modelos (fase 6): en todo el curso (o la materia) elegido; aparece cuando ya hay curso.
   const buscador = el("input", { type: "search", className: "sel-buscar", placeholder: "Buscar modelo: dado, reloj, sumas…", autocomplete: "off", enterKeyHint: "search" });
   buscador.setAttribute("aria-label", "Buscar modelo");
-  const caja = el("div", { className: "sel-buscador", hidden: true }, buscador);
+  function filtro(nombre, opciones) {
+    const s = el("select");
+    s.setAttribute("aria-label", nombre);
+    for (const [valor, texto] of opciones) s.add(new Option(texto, valor));
+    s.onchange = () => pintarOpciones(nivelActual());
+    return s;
+  }
+  const nivelFiltro = filtro("Dificultad", [["", "Todos los niveles"], [1, "Refuerzo"], [2, "Estándar"], [3, "Ampliación"]]);
+  const tiempo = filtro("Duración máxima", [["", "Cualquier duración"], ...[5, 10, 15, 20].map(n => [n, "Hasta " + n + " min"])]);
+  const caja = el("div", { className: "sel-buscador", hidden: true }, buscador, el("div", { className: "sel-filtros" }, nivelFiltro, tiempo));
   // Cabecera única (fase 3): atrás + título + cerrar, botones de 44 px con nombre.
   const atras = el("button", { className: "sel-atras fantasma icono", title: "Atrás" });
   const cerrar = el("button", { className: "sel-cerrar fantasma icono", title: "Cerrar", textContent: "✕" });
@@ -27404,10 +27497,10 @@ function abrirSelector({ actual = null, curso = null, tamano = "completa", ruta:
 
   // Lo elegido se aplica cuando el historial ya ha vuelto (así el diseño puede apuntar su propia entrada).
   // Atrás de Android cierra sin elegir (alCerrar no se llama: no hay nada que deshacer).
-  function fin(id) {
+  function fin(id, params) {
     const c = ruta.curso;   // con el curso elegido (2.º: sus rangos)
     if (id && c !== undefined) guardarUltimaRuta(c, ruta.materia ?? materiaDe(id));
-    enHistorial.cerrar(() => { if (id) alElegir?.(id, c); else alCerrar?.(); });
+    enHistorial.cerrar(() => { if (id) alElegir?.(id, c, params); else alCerrar?.(); });
   }
 
   function pintar() {
@@ -27425,15 +27518,17 @@ function abrirSelector({ actual = null, curso = null, tamano = "completa", ruta:
       for (const x of NIVELES.slice(NIVELES.indexOf(previos.at(-1)))) delete ruta[x];
       pintar();
     };
-    caja.hidden = ruta.curso === undefined; buscador.value = "";
+    caja.hidden = ruta.curso === undefined; buscador.value = nivelFiltro.value = tiempo.value = "";
     pintarOpciones(nivel);
   }
   function pintarOpciones(nivel) {
     const q = buscador.value.trim();
-    if (q && ruta.curso !== undefined) {
-      const rs = buscar(ruta.curso, ruta.materia, q, tamano);
+    const filtros = { dificultad: nivelFiltro.value, minutos: tiempo.value };
+    if ((q || filtros.dificultad || filtros.minutos) && ruta.curso !== undefined) {
+      const rs = buscar(ruta.curso, ruta.materia, q, tamano, filtros);
+      rejilla.scrollTop = 0;
       rejilla.className = "rejilla modelos";
-      rejilla.replaceChildren(...(rs.length ? rs.map(tarjetaModelo) : [el("p", { className: "sel-vacio", textContent: `No hay modelos con «${q}». Prueba con otra palabra (por ejemplo: dado, reloj, sumas).` })]));
+      rejilla.replaceChildren(...(rs.length ? rs.map(tarjetaModelo) : [el("p", { className: "sel-vacio", textContent: `Sin resultados${q ? " para «" + q + "»" : ""}. Prueba con menos palabras o amplía los filtros.` })]));
       rejilla.setAttribute("aria-live", "polite");
       cargarMiniaturas();
       return;
@@ -27461,7 +27556,8 @@ function abrirSelector({ actual = null, curso = null, tamano = "completa", ruta:
     const b = el("button", { className: "sel-tarjeta modelo" + (o.id === actual ? " actual" : ""), disabled: !o.cabe },
       mini, el("strong", { textContent: o.nombre }), ...(o.donde ? [el("small", { className: "donde", textContent: o.donde })] : []), el("small", { textContent: o.cabe ? o.descripcion : "Solo en página completa (una actividad)." }),
       el("small", { className: "meta", textContent: `${"●".repeat(o.dificultad)}${"○".repeat(3 - o.dificultad)} · ${o.minutos} min`, title: `Dificultad ${o.dificultad} de 3 (${["refuerzo", "estándar", "ampliación"][o.dificultad - 1]}) · unos ${o.minutos} minutos` }));
-    b.onclick = () => fin(o.id);
+    if (o.ajustes?.length) b.append(el("small", { className: "donde", textContent: o.ajustes.join(" · ") }));
+    b.onclick = () => fin(o.id, o.params);
     return b;
   }
 

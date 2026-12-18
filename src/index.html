@@ -21,7 +21,9 @@
   <button id="iniDescartar" class="ini-descartar" hidden>Descartar borrador</button>
   <section class="tarjeta" id="iniFichas"><div class="sec-cab"><h2>Mis fichas</h2></div>
     <div class="pestanas" aria-label="Mis fichas"><button id="iFav" class="activa">★ Favoritas</button><button id="iRec">Recientes</button><button id="iNube" hidden>☁ En la nube</button></div>
-    <ul id="iniLista" class="lista-g ini-lista"></ul></section>
+    <input id="iniBuscar" type="search" placeholder="Buscar por título o actividad" aria-label="Buscar en la lista de fichas" autocomplete="off" hidden>
+    <ul id="iniLista" class="lista-g ini-lista"></ul>
+    <button id="iniMas" class="fantasma" hidden>Ver más fichas</button></section>
   <section class="tarjeta" id="iniRapidos" hidden><div class="sec-cab"><h2>Accesos rápidos</h2></div><div id="iniRapidosLista" class="ini-rapidos"></div></section>
 </section>
 <main hidden>
@@ -126,7 +128,7 @@
     <p id="iaCopiaTxt" class="info" role="status"></p>
     <button id="iaSubir" hidden>Subir mis favoritas a la nube</button></div>
   <div class="ajustes-grupo"><h3>Borrador</h3>
-    <p class="info">La ficha que estás preparando se guarda sola en este dispositivo, <strong>con los nombres de los alumnos</strong>, para no perderla si se cierra la app. Se borra al imprimir o al descartarla; nunca va a la nube, a Tabula ni a Fori.</p>
+    <p class="info">La ficha que estás preparando se guarda sola en este dispositivo, <strong>con los nombres de los alumnos</strong>, para no perderla si se cierra la app. Se conserva después de imprimir. Descarta el borrador en Inicio si compartes el dispositivo. Los nombres no se envían a la nube, a Tabula ni a Fori.</p>
     <button id="iaBorrador">Descartar borrador</button></div>
 </section>
 <div id="aviso" class="aviso" hidden>Hay una versión nueva de Charta. <button id="recargar">Actualizar</button></div>

@@ -406,3 +406,15 @@ import { resumenAlumnos, resumenImpresion, etiquetaHoja, listaSoluciones, etique
   assert.ok(!JSON.stringify(fs).includes("alumnos"), "sin nombres");
   console.log("test_ui: buscador y duplicar (fase 6) OK");
 }
+
+{
+  const { buscar } = await import("../src/ui/navegacion.js");
+  const buscarMates = (q, filtros) => buscar(1, "matematicas", q, "completa", filtros);
+  const sumas = buscarMates("SUMAS sin llevar hasta el 100");
+  assert.deepEqual(sumas.find(m => m.id === "sumar.h100").params, { rango: 100, nivel: null });
+  assert.equal(buscarMates("restas con llevadas").find(m => m.id === "restar.r100").params.nivel, "con");
+  assert.deepEqual(buscarMates("sumas hasta 9999"), []);
+  const breves = buscarMates("", { minutos: 10, dificultad: 1 });
+  assert.ok(breves.length && breves.every(m => m.minutos <= 10 && m.dificultad === 1));
+  console.log("Búsqueda por opciones y filtros OK");
+}

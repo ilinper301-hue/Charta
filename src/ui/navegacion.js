@@ -1,7 +1,7 @@
 // Charta · navegación del catálogo (paso 4.1): curso → materia → bloque → modelo.
 // Sin DOM (se prueba en Node). Solo ofrece modelos con tipo registrado en la app.
 import { CATALOGO, POR_ID } from "../nucleo/catalogo.js";
-import { generar, cursosDe, nombreEnCurso } from "../nucleo/ficha.js";
+import { generar, cursosDe, nombreEnCurso, rangosDe, porDefecto, visible } from "../nucleo/ficha.js";
 import { hayTipo } from "../nucleo/tipos.js";
 import { render, svgZona } from "../render/actividad.js";
 
@@ -39,16 +39,38 @@ export const plano = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u
  * Fase 6 · buscador: modelos del curso (y de la materia, si ya está elegida) cuyo nombre, descripción o etiquetas contienen
  * todas las palabras de `texto` (sin tildes ni mayúsculas). Cada uno lleva `donde` («Matemáticas · Bloque») para saber de dónde es.
  */
-export function buscar(curso, materia, texto, tamano = "completa") {
-  const palabras = plano(texto).split(/\s+/).filter(Boolean);
-  if (!palabras.length) return [];
+export function buscar(curso, materia, texto, tamano = "completa", { dificultad, minutos } = {}) {
+  const consulta = plano(texto).trim();
+  if (!consulta && !dificultad && !minutos) return [];
+  const llevadas = /\b(con|sin) (?:llevar|llevadas?)\b/.exec(consulta);
+  const hasta = /\bhasta (?:el )?(\d+)\b/.exec(consulta);
+  const palabras = consulta.replace(llevadas?.[0] ?? "", " ").replace(hasta?.[0] ?? "", " ")
+    .replace(/\b(suma|resta)(?:s|r)?\b/g, "$1").split(/\s+/).filter(Boolean);
   return disponibles().filter((m) => enCurso(m, curso) && (materia === undefined || m.materia === materia)).flatMap((m) => {
+    if (dificultad && m.metadatos.dificultad !== +dificultad) return [];
+    if (minutos && m.metadatos.minutos > +minutos) return [];
+    const params = {}, ajustes = [];
+    if (hasta) {
+      params.rango = Number(hasta[1]);
+      if (!rangosDe(m.id, curso)?.includes(params.rango)) return [];
+      ajustes.push("Hasta " + params.rango);
+    }
+    if (llevadas) {
+      const rango = params.rango ?? porDefecto(m.id, curso).rango;
+      const etiqueta = llevadas[1] + " llevadas";
+      const opcion = m.opciones.find(o => o.etiqueta === "Llevadas" && visible(o, rango, curso));
+      const valor = opcion?.valores?.find(v => plano(v.etiqueta) === etiqueta && visible(v, rango, curso));
+      if (!valor || (valor.tamanos && !valor.tamanos.includes(tamano))) return [];
+      params[opcion.id] = valor.valor;
+      ajustes.push(valor.etiqueta);
+    }
     const nombre = nombreEnCurso(m, curso), paja = plano([nombre, m.descripcion, ...(m.metadatos?.etiquetas || [])].join(" "));
     if (!palabras.every((p) => paja.includes(p))) return [];
     const bloque = CATALOGO.bloques[m.materia]?.[m.bloque] ?? `Bloque ${m.bloque}`;
     // Primero los que llevan la palabra en el nombre.
     const enNombre = palabras.every((p) => plano(nombre).includes(p));
-    return [{ id: m.id, nombre, descripcion: m.descripcion, color: m.color, ...m.metadatos, cabe: m.tamanos.includes(tamano), donde: (materia === undefined ? `${CATALOGO.materias[m.materia] ?? m.materia} · ` : "") + bloque, _o: enNombre ? 0 : 1 }];
+    const exacto = hasta && plano(nombre).endsWith("hasta " + params.rango);
+    return [{ params, ajustes, id: m.id, nombre, descripcion: m.descripcion, color: m.color, ...m.metadatos, cabe: m.tamanos.includes(tamano), donde: (materia === undefined ? `${CATALOGO.materias[m.materia] ?? m.materia} · ` : "") + bloque, _o: enNombre ? (exacto ? 0 : 1) : 2 }];
   }).sort((a, b) => a._o - b._o).map(({ _o, ...o }) => o);
 }
 

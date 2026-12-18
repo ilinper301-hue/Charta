@@ -1,5 +1,5 @@
 // Charta · selector de actividad a pantalla completa (paso 4.1).
-// abrirSelector({ actual, curso, tamano, alElegir(id, curso) }) — los niveles con una sola opción se saltan solos,
+// abrirSelector({ actual, curso, tamano, alElegir(id, curso, params) }) — los niveles con una sola opción se saltan solos,
 // pero quedan en la ruta (migas) para poder volver. Fase 6: buscador de modelos y último curso/materia recordados.
 import { modelo } from "../nucleo/ficha.js";
 import { PALETA } from "../render/hoja.js";
@@ -41,7 +41,16 @@ export function abrirSelector({ actual = null, curso = null, tamano = "completa"
   // Buscador de modelos (fase 6): en todo el curso (o la materia) elegido; aparece cuando ya hay curso.
   const buscador = el("input", { type: "search", className: "sel-buscar", placeholder: "Buscar modelo: dado, reloj, sumas…", autocomplete: "off", enterKeyHint: "search" });
   buscador.setAttribute("aria-label", "Buscar modelo");
-  const caja = el("div", { className: "sel-buscador", hidden: true }, buscador);
+  function filtro(nombre, opciones) {
+    const s = el("select");
+    s.setAttribute("aria-label", nombre);
+    for (const [valor, texto] of opciones) s.add(new Option(texto, valor));
+    s.onchange = () => pintarOpciones(nivelActual());
+    return s;
+  }
+  const nivelFiltro = filtro("Dificultad", [["", "Todos los niveles"], [1, "Refuerzo"], [2, "Estándar"], [3, "Ampliación"]]);
+  const tiempo = filtro("Duración máxima", [["", "Cualquier duración"], ...[5, 10, 15, 20].map(n => [n, "Hasta " + n + " min"])]);
+  const caja = el("div", { className: "sel-buscador", hidden: true }, buscador, el("div", { className: "sel-filtros" }, nivelFiltro, tiempo));
   // Cabecera única (fase 3): atrás + título + cerrar, botones de 44 px con nombre.
   const atras = el("button", { className: "sel-atras fantasma icono", title: "Atrás" });
   const cerrar = el("button", { className: "sel-cerrar fantasma icono", title: "Cerrar", textContent: "✕" });
@@ -76,10 +85,10 @@ export function abrirSelector({ actual = null, curso = null, tamano = "completa"
 
   // Lo elegido se aplica cuando el historial ya ha vuelto (así el diseño puede apuntar su propia entrada).
   // Atrás de Android cierra sin elegir (alCerrar no se llama: no hay nada que deshacer).
-  function fin(id) {
+  function fin(id, params) {
     const c = ruta.curso;   // con el curso elegido (2.º: sus rangos)
     if (id && c !== undefined) guardarUltimaRuta(c, ruta.materia ?? materiaDe(id));
-    enHistorial.cerrar(() => { if (id) alElegir?.(id, c); else alCerrar?.(); });
+    enHistorial.cerrar(() => { if (id) alElegir?.(id, c, params); else alCerrar?.(); });
   }
 
   function pintar() {
@@ -97,15 +106,17 @@ export function abrirSelector({ actual = null, curso = null, tamano = "completa"
       for (const x of NIVELES.slice(NIVELES.indexOf(previos.at(-1)))) delete ruta[x];
       pintar();
     };
-    caja.hidden = ruta.curso === undefined; buscador.value = "";
+    caja.hidden = ruta.curso === undefined; buscador.value = nivelFiltro.value = tiempo.value = "";
     pintarOpciones(nivel);
   }
   function pintarOpciones(nivel) {
     const q = buscador.value.trim();
-    if (q && ruta.curso !== undefined) {
-      const rs = buscar(ruta.curso, ruta.materia, q, tamano);
+    const filtros = { dificultad: nivelFiltro.value, minutos: tiempo.value };
+    if ((q || filtros.dificultad || filtros.minutos) && ruta.curso !== undefined) {
+      const rs = buscar(ruta.curso, ruta.materia, q, tamano, filtros);
+      rejilla.scrollTop = 0;
       rejilla.className = "rejilla modelos";
-      rejilla.replaceChildren(...(rs.length ? rs.map(tarjetaModelo) : [el("p", { className: "sel-vacio", textContent: `No hay modelos con «${q}». Prueba con otra palabra (por ejemplo: dado, reloj, sumas).` })]));
+      rejilla.replaceChildren(...(rs.length ? rs.map(tarjetaModelo) : [el("p", { className: "sel-vacio", textContent: `Sin resultados${q ? " para «" + q + "»" : ""}. Prueba con menos palabras o amplía los filtros.` })]));
       rejilla.setAttribute("aria-live", "polite");
       cargarMiniaturas();
       return;
@@ -133,7 +144,8 @@ export function abrirSelector({ actual = null, curso = null, tamano = "completa"
     const b = el("button", { className: "sel-tarjeta modelo" + (o.id === actual ? " actual" : ""), disabled: !o.cabe },
       mini, el("strong", { textContent: o.nombre }), ...(o.donde ? [el("small", { className: "donde", textContent: o.donde })] : []), el("small", { textContent: o.cabe ? o.descripcion : "Solo en página completa (una actividad)." }),
       el("small", { className: "meta", textContent: `${"●".repeat(o.dificultad)}${"○".repeat(3 - o.dificultad)} · ${o.minutos} min`, title: `Dificultad ${o.dificultad} de 3 (${["refuerzo", "estándar", "ampliación"][o.dificultad - 1]}) · unos ${o.minutos} minutos` }));
-    b.onclick = () => fin(o.id);
+    if (o.ajustes?.length) b.append(el("small", { className: "donde", textContent: o.ajustes.join(" · ") }));
+    b.onclick = () => fin(o.id, o.params);
     return b;
   }
 

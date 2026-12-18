@@ -1,7 +1,7 @@
 // Charta · vista de la pantalla de inicio (paso 4.8). Solo DOM: la lógica está en inicio.js.
 // crearInicio(cb) → { pintar(estado), cerrarMaterias() }. Ajustes: ajustes_vista.js (fase 3). Todo lo que cambia la ficha lo hace app.js a través de cb.
 import { PALETA } from "../render/hoja.js";
-import { miniatura } from "./navegacion.js";
+import { miniatura, plano } from "./navegacion.js";
 import { fechaCorta } from "./inicio.js";
 import { disponible, nombresModelos, etiquetasPestanas } from "./lista_fichas.js";
 import { prepararPestanas, marcarPestana, abrirMenu, ICONOS } from "./piezas.js";
@@ -42,6 +42,11 @@ export function crearInicio(cb) {
   $("iRec").onclick = () => { pestana = "recientes"; pintarFichas(); };
   $("iNube").onclick = () => { pestana = "nube"; cb.leerNube(); pintarFichas(); };
 
+  let limite = 12, ultimaPestana;
+  const buscar = $("iniBuscar");
+  buscar.oninput = () => { limite = 12; pintarFichas(); };
+  $("iniMas").onclick = () => { limite += 12; pintarFichas(); };
+
   function pintarFichas() {
     const { fav, rec, nube, dentro } = estado;
     if (pestana === "nube" && !dentro) pestana = "favoritos";
@@ -51,16 +56,27 @@ export function crearInicio(cb) {
     const t = etiquetasPestanas({ fav, rec, nube });
     $("iFav").textContent = t.fav; $("iRec").textContent = t.rec; $("iNube").textContent = t.nube;
     const vacio = (t) => [el("li", { className: "info", textContent: t })];
-    let filas;
-    if (pestana === "nube") {
-      filas = !nube ? vacio("Cargando…") : !nube.length ? vacio("Aún no hay fichas en la nube: usa «☁ Guardar en la nube» al preparar una.")
-        : nube.slice(0, 12).map((x) => fila({ comp: x.composicion, nombre: x.titulo, fecha: x.creada, id: x.id }));
-    } else {
-      const lista = pestana === "favoritos" ? fav : rec;
-      filas = !lista.length ? vacio(pestana === "favoritos" ? "Marca una ficha con ☆ Favorita y la tendrás aquí." : "Las fichas que imprimas aparecerán aquí.")
-        : lista.slice(0, 12).map((c, i) => fila({ comp: c, nombre: c.nombre || "Ficha", fecha: c.fecha, i }));
+    if (ultimaPestana !== pestana) {
+      ultimaPestana = pestana;
+      buscar.value = "";
+      limite = 12;
     }
-    $("iniLista").replaceChildren(...filas);
+    // Guardar el índice antes de filtrar para quitar siempre la ficha elegida.
+    const fichas = pestana === "nube"
+      ? (nube || []).map(x => ({ comp: x.composicion, nombre: x.titulo, fecha: x.creada, id: x.id }))
+      : (pestana === "favoritos" ? fav : rec).map((c, i) => ({ comp: c, nombre: c.nombre || "Ficha", fecha: c.fecha, i }));
+    buscar.hidden = fichas.length < 2;
+    if (buscar.hidden) buscar.value = "";
+    const palabras = plano(buscar.value).trim().split(/\s+/).filter(Boolean);
+    const resultados = palabras.length ? fichas.filter(f => {
+      const texto = plano(f.nombre + " " + nombresModelos(f.comp, cb.nombreModelo));
+      return palabras.every(p => texto.includes(p));
+    }) : fichas;
+    $("iniMas").hidden = resultados.length <= limite;
+    const mensaje = palabras.length ? "No hay coincidencias en esta lista."
+      : pestana === "nube" ? (nube ? "Aún no hay fichas en la nube." : "Cargando…")
+      : pestana === "favoritos" ? "Marca una ficha con ☆ Favorita y la tendrás aquí." : "Las fichas que imprimas aparecerán aquí.";
+    $("iniLista").replaceChildren(...(resultados.length ? resultados.slice(0, limite).map(fila) : vacio(mensaje)));
     cargarMiniaturas($("inicio"));
   }
 

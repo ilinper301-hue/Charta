@@ -6,7 +6,7 @@
 import { generar, metadatosDe } from "../nucleo/ficha.js";
 import { tipo } from "../nucleo/tipos.js";
 import { paginasVariante } from "../nucleo/lector.js";
-import { hoja, hojas, listaHojas, dibujarHoja, estiloLectura } from "../render/hoja.js";
+import { hoja, listaHojas, dibujarHoja, estiloLectura } from "../render/hoja.js";
 import { fuentePorId } from "../render/fuentes.js";
 import { leerAlumnos, numVariantes, MAX_ALUMNOS } from "./alumnos.js";
 import { hayLengua1, hayFrases } from "./letras.js";
@@ -121,14 +121,14 @@ export function crearPrevia(ctx) {
   $("pagSig").onclick = () => ir(actual() + 1);
   $("pagSel").onchange = () => ir(+$("pagSel").value);
   $("previa").addEventListener("keydown", (e) => {
-    if (e.target.closest("select, .pestanas")) return;
+    if (e.target.closest("select, .pestanas") || $("hojas").classList.contains("ampliada")) return;
     const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (d) { e.preventDefault(); ir(actual() + d); }
   });
   let x0 = null, y0 = 0;
   $("hojas").addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; });
   $("hojas").addEventListener("pointerup", (e) => {
-    if (x0 === null) return;
+    if (x0 === null || $("hojas").classList.contains("ampliada")) return;
     const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
     if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) ir(actual() + (dx < 0 ? 1 : -1));
   });
@@ -144,22 +144,59 @@ export function crearPrevia(ctx) {
     ahora();
     const imp = el("button", { className: "primario", onclick: imprimir }, Object.assign(el("span", { className: "ico" }), { innerHTML: ICONOS.imprimir }), "Imprimir");
     imp.title = "Imprimir o guardar en PDF";
-    visor = abrirHoja({ titulo: ficha?.titulo || "Vista previa", contenido: $("previa"), clase: "pantalla", alCerrar: () => { visor = null; } });
-    visor.caja.append(el("div", { className: "visor-pie" }, imp));
+    const papel = $("hojas");
+    const ampliar = el("button", { textContent: "Ampliar" });
+    function ajustar(grande) {
+      papel.classList.toggle("ampliada", grande);
+      papel.scrollTo(0, 0);
+      ampliar.textContent = grande ? "Ver entera" : "Ampliar";
+    }
+    ampliar.onclick = () => ajustar(!papel.classList.contains("ampliada"));
+    visor = abrirHoja({ titulo: ficha?.titulo || "Vista previa", contenido: $("previa"), clase: "pantalla", alCerrar: () => { ajustar(false); visor = null; } });
+    visor.caja.append(el("div", { className: "visor-pie" }, ampliar, imp));
   }
   $("verFicha").innerHTML = ICONOS.ver + "<span>Ver ficha</span>";
   $("verFicha").onclick = ver;
 
   function imprimir() {
     ahora();
+    if (ultimoError) return avisar(ultimoError, { error: true });
     if (!ficha || !lista.length) return;
-    // Solo las fichas del alumnado (todas): el solucionario nunca va al papel.
-    const ps = hojas(ficha, { nombres: nombres(), copias: nombres().length || copias(), bn: $("bn").checked });
-    $("impresion").replaceChildren(...ps.map((p) => Object.assign(el("div", { className: "pag" }), { innerHTML: p.svg })));
-    ctx.guardadas.anotarReciente(ctx.comp.composicion(), ficha.titulo); ctx.lista.pintar();
-    ctx.borrador.descartar();   // ya está en Recientes (sin nombres)
-    const t = document.title; document.title = ficha.titulo;
-    document.fonts.ready.then(() => { window.print(); document.title = t; });
+    if (lista.length === 1) return imprimirHojas(lista);
+
+    const destinatario = el("select");
+    destinatario.add(new Option("Todas las copias", ""));
+    for (const h of lista.filter(h => h.pagina === 0)) {
+      destinatario.add(new Option(h.nombre || "Copia " + (h.i + 1), h.i));
+    }
+    const resumen = el("p", { role: "status" });
+    const imprimirBtn = el("button", { className: "primario", textContent: "Imprimir o guardar PDF" });
+    const contenido = el("div", { className: "opciones-impresion" },
+      el("label", {}, "Destinatario", destinatario), resumen,
+      el("small", { textContent: "Solo se imprimen las actividades. El borrador queda en este dispositivo hasta que lo descartes en Inicio o lo sustituyas." }),
+      imprimirBtn);
+    // Filtrar la lista original conserva la variante y todas las páginas de cada alumno.
+    const seleccion = () => destinatario.value === "" ? lista : lista.filter(h => h.i === +destinatario.value);
+    function actualizar() {
+      const ps = seleccion(), n = new Set(ps.map(h => h.variante)).size;
+      resumen.textContent = ps.length + (ps.length === 1 ? " hoja · " : " hojas · ") +
+        n + (n === 1 ? " variante · " : " variantes · ") + ($("bn").checked ? "Blanco y negro" : "Color");
+    }
+    actualizar();
+    destinatario.onchange = actualizar;
+    const dialogo = abrirHoja({ titulo: "Preparar impresión", contenido });
+    imprimirBtn.onclick = () => dialogo.cerrar(() => imprimirHojas(seleccion()));
+  }
+
+  async function imprimirHojas(ps) {
+    const bn = $("bn").checked;
+    $("impresion").replaceChildren(...ps.map(h => el("div", { className: "pag", innerHTML: dibujarHoja(ficha, h, { bn }) })));
+    ctx.guardadas.anotarReciente(ctx.comp.composicion(), ficha.titulo);
+    ctx.lista.pintar();
+    await document.fonts.ready;
+    const t = document.title;
+    try { document.title = ficha.titulo; window.print(); }
+    finally { document.title = t; }
   }
   $("imprimir").innerHTML = ICONOS.imprimir + "<span>Imprimir</span>";
   $("imprimir").onclick = imprimir;

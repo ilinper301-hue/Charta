@@ -9,7 +9,9 @@ Sin cambios de código. El plan y el estado de sus fases están en **`PLAN-DISEN
 ## Resumen de lo hecho
 - Motor de referencia en Python (Fase 1) con compositor de página y API `generar(spec)`; `tests/test_motor.py` en verde.
 - Núcleo JSON + render HTML/SVG (`src/`, `tools/build.py` → `dist/index.html`) con plantilla A4 de impresión (Fase 2).
-- 173 modelos/tipos de actividad hoy; `npm test`: 198 fichas doradas e invariantes, 0 errores.
+- Recuento de modelos y tipos por versión con `node tools/catalogo.mjs`.
+- [x] Selector con filtros de nivel y tiempo, búsqueda por rango y llevadas, búsqueda de fichas guardadas y paginación.
+- [x] Ampliación de la vista móvil, resumen de impresión, reimpresión individual con la misma variante y conservación del borrador local al imprimir. La prueba opcional de PDF revisa el tamaño A4 y el contenido de ambas actividades.
 - App PWA en verde oscuro: curso → materia → bloque → modelo, compositor, alumnos, variantes A/B, soluciones, favoritos y recientes (Fase 4).
 - Pantalla de inicio, modo oscuro y rediseño visual; service worker sin conexión, icono y modo tableta.
 - Selector de letra (Andika por defecto, Fredoka para Lengua) y accesibilidad: dificultad, tiempo y etiquetas por modelo; pictogramas abandonados.

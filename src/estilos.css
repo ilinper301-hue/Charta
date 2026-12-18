@@ -178,7 +178,7 @@ details.ayuda > p { margin: 0 0 4px; }
 #cuenta { margin-top: -6px; }
 
 /* ---------- Vista previa ---------- */
-.hojas { display: grid; gap: 14px; touch-action: pan-y; }
+.hojas { display: grid; gap: 14px; touch-action: pan-y pinch-zoom; }
 /* El papel es siempre blanco (también en modo oscuro): es como saldrá impreso. */
 .hoja { background: #fff; border-radius: 4px; overflow: hidden; box-shadow: var(--sombra-papel); }
 .hoja svg { display: block; width: 100%; height: auto; }
@@ -197,8 +197,13 @@ details.ayuda > p { margin: 0 0 4px; }
 .pantalla .previa { flex: 1; min-height: 0; border: 0; padding: 0; background: transparent; display: flex; flex-direction: column; gap: 10px; }
 .pantalla .hojas { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .pantalla .hoja { width: min(100cqw, 100cqh * 210 / 297); }
-.visor-pie { display: grid; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); }
+.pantalla .hojas.ampliada { display: block; place-items: start; overflow: auto; touch-action: auto; overscroll-behavior: contain; }
+.pantalla .hojas.ampliada .hoja { width: 200cqw; }
+.visor-pie { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--borde); }
 .visor-pie button { height: 46px; font-size: .95rem; }
+.opciones-impresion, .opciones-impresion label { display: grid; gap: 12px; min-width: 0; }
+.opciones-impresion select { width: 100%; min-width: 0; min-height: 44px; }
+.opciones-impresion p { margin: 0; font-weight: 600; }
 .impresion { display: none; }
 
 @page { size: A4 portrait; margin: 0; }
@@ -221,6 +226,8 @@ body.con-selector, body.con-capa { overflow: hidden; }
 .migas:empty { display: none; }
 .migas { padding-top: 8px; gap: 2px 4px; }
 .sel-buscador { padding: 8px 14px 0; }
+.sel-filtros { display: flex; gap: 6px; margin-top: 6px; max-width: 420px; }
+.sel-filtros select { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; font-size: .875rem; }
 .sel-buscador[hidden] { display: none; }
 .sel-buscar { width: 100%; height: var(--alto); padding: 0 14px; border: 1px solid var(--borde); border-radius: var(--r-md); background: var(--superficie); color: var(--texto); font-size: 1rem; }
 .sel-vacio { grid-column: 1 / -1; margin: 12px 4px; color: var(--apagado); }

@@ -276,6 +276,10 @@ async def main():
         comprobar(await visible('.pantalla #pagSel') and await visible('.visor-pie button.primario'), 'Ver ficha: paginador e Imprimir')
         await auditar('ver ficha')
         await captura('ver_ficha')
+        await pg.get_by_role('button', name='Ampliar', exact=True).click()
+        comprobar(await pg.locator('#hojas').evaluate('e => e.scrollWidth > e.clientWidth * 1.9'), 'ampliar permite recorrer la hoja')
+        await pg.get_by_role('button', name='Ver entera', exact=True).click()
+        comprobar(await pg.locator('#hojas').evaluate('e => e.scrollWidth <= e.clientWidth + 1'), 'la hoja vuelve a caber')
         await pg.go_back(); await pg.wait_for_timeout(300)
         comprobar(await pg.locator('.hoja-inf').count() == 0 and await visible('main #previa'), 'Atrás cierra «Ver ficha» y la vista previa vuelve a su sitio')
         primero = await pg.inner_text('#acts .act >> nth=0 >> .elegido-txt strong')
@@ -334,7 +338,7 @@ async def main():
         comprobar(await pg.locator('#pagSel option').count() == 25, 'tras recargar, 25 hojas')
         await pg.go_back(); await pg.wait_for_timeout(300)
         comprobar(await visible('#inicio'), 'Atrás desde el diseño vuelve al inicio')
-        comprobar(await visible('#iniDescartar') and 'sin imprimir' in await pg.inner_text('#iniSeguir'), 'Inicio ofrece seguir con el borrador')
+        comprobar(await visible('#iniDescartar') and 'borrador local' in await pg.inner_text('#iniSeguir'), 'Inicio ofrece seguir con el borrador')
         await pg.click('#iniSeguir'); await pg.wait_for_timeout(600)
         comprobar(await pg.input_value('#alumnos') == '\n'.join(NOMBRES) and await pg.locator('#acts .act').count() == 2, '«Seguir con la última» recupera el borrador')
 
@@ -368,12 +372,41 @@ async def main():
         print('Imprimir')
         await pg.goto(app); await pg.wait_for_timeout(800)
         await pg.click('#iniSeguir'); await pg.wait_for_timeout(600)
-        await pg.click('#imprimir'); await pg.wait_for_timeout(800)
-        comprobar(await pg.evaluate('window.__impreso || 0') == 1, 'se imprime')
-        comprobar(await pg.locator('#impresion .pag').count() == 25, '25 páginas para imprimir')
+        await pg.click('#imprimir')
+        panel = pg.locator('.opciones-impresion')
+        comprobar('25 hojas' in await panel.inner_text(), 'resumen antes de imprimir')
+        await pg.keyboard.press('Escape')
+        await panel.wait_for(state='detached')
+        comprobar(not await pg.evaluate('window.__impreso') and MARCA in (await almacen())['charta:borrador'], 'cancelar conserva los alumnos')
+        await pg.click('#imprimir')
+        await panel.locator('button').click()
+        await pg.wait_for_function('window.__impreso === 1')
+        paginas = pg.locator('#impresion .pag')
+        comprobar(await paginas.count() == 25, '25 páginas para imprimir')
+        if os.getenv('CHARTA_TEST_PDF') == '1':
+            import pymupdf
+            datos = await pg.pdf(prefer_css_page_size=True, print_background=True)
+            with pymupdf.open(stream=datos, filetype='pdf') as pdf:
+                comprobar(len(pdf) == 25, 'PDF real con 25 páginas')
+                comprobar(all(abs(p.rect.width - 595) < 2 and abs(p.rect.height - 842) < 2 for p in pdf), 'todas las páginas en A4')
+                # Medir la tinta en las dos actividades, sin contar la cabecera ni el pie.
+                vacias = []
+                for p in pdf:
+                    for y in (100, 450):
+                        zona = pymupdf.Rect(30, y, 565, y + 300)
+                        gris = p.get_pixmap(clip=zona, colorspace=pymupdf.csGRAY)
+                        if sum(v < 200 for v in gris.samples) < 300:
+                            vacias.append((p.number + 1, y))
+                comprobar(not vacias, f'contenido visible en ambas actividades, zonas vacías {vacias}')
+        segunda = await paginas.nth(1).inner_html()
+        await pg.click('#imprimir')
+        await panel.locator('select').select_option('1')
+        await panel.locator('button').click()
+        await pg.wait_for_function('window.__impreso === 2')
+        comprobar(await paginas.count() == 1 and await paginas.first.inner_html() == segunda, 'reimpresión individual idéntica con variante B')
         ls = await almacen()
-        comprobar('charta:borrador' not in ls, 'al imprimir se borra el borrador')
-        comprobar(not [k for k, v in ls.items() if MARCA in v], 'tras imprimir no queda ningún nombre guardado')
+        comprobar(MARCA in ls.get('charta:borrador', ''), 'abrir impresión conserva el borrador local')
+        comprobar(not [k for k, v in ls.items() if k != 'charta:borrador' and MARCA in v], 'los nombres solo quedan en el borrador')
         comprobar('Prueba de navegador' in ls.get('charta:recientes', ''), 'la ficha pasa a Recientes')
 
         print('Fase 6: Inicio (filas con «⋯», accesos rápidos), Ajustes y buscador del selector')
@@ -398,6 +431,8 @@ async def main():
         comprobar('copia' in await pg.inner_text('.tostada'), 'aviso al duplicar')
         await pg.click('#iFav'); await pg.wait_for_timeout(100)
         comprobar('(copia)' in await pg.inner_text('#iniLista'), 'la copia se ve en Favoritas con «(copia)»')
+        await pg.fill('#iniBuscar', 'cópia dado')
+        comprobar(await pg.locator('#iniLista .ini-fila-li').count() == 1, 'buscar por título y actividad sin tildes')
         await menu_fila('Quitar')
         comprobar(await LS('charta:favoritos') == nfav, '«⋯» → Quitar de la lista')
         nrec = await LS('charta:recientes')
@@ -459,11 +494,14 @@ async def main():
         r = await buscar('dado'); await captura('busqueda')
         await buscar('')
         comprobar(await pg.locator('.selector .sel-tarjeta:not(.modelo)').count() >= 2, 'borrar la búsqueda vuelve a los bloques')
-        await buscar('reloj')
+        await buscar('sumas con llevadas hasta 100')
+        await pg.locator('.sel-filtros select').first.select_option('3')
+        comprobar(await pg.locator('.selector .modelo').count() > 0, 'filtro de ampliación con llevadas')
         n = await pg.locator('.selector .sel-tarjeta.modelo:not([disabled])').count()
         if n:
             await pg.locator('.selector .sel-tarjeta.modelo:not([disabled])').first.click(); await pg.wait_for_selector('.selector', state='detached'); await pg.wait_for_timeout(300)
             comprobar(await visible('main'), 'elegir un resultado de la búsqueda abre el diseño')
+            comprobar(await pg.input_value('#acts [data-op=rango]') == '100' and await pg.inner_text('#acts [data-op=nivel] option:checked') == 'Con llevadas', 'la búsqueda configura rango y llevadas')
         else:
             await pg.click('.sel-cerrar')
         if not await visible('main'):

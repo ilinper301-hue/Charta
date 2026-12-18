@@ -54,8 +54,8 @@ export function crearCompositor(ctx) {
   }
   function anadirSegunda(p) {
     const e0 = editores[inicioDe(cuentas, p)];
-    abrirSelector({ tamano: "media", actual: e0.id, curso: e0.curso, alElegir: (id, c) => {
-      editores.splice(inicioDe(cuentas, p) + 1, 0, crearEditor(id, c)); cuentas[p] = 2; recolocar(); pintar();
+    abrirSelector({ tamano: "media", actual: e0.id, curso: e0.curso, alElegir: (id, c, params) => {
+      editores.splice(inicioDe(cuentas, p) + 1, 0, crearEditor(id, c, params)); cuentas[p] = 2; recolocar(); pintar();
     } });
   }
   // Letra por materia: si la actividad 1 pasa a otra materia, se pone la letra de esa materia (Lengua → Fredoka).
@@ -66,10 +66,10 @@ export function crearCompositor(ctx) {
     materia1 = m;
   }
   function cambiado(e) { if (editores[0] === e) { guardarUltimo(e.id); ctx.usos.anotar(e.id); letraMateria(); } pintar(); }
-  function crearEditor(id, curso) { let ed = null; ed = editorActividad(id, { tamano: () => (ed ? tamanoDe(ed) : "completa"), alCambiar: cambiado, curso }); return ed; }
+  function crearEditor(id, curso, params) { let ed = null; ed = editorActividad(id, { tamano: () => (ed ? tamanoDe(ed) : "completa"), alCambiar: cambiado, curso, params }); return ed; }
   function nuevoEditor(id, curso) { editores.push(crearEditor(id, curso)); cuentas = [editores.length]; recolocar(); }
   $("anadirPagina").onclick = () => { const u = editores[editores.length - 1]; abrirSelector({ tamano: "completa", actual: u.id, curso: u.curso,
-    alElegir: (id, c) => { editores.push(crearEditor(id, c)); cuentas.push(1); recolocar(); pintar(); $("acts").lastElementChild?.scrollIntoView({ behavior: "smooth" }); } }); };
+    alElegir: (id, c, params) => { editores.push(crearEditor(id, c, params)); cuentas.push(1); recolocar(); pintar(); $("acts").lastElementChild?.scrollIntoView({ behavior: "smooth" }); } }); };
   $("acts").addEventListener("change", pintar);
 
   // Composición actual (favoritas, recientes, nube, Tabula): sin nombres de alumnos.

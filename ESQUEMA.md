@@ -27,7 +27,7 @@
   "cantidad": "mas"                  // opcional (23-11-2026): «Más ejercicios» (los que caben); sin él, «Más grandes» (los de siempre). Solo cambia los tipos con `cantidad: true`
 }
 ```
-- **Sin datos de alumnos.** Los nombres solo se usan en el dispositivo al imprimir (cabecera con nombre o línea en blanco) y nunca se guardan.
+- **Sin datos de alumnos.** Los nombres solo se usan en el dispositivo al imprimir (cabecera con nombre o línea en blanco) y solo se conservan en el borrador local, fuera del JSON de la ficha.
 
 ## Actividad
 ```json
@@ -75,7 +75,7 @@ descomposición, letras, recta, bloques, cuadrícula, monedas, ábaco, D/U, atad
 - **Composición**: `orden: true` (solo si se eligió «Las variantes cambian: solo el orden»; sin el campo, como siempre).
 - **Composición** (favoritas, recientes, nube, `?comp=`, Tabula): «Mis frases» van **una vez** en `misFrases: [...]` (fase 1); al generar se ponen en `params.misFrases` de cada actividad que las usa. Las composiciones antiguas las llevan en cada actividad y se leen igual.
 - `tipos` es un índice: se recorta a 10 (regla). Antes de enviar, `aDocumento()` comprueba los límites de las reglas (título ≤ 200, variantes ≤ 30, composición ≤ 20.000, ficha ≤ 900.000) para dar un aviso claro.
-- **Borrador** (solo en el dispositivo): `localStorage["charta:borrador"] = { v: 1, composicion, alumnos, copias, grupo?, fecha }`. Es lo único que guarda nombres (texto de la caja de alumnos); nunca sale del dispositivo.
+- **Borrador** (solo en el dispositivo): `localStorage["charta:borrador"] = { v: 1, composicion, alumnos, copias, grupo?, fecha }`. Es lo único que guarda nombres (texto de la caja de alumnos); nunca sale del dispositivo. Imprimir o cancelar conserva el borrador hasta descartarlo o sustituirlo.
 - Leer (Tabula, Fori): `fichaDeDocumento(datos, id)` de `src/nucleo/lector.js` → ficha comprobada con `erroresFicha()`.
 - Reglas: bloque «Charta» de `firestore.rules` (copia de `tabula/firestore.rules`): solo el autor (Google) lee, cambia y borra; campos y tamaños fijos (ficha ≤ 900.000 caracteres; 30 variantes ≈ 110 KB).
 

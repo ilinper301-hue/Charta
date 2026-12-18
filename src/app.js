@@ -62,7 +62,7 @@ function iniciar(tema) {
     if (u?.borrador) {
       const c = u.borrador.composicion, t = c.actividades[0].tipo, n = leerAlumnos(u.borrador.alumnos).length;
       seguir = { nombre: c.titulo || "Ficha sin terminar", tipo: t, color: colorDe(t), borrador: true,
-        detalle: c.actividades.map((a) => nombreModelo(a.tipo)).join(" + ") + (n ? ` · ${Math.min(n, MAX_ALUMNOS)} alumnos` : "") + " · sin imprimir" };
+        detalle: c.actividades.map((a) => nombreModelo(a.tipo)).join(" + ") + (n ? ` · ${Math.min(n, MAX_ALUMNOS)} alumnos` : "") + " · borrador local" };
     } else if (u?.composicion) {
       const c = u.composicion, t = c.actividades[0].tipo;
       seguir = { nombre: c.nombre || "Ficha", tipo: t, color: colorDe(t),
@@ -105,10 +105,10 @@ function iniciar(tema) {
     { texto: "Proyectar en Fori", icono: ICONOS.fori, accion: enlaces.proyectar },
   ]); };
   /** «Crear ficha»: una ficha nueva con el modelo elegido (la composición anterior no se toca: sigue en Recientes). */
-  function nuevaFicha(id, curso) {
+  function nuevaFicha(id, curso, params) {
     if (!id || !hayTipo(id)) return;
     comp.editores.splice(1); comp.cuentas = [1]; comp.recolocar();
-    comp.editores[0].poner(id, undefined, curso);
+    comp.editores[0].poner(id, params, curso);
     ctx.semilla = 1; $("titulo").value = ""; $("bn").checked = bnDefecto();
     ctx.usos.anotar(id); guardarUltimo(id); comp.letraMateria();
     aDiseno(); pintar();
